@@ -1,0 +1,3202 @@
+{
+    "locationsByDistrict": {
+        "சென்னை": [
+            "ஆலந்தூர்",
+            "அம்பத்தூர்",
+            "அமைந்தக்கரை",
+            "அயனாவரம்",
+            "எழும்பூர்",
+            "கிண்டி",
+            "மாதவரம்",
+            "மதுரவாயல்",
+            "மாம்பலம்",
+            "மயிலாப்பூர்",
+            "பெரம்பூர்",
+            "புரசைவாக்கம்",
+            "சோழிங்கநல்லூர்",
+            "திருவெற்றியூர்",
+            "தண்டையார்பேட்டை",
+            "வேளச்சேரி"
+        ],
+        "கோயம்புத்தூர்": [
+            "ஆனைமலை",
+            "அன்னுர்",
+            "கோயம்புத்தூர் (வடக்கு)",
+            "கோயம்புத்தூர்(தெற்கு)",
+            "கிணத்துக்கடவு",
+            "மதுக்கரை",
+            "மேட்டுப்பாளையம்",
+            "பேரூர்",
+            "பொள்ளாச்சி",
+            "சூலூர்",
+            "வால்பாறை"
+        ],
+        "கடலூர்": [
+            "கடலூர்",
+            "புவனகிரி",
+            "சிதம்பரம்",
+            "காட்டுமன்னார்கோயில்",
+            "குறிஞ்சிப்பாடி",
+            "பண்ருட்டி",
+            "ஸ்ரீமுஷ்ணம்",
+            "திட்டக்குடி",
+            "வேப்பூர்",
+            "விருத்தாச்சலம்"
+        ],
+        "தர்மபுரி": [
+            "தர்மபுரி",
+            "அரூர்",
+            "காரிமங்கலம்",
+            "நல்லம்பள்ளி",
+            "பாலக்கோடு",
+            "பாப்பிரெட்டிப்பட்டி",
+            "பென்னாகரம்"
+        ],
+        "திண்டுக்கல்": [
+            "ஆத்தூர்",
+            "திண்டுக்கல் (கிழக்கு)",
+            "திண்டுக்கல் (மேற்கு)",
+            "குஜிலியம்பாறை",
+            "கொடைக்கானல்",
+            "நத்தம்",
+            "நிலக்கோட்டை",
+            "ஒட்டன்சத்திரம்",
+            "பழனி",
+            "வேடசந்தூர்"
+        ],
+        "ஈரோடு": [
+            "ஈரோடு",
+            "அந்தியூர்",
+            "பவானி",
+            "கோபிசெட்டிப்பாளையம்",
+            "கொடுமுடி",
+            "மொடக்குறிச்சி",
+            "நம்பியூர்",
+            "பெருந்துறை",
+            "சத்தியமங்கலம்",
+            "தாளவாடி"
+        ],
+        "காஞ்சிபுரம்": [
+            "காஞ்சிபுரம்",
+            "குன்றத்தூர்",
+            "ஸ்ரீபெரும்புதூர்",
+            "உத்திரமேரூர்",
+            "வாலாஜாபாத்"
+        ],
+        "கன்னியாகுமரி": [
+            "அகஸ்தீஸ்வரம்",
+            "கல்குளம்",
+            "கிள்ளீயூர்",
+            "திருவட்டார்",
+            "தோவாளை",
+            "விளவங்கோடு"
+        ],
+        "கரூர்": [
+            "கரூர்",
+            "அரவக்குறிச்சி",
+            "கடவூர்",
+            "கிருஷ்ணராயபுரம்",
+            "குளித்தலை",
+            "மண்மங்கலம்",
+            "புகளூர்"
+        ],
+        "மதுரை": [
+            "கள்ளிக்குடி",
+            "மதுரை (கிழக்கு)",
+            "மதுரை (வடக்கு)",
+            "மதுரை (தெற்கு)",
+            "மதுரை (மேற்கு)",
+            "மேலூர்",
+            "பேரையூர்",
+            "திருமங்கலம்",
+            "திருப்பரங்குன்றம்",
+            "உசிலம்பட்டி",
+            "வாடிப்பட்டி"
+        ],
+        "நாகப்பட்டினம்": [
+            "நாகப்பட்டினம்",
+            "கீழ்வேளூர்",
+            "திருக்குவளை",
+            "வேதாரண்யம்"
+        ],
+        "நாமக்கல்": [
+            "நாமக்கல்",
+            "கொல்லிமலை",
+            "குமாரபாளையம்",
+            "மோகனூர்",
+            "பரமத்திவேலூர்",
+            "இராசிபுரம்",
+            "சேந்தமங்கலம்",
+            "திருச்செங்கோடு"
+        ],
+        "நீலகிரி (உதகமண்டலம்)": [
+            "உதகமண்டலம்",
+            "குன்னூர்",
+            "கூடலூர்",
+            "கோத்தகிரி",
+            "குந்தா",
+            "பந்தலூர்"
+        ],
+        "பெரம்பலூர்": [
+            "பெரம்பலூர்",
+            "ஆலத்தூர்",
+            "குன்னம்",
+            "வேப்பந்தட்டை"
+        ],
+        "புதுக்கோட்டை": [
+            "புதுக்கோட்டை",
+            "ஆலங்குடி",
+            "அறந்தாங்கி",
+            "ஆவுடையார்கோயில்",
+            "கந்தர்வகோட்டை",
+            "இலுப்பூர்",
+            "கறம்பக்குடி",
+            "குளத்தூர்",
+            "மணமேல்குடி",
+            "பொன்னமராவதி",
+            "திருமயம்",
+            "விராலிமலை"
+        ],
+        "இராமநாதபுரம்": [
+            "இராமநாதபுரம்",
+            "கடலாடி",
+            "கமுதி",
+            "கீழக்கரை",
+            "முதுகுளத்தூர்",
+            "பரமக்குடி",
+            "இராஜசிங்கமங்கலம்",
+            "இராமேஸ்வரம்",
+            "திருவாடானை"
+        ],
+        "சேலம்": [
+            "சேலம்",
+            "ஆத்தூர்",
+            "எடப்பாடி",
+            "கங்கவள்ளி",
+            "காடையாம்பட்டி",
+            "மேட்டூர்",
+            "ஒமலூர்",
+            "பெத்தநாயக்கன்பாளையம்",
+            "சேலம் (தெற்கு)",
+            "சேலம் (மேற்கு)",
+            "சங்ககிரி",
+            "வாழப்பாடி",
+            "ஏற்காடு"
+        ],
+        "சிவகங்கை": [
+            "சிவகங்கை",
+            "தேவகோட்டை",
+            "இளையான்குடி",
+            "காளையார்கோவில்",
+            "காரைக்குடி",
+            "மானாமதுரை",
+            "சிங்கம்புணரி",
+            "திருப்புவனம்",
+            "திருப்பத்தூர்"
+        ],
+        "தஞ்சாவூர்": [
+            "தஞ்சாவூர்",
+            "பூதலூர்",
+            "கும்பகோணம்",
+            "ஒரத்தநாடு",
+            "பாபநாசம்",
+            "பட்டுக்கோட்டை",
+            "பேராவூரணி",
+            "திருவையாறு",
+            "திருவிடைமருதூர்"
+        ],
+        "தேனி": [
+            "தேனி",
+            "ஆண்டிபட்டி",
+            "போடிநாயக்கனூர்",
+            "பெரியகுளம்",
+            "உத்தமபாளையம்"
+        ],
+        "திருவள்ளூர்": [
+            "திருவள்ளூர்",
+            "ஆவடி",
+            "கும்மிடிப்பூண்டி",
+            "பள்ளிப்பட்டு",
+            "பொன்னேரி",
+            "பூவிருந்தவல்லி",
+            "R.K. பேட்டை",
+            "திருத்தணி",
+            "ஊத்துக்கோட்டை"
+        ],
+        "திருவண்ணாமலை": [
+            "திருவண்ணாமலை",
+            "ஆரணி",
+            "செங்கம்",
+            "சேத்துப்பட்டு",
+            "செய்யாறு",
+            "ஜமுனாமரத்தூர்",
+            "கலசப்பாக்கம்",
+            "கீழ்பென்னாத்தூர்",
+            "போளூர்",
+            "தண்டராம்பட்டு",
+            "வந்தவாசி",
+            "வெம்பாக்கம்"
+        ],
+        "திருவாரூர்": [
+            "திருவாரூர்",
+            "குடவாசல்",
+            "கூத்தாநல்லூர்",
+            "மன்னார்குடி",
+            "நன்னிலம்",
+            "நீடாமங்கலம்",
+            "திருத்துறைப்பூண்டி",
+            "வலங்கைமான்"
+        ],
+        "தூத்துக்குடி": [
+            "தூத்துக்குடி",
+            "ஏரல்",
+            "எட்டயபுரம்",
+            "கயத்தாறு",
+            "கோவில்பட்டி",
+            "ஒட்டப்பிடாரம்",
+            "சாத்தான்குளம்",
+            "ஸ்ரீவைகுண்டம்",
+            "திருச்செந்தூர்",
+            "விளாத்திகுளம்"
+        ],
+        "திருச்சிராப்பள்ளி": [
+            "இலால்குடி",
+            "மணச்சநல்லூர்",
+            "மணப்பாறை",
+            "மருங்காபுரி",
+            "முசிறி",
+            "ஸ்ரீரங்கம்",
+            "தொட்டியம்",
+            "துறையூர்",
+            "திருச்சிராப்பள்ளி (மேற்கு)",
+            "திருச்சிராப்பள்ளி (கிழக்கு)",
+            "திருவெறும்பூர்"
+        ],
+        "திருநெல்வேலி": [
+            "திருநெல்வேலி",
+            "அம்பாசமுத்திரம்",
+            "சேரன்மகாதேவி",
+            "மானூர்",
+            "நாங்குநேரி",
+            "பாளையங்கோட்டை",
+            "இராதாபுரம்",
+            "திசையன்விளை"
+        ],
+        "வேலூர்": [
+            "வேலூர்",
+            "அணைக்கட்டு",
+            "குடியாத்தம்",
+            "கீ.வ.குப்பம்",
+            "காட்பாடி",
+            "பேர்ணாம்பட்டு"
+        ],
+        "விழுப்புரம்": [
+            "விழுப்புரம்",
+            "செஞ்சி",
+            "கண்டாச்சிபுரம்",
+            "மரக்காணம்",
+            "மேல்மலையனூர்",
+            "திருவெண்ணெய்நல்லூர்",
+            "திண்டிவனம்",
+            "வானூர்",
+            "விக்கிரவாண்டி"
+        ],
+        "விருதுநகர்": [
+            "விருதுநகர்",
+            "அருப்புக்கோட்டை",
+            "காரியாபட்டி",
+            "இராஜபாளையம்",
+            "சாத்தூர்",
+            "சிவகாசி",
+            "ஸ்ரீவில்லிபுத்தூர்",
+            "திருச்சுழி",
+            "வெம்பக்கோட்டை",
+            "வத்திராயிருப்பு"
+        ],
+        "அரியலூர்": [
+            "அரியலூர்",
+            "ஆண்டிமடம்",
+            "செந்துறை",
+            "உடையார்பாளையம்"
+        ],
+        "கிருஷ்ணகிரி": [
+            "கிருஷ்ணகிரி",
+            "அஞ்செட்டி",
+            "பர்கூர்",
+            "ஓசூர்",
+            "போச்சம்பள்ளி",
+            "சூளகிரி",
+            "தேன்கனிக்கோட்டை",
+            "ஊத்தங்கரை"
+        ],
+        "திருப்பூர்": [
+            "அவிநாசி",
+            "தாராபுரம்",
+            "காங்கேயம்",
+            "மடத்துக்குளம்",
+            "ஊத்துக்குளி",
+            "பல்லடம்",
+            "திருப்பூர் (வடக்கு)",
+            "திருப்பூர் (தெற்கு)",
+            "உடுமலைப்பேட்டை"
+        ],
+        "செங்கல்பட்டு": [
+            "செங்கல்பட்டு",
+            "செய்யூர்",
+            "மதுராந்தகம்",
+            "பல்லாவரம்",
+            "தாம்பரம்",
+            "திருக்கழுகுன்றம்",
+            "திருப்போரூர்",
+            "வண்டலூர்"
+        ],
+        "கள்ளக்குறிச்சி": [
+            "கள்ளக்குறிச்சி",
+            "சின்னசேலம்",
+            "கல்வராயன்மலை",
+            "சங்கராபுரம்",
+            "திருக்கோயிலூர்",
+            "உளுந்தூர்பேட்டை"
+        ],
+        "இராணிப்பேட்டை": [
+            "அரக்கோணம்",
+            "ஆற்காடு",
+            "கலவை",
+            "நெமிலி",
+            "சோளிங்கர்",
+            "வாலாஜா"
+        ],
+        "தென்காசி": [
+            "தென்காசி",
+            "ஆலங்குளம்",
+            "கடையநல்லூர்",
+            "சங்கரன்கோவில்",
+            "செங்கோட்டை",
+            "சிவகிரி",
+            "திருவேங்கடம்",
+            "வீரகேரளம்புதூர்"
+        ],
+        "திருப்பத்தூர்": [
+            "திருப்பத்தூர்",
+            "ஆம்பூர்",
+            "நாட்றாம்பள்ளி",
+            "வாணியம்பாடி"
+        ],
+        "மயிலாடுதுறை": [
+            "மயிலாடுதுறை",
+            "குத்தாலம்",
+            "சீர்காழி",
+            "தரங்கம்பாடி"
+        ]
+    },
+    "data": [
+        {
+            "id": "1",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சேலம்",
+            "district_eng": "Salem",
+            "city_tam": "தலைவாசல்",
+            "city_eng": "Thalaivasal"
+        },
+        {
+            "id": "2",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சேலம்",
+            "district_eng": "Salem",
+            "city_tam": "சேலம் மேற்கு",
+            "city_eng": "Salem West"
+        },
+        {
+            "id": "3",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சேலம்",
+            "district_eng": "Salem",
+            "city_tam": "சேலம் தெற்கு",
+            "city_eng": "Salem South"
+        },
+        {
+            "id": "4",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சேலம்",
+            "district_eng": "Salem",
+            "city_tam": "ஏற்காடு",
+            "city_eng": "Yercaud"
+        },
+        {
+            "id": "5",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சேலம்",
+            "district_eng": "Salem",
+            "city_tam": "வாழப்பாடி",
+            "city_eng": "Valapadi"
+        },
+        {
+            "id": "6",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சேலம்",
+            "district_eng": "Salem",
+            "city_tam": "ஆத்தூர்",
+            "city_eng": "Attur"
+        },
+        {
+            "id": "7",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சேலம்",
+            "district_eng": "Salem",
+            "city_tam": "பெத்தனாயக்கன்பாளையம்",
+            "city_eng": "Pethanaickenpalayam"
+        },
+        {
+            "id": "8",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சேலம்",
+            "district_eng": "Salem",
+            "city_tam": "கெங்கவல்லி",
+            "city_eng": "Gangavalli"
+        },
+        {
+            "id": "9",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சேலம்",
+            "district_eng": "Salem",
+            "city_tam": "மேட்டூர்",
+            "city_eng": "Mettur"
+        },
+        {
+            "id": "10",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சேலம்",
+            "district_eng": "Salem",
+            "city_tam": "ஓமலூர்",
+            "city_eng": "Omalur"
+        },
+        {
+            "id": "11",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சேலம்",
+            "district_eng": "Salem",
+            "city_tam": "காடையாம்பட்டி",
+            "city_eng": "Kadaiyampatti"
+        },
+        {
+            "id": "12",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சேலம்",
+            "district_eng": "Salem",
+            "city_tam": "சங்ககிரி",
+            "city_eng": "Sankari"
+        },
+        {
+            "id": "13",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சேலம்",
+            "district_eng": "Salem",
+            "city_tam": "எடப்பாடி",
+            "city_eng": "Edappadi"
+        },
+        {
+            "id": "14",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கோயம்புத்தூர்",
+            "district_eng": "Coimbatore",
+            "city_tam": "கோயம்புத்தூர் வடக்கு",
+            "city_eng": "Coimbatore North"
+        },
+        {
+            "id": "15",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கோயம்புத்தூர்",
+            "district_eng": "Coimbatore",
+            "city_tam": "கோயம்புத்தூர் தெற்கு",
+            "city_eng": "Coimbatore South"
+        },
+        {
+            "id": "16",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கோயம்புத்தூர்",
+            "district_eng": "Coimbatore",
+            "city_tam": "அன்னூர்",
+            "city_eng": "Annur"
+        },
+        {
+            "id": "17",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கோயம்புத்தூர்",
+            "district_eng": "Coimbatore",
+            "city_tam": "மேட்டுப்பாளையம்",
+            "city_eng": "Mettupalayam"
+        },
+        {
+            "id": "18",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கோயம்புத்தூர்",
+            "district_eng": "Coimbatore",
+            "city_tam": "சூலூர்",
+            "city_eng": "Sulur"
+        },
+        {
+            "id": "19",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கோயம்புத்தூர்",
+            "district_eng": "Coimbatore",
+            "city_tam": "மதுக்கரை",
+            "city_eng": "Madukkarai"
+        },
+        {
+            "id": "20",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கோயம்புத்தூர்",
+            "district_eng": "Coimbatore",
+            "city_tam": "பேரூர்",
+            "city_eng": "Perur"
+        },
+        {
+            "id": "21",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கோயம்புத்தூர்",
+            "district_eng": "Coimbatore",
+            "city_tam": "பொள்ளாச்சி",
+            "city_eng": "Pollachi"
+        },
+        {
+            "id": "22",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கோயம்புத்தூர்",
+            "district_eng": "Coimbatore",
+            "city_tam": "கிணத்துக்கடவு",
+            "city_eng": "Kinathukadavu"
+        },
+        {
+            "id": "23",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கோயம்புத்தூர்",
+            "district_eng": "Coimbatore",
+            "city_tam": "வால்பாறை",
+            "city_eng": "Valparai"
+        },
+        {
+            "id": "24",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கோயம்புத்தூர்",
+            "district_eng": "Coimbatore",
+            "city_tam": "ஆனைமலை",
+            "city_eng": "Anaimalai"
+        },
+        {
+            "id": "25",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "திருவொற்றியூர்",
+            "city_eng": "Thiruvottiyur"
+        },
+        {
+            "id": "26",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "தண்டையார்பேட்டை",
+            "city_eng": "Tondiarpet"
+        },
+        {
+            "id": "27",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "மாதவரம்",
+            "city_eng": "Madhavaram"
+        },
+        {
+            "id": "28",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "புரசைவாக்கம்",
+            "city_eng": "Purasaiwalkam"
+        },
+        {
+            "id": "29",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "பெரம்பூர்",
+            "city_eng": "Perambur"
+        },
+        {
+            "id": "30",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "அம்பத்தூர்",
+            "city_eng": "Ambattur"
+        },
+        {
+            "id": "31",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "அமிஞ்சிக்கரை",
+            "city_eng": "Aminjikarai"
+        },
+        {
+            "id": "32",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "அயனாவரம்",
+            "city_eng": "Ayanavaram"
+        },
+        {
+            "id": "33",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "மதுரவாயல்",
+            "city_eng": "Maduravoyal"
+        },
+        {
+            "id": "34",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "மாம்பலம்",
+            "city_eng": "Mambalam"
+        },
+        {
+            "id": "35",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "எழும்பூர்",
+            "city_eng": "Egmore"
+        },
+        {
+            "id": "36",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "கிண்டி",
+            "city_eng": "Guindy"
+        },
+        {
+            "id": "37",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "மயிலாப்பூர்",
+            "city_eng": "Mylapore"
+        },
+        {
+            "id": "38",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "வேளச்சேரி",
+            "city_eng": "Velachery"
+        },
+        {
+            "id": "39",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "ஆலந்தூர்",
+            "city_eng": "Alandur"
+        },
+        {
+            "id": "40",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "சென்னை",
+            "district_eng": "Chennai",
+            "city_tam": "சோழிங்கநல்லூர்",
+            "city_eng": "Sholinganallur"
+        },
+        {
+            "id": "41",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "நாமக்கல்",
+            "district_eng": "Namakkal",
+            "city_tam": "நாமக்கல்",
+            "city_eng": "Namakkal"
+        },
+        {
+            "id": "42",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "நாமக்கல்",
+            "district_eng": "Namakkal",
+            "city_tam": "ராசிபுரம்",
+            "city_eng": "Rasipuram"
+        },
+        {
+            "id": "43",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "நாமக்கல்",
+            "district_eng": "Namakkal",
+            "city_tam": "திருச்செங்கோடு",
+            "city_eng": "Tiruchengode"
+        },
+        {
+            "id": "44",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "நாமக்கல்",
+            "district_eng": "Namakkal",
+            "city_tam": "பரமத்தி வேலூர்",
+            "city_eng": "Paramathi Velur"
+        },
+        {
+            "id": "45",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "நாமக்கல்",
+            "district_eng": "Namakkal",
+            "city_tam": "கொல்லிமலை",
+            "city_eng": "Kollimalai"
+        },
+        {
+            "id": "46",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "நாமக்கல்",
+            "district_eng": "Namakkal",
+            "city_tam": "சேந்தமங்கலம்",
+            "city_eng": "Senthamangalam"
+        },
+        {
+            "id": "47",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "நாமக்கல்",
+            "district_eng": "Namakkal",
+            "city_tam": "குமாரபாளையம்",
+            "city_eng": "Komarapalayam"
+        },
+        {
+            "id": "48",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "நாமக்கல்",
+            "district_eng": "Namakkal",
+            "city_tam": "மோகனூர்",
+            "city_eng": "Mohanur"
+        },
+        {
+            "id": "49",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருப்பூர்",
+            "district_eng": "Tiruppur",
+            "city_tam": "திருப்பூர்",
+            "city_eng": "Tiruppur"
+        },
+        {
+            "id": "50",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருப்பூர்",
+            "district_eng": "Tiruppur",
+            "city_tam": "தாராபுரம்",
+            "city_eng": "Dharapuram"
+        },
+        {
+            "id": "51",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருப்பூர்",
+            "district_eng": "Tiruppur",
+            "city_tam": "உடுமலைப்பேட்டை",
+            "city_eng": "Udumalpet"
+        },
+        {
+            "id": "52",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருப்பூர்",
+            "district_eng": "Tiruppur",
+            "city_tam": "அவிநாசி",
+            "city_eng": "Avinashi"
+        },
+        {
+            "id": "53",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருப்பூர்",
+            "district_eng": "Tiruppur",
+            "city_tam": "பல்லடம்",
+            "city_eng": "Palladam"
+        },
+        {
+            "id": "54",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருப்பூர்",
+            "district_eng": "Tiruppur",
+            "city_tam": "காங்கேயம்",
+            "city_eng": "Kangeyam"
+        },
+        {
+            "id": "55",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருப்பூர்",
+            "district_eng": "Tiruppur",
+            "city_tam": "மடத்துக்குளம்",
+            "city_eng": "Madathukulam"
+        },
+        {
+            "id": "56",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருப்பூர்",
+            "district_eng": "Tiruppur",
+            "city_tam": "குடிமங்கலம்",
+            "city_eng": "Kundadam"
+        },
+        {
+            "id": "57",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருப்பூர்",
+            "district_eng": "Tiruppur",
+            "city_tam": "ஊத்துக்குளி",
+            "city_eng": "Uthukuli"
+        },
+        {
+            "id": "58",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கிருஷ்ணகிரி",
+            "district_eng": "Krishnagiri",
+            "city_tam": "பர்கூர்",
+            "city_eng": "Bargur"
+        },
+        {
+            "id": "59",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கிருஷ்ணகிரி",
+            "district_eng": "Krishnagiri",
+            "city_tam": "ஓசூர்",
+            "city_eng": "Hosur"
+        },
+        {
+            "id": "60",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கிருஷ்ணகிரி",
+            "district_eng": "Krishnagiri",
+            "city_tam": "காவேரிப்பட்டினம்",
+            "city_eng": "Kaveripattinam"
+        },
+        {
+            "id": "61",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கிருஷ்ணகிரி",
+            "district_eng": "Krishnagiri",
+            "city_tam": "கெலமங்கலம்",
+            "city_eng": "Kelamangalam"
+        },
+        {
+            "id": "62",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கிருஷ்ணகிரி",
+            "district_eng": "Krishnagiri",
+            "city_tam": "கிருஷ்ணகிரி",
+            "city_eng": "Krishnagiri"
+        },
+        {
+            "id": "63",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கிருஷ்ணகிரி",
+            "district_eng": "Krishnagiri",
+            "city_tam": "மத்தூர்",
+            "city_eng": "Mathur"
+        },
+        {
+            "id": "64",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கிருஷ்ணகிரி",
+            "district_eng": "Krishnagiri",
+            "city_tam": "சூளகிரி",
+            "city_eng": "Shoolagiri"
+        },
+        {
+            "id": "65",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கிருஷ்ணகிரி",
+            "district_eng": "Krishnagiri",
+            "city_tam": "தளி",
+            "city_eng": "Thally"
+        },
+        {
+            "id": "66",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கிருஷ்ணகிரி",
+            "district_eng": "Krishnagiri",
+            "city_tam": "ஊத்தங்கரை",
+            "city_eng": "Uthangarai"
+        },
+        {
+            "id": "67",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கிருஷ்ணகிரி",
+            "district_eng": "Krishnagiri",
+            "city_tam": "வேப்பனப்பள்ளி",
+            "city_eng": "Veppanapalli"
+        },
+        {
+            "id": "68",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருநெல்வேலி",
+            "district_eng": "Tirunelveli",
+            "city_tam": "நெல்லை",
+            "city_eng": "Nellai"
+        },
+        {
+            "id": "69",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருநெல்வேலி",
+            "district_eng": "Tirunelveli",
+            "city_tam": "பாளையங்கோட்டை",
+            "city_eng": "Palayamkottai"
+        },
+        {
+            "id": "70",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருநெல்வேலி",
+            "district_eng": "Tirunelveli",
+            "city_tam": "அம்பாசமுத்திரம்",
+            "city_eng": "Ambasamudram"
+        },
+        {
+            "id": "71",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருநெல்வேலி",
+            "district_eng": "Tirunelveli",
+            "city_tam": "நாங்குநேரி",
+            "city_eng": "Nanguneri"
+        },
+        {
+            "id": "72",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருநெல்வேலி",
+            "district_eng": "Tirunelveli",
+            "city_tam": "சேரன்மகாதேவி",
+            "city_eng": "Cheranmahadevi"
+        },
+        {
+            "id": "73",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தென்காசி",
+            "district_eng": "Tenkasi",
+            "city_tam": "சங்கரன்கோவில்",
+            "city_eng": "Sankarankovil"
+        },
+        {
+            "id": "74",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தென்காசி",
+            "district_eng": "Tenkasi",
+            "city_tam": "தென்காசி",
+            "city_eng": "Tenkasi"
+        },
+        {
+            "id": "75",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தென்காசி",
+            "district_eng": "Tenkasi",
+            "city_tam": "ஆலங்குளம்",
+            "city_eng": "Alangulam"
+        },
+        {
+            "id": "76",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தென்காசி",
+            "district_eng": "Tenkasi",
+            "city_tam": "சிவகிரி",
+            "city_eng": "Sivagiri"
+        },
+        {
+            "id": "77",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தென்காசி",
+            "district_eng": "Tenkasi",
+            "city_tam": "வீரகேரளம்புதூர்",
+            "city_eng": "Veerakeralampudur"
+        },
+        {
+            "id": "78",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தென்காசி",
+            "district_eng": "Tenkasi",
+            "city_tam": "திருவேங்கடம்",
+            "city_eng": "Thiruvengadam"
+        },
+        {
+            "id": "79",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தென்காசி",
+            "district_eng": "Tenkasi",
+            "city_tam": "கடையநல்லூர்",
+            "city_eng": "Kadayanallur"
+        },
+        {
+            "id": "80",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கன்னியாகுமரி",
+            "district_eng": "Kanyakumari",
+            "city_tam": "அகஸ்தீஸ்வரம்",
+            "city_eng": "Agastheeswaram"
+        },
+        {
+            "id": "81",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கன்னியாகுமரி",
+            "district_eng": "Kanyakumari",
+            "city_tam": "தோவாளை",
+            "city_eng": "Thovalai"
+        },
+        {
+            "id": "82",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கன்னியாகுமரி",
+            "district_eng": "Kanyakumari",
+            "city_tam": "கல்குளம்",
+            "city_eng": "Kalkulam"
+        },
+        {
+            "id": "83",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கன்னியாகுமரி",
+            "district_eng": "Kanyakumari",
+            "city_tam": "விளவங்கோடு",
+            "city_eng": "Vilavancode"
+        },
+        {
+            "id": "84",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கன்னியாகுமரி",
+            "district_eng": "Kanyakumari",
+            "city_tam": "நாகர்கோவில்",
+            "city_eng": "Nagercoil"
+        },
+        {
+            "id": "85",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கன்னியாகுமரி",
+            "district_eng": "Kanyakumari",
+            "city_tam": "பத்மநாபபுரம்",
+            "city_eng": "Padmanabhapuram"
+        },
+        {
+            "id": "86",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மதுரை",
+            "district_eng": "Madurai",
+            "city_tam": "மதுரை வடக்கு",
+            "city_eng": "Madurai North"
+        },
+        {
+            "id": "87",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மதுரை",
+            "district_eng": "Madurai",
+            "city_tam": "மதுரை மேற்கு",
+            "city_eng": "Madurai West"
+        },
+        {
+            "id": "88",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மதுரை",
+            "district_eng": "Madurai",
+            "city_tam": "மதுரை கிழக்கு",
+            "city_eng": "Madurai East"
+        },
+        {
+            "id": "89",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மதுரை",
+            "district_eng": "Madurai",
+            "city_tam": "மதுரை தெற்கு",
+            "city_eng": "Madurai South"
+        },
+        {
+            "id": "90",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மதுரை",
+            "district_eng": "Madurai",
+            "city_tam": "திருப்பரங்குன்றம்",
+            "city_eng": "Tirupparankundram"
+        },
+        {
+            "id": "91",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மதுரை",
+            "district_eng": "Madurai",
+            "city_tam": "மேலூர்",
+            "city_eng": "Melur"
+        },
+        {
+            "id": "92",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மதுரை",
+            "district_eng": "Madurai",
+            "city_tam": "உசிலம்பட்டி",
+            "city_eng": "Usilampatti"
+        },
+        {
+            "id": "93",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மதுரை",
+            "district_eng": "Madurai",
+            "city_tam": "திருமங்கலம்",
+            "city_eng": "Thirumangalam"
+        },
+        {
+            "id": "94",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மதுரை",
+            "district_eng": "Madurai",
+            "city_tam": "பேரையூர்",
+            "city_eng": "Peraiyur"
+        },
+        {
+            "id": "95",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மதுரை",
+            "district_eng": "Madurai",
+            "city_tam": "வாடிப்பட்டி",
+            "city_eng": "Vadipatti"
+        },
+        {
+            "id": "96",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மதுரை",
+            "district_eng": "Madurai",
+            "city_tam": "கள்ளிக்குடி",
+            "city_eng": "Kallikudi"
+        },
+        {
+            "id": "97",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விருதுநகர்",
+            "district_eng": "Virudhunagar",
+            "city_tam": "அருப்புக்கோட்டை",
+            "city_eng": "Aruppukottai"
+        },
+        {
+            "id": "98",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விருதுநகர்",
+            "district_eng": "Virudhunagar",
+            "city_tam": "விருதுநகர்",
+            "city_eng": "Virudhunagar"
+        },
+        {
+            "id": "99",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விருதுநகர்",
+            "district_eng": "Virudhunagar",
+            "city_tam": "சாத்தூர்",
+            "city_eng": "Sattur"
+        },
+        {
+            "id": "100",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விருதுநகர்",
+            "district_eng": "Virudhunagar",
+            "city_tam": "ராஜபாளையம்",
+            "city_eng": "Rajapalayam"
+        },
+        {
+            "id": "101",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விருதுநகர்",
+            "district_eng": "Virudhunagar",
+            "city_tam": "ஸ்ரீவில்லிபுத்தூர்",
+            "city_eng": "Srivilliputhur"
+        },
+        {
+            "id": "102",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விருதுநகர்",
+            "district_eng": "Virudhunagar",
+            "city_tam": "காரியாபட்டி",
+            "city_eng": "Kariapatti"
+        },
+        {
+            "id": "103",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விருதுநகர்",
+            "district_eng": "Virudhunagar",
+            "city_tam": "நரிக்குடி",
+            "city_eng": "Narikkudi"
+        },
+        {
+            "id": "104",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விருதுநகர்",
+            "district_eng": "Virudhunagar",
+            "city_tam": "சிவகாசி",
+            "city_eng": "Sivakasi"
+        },
+        {
+            "id": "105",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விருதுநகர்",
+            "district_eng": "Virudhunagar",
+            "city_tam": "வத்திராயிருப்பு",
+            "city_eng": "Vathirairuppu"
+        },
+        {
+            "id": "106",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தர்மபுரி",
+            "district_eng": "Dharmapuri",
+            "city_tam": "தருமபுரி",
+            "city_eng": "Dharmapuri"
+        },
+        {
+            "id": "107",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தர்மபுரி",
+            "district_eng": "Dharmapuri",
+            "city_tam": "அரூர்",
+            "city_eng": "Harur"
+        },
+        {
+            "id": "108",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தர்மபுரி",
+            "district_eng": "Dharmapuri",
+            "city_tam": "பாலக்கோடு",
+            "city_eng": "Palacode"
+        },
+        {
+            "id": "109",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தர்மபுரி",
+            "district_eng": "Dharmapuri",
+            "city_tam": "பாப்பிரெட்டிப்பட்டி",
+            "city_eng": "Pappireddipatti"
+        },
+        {
+            "id": "110",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தர்மபுரி",
+            "district_eng": "Dharmapuri",
+            "city_tam": "பென்னாகரம்",
+            "city_eng": "Pennagaram"
+        },
+        {
+            "id": "111",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தர்மபுரி",
+            "district_eng": "Dharmapuri",
+            "city_tam": "காரிமங்கலம்",
+            "city_eng": "Karimangalam"
+        },
+        {
+            "id": "112",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தர்மபுரி",
+            "district_eng": "Dharmapuri",
+            "city_tam": "நல்லம்பள்ளி",
+            "city_eng": "Nallampalli"
+        },
+        {
+            "id": "112",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தர்மபுரி",
+            "district_eng": "Dharmapuri",
+            "city_tam": "தொப்பூர்",
+            "city_eng": "Thoppur"
+        },
+        {
+            "id": "114",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "புதுக்கோட்டை",
+            "district_eng": "Pudukkottai",
+            "city_tam": "அலங்குடி",
+            "city_eng": "Alangudi"
+        },
+        {
+            "id": "115",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "புதுக்கோட்டை",
+            "district_eng": "Pudukkottai",
+            "city_tam": "அரந்தாங்கி",
+            "city_eng": "Aranthangi"
+        },
+        {
+            "id": "116",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "புதுக்கோட்டை",
+            "district_eng": "Pudukkottai",
+            "city_tam": "அவுதையார்கோவில்",
+            "city_eng": "Avudaiyarkoil"
+        },
+        {
+            "id": "117",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "புதுக்கோட்டை",
+            "district_eng": "Pudukkottai",
+            "city_tam": "இல்லுப்பூர்",
+            "city_eng": "Illuppur"
+        },
+        {
+            "id": "118",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "புதுக்கோட்டை",
+            "district_eng": "Pudukkottai",
+            "city_tam": "கரம்பக்குடி",
+            "city_eng": "Karambakudi"
+        },
+        {
+            "id": "119",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "புதுக்கோட்டை",
+            "district_eng": "Pudukkottai",
+            "city_tam": "குளத்தூர்",
+            "city_eng": "Kulathur"
+        },
+        {
+            "id": "120",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "புதுக்கோட்டை",
+            "district_eng": "Pudukkottai",
+            "city_tam": "குலத்தூர்",
+            "city_eng": "Kullathur"
+        },
+        {
+            "id": "121",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "புதுக்கோட்டை",
+            "district_eng": "Pudukkottai",
+            "city_tam": "மாணமேல்குடி",
+            "city_eng": "Manamelkudi"
+        },
+        {
+            "id": "122",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "புதுக்கோட்டை",
+            "district_eng": "Pudukkottai",
+            "city_tam": "மனமேல்குடி",
+            "city_eng": "Manamelkudi"
+        },
+        {
+            "id": "123",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "புதுக்கோட்டை",
+            "district_eng": "Pudukkottai",
+            "city_tam": "புதுக்கோட்டை",
+            "city_eng": "Pudukkottai"
+        },
+        {
+            "id": "124",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "புதுக்கோட்டை",
+            "district_eng": "Pudukkottai",
+            "city_tam": "திருமயம்",
+            "city_eng": "Thirumayam"
+        },
+        {
+            "id": "125",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "புதுக்கோட்டை",
+            "district_eng": "Pudukkottai",
+            "city_tam": "விராலிமலை",
+            "city_eng": "Viralimalai"
+        },
+        {
+            "id": "126",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "காஞ்சிபுரம்",
+            "district_eng": "Kanchipuram",
+            "city_tam": "காஞ்சிபுரம்",
+            "city_eng": "Kanchipuram"
+        },
+        {
+            "id": "127",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "காஞ்சிபுரம்",
+            "district_eng": "Kanchipuram",
+            "city_tam": "உத்திரமேரூர்",
+            "city_eng": "Uthiramerur"
+        },
+        {
+            "id": "128",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "காஞ்சிபுரம்",
+            "district_eng": "Kanchipuram",
+            "city_tam": "திருப்பெரும்புதூர்",
+            "city_eng": "Thiruperumbudur"
+        },
+        {
+            "id": "129",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "காஞ்சிபுரம்",
+            "district_eng": "Kanchipuram",
+            "city_tam": "வாலாஜாபாத்",
+            "city_eng": "Walajabad"
+        },
+        {
+            "id": "130",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "காஞ்சிபுரம்",
+            "district_eng": "Kanchipuram",
+            "city_tam": "குன்றத்தூர்",
+            "city_eng": "Kundrathur"
+        },
+        {
+            "id": "131",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "செங்கல்பட்டு",
+            "district_eng": "Chengalpattu",
+            "city_tam": "செங்கல்பட்டு",
+            "city_eng": "Chengalpattu"
+        },
+        {
+            "id": "132",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "செங்கல்பட்டு",
+            "district_eng": "Chengalpattu",
+            "city_tam": "தாம்பரம்",
+            "city_eng": "Tambaram"
+        },
+        {
+            "id": "133",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "செங்கல்பட்டு",
+            "district_eng": "Chengalpattu",
+            "city_tam": "பல்லாவரம்",
+            "city_eng": "Pallavaram"
+        },
+        {
+            "id": "134",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "செங்கல்பட்டு",
+            "district_eng": "Chengalpattu",
+            "city_tam": "மதுராந்தகம்",
+            "city_eng": "Madurantakam"
+        },
+        {
+            "id": "135",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "செங்கல்பட்டு",
+            "district_eng": "Chengalpattu",
+            "city_tam": "திருப்போரூர்",
+            "city_eng": "Thiruporur"
+        },
+        {
+            "id": "136",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "செங்கல்பட்டு",
+            "district_eng": "Chengalpattu",
+            "city_tam": "செய்யூர்",
+            "city_eng": "Cheyyur"
+        },
+        {
+            "id": "137",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "செங்கல்பட்டு",
+            "district_eng": "Chengalpattu",
+            "city_tam": "திருக்கழுக்குன்றம்",
+            "city_eng": "Thirukkalukundram"
+        },
+        {
+            "id": "138",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "செங்கல்பட்டு",
+            "district_eng": "Chengalpattu",
+            "city_tam": "வண்டலூர்",
+            "city_eng": "Vandalur"
+        },
+        {
+            "id": "139",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவள்ளூர்",
+            "district_eng": "Thiruvallur",
+            "city_tam": "அம்பத்தூர்",
+            "city_eng": "Ambattur"
+        },
+        {
+            "id": "140",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவள்ளூர்",
+            "district_eng": "Thiruvallur",
+            "city_tam": "பொன்னேரி",
+            "city_eng": "Ponneri"
+        },
+        {
+            "id": "141",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவள்ளூர்",
+            "district_eng": "Thiruvallur",
+            "city_tam": "மாதவரம்",
+            "city_eng": "Madhavaram"
+        },
+        {
+            "id": "142",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவள்ளூர்",
+            "district_eng": "Thiruvallur",
+            "city_tam": "திருவள்ளூர்",
+            "city_eng": "Thiruvallur"
+        },
+        {
+            "id": "143",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவள்ளூர்",
+            "district_eng": "Thiruvallur",
+            "city_tam": "கும்மிடிப்பூண்டி",
+            "city_eng": "Gummidipoondi"
+        },
+        {
+            "id": "144",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவள்ளூர்",
+            "district_eng": "Thiruvallur",
+            "city_tam": "பள்ளிப்பட்டு",
+            "city_eng": "Pallipattu"
+        },
+        {
+            "id": "145",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவள்ளூர்",
+            "district_eng": "Thiruvallur",
+            "city_tam": "திருத்தணி",
+            "city_eng": "Thiruthani"
+        },
+        {
+            "id": "146",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவள்ளூர்",
+            "district_eng": "Thiruvallur",
+            "city_tam": "ஊத்துக்கோட்டை",
+            "city_eng": "Uthukkottai"
+        },
+        {
+            "id": "147",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவள்ளூர்",
+            "district_eng": "Thiruvallur",
+            "city_tam": "பூந்தமல்லி",
+            "city_eng": "Poonamallee"
+        },
+        {
+            "id": "148",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவண்ணாமலை",
+            "district_eng": "Thiruvannamalai",
+            "city_tam": "திருவண்ணாமலை (Urban)",
+            "city_eng": "Thiruvannamalai (Urban)"
+        },
+        {
+            "id": "149",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவண்ணாமலை",
+            "district_eng": "Thiruvannamalai",
+            "city_tam": "திருவண்ணாமலை (Rural)",
+            "city_eng": "Thiruvannamalai (Rural)"
+        },
+        {
+            "id": "150",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவண்ணாமலை",
+            "district_eng": "Thiruvannamalai",
+            "city_tam": "ஆரணி",
+            "city_eng": "Arani"
+        },
+        {
+            "id": "151",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவண்ணாமலை",
+            "district_eng": "Thiruvannamalai",
+            "city_tam": "செய்யாறு",
+            "city_eng": "Cheyyar"
+        },
+        {
+            "id": "152",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவண்ணாமலை",
+            "district_eng": "Thiruvannamalai",
+            "city_tam": "செங்கம்",
+            "city_eng": "Chengam"
+        },
+        {
+            "id": "153",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவண்ணாமலை",
+            "district_eng": "Thiruvannamalai",
+            "city_tam": "போளூர்",
+            "city_eng": "Polur"
+        },
+        {
+            "id": "154",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவண்ணாமலை",
+            "district_eng": "Thiruvannamalai",
+            "city_tam": "வந்தவாசி",
+            "city_eng": "Vandavasi"
+        },
+        {
+            "id": "155",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவண்ணாமலை",
+            "district_eng": "Thiruvannamalai",
+            "city_tam": "கலசபாக்கம்",
+            "city_eng": "Kalasapakkam"
+        },
+        {
+            "id": "156",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவண்ணாமலை",
+            "district_eng": "Thiruvannamalai",
+            "city_tam": "தண்டராம்பட்டு",
+            "city_eng": "Thandrampet"
+        },
+        {
+            "id": "157",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவண்ணாமலை",
+            "district_eng": "Thiruvannamalai",
+            "city_tam": "சேத்துப்பட்டு",
+            "city_eng": "Chetpet"
+        },
+        {
+            "id": "158",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவண்ணாமலை",
+            "district_eng": "Thiruvannamalai",
+            "city_tam": "ஜமுனாமரத்தூர்",
+            "city_eng": "Jamunamarathur"
+        },
+        {
+            "id": "159",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவண்ணாமலை",
+            "district_eng": "Thiruvannamalai",
+            "city_tam": "வெம்பாக்கம்",
+            "city_eng": "Vembakkam"
+        },
+        {
+            "id": "160",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "வேலூர்",
+            "district_eng": "Vellore",
+            "city_tam": "வேலூர்",
+            "city_eng": "Vellore"
+        },
+        {
+            "id": "161",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "வேலூர்",
+            "district_eng": "Vellore",
+            "city_tam": "அணைக்கட்டு",
+            "city_eng": "Anaikattu"
+        },
+        {
+            "id": "162",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "வேலூர்",
+            "district_eng": "Vellore",
+            "city_tam": "குடியாத்தம்",
+            "city_eng": "Gudiyatham"
+        },
+        {
+            "id": "163",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "வேலூர்",
+            "district_eng": "Vellore",
+            "city_tam": "கே.வி.குப்பம்",
+            "city_eng": "K.V.Kuppam"
+        },
+        {
+            "id": "164",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "வேலூர்",
+            "district_eng": "Vellore",
+            "city_tam": "காட்பாடி",
+            "city_eng": "Katpadi"
+        },
+        {
+            "id": "165",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "வேலூர்",
+            "district_eng": "Vellore",
+            "city_tam": "பேர்ணாம்பட்டு",
+            "city_eng": "Pernambut"
+        },
+        {
+            "id": "166",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விழுப்புரம்",
+            "district_eng": "Viluppuram",
+            "city_tam": "விழுப்புரம்",
+            "city_eng": "Viluppuram"
+        },
+        {
+            "id": "167",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விழுப்புரம்",
+            "district_eng": "Viluppuram",
+            "city_tam": "விக்கிரவாண்டி",
+            "city_eng": "Vikravandi"
+        },
+        {
+            "id": "168",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விழுப்புரம்",
+            "district_eng": "Viluppuram",
+            "city_tam": "வானூர்",
+            "city_eng": "Vanur"
+        },
+        {
+            "id": "169",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விழுப்புரம்",
+            "district_eng": "Viluppuram",
+            "city_tam": "திண்டிவனம்",
+            "city_eng": "Tindivanam"
+        },
+        {
+            "id": "170",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விழுப்புரம்",
+            "district_eng": "Viluppuram",
+            "city_tam": "செஞ்சி",
+            "city_eng": "Gingee"
+        },
+        {
+            "id": "171",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விழுப்புரம்",
+            "district_eng": "Viluppuram",
+            "city_tam": "மரக்காணம்",
+            "city_eng": "Marakkanam"
+        },
+        {
+            "id": "172",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விழுப்புரம்",
+            "district_eng": "Viluppuram",
+            "city_tam": "மேல்மலையனூர்",
+            "city_eng": "Melmalayanur"
+        },
+        {
+            "id": "173",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விழுப்புரம்",
+            "district_eng": "Viluppuram",
+            "city_tam": "கண்டாச்சிபுரம்",
+            "city_eng": "Kandachipuram"
+        },
+        {
+            "id": "174",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "விழுப்புரம்",
+            "district_eng": "Viluppuram",
+            "city_tam": "திருவெண்ணெய்நல்லூர்",
+            "city_eng": "Thiruvennainallur"
+        },
+        {
+            "id": "175",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கள்ளக்குறிச்சி",
+            "district_eng": "Kallakurichi",
+            "city_tam": "கள்ளக்குறிச்சி",
+            "city_eng": "Kallakurichi"
+        },
+        {
+            "id": "176",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கள்ளக்குறிச்சி",
+            "district_eng": "Kallakurichi",
+            "city_tam": "திருக்கோவிலூர்",
+            "city_eng": "Tirukkovilur"
+        },
+        {
+            "id": "177",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கள்ளக்குறிச்சி",
+            "district_eng": "Kallakurichi",
+            "city_tam": "சங்கராபுரம்",
+            "city_eng": "Sankarapuram"
+        },
+        {
+            "id": "178",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கள்ளக்குறிச்சி",
+            "district_eng": "Kallakurichi",
+            "city_tam": "சின்னசேலம்",
+            "city_eng": "Chinnasalem"
+        },
+        {
+            "id": "179",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கள்ளக்குறிச்சி",
+            "district_eng": "Kallakurichi",
+            "city_tam": "கலவராயன் மலை",
+            "city_eng": "Kalvarayan Malai"
+        },
+        {
+            "id": "180",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கள்ளக்குறிச்சி",
+            "district_eng": "Kallakurichi",
+            "city_tam": "உளுந்தூர்பேட்டை",
+            "city_eng": "Ulundurpet"
+        },
+        {
+            "id": "181",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கள்ளக்குறிச்சி",
+            "district_eng": "Kallakurichi",
+            "city_tam": "வணபுரம்",
+            "city_eng": "Vanapuram"
+        },
+        {
+            "id": "182",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருப்பத்தூர்",
+            "district_eng": "Tirupattur",
+            "city_tam": "திருப்பத்தூர்",
+            "city_eng": "Tirupattur"
+        },
+        {
+            "id": "183",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருப்பத்தூர்",
+            "district_eng": "Tirupattur",
+            "city_tam": "நாட்றாம்பள்ளி",
+            "city_eng": "Natrampalli"
+        },
+        {
+            "id": "184",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருப்பத்தூர்",
+            "district_eng": "Tirupattur",
+            "city_tam": "வாணியம்பாடி",
+            "city_eng": "Vaniyambadi"
+        },
+        {
+            "id": "185",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருப்பத்தூர்",
+            "district_eng": "Tirupattur",
+            "city_tam": "ஆம்பூர்",
+            "city_eng": "Ambur"
+        },
+        {
+            "id": "186",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "அரியலூர்",
+            "district_eng": "Ariyalur",
+            "city_tam": "அரியலூர்",
+            "city_eng": "Ariyalur"
+        },
+        {
+            "id": "187",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "அரியலூர்",
+            "district_eng": "Ariyalur",
+            "city_tam": "செந்துரை",
+            "city_eng": "Sendurai"
+        },
+        {
+            "id": "188",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "அரியலூர்",
+            "district_eng": "Ariyalur",
+            "city_tam": "உடையார்பாளையம்",
+            "city_eng": "Udayarpalayam"
+        },
+        {
+            "id": "189",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "அரியலூர்",
+            "district_eng": "Ariyalur",
+            "city_tam": "ஆண்டிமடம்",
+            "city_eng": "Andimadam"
+        },
+        {
+            "id": "190",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கடலூர்",
+            "district_eng": "Cuddalore",
+            "city_tam": "கடலூர்",
+            "city_eng": "Cuddalore"
+        },
+        {
+            "id": "191",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கடலூர்",
+            "district_eng": "Cuddalore",
+            "city_tam": "பண்ருட்டி",
+            "city_eng": "Panruti"
+        },
+        {
+            "id": "192",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கடலூர்",
+            "district_eng": "Cuddalore",
+            "city_tam": "விருத்தாச்சலம்",
+            "city_eng": "Vriddhachalam"
+        },
+        {
+            "id": "193",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கடலூர்",
+            "district_eng": "Cuddalore",
+            "city_tam": "சிதம்பரம்",
+            "city_eng": "Chidambaram"
+        },
+        {
+            "id": "194",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கடலூர்",
+            "district_eng": "Cuddalore",
+            "city_tam": "காட்டுமன்னார்கோயில்",
+            "city_eng": "Kattumannarkoil"
+        },
+        {
+            "id": "195",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கடலூர்",
+            "district_eng": "Cuddalore",
+            "city_tam": "திட்டக்குடி",
+            "city_eng": "Tittakudi"
+        },
+        {
+            "id": "196",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கடலூர்",
+            "district_eng": "Cuddalore",
+            "city_tam": "குறிஞ்சிப்பாடி",
+            "city_eng": "Kurinjipadi"
+        },
+        {
+            "id": "197",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கடலூர்",
+            "district_eng": "Cuddalore",
+            "city_tam": "வேப்பூர்",
+            "city_eng": "Veppur"
+        },
+        {
+            "id": "198",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கடலூர்",
+            "district_eng": "Cuddalore",
+            "city_tam": "புவனகிரி",
+            "city_eng": "Bhuvanagiri"
+        },
+        {
+            "id": "199",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "கடலூர்",
+            "district_eng": "Cuddalore",
+            "city_tam": "ஸ்ரீமுஷ்ணம்",
+            "city_eng": "Srimushnam"
+        },
+        {
+            "id": "200",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மயிலாடுதுறை",
+            "district_eng": "Mayiladuthurai",
+            "city_tam": "மயிலாடுதுறை",
+            "city_eng": "Mayiladuthurai"
+        },
+        {
+            "id": "201",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மயிலாடுதுறை",
+            "district_eng": "Mayiladuthurai",
+            "city_tam": "சீர்காழி",
+            "city_eng": "Sirkazhi"
+        },
+        {
+            "id": "202",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மயிலாடுதுறை",
+            "district_eng": "Mayiladuthurai",
+            "city_tam": "குத்தாலம்",
+            "city_eng": "Kuthalam"
+        },
+        {
+            "id": "203",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "மயிலாடுதுறை",
+            "district_eng": "Mayiladuthurai",
+            "city_tam": "தரங்கம்பாடி",
+            "city_eng": "Tharangambadi"
+        },
+        {
+            "id": "204",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "பெரம்பலூர்",
+            "district_eng": "Perambalur",
+            "city_tam": "பெரம்பலூர்",
+            "city_eng": "Perambalur"
+        },
+        {
+            "id": "205",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "பெரம்பலூர்",
+            "district_eng": "Perambalur",
+            "city_tam": "வேப்பந்தட்டை",
+            "city_eng": "Veppanthattai"
+        },
+        {
+            "id": "206",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "பெரம்பலூர்",
+            "district_eng": "Perambalur",
+            "city_tam": "குன்னம்",
+            "city_eng": "Kunnam"
+        },
+        {
+            "id": "207",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "பெரம்பலூர்",
+            "district_eng": "Perambalur",
+            "city_tam": "ஆலத்தூர்",
+            "city_eng": "Alathur"
+        },
+        {
+            "id": "208",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தஞ்சாவூர்",
+            "district_eng": "Thanjavur",
+            "city_tam": "தஞ்சாவூர்",
+            "city_eng": "Thanjavur"
+        },
+        {
+            "id": "209",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தஞ்சாவூர்",
+            "district_eng": "Thanjavur",
+            "city_tam": "கும்பகோணம்",
+            "city_eng": "Kumbakonam"
+        },
+        {
+            "id": "210",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தஞ்சாவூர்",
+            "district_eng": "Thanjavur",
+            "city_tam": "பட்டுக்கோட்டை",
+            "city_eng": "Pattukkottai"
+        },
+        {
+            "id": "211",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தஞ்சாவூர்",
+            "district_eng": "Thanjavur",
+            "city_tam": "ஒரத்தநாடு",
+            "city_eng": "Orathanadu"
+        },
+        {
+            "id": "212",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தஞ்சாவூர்",
+            "district_eng": "Thanjavur",
+            "city_tam": "திருவையாறு",
+            "city_eng": "Thiruvaiyaru"
+        },
+        {
+            "id": "213",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தஞ்சாவூர்",
+            "district_eng": "Thanjavur",
+            "city_tam": "பாபநாசம்",
+            "city_eng": "Papanasam"
+        },
+        {
+            "id": "214",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தஞ்சாவூர்",
+            "district_eng": "Thanjavur",
+            "city_tam": "திருவிடைமருதூர்",
+            "city_eng": "Thiruvidaimarudur"
+        },
+        {
+            "id": "215",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தஞ்சாவூர்",
+            "district_eng": "Thanjavur",
+            "city_tam": "பூதலூர்",
+            "city_eng": "Boothalur"
+        },
+        {
+            "id": "216",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "தஞ்சாவூர்",
+            "district_eng": "Thanjavur",
+            "city_tam": "பேராவூரணி",
+            "city_eng": "Peravurani"
+        },
+        {
+            "id": "217",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவாரூர்",
+            "district_eng": "Thiruvarur",
+            "city_tam": "மன்னார்குடி",
+            "city_eng": "Mannargudi"
+        },
+        {
+            "id": "218",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவாரூர்",
+            "district_eng": "Thiruvarur",
+            "city_tam": "திருவாரூர்",
+            "city_eng": "Thiruvarur"
+        },
+        {
+            "id": "219",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவாரூர்",
+            "district_eng": "Thiruvarur",
+            "city_tam": "வலங்கைமான்",
+            "city_eng": "Valangaiman"
+        },
+        {
+            "id": "220",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவாரூர்",
+            "district_eng": "Thiruvarur",
+            "city_tam": "குடவாசல்",
+            "city_eng": "Kudavasal"
+        },
+        {
+            "id": "221",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவாரூர்",
+            "district_eng": "Thiruvarur",
+            "city_tam": "நன்னிலம்",
+            "city_eng": "Nannilam"
+        },
+        {
+            "id": "222",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவாரூர்",
+            "district_eng": "Thiruvarur",
+            "city_tam": "நீடாமங்கலம்",
+            "city_eng": "Needamangalam"
+        },
+        {
+            "id": "223",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவாரூர்",
+            "district_eng": "Thiruvarur",
+            "city_tam": "திருத்துறைப்பூண்டி",
+            "city_eng": "Thiruthuraipoondi"
+        },
+        {
+            "id": "224",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவாரூர்",
+            "district_eng": "Thiruvarur",
+            "city_tam": "முத்துப்பேட்டை",
+            "city_eng": "Muthupet"
+        },
+        {
+            "id": "225",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருவாரூர்",
+            "district_eng": "Thiruvarur",
+            "city_tam": "கூத்தாநல்லூர்",
+            "city_eng": "Koothanallur"
+        },
+        {
+            "id": "226",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திண்டுக்கல்",
+            "district_eng": "Dindigul",
+            "city_tam": "ஆத்தூர்",
+            "city_eng": "Athoor"
+        },
+        {
+            "id": "227",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திண்டுக்கல்",
+            "district_eng": "Dindigul",
+            "city_tam": "திண்டுக்கல் மேற்கு",
+            "city_eng": "Dindigul West"
+        },
+        {
+            "id": "228",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திண்டுக்கல்",
+            "district_eng": "Dindigul",
+            "city_tam": "திண்டுக்கல் கிழக்கு",
+            "city_eng": "Dindigul East"
+        },
+        {
+            "id": "229",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திண்டுக்கல்",
+            "district_eng": "Dindigul",
+            "city_tam": "பழனி",
+            "city_eng": "Palani"
+        },
+        {
+            "id": "230",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திண்டுக்கல்",
+            "district_eng": "Dindigul",
+            "city_tam": "கொடைக்கானல்",
+            "city_eng": "Kodaikanal"
+        },
+        {
+            "id": "231",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திண்டுக்கல்",
+            "district_eng": "Dindigul",
+            "city_tam": "ஒட்டன்சத்திரம்",
+            "city_eng": "Oddanchatram"
+        },
+        {
+            "id": "232",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திண்டுக்கல்",
+            "district_eng": "Dindigul",
+            "city_tam": "வேடசந்தூர்",
+            "city_eng": "Vedasandur"
+        },
+        {
+            "id": "233",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திண்டுக்கல்",
+            "district_eng": "Dindigul",
+            "city_tam": "நத்தம்",
+            "city_eng": "Natham"
+        },
+        {
+            "id": "234",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திண்டுக்கல்",
+            "district_eng": "Dindigul",
+            "city_tam": "நிலக்கோட்டை",
+            "city_eng": "Nilakkottai"
+        },
+        {
+            "id": "235",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திண்டுக்கல்",
+            "district_eng": "Dindigul",
+            "city_tam": "குஜிலியம்பாறை",
+            "city_eng": "Guziliamparai"
+        },
+        {
+            "id": "236",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருச்சி",
+            "district_eng": "Tiruchirappalli",
+            "city_tam": "திருச்சிராப்பள்ளி மேற்கு",
+            "city_eng": "Tiruchirappalli West"
+        },
+        {
+            "id": "237",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருச்சி",
+            "district_eng": "Tiruchirappalli",
+            "city_tam": "திருச்சிராப்பள்ளி கிழக்கு",
+            "city_eng": "Tiruchirappalli East"
+        },
+        {
+            "id": "238",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருச்சி",
+            "district_eng": "Tiruchirappalli",
+            "city_tam": "ஸ்ரீரங்கம்",
+            "city_eng": "Srirangam"
+        },
+        {
+            "id": "239",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருச்சி",
+            "district_eng": "Tiruchirappalli",
+            "city_tam": "லால்குடி",
+            "city_eng": "Lalgudi"
+        },
+        {
+            "id": "240",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருச்சி",
+            "district_eng": "Tiruchirappalli",
+            "city_tam": "மண்ணச்சநல்லூர்",
+            "city_eng": "Manachanallur"
+        },
+        {
+            "id": "241",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருச்சி",
+            "district_eng": "Tiruchirappalli",
+            "city_tam": "திருவெறும்பூர்",
+            "city_eng": "Thiruverumbur"
+        },
+        {
+            "id": "242",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருச்சி",
+            "district_eng": "Tiruchirappalli",
+            "city_tam": "முசிறி",
+            "city_eng": "Musiri"
+        },
+        {
+            "id": "243",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருச்சி",
+            "district_eng": "Tiruchirappalli",
+            "city_tam": "தொட்டியம்",
+            "city_eng": "Thottiyam"
+        },
+        {
+            "id": "244",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருச்சி",
+            "district_eng": "Tiruchirappalli",
+            "city_tam": "துறையூர்",
+            "city_eng": "Thuraiyur"
+        },
+        {
+            "id": "245",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருச்சி",
+            "district_eng": "Tiruchirappalli",
+            "city_tam": "மணப்பாறை",
+            "city_eng": "Manapparai"
+        },
+        {
+            "id": "246",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "TamilNadu",
+            "district_tam": "திருச்சி",
+            "district_eng": "Tiruchirappalli",
+            "city_tam": "மருங்காபுரி",
+            "city_eng": "Marungapuri"
+        },
+        {
+            "id": "247",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "சிவகங்கை",
+            "district_eng": "Sivagangai",
+            "city_tam": "சிவகங்கை",
+            "city_eng": "Sivagangai"
+        },
+        {
+            "id": "248",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "சிவகங்கை",
+            "district_eng": "Sivagangai",
+            "city_tam": "மானாமதுரை",
+            "city_eng": "Manamadurai"
+        },
+        {
+            "id": "249",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "சிவகங்கை",
+            "district_eng": "Sivagangai",
+            "city_tam": "இளையான்குடி",
+            "city_eng": "Ilayankudi"
+        },
+        {
+            "id": "250",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "சிவகங்கை",
+            "district_eng": "Sivagangai",
+            "city_tam": "திருப்புவனம்",
+            "city_eng": "Thiruppuvanam"
+        },
+        {
+            "id": "251",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "சிவகங்கை",
+            "district_eng": "Sivagangai",
+            "city_tam": "காளையார்கோவில்",
+            "city_eng": "Kalaiyarkovil"
+        },
+        {
+            "id": "252",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "சிவகங்கை",
+            "district_eng": "Sivagangai",
+            "city_tam": "தேவகோட்டை",
+            "city_eng": "Devakottai"
+        },
+        {
+            "id": "253",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "சிவகங்கை",
+            "district_eng": "Sivagangai",
+            "city_tam": "காரைக்குடி",
+            "city_eng": "Karaikudi"
+        },
+        {
+            "id": "254",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "சிவகங்கை",
+            "district_eng": "Sivagangai",
+            "city_tam": "திருப்பத்தூர்",
+            "city_eng": "Tirupattur"
+        },
+        {
+            "id": "255",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "சிவகங்கை",
+            "district_eng": "Sivagangai",
+            "city_tam": "சிங்கம்புணரி",
+            "city_eng": "Singampunari"
+        },
+        {
+            "id": "256",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "தேனி",
+            "district_eng": "Theni",
+            "city_tam": "ஆண்டிபட்டி",
+            "city_eng": "Andipatti"
+        },
+        {
+            "id": "257",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "தேனி",
+            "district_eng": "Theni",
+            "city_tam": "போடிநாயக்கனூர்",
+            "city_eng": "Bodinayakanur"
+        },
+        {
+            "id": "258",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "தேனி",
+            "district_eng": "Theni",
+            "city_tam": "பெரியகுளம்",
+            "city_eng": "Periyakulam"
+        },
+        {
+            "id": "259",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "தேனி",
+            "district_eng": "Theni",
+            "city_tam": "தேனி",
+            "city_eng": "Theni"
+        },
+        {
+            "id": "260",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "தேனி",
+            "district_eng": "Theni",
+            "city_tam": "உத்தமபாளையம்",
+            "city_eng": "Uthamapalayam"
+        },
+        {
+            "id": "261",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "கரூர்",
+            "district_eng": "Karur",
+            "city_tam": "கரூர்",
+            "city_eng": "Karur"
+        },
+        {
+            "id": "262",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "கரூர்",
+            "district_eng": "Karur",
+            "city_tam": "அரவக்குறிச்சி",
+            "city_eng": "Aravakurichi"
+        },
+        {
+            "id": "263",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "கரூர்",
+            "district_eng": "Karur",
+            "city_tam": "மண்மங்கலம்",
+            "city_eng": "Manmangalam"
+        },
+        {
+            "id": "264",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "கரூர்",
+            "district_eng": "Karur",
+            "city_tam": "புகலூர்",
+            "city_eng": "Pugalur"
+        },
+        {
+            "id": "265",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "கரூர்",
+            "district_eng": "Karur",
+            "city_tam": "குளித்தலை",
+            "city_eng": "Kulithalai"
+        },
+        {
+            "id": "266",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "கரூர்",
+            "district_eng": "Karur",
+            "city_tam": "கிருஷ்ணராயபுரம்",
+            "city_eng": "Krishnarayapuram"
+        },
+        {
+            "id": "267",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "கரூர்",
+            "district_eng": "Karur",
+            "city_tam": "கடவூர்",
+            "city_eng": "Kadavur"
+        },
+        {
+            "id": "268",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "நாகப்பட்டினம்",
+            "district_eng": "Nagapattinam",
+            "city_tam": "சிர்காளி",
+            "city_eng": "Sirkali"
+        },
+        {
+            "id": "269",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "நாகப்பட்டினம்",
+            "district_eng": "Nagapattinam",
+            "city_tam": "நாகப்பட்டினம்",
+            "city_eng": "Nagapattinam"
+        },
+        {
+            "id": "270",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "நாகப்பட்டினம்",
+            "district_eng": "Nagapattinam",
+            "city_tam": "மயிலாடுதுறை",
+            "city_eng": "Mayiladuthurai"
+        },
+        {
+            "id": "271",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "நாகப்பட்டினம்",
+            "district_eng": "Nagapattinam",
+            "city_tam": "வேதராணியம்",
+            "city_eng": "Vedaranyam"
+        },
+        {
+            "id": "272",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "நாகப்பட்டினம்",
+            "district_eng": "Nagapattinam",
+            "city_tam": "தரங்கம்பாடி",
+            "city_eng": "Tharangambadi"
+        },
+        {
+            "id": "273",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "நாகப்பட்டினம்",
+            "district_eng": "Nagapattinam",
+            "city_tam": "கில்வேலூர்",
+            "city_eng": "Kilvelur"
+        },
+        {
+            "id": "274",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "நாகப்பட்டினம்",
+            "district_eng": "Nagapattinam",
+            "city_tam": "குத்தளம்",
+            "city_eng": "Kuthalam"
+        },
+        {
+            "id": "275",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "நாகப்பட்டினம்",
+            "district_eng": "Nagapattinam",
+            "city_tam": "திருக்குவளை",
+            "city_eng": "Thirukkuvalai"
+        },
+        {
+            "id": "276",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "இராணிப்பேட்டை",
+            "district_eng": "Ranipet",
+            "city_tam": "அரக்கோணம்",
+            "city_eng": "Arakkonam"
+        },
+        {
+            "id": "277",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "இராணிப்பேட்டை",
+            "district_eng": "Ranipet",
+            "city_tam": "வாலாஜா",
+            "city_eng": "Walajah"
+        },
+        {
+            "id": "278",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "இராணிப்பேட்டை",
+            "district_eng": "Ranipet",
+            "city_tam": "நெமிலி",
+            "city_eng": "Nemili"
+        },
+        {
+            "id": "279",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "இராணிப்பேட்டை",
+            "district_eng": "Ranipet",
+            "city_tam": "ஆற்காடு",
+            "city_eng": "Arcot"
+        },
+        {
+            "id": "280",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "இராணிப்பேட்டை",
+            "district_eng": "Ranipet",
+            "city_tam": "கலவை",
+            "city_eng": "Kalavai"
+        },
+        {
+            "id": "281",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "இராணிப்பேட்டை",
+            "district_eng": "Ranipet",
+            "city_tam": "சோளிங்கர்",
+            "city_eng": "Sholingur"
+        },
+        {
+            "id": "282",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ராமநாதபுரம்",
+            "district_eng": "Ramanathapuram",
+            "city_tam": "திருவாடானை",
+            "city_eng": "Thiruvadanai"
+        },
+        {
+            "id": "283",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ராமநாதபுரம்",
+            "district_eng": "Ramanathapuram",
+            "city_tam": "பரமக்குடி",
+            "city_eng": "Paramakudi"
+        },
+        {
+            "id": "284",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ராமநாதபுரம்",
+            "district_eng": "Ramanathapuram",
+            "city_tam": "கமுதி",
+            "city_eng": "Kamuthi"
+        },
+        {
+            "id": "285",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ராமநாதபுரம்",
+            "district_eng": "Ramanathapuram",
+            "city_tam": "முதுகுளத்தூர்",
+            "city_eng": "Mudukulathur"
+        },
+        {
+            "id": "286",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ராமநாதபுரம்",
+            "district_eng": "Ramanathapuram",
+            "city_tam": "ராமநாதபுரம்",
+            "city_eng": "Ramanathapuram"
+        },
+        {
+            "id": "287",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ராமநாதபுரம்",
+            "district_eng": "Ramanathapuram",
+            "city_tam": "ராமேஸ்வரம்",
+            "city_eng": "Rameswaram"
+        },
+        {
+            "id": "288",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ராமநாதபுரம்",
+            "district_eng": "Ramanathapuram",
+            "city_tam": "இராஜசிங்கமங்கலம்",
+            "city_eng": "Rajasingamangalam"
+        },
+        {
+            "id": "289",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "நீலகிரி",
+            "district_eng": "Nilgiris",
+            "city_tam": "உதகமண்டலம்",
+            "city_eng": "Udhagamandalam"
+        },
+        {
+            "id": "290",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "நீலகிரி",
+            "district_eng": "Nilgiris",
+            "city_tam": "குந்தா",
+            "city_eng": "Kundah"
+        },
+        {
+            "id": "291",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "நீலகிரி",
+            "district_eng": "Nilgiris",
+            "city_tam": "குன்னூர்",
+            "city_eng": "Coonoor"
+        },
+        {
+            "id": "292",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "நீலகிரி",
+            "district_eng": "Nilgiris",
+            "city_tam": "கோத்தகிரி",
+            "city_eng": "Kotagiri"
+        },
+        {
+            "id": "293",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "நீலகிரி",
+            "district_eng": "Nilgiris",
+            "city_tam": "கூடலூர்",
+            "city_eng": "Gudalur"
+        },
+        {
+            "id": "294",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "நீலகிரி",
+            "district_eng": "Nilgiris",
+            "city_tam": "பந்தலூர்",
+            "city_eng": "Pandalur"
+        },
+        {
+            "id": "295",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "தூத்துக்குடி",
+            "district_eng": "Thoothukudi",
+            "city_tam": "எட்டயபுரம்",
+            "city_eng": "Ettayapuram"
+        },
+        {
+            "id": "296",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "தூத்துக்குடி",
+            "district_eng": "Thoothukudi",
+            "city_tam": "திருச்செந்தூர்",
+            "city_eng": "Tiruchendur"
+        },
+        {
+            "id": "297",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "தூத்துக்குடி",
+            "district_eng": "Thoothukudi",
+            "city_tam": "ஏரல்",
+            "city_eng": "Eral"
+        },
+        {
+            "id": "298",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "தூத்துக்குடி",
+            "district_eng": "Thoothukudi",
+            "city_tam": "ஓட்டப்பிடாரம்",
+            "city_eng": "Ottapidaram"
+        },
+        {
+            "id": "299",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "தூத்துக்குடி",
+            "district_eng": "Thoothukudi",
+            "city_tam": "கோவில்பட்டி",
+            "city_eng": "Kovilpatti"
+        },
+        {
+            "id": "300",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "தூத்துக்குடி",
+            "district_eng": "Thoothukudi",
+            "city_tam": "சாத்தான்குளம்",
+            "city_eng": "Sathankulam"
+        },
+        {
+            "id": "301",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "தூத்துக்குடி",
+            "district_eng": "Thoothukudi",
+            "city_tam": "விளாத்திகுளம்",
+            "city_eng": "Vilathikulam"
+        },
+        {
+            "id": "302",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "தூத்துக்குடி",
+            "district_eng": "Thoothukudi",
+            "city_tam": "ஸ்ரீவைகுண்டம்",
+            "city_eng": "Srivaikundam"
+        },
+        {
+            "id": "303",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ஈரோடு",
+            "district_eng": "Erode",
+            "city_tam": "ஈரோடு",
+            "city_eng": "Erode"
+        },
+        {
+            "id": "304",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ஈரோடு",
+            "district_eng": "Erode",
+            "city_tam": "மொடக்குறிச்சி",
+            "city_eng": "Modakurichi"
+        },
+        {
+            "id": "305",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ஈரோடு",
+            "district_eng": "Erode",
+            "city_tam": "கொடுமுடி",
+            "city_eng": "Kodumudi"
+        },
+        {
+            "id": "306",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ஈரோடு",
+            "district_eng": "Erode",
+            "city_tam": "பெருந்துறை",
+            "city_eng": "Perundurai"
+        },
+        {
+            "id": "307",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ஈரோடு",
+            "district_eng": "Erode",
+            "city_tam": "பவானி",
+            "city_eng": "Bhavani"
+        },
+        {
+            "id": "308",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ஈரோடு",
+            "district_eng": "Erode",
+            "city_tam": "அந்தியூர்",
+            "city_eng": "Anthiyur"
+        },
+        {
+            "id": "309",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ஈரோடு",
+            "district_eng": "Erode",
+            "city_tam": "கோபிசெட்டிபாளையம்",
+            "city_eng": "Gobi Chettipalayam"
+        },
+        {
+            "id": "310",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ஈரோடு",
+            "district_eng": "Erode",
+            "city_tam": "நம்பியூர்",
+            "city_eng": "Nambiyur"
+        },
+        {
+            "id": "311",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ஈரோடு",
+            "district_eng": "Erode",
+            "city_tam": "சத்தியமங்கலம்",
+            "city_eng": "Sathyamangalam"
+        },
+        {
+            "id": "312",
+            "state_tamil": "தமிழ்நாடு",
+            "state_eng": "Tamil Nadu",
+            "district_tam": "ஈரோடு",
+            "district_eng": "Erode",
+            "city_tam": "தாளவாடி",
+            "city_eng": "Thalavadi"
+        }
+    ]
+}

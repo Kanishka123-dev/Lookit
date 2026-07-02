@@ -1,0 +1,338 @@
+{
+  "dailyInfo": {
+    "Karanan": "07.30  09.00",
+    "Sunrise": "6.04",
+    "StarDetails": "இன்று காலை 10.30 வரை புனர்பூசம் பின்பு பூசம்",
+    "KaranamDetails": "இன்று அதிகாலை 03.40 வரை வணிசை பின்பு மாலை 03.00 வரை பத்திரை பின்பு சகுனி",
+    "Sulam": "வடக்கு",
+    "Parikaram": "பால்",
+    "Namyogam": "இன்று இரவு 08.08 வரை சித்தி பின்பு வ்யதீபாதம்",
+    "Amirthathiyogam": "இன்று முழுவதும் சித்தயோகம்",
+    "Nethiram": "இன்று முழுவதும் குருட்டு",
+    "Jeevan": "இன்று காலை 10.30 வரை அரைவாழ்க்கை பின்பு உயிரற்றவை",
+    "MainDays": "சிவராத்திரி",
+    "SubDays": "தேசிய மகன் மற்றும் மகள் தினம்",
+    "DayDetails": "தேய்பிறை சம நோக்கு நாள்",
+    "Pirai": "தேய்பிறை",
+    "Tithi": "இன்று அதிகாலை 03.40 வரை திரியோதசி பின்பு சதுர்த்தசி",
+    "Chandrastamam": "இன்று காலை 10.30 வரை கேட்டை பின்பு மூலம்"
+  },
+  "homedates": {
+    "tamilDate": 26,
+    "tamilMonth": "ஆடி",
+    "tamilYear": "பரபாவ",
+    "engMonth": "ஆகஸ்ட்",
+    "engweekDay": "Tuesday",
+    "tamilWeekDay": "செவ்வாய்",
+    "humanFormat": "ஆகஸ்ட் 11, 2026"
+  },
+  "panchangam": {
+    "info": "{\"nakshatra\":\"இன்று காலை 10:30 வரை புனர்பூசம் பின்பு பூசம்\",\"nakshatraTime\":\"\",\"tithi\":\"இன்று அதிகாலை 03:40 வரை திரயோதசி பின்பு சதுர்த்தசி\",\"tithiTime\":\"\",\"yogam\":\"சித்த\",\"chandrastram\":\"பூராடம்\"}"
+  },
+  "panchangamInfo": {
+    "tmonth": "ஆடி",
+    "tyear": "பரபாவ",
+    "tdate": 26,
+    "dayAuspicious": "சிவராத்திரி",
+    "nneram_mrg": "07:45 - 08:45 AM",
+    "nneram_eve": "04:45 - 05:45 PM",
+    "gneram_mrg": "10:45 - 11:45 AM",
+    "gneram_eve": "07:30 - 08:30 PM",
+    "muhurtham": "N",
+    "festival_info": "சிவராத்திரி",
+    "thithiimages": "bothside_arrow,theipirai,shivaratri,,"
+  },
+  "chandrastamamRasi": [],
+  "chandrastamam": [
+    {
+      "details": "இன்று மாலை 03.18 வரை பூசம் பின்பு ஆயில்யம் "
+    }
+  ],
+  "sunmoon": {
+    "sun_rise": "6:05 AM",
+    "sun_set": "6:38 PM",
+    "moon_rise": "4:24 AM",
+    "moon_set": "5:35 PM"
+  },
+  "rasiDaily": [
+    {
+      "name": "மேஷம்",
+      "info": "துணிவு"
+    },
+    {
+      "name": "ரிஷபம்",
+      "info": "செலவு"
+    },
+    {
+      "name": "மிதுனம்",
+      "info": "இன்பம்"
+    },
+    {
+      "name": "கடகம்",
+      "info": "லாபம்"
+    },
+    {
+      "name": "சிம்மம்",
+      "info": "யோகம்"
+    },
+    {
+      "name": "கன்னி",
+      "info": "துன்பம்"
+    },
+    {
+      "name": "துலாம்",
+      "info": "உற்சாகம்"
+    },
+    {
+      "name": "விருச்சிகம்",
+      "info": "பொறாமை"
+    },
+    {
+      "name": "தனுசு",
+      "info": "சினம்"
+    },
+    {
+      "name": "மகரம்",
+      "info": "சாந்தம்"
+    },
+    {
+      "name": "கும்பம்",
+      "info": "வெற்றி"
+    },
+    {
+      "name": "மீனம்",
+      "info": "உயர்வு"
+    }
+  ],
+  "customData": {
+    "ragu_m": "07:30 AM - 09:00 AM",
+    "ragu_e": "",
+    "yama_m": "10:30 AM - 12:00 PM",
+    "yama_e": "",
+    "kuligai_m": "",
+    "kuligai_e": "01:30 PM - 03:00 PM"
+  },
+  "inaspiciousDay": {
+    "ragu": "03:00 PM - 04:30 PM",
+    "yama": "09:00 AM - 10:30 AM",
+    "kuligai": "12:00 PM - 01:30 PM"
+  },
+  "gpanchangamDay": [
+    {
+      "hora_name": "ரோகம் - கெட்ட",
+      "hora_time": "06:06 AM - 07:40 AM"
+    },
+    {
+      "hora_name": "லாபம் - ஆதாயம்",
+      "hora_time": "07:40 AM - 09:14 AM"
+    },
+    {
+      "hora_name": "தனம் - நல்ல",
+      "hora_time": "09:14 AM - 10:48 AM"
+    },
+    {
+      "hora_name": "சுகம் - நல்ல",
+      "hora_time": "10:48 AM - 12:23 PM"
+    },
+    {
+      "hora_name": "சோரம் - கெட்ட",
+      "hora_time": "12:23 PM - 01:57 PM"
+    },
+    {
+      "hora_name": "உத்தி - நல்ல",
+      "hora_time": "01:57 PM - 03:31 PM"
+    },
+    {
+      "hora_name": "விஷம் - கெட்ட",
+      "hora_time": "03:31 PM - 05:05 PM"
+    },
+    {
+      "hora_name": "அமிர்த - சிறந்த",
+      "hora_time": "05:05 PM - 06:39 PM"
+    }
+  ],
+  "gpanchangamNight": [
+    {
+      "hora_name": "சோரம் - கெட்ட",
+      "hora_time": "06:39 PM - 08:05 PM"
+    },
+    {
+      "hora_name": "உத்தி - நல்ல",
+      "hora_time": "08:05 PM - 09:31 PM"
+    },
+    {
+      "hora_name": "விஷம் - கெட்ட",
+      "hora_time": "09:31 PM - 10:57 PM"
+    },
+    {
+      "hora_name": "அமிர்த - சிறந்த",
+      "hora_time": "10:57 PM - 12:23 AM, ஆக 12"
+    },
+    {
+      "hora_name": "ரோகம் - கெட்ட",
+      "hora_time": "12:23 AM - 01:49 AM, ஆக 12"
+    },
+    {
+      "hora_name": "லாபம் - ஆதாயம்",
+      "hora_time": "01:49 AM - 03:14 AM, ஆக 12"
+    },
+    {
+      "hora_name": "தனம் - நல்ல",
+      "hora_time": "03:14 AM - 04:40 AM, ஆக 12"
+    },
+    {
+      "hora_name": "சுகம் - நல்ல",
+      "hora_time": "04:40 AM - 06:06 AM, ஆக 12"
+    }
+  ],
+  "horaDay": [
+    {
+      "hora_name": "செவ்வாய்",
+      "hora_time": "05:48 AM - 06:54 AM"
+    },
+    {
+      "hora_name": "சூரியன்",
+      "hora_time": "06:54 AM - 08:01 AM"
+    },
+    {
+      "hora_name": "சுக்ரன்",
+      "hora_time": "08:01 AM - 09:07 AM"
+    },
+    {
+      "hora_name": "புதன்",
+      "hora_time": "09:07 AM - 10:13 AM"
+    },
+    {
+      "hora_name": "சந்திரன்",
+      "hora_time": "10:13 AM - 11:20 AM"
+    },
+    {
+      "hora_name": "சனி",
+      "hora_time": "11:20 AM - 12:26 PM"
+    },
+    {
+      "hora_name": "வியாழன்",
+      "hora_time": "12:26 PM - 01:32 PM"
+    },
+    {
+      "hora_name": "செவ்வாய்",
+      "hora_time": "01:32 PM - 02:39 PM"
+    },
+    {
+      "hora_name": "சூரியன்",
+      "hora_time": "02:39 PM - 03:45 PM"
+    },
+    {
+      "hora_name": "சுக்ரன்",
+      "hora_time": "03:45 PM - 04:52 PM"
+    },
+    {
+      "hora_name": "புதன்",
+      "hora_time": "04:52 PM - 05:58 PM"
+    },
+    {
+      "hora_name": "சந்திரன்",
+      "hora_time": "05:58 PM - 07:04 PM"
+    }
+  ],
+  "horaNight": [
+    {
+      "hora_name": "சனி",
+      "hora_time": "07:04 PM - 07:58 PM"
+    },
+    {
+      "hora_name": "வியாழன்",
+      "hora_time": "07:58 PM - 08:52 PM"
+    },
+    {
+      "hora_name": "செவ்வாய்",
+      "hora_time": "08:52 PM - 09:45 PM"
+    },
+    {
+      "hora_name": "சூரியன்",
+      "hora_time": "09:45 PM - 10:39 PM"
+    },
+    {
+      "hora_name": "சுக்ரன்",
+      "hora_time": "10:39 PM - 11:33 PM"
+    },
+    {
+      "hora_name": "புதன்",
+      "hora_time": "11:33 PM - 12:26 AM, Aug 12"
+    },
+    {
+      "hora_name": "சந்திரன்",
+      "hora_time": "12:26 AM - 01:20 AM, Aug 12"
+    },
+    {
+      "hora_name": "சனி",
+      "hora_time": "01:20 AM - 02:14 AM, Aug 12"
+    },
+    {
+      "hora_name": "வியாழன்",
+      "hora_time": "02:14 AM - 03:07 AM, Aug 12"
+    },
+    {
+      "hora_name": "செவ்வாய்",
+      "hora_time": "03:07 AM - 04:01 AM, Aug 12"
+    },
+    {
+      "hora_name": "சூரியன்",
+      "hora_time": "04:01 AM - 04:55 AM, Aug 12"
+    },
+    {
+      "hora_name": "சுக்ரன்",
+      "hora_time": "04:55 AM - 05:49 AM, Aug 12"
+    }
+  ],
+  "panchangamDetail": {
+    "Panchangam": [
+      {
+        "name": "திதி",
+        "value": "ஸப்தமீ - முழு இரவு வரை"
+      },
+      {
+        "name": "நக்ஷத்திரம்",
+        "value": "சித்திரை - 05:49:43 வரை"
+      },
+      {
+        "name": "கரணம்",
+        "value": "கர - 18:56:05 வரை"
+      },
+      {
+        "name": "பக்ஷம்",
+        "value": "வளர்பிறை"
+      },
+      {
+        "name": "யோகம்",
+        "value": "ஶுப - 15:48:26 வரை"
+      },
+      {
+        "name": "கிழமை",
+        "value": "ஞாயிற்று கிழமை"
+      }
+    ],
+    "MangalaNeram": [
+      {
+        "name": "அபிஜித்",
+        "value": "11:59:28 12:52:29, இருந்து"
+      }
+    ],
+    "Dishai": [
+      {
+        "name": "திசை சூலம்",
+        "value": "மேற்கு"
+      }
+    ],
+    "Moon": [
+      {
+        "name": "தர பல",
+        "value": "பரணி, ரோஹிணி, ம்ருகஷீர்ஷம், திருவாதிரை, புனர்பூசம், ஆயில்யம், பூரம், ஹஸ்தம், சித்திரை, சுவாதி, விசாகம், கேட்டை, பூராடம், திருவோணம், அவிட்டம், சதயம், பூரட்டாதி, ரேவதி"
+      },
+      {
+        "name": "சந்திர பல",
+        "value": "மேஷம் , வ்ருஷப, ஸிம்ஹ, துலா, தனுசு, மகர"
+      }
+    ]
+  }
+}

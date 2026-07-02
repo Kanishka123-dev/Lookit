@@ -1,0 +1,69 @@
+{
+  "project_info": {
+    "project_number": "418591956683",
+    "project_id": "makkal-calendar",
+    "storage_bucket": "makkal-calendar.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:418591956683:android:992e6800ef1eba9919c54e",
+        "android_client_info": {
+          "package_name": "com.makkal.calendar"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "418591956683-ukqdh24ds4c5upngrnphjj88a3bg26s6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGb7jt6Rt9BKvhi_wTx_Of4zMwJRPEkOg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "418591956683-ukqdh24ds4c5upngrnphjj88a3bg26s6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      },
+      "admob_app_id": "ca-app-pub-3446887832160511~3698607168"
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:418591956683:android:93d76755c06d04d019c54e",
+        "android_client_info": {
+          "package_name": "com.mpeoples.datahub"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "418591956683-ukqdh24ds4c5upngrnphjj88a3bg26s6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGb7jt6Rt9BKvhi_wTx_Of4zMwJRPEkOg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "418591956683-ukqdh24ds4c5upngrnphjj88a3bg26s6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

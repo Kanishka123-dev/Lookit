@@ -1,0 +1,604 @@
+{
+    "tasks": [
+        {
+            "id": 1,
+            "name": "Spend 10 minutes reading articles",
+            "coins": 50,
+            "completed": false
+        },
+        {
+            "id": 2,
+            "name": "Swipe through 5 article pages",
+            "coins": 30,
+            "completed": false
+        },
+        {
+            "id": 3,
+            "name": "Watch a 2-minute video",
+            "coins": 40,
+            "completed": false
+        },
+        {
+            "id": 4,
+            "name": "Share one article on social media",
+            "coins": 60,
+            "completed": false
+        },
+        {
+            "id": 5,
+            "name": "Like 3 articles",
+            "coins": 25,
+            "completed": false
+        },
+        {
+            "id": 6,
+            "name": "Comment on one article",
+            "coins": 35,
+            "completed": false
+        },
+        {
+            "id": 7,
+            "name": "Open the app 3 times today",
+            "coins": 45,
+            "completed": false
+        },
+        {
+            "id": 8,
+            "name": "Invite a friend to the app",
+            "coins": 100,
+            "completed": false
+        },
+        {
+            "id": 9,
+            "name": "Bookmark 2 articles",
+            "coins": 20,
+            "completed": false
+        },
+        {
+            "id": 10,
+            "name": "Spend 15 minutes in app",
+            "coins": 70,
+            "completed": false
+        },
+        {
+            "id": 11,
+            "name": "Read 5 different categories of articles",
+            "coins": 40,
+            "completed": false
+        },
+        {
+            "id": 12,
+            "name": "Like 5 articles",
+            "coins": 30,
+            "completed": false
+        },
+        {
+            "id": 13,
+            "name": "Share 2 articles with friends",
+            "coins": 60,
+            "completed": false
+        },
+        {
+            "id": 14,
+            "name": "Watch a 5-minute video",
+            "coins": 50,
+            "completed": false
+        },
+        {
+            "id": 15,
+            "name": "Read one trending article",
+            "coins": 20,
+            "completed": false
+        },
+        {
+            "id": 16,
+            "name": "Comment on 2 articles",
+            "coins": 35,
+            "completed": false
+        },
+        {
+            "id": 17,
+            "name": "Open app in the morning",
+            "coins": 15,
+            "completed": false
+        },
+        {
+            "id": 18,
+            "name": "Read articles for 20 minutes",
+            "coins": 75,
+            "completed": false
+        },
+        {
+            "id": 19,
+            "name": "Bookmark 5 articles",
+            "coins": 25,
+            "completed": false
+        },
+        {
+            "id": 20,
+            "name": "Invite 2 friends to join",
+            "coins": 120,
+            "completed": false
+        },
+        {
+            "id": 21,
+            "name": "Spend 30 minutes in app",
+            "coins": 100,
+            "completed": false
+        },
+        {
+            "id": 22,
+            "name": "Swipe 20 articles",
+            "coins": 35,
+            "completed": false
+        },
+        {
+            "id": 23,
+            "name": "Watch 2 videos",
+            "coins": 60,
+            "completed": false
+        },
+        {
+            "id": 24,
+            "name": "Like 10 articles",
+            "coins": 40,
+            "completed": false
+        },
+        {
+            "id": 25,
+            "name": "Read 3 featured articles",
+            "coins": 50,
+            "completed": false
+        },
+        {
+            "id": 26,
+            "name": "Share one video",
+            "coins": 70,
+            "completed": false
+        },
+        {
+            "id": 27,
+            "name": "Open app at night",
+            "coins": 15,
+            "completed": false
+        },
+        {
+            "id": 28,
+            "name": "Comment on 3 articles",
+            "coins": 40,
+            "completed": false
+        },
+        {
+            "id": 29,
+            "name": "Bookmark 10 articles",
+            "coins": 50,
+            "completed": false
+        },
+        {
+            "id": 30,
+            "name": "Spend 45 minutes in app",
+            "coins": 150,
+            "completed": false
+        },
+        {
+            "id": 31,
+            "name": "Read 10 articles today",
+            "coins": 60,
+            "completed": false
+        },
+        {
+            "id": 32,
+            "name": "Like 15 articles",
+            "coins": 50,
+            "completed": false
+        },
+        {
+            "id": 33,
+            "name": "Share 5 articles",
+            "coins": 100,
+            "completed": false
+        },
+        {
+            "id": 34,
+            "name": "Watch 3 videos",
+            "coins": 80,
+            "completed": false
+        },
+        {
+            "id": 35,
+            "name": "Read 2 editor's choice articles",
+            "coins": 40,
+            "completed": false
+        },
+        {
+            "id": 36,
+            "name": "Comment on 5 articles",
+            "coins": 60,
+            "completed": false
+        },
+        {
+            "id": 37,
+            "name": "Open app 5 times today",
+            "coins": 50,
+            "completed": false
+        },
+        {
+            "id": 38,
+            "name": "Spend 1 hour in app",
+            "coins": 200,
+            "completed": false
+        },
+        {
+            "id": 39,
+            "name": "Bookmark 15 articles",
+            "coins": 70,
+            "completed": false
+        },
+        {
+            "id": 40,
+            "name": "Invite 5 friends to join",
+            "coins": 300,
+            "completed": false
+        },
+        {
+            "id": 41,
+            "name": "Read articles for 90 minutes",
+            "coins": 250,
+            "completed": false
+        },
+        {
+            "id": 42,
+            "name": "Like 20 articles",
+            "coins": 80,
+            "completed": false
+        },
+        {
+            "id": 43,
+            "name": "Share 10 articles",
+            "coins": 150,
+            "completed": false
+        },
+        {
+            "id": 44,
+            "name": "Watch 5 videos",
+            "coins": 120,
+            "completed": false
+        },
+        {
+            "id": 45,
+            "name": "Read 5 trending articles",
+            "coins": 70,
+            "completed": false
+        },
+        {
+            "id": 46,
+            "name": "Comment on 7 articles",
+            "coins": 75,
+            "completed": false
+        },
+        {
+            "id": 47,
+            "name": "Open app every 2 hours",
+            "coins": 90,
+            "completed": false
+        },
+        {
+            "id": 48,
+            "name": "Bookmark 20 articles",
+            "coins": 90,
+            "completed": false
+        },
+        {
+            "id": 49,
+            "name": "Spend 2 hours in app",
+            "coins": 400,
+            "completed": false
+        },
+        {
+            "id": 50,
+            "name": "Invite 10 friends",
+            "coins": 500,
+            "completed": false
+        },
+        {
+            "id": 51,
+            "name": "Read 12 articles today",
+            "coins": 100,
+            "completed": false
+        },
+        {
+            "id": 52,
+            "name": "Like 25 articles",
+            "coins": 120,
+            "completed": false
+        },
+        {
+            "id": 53,
+            "name": "Share 15 articles",
+            "coins": 180,
+            "completed": false
+        },
+        {
+            "id": 54,
+            "name": "Watch 7 videos",
+            "coins": 160,
+            "completed": false
+        },
+        {
+            "id": 55,
+            "name": "Read 8 editor's picks",
+            "coins": 100,
+            "completed": false
+        },
+        {
+            "id": 56,
+            "name": "Comment on 10 articles",
+            "coins": 120,
+            "completed": false
+        },
+        {
+            "id": 57,
+            "name": "Open app 7 times today",
+            "coins": 100,
+            "completed": false
+        },
+        {
+            "id": 58,
+            "name": "Spend 3 hours in app",
+            "coins": 600,
+            "completed": false
+        },
+        {
+            "id": 59,
+            "name": "Bookmark 25 articles",
+            "coins": 120,
+            "completed": false
+        },
+        {
+            "id": 60,
+            "name": "Invite 12 friends",
+            "coins": 600,
+            "completed": false
+        },
+        {
+            "id": 61,
+            "name": "Read 15 articles today",
+            "coins": 150,
+            "completed": false
+        },
+        {
+            "id": 62,
+            "name": "Like 30 articles",
+            "coins": 130,
+            "completed": false
+        },
+        {
+            "id": 63,
+            "name": "Share 20 articles",
+            "coins": 200,
+            "completed": false
+        },
+        {
+            "id": 64,
+            "name": "Watch 10 videos",
+            "coins": 220,
+            "completed": false
+        },
+        {
+            "id": 65,
+            "name": "Read 10 trending articles",
+            "coins": 150,
+            "completed": false
+        },
+        {
+            "id": 66,
+            "name": "Comment on 15 articles",
+            "coins": 150,
+            "completed": false
+        },
+        {
+            "id": 67,
+            "name": "Open app 10 times today",
+            "coins": 150,
+            "completed": false
+        },
+        {
+            "id": 68,
+            "name": "Spend 4 hours in app",
+            "coins": 800,
+            "completed": false
+        },
+        {
+            "id": 69,
+            "name": "Bookmark 30 articles",
+            "coins": 150,
+            "completed": false
+        },
+        {
+            "id": 70,
+            "name": "Invite 15 friends",
+            "coins": 700,
+            "completed": false
+        },
+        {
+            "id": 71,
+            "name": "Read 20 articles today",
+            "coins": 200,
+            "completed": false
+        },
+        {
+            "id": 72,
+            "name": "Like 40 articles",
+            "coins": 200,
+            "completed": false
+        },
+        {
+            "id": 73,
+            "name": "Share 25 articles",
+            "coins": 250,
+            "completed": false
+        },
+        {
+            "id": 74,
+            "name": "Watch 12 videos",
+            "coins": 250,
+            "completed": false
+        },
+        {
+            "id": 75,
+            "name": "Read 12 editor's picks",
+            "coins": 200,
+            "completed": false
+        },
+        {
+            "id": 76,
+            "name": "Comment on 20 articles",
+            "coins": 200,
+            "completed": false
+        },
+        {
+            "id": 77,
+            "name": "Open app 12 times today",
+            "coins": 200,
+            "completed": false
+        },
+        {
+            "id": 78,
+            "name": "Spend 5 hours in app",
+            "coins": 1000,
+            "completed": false
+        },
+        {
+            "id": 79,
+            "name": "Bookmark 40 articles",
+            "coins": 200,
+            "completed": false
+        },
+        {
+            "id": 80,
+            "name": "Invite 20 friends",
+            "coins": 1000,
+            "completed": false
+        },
+        {
+            "id": 81,
+            "name": "Read 25 articles today",
+            "coins": 250,
+            "completed": false
+        },
+        {
+            "id": 82,
+            "name": "Like 50 articles",
+            "coins": 220,
+            "completed": false
+        },
+        {
+            "id": 83,
+            "name": "Share 30 articles",
+            "coins": 300,
+            "completed": false
+        },
+        {
+            "id": 84,
+            "name": "Watch 15 videos",
+            "coins": 300,
+            "completed": false
+        },
+        {
+            "id": 85,
+            "name": "Read 15 trending articles",
+            "coins": 250,
+            "completed": false
+        },
+        {
+            "id": 86,
+            "name": "Comment on 25 articles",
+            "coins": 250,
+            "completed": false
+        },
+        {
+            "id": 87,
+            "name": "Open app 15 times today",
+            "coins": 250,
+            "completed": false
+        },
+        {
+            "id": 88,
+            "name": "Spend 6 hours in app",
+            "coins": 1200,
+            "completed": false
+        },
+        {
+            "id": 89,
+            "name": "Bookmark 50 articles",
+            "coins": 250,
+            "completed": false
+        },
+        {
+            "id": 90,
+            "name": "Invite 25 friends",
+            "coins": 1200,
+            "completed": false
+        },
+        {
+            "id": 91,
+            "name": "Read 30 articles today",
+            "coins": 300,
+            "completed": false
+        },
+        {
+            "id": 92,
+            "name": "Like 60 articles",
+            "coins": 300,
+            "completed": false
+        },
+        {
+            "id": 93,
+            "name": "Share 40 articles",
+            "coins": 350,
+            "completed": false
+        },
+        {
+            "id": 94,
+            "name": "Watch 20 videos",
+            "coins": 350,
+            "completed": false
+        },
+        {
+            "id": 95,
+            "name": "Read 20 editor's picks",
+            "coins": 300,
+            "completed": false
+        },
+        {
+            "id": 96,
+            "name": "Comment on 30 articles",
+            "coins": 300,
+            "completed": false
+        },
+        {
+            "id": 97,
+            "name": "Open app 20 times today",
+            "coins": 300,
+            "completed": false
+        },
+        {
+            "id": 98,
+            "name": "Spend 8 hours in app",
+            "coins": 1500,
+            "completed": false
+        },
+        {
+            "id": 99,
+            "name": "Bookmark 60 articles",
+            "coins": 300,
+            "completed": false
+        },
+        {
+            "id": 100,
+            "name": "Invite 30 friends",
+            "coins": 1500,
+            "completed": false
+        }
+    ]
+}

@@ -1,0 +1,906 @@
+// ignore_for_file: avoid_unnecessary_containers, must_be_immutable
+
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
+import 'package:makkalcalendar/core/res/AppColor.dart';
+import 'package:makkalcalendar/core/res/AppImage.dart';
+import 'package:makkalcalendar/core/utils/AppNavigator.dart';
+import 'package:makkalcalendar/core/widgets/WidgetText.dart';
+import 'package:makkalcalendar/models/offline_viradham_festival_model.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:screenshot/screenshot.dart';
+import 'package:share_plus/share_plus.dart';
+
+import '../../Core/res/AppStyle.dart';
+import '../../core/utils/AppDateUtils.dart';
+import '../../core/utils/Constants.dart';
+import '../../core/utils/Support.dart';
+import '../../core/utils/WidgetCustomMonthlyCalender.dart';
+import '../../core/widgets/WidgetSupport.dart';
+import '../../models/IyyapanSpecialList.dart';
+import '../../models/offline_datewise_home_info_model.dart';
+import '../../models/offline_month_model.dart';
+import '../DayCalendarScreen.dart';
+
+class ViradhamFestivalsScreen extends StatefulWidget {
+  const ViradhamFestivalsScreen({super.key});
+
+  @override
+  State<ViradhamFestivalsScreen> createState() =>
+      _ViradhamFestivalsScreenState();
+}
+
+class _ViradhamFestivalsScreenState extends State<ViradhamFestivalsScreen>
+    with TickerProviderStateMixin {
+  bool isLoading = false;
+
+  String currentYear = '2025';
+  String dropdownvalue = '2025';
+  static const List<int> _dropdownItems = [2025, 2026];
+  int currentIndex = 13;
+  bool isShareLoading = false;
+
+  List<Map<String, dynamic>> specialdays = [];
+  List<Map<String, dynamic>> Pradosham = [];
+  List<Map<String, dynamic>> Sankatahara = [];
+  List<Map<String, dynamic>> Pournami = [];
+  List<Map<String, dynamic>> Ekadhasi = [];
+  List<Map<String, dynamic>> Shasti = [];
+  List<Map<String, dynamic>> Ammavasai = [];
+  List<Map<String, dynamic>> Sivarathiri = [];
+  List<Map<String, dynamic>> valarpiridatas = [];
+  List<Map<String, dynamic>> asttaminavamidatas = [];
+  List<Map<String, dynamic>> religiondatas = [];
+  List<Map<String, dynamic>> governmentleaves = [];
+  List<Map<String, dynamic>> specialbirthdaysdatas = [];
+
+  String month = DateFormat('MMM').format(DateTime.now()).toLowerCase();
+
+  late List<String> displaySpecialDays;
+  late List<String> displayvalarpiraitheipiraiDays;
+  late List<String> displayasttaminavamiDays;
+  late List<String> displayraligionDays;
+  late List<String> displayspecialbirthdays;
+  int selectedIndex = 0;
+
+  List<SpecialDaysData> offlineAllSpecialDayList = [];
+  List<ReligionFestivalData> offlineAllReligionFestivalList = [];
+  List<HolidaysData> offlineAllHolidaysList = [];
+  List<SpecialDaysData> offlineAllBirthdaysList = [];
+
+  List<String> selectedReligionsDays = [];
+  String selectedMonth = DateFormat('MMMM').format(DateTime.now());
+  int selectedYear =
+      convertToInteger(DateFormat('yyyy').format(DateTime.now()));
+  late TabController tabController;
+  int calenderMonthId =
+      convertToInteger(DateFormat('MM').format(DateTime.now())) - 1;
+  int calenderYear =
+      convertToInteger(DateFormat('yyyy').format(DateTime.now()));
+
+  Future<void> loadOfflineviradhamFestivalsInfo() async {
+    setState(() {});
+
+    final String response = await rootBundle
+        .loadString('assets/json/viradhamFestivalsJson/viradhamfestivals.json');
+    final Map<String, dynamic> data = jsonDecode(response);
+    final List<dynamic> religionFestivalJson = data['ReligionFestival'];
+
+    offlineAllReligionFestivalList.clear();
+    setState(() {
+      offlineAllReligionFestivalList = religionFestivalJson
+          .map((json) => ReligionFestivalData.fromJson(json))
+          .toList();
+    });
+  }
+
+  List<ReligionFestivalData> offlinePradoshamList = [];
+  List<ReligionFestivalData> offlineSivarathiriList = [];
+  List<ReligionFestivalData> offlineAmmavasaiList = [];
+  List<ReligionFestivalData> offlineShastiList = [];
+  List<ReligionFestivalData> offlineEkadhasiList = [];
+  List<ReligionFestivalData> offlinePournamiList = [];
+  List<ReligionFestivalData> offlineSankataharaList = [];
+
+  List<ReligionFestivalData> offlineSathurthiList = [];
+  List<ReligionFestivalData> offlinethiruvonamList = [];
+  List<ReligionFestivalData> offlineastamiList = [];
+  List<ReligionFestivalData> offlinenavamiiList = [];
+  List<ReligionFestivalData> offlinekrithikailist = [];
+
+  final ScreenshotController _screenshotController = ScreenshotController();
+
+  void filterOfflineTab1Data(String year) {
+    print("function triggerd");
+    print(year);
+    offlinePradoshamList.clear();
+    offlineSivarathiriList.clear();
+    offlineAmmavasaiList.clear();
+    offlineShastiList.clear();
+    offlineEkadhasiList.clear();
+    offlinePournamiList.clear();
+    offlineSankataharaList.clear();
+    offlineSathurthiList.clear();
+    offlineastamiList.clear();
+    offlinenavamiiList.clear();
+    offlinethiruvonamList.clear();
+    offlinekrithikailist.clear();
+
+    String month = selectedMonth.substring(0, 3);
+
+    setState(() {
+      if (month == 'All') {
+        offlinePradoshamList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Pradosham'.toLowerCase()) &&
+                day.year.toString() == year.toString())
+            .toList();
+
+        offlineSivarathiriList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Maadha Sivarathiri'.toLowerCase()) &&
+                day.year.toString() == year.toString())
+            .toList();
+
+        offlineAmmavasaiList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Ammavasai'.toLowerCase()) &&
+                day.year.toString() == year.toString())
+            .toList();
+
+        offlineShastiList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Shasti'.toLowerCase()) &&
+                day.year.toString() == year.toString())
+            .toList();
+
+        offlineEkadhasiList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Ekadhasi'.toLowerCase()) &&
+                day.year.toString() == year.toString())
+            .toList();
+
+        offlinePournamiList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Pournami'.toLowerCase()) &&
+                day.year.toString() == year.toString())
+            .toList();
+
+        offlineSankataharaList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Sankatahara Chathurthi'.toLowerCase()) &&
+                day.year.toString() == year.toString())
+            .toList();
+        offlineSathurthiList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Chathurthi'.toLowerCase()) &&
+                day.year.toString() == year.toString())
+            .toList();
+        offlinekrithikailist = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'krithikai'.toLowerCase()) &&
+                day.year.toString() == year.toString())
+            .toList();
+        offlineastamiList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Astami'.toLowerCase()) &&
+                day.year.toString() == year.toString())
+            .toList();
+        offlinenavamiiList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Navami'.toLowerCase()) &&
+                day.year.toString() == year.toString())
+            .toList();
+        offlinethiruvonamList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'thiruvonam'.toLowerCase()) &&
+                day.year.toString() == year.toString())
+            .toList();
+      } else {
+        offlinePradoshamList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Pradosham'.toLowerCase()) &&
+                day.year.toString() == year.toString() &&
+                day.monthName.toString().toLowerCase() ==
+                    month.toString().toLowerCase())
+            .toList();
+
+        offlineSivarathiriList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Maadha Sivarathiri'.toLowerCase()) &&
+                day.year.toString() == year.toString() &&
+                day.monthName.toString().toLowerCase() ==
+                    month.toString().toLowerCase())
+            .toList();
+
+        offlineAmmavasaiList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Ammavasai'.toLowerCase()) &&
+                day.year.toString() == year.toString() &&
+                day.monthName.toString().toLowerCase() ==
+                    month.toString().toLowerCase())
+            .toList();
+
+        offlineShastiList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Shasti'.toLowerCase()) &&
+                day.year.toString() == year.toString() &&
+                day.monthName.toString().toLowerCase() ==
+                    month.toString().toLowerCase())
+            .toList();
+
+        offlineEkadhasiList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Ekadhasi'.toLowerCase()) &&
+                day.year.toString() == year.toString() &&
+                day.monthName.toString().toLowerCase() ==
+                    month.toString().toLowerCase())
+            .toList();
+
+        offlinePournamiList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Pournami'.toLowerCase()) &&
+                day.year.toString() == year.toString() &&
+                day.monthName.toString().toLowerCase() ==
+                    month.toString().toLowerCase())
+            .toList();
+
+        offlineSankataharaList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Sankatahara Chathurthi'.toLowerCase()) &&
+                day.year.toString() == year.toString() &&
+                day.monthName.toString().toLowerCase() ==
+                    month.toString().toLowerCase())
+            .toList();
+        offlineSathurthiList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Chathurthi'.toLowerCase()) &&
+                day.year.toString() == year.toString() &&
+                day.monthName.toString().toLowerCase() ==
+                    month.toString().toLowerCase())
+            .toList();
+        offlinekrithikailist = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'krithikai'.toLowerCase()) &&
+                day.year.toString() == year.toString() &&
+                day.monthName.toString().toLowerCase() ==
+                    month.toString().toLowerCase())
+            .toList();
+        offlineastamiList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Astami'.toLowerCase()) &&
+                day.year.toString() == year.toString() &&
+                day.monthName.toString().toLowerCase() ==
+                    month.toString().toLowerCase())
+            .toList();
+        offlinenavamiiList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'Navami'.toLowerCase()) &&
+                day.year.toString() == year.toString() &&
+                day.monthName.toString().toLowerCase() ==
+                    month.toString().toLowerCase())
+            .toList();
+        offlinethiruvonamList = offlineAllReligionFestivalList
+            .where((day) =>
+                (day.religiontype.toString().toLowerCase() ==
+                    'thiruvonam'.toLowerCase()) &&
+                day.year.toString() == year.toString() &&
+                day.monthName.toString().toLowerCase() ==
+                    month.toString().toLowerCase())
+            .toList();
+      }
+    });
+  }
+
+  Future<void> callInit() async {
+    await loadOfflineviradhamFestivalsInfo();
+    filterOfflineTab1Data(currentYear);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    callInit();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        title: Text(
+          "மக்கள் நாட்காட்டி",
+          style: AppStyle.txtTitle
+              .copyWith(fontSize: 20, color: AppColor.colorPrimary),
+        ),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: AppColor.colorPrimary),
+          onPressed: () {
+            navigatePop(context);
+          },
+        ),
+        actions: [
+          InkWell(
+            onTap: () {
+              captureShare(screenshotController: _screenshotController);
+            },
+            child: Container(
+              height: 45,
+              width: 45,
+              child: Center(
+                child: const Icon(
+                  Icons.share,
+                  color: AppColor.colorPrimary,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          // formatPageHeader("விரத நாட்கள்"),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(children: [
+                const SizedBox(
+                  height: 10,
+                ),
+                loadCustomsecondMonthCalender(
+                  context: context,
+                  calType: 'tm',
+                  selectedMonth: calenderMonthId,
+                  selectedYear: calenderYear,
+                  pagdename: "விரத நாட்கள்",
+                  dropdownvalue: dropdownvalue,
+                  dropdownItems: _dropdownItems,
+                  onSelectMonth: (BuildContext context, int monthId, int year) {
+                    setState(() {
+                      calenderMonthId = monthId;
+                      calenderYear = year;
+                      selectedYear = year;
+                      if (monthId != -1) {
+                        selectedMonth =
+                            Constants.MonthPickerData[monthId].enMonth;
+                      } else {
+                        selectedMonth = "All";
+                      }
+                      filterOfflineTab1Data(calenderYear.toString());
+                    });
+                  },
+                  onChangeYear: (BuildContext context, int year) {
+                    setState(() {
+                      calenderYear = year;
+                      filterOfflineTab1Data(calenderYear.toString());
+                    });
+                  },
+                  isNeedAll: false,
+                ),
+                Screenshot(
+                  controller: _screenshotController,
+                  child: Container(
+                    color: AppColor.colorWhite,
+                    child: Column(
+                      children: [
+                        SizedBox(height: 5),
+                        appText(
+                            text: Constants.monthNameMapping[selectedMonth
+                                        .substring(0, 3)
+                                        .toString()]
+                                    .toString() +
+                                " - " +
+                                selectedYear.toString(),
+                            style: AppStyle.textStyleMedium
+                                .copyWith(fontSize: 16)),
+                        if (offlinePradoshamList.isNotEmpty)
+                          // loadVirathaThinamList(
+                          //   day: "",
+                          //   year: currentYear,
+                          //   month: selectedMonth,
+                          //   list: offlinePradoshamList,
+                          //   fileStrin: 'assets/Pradosham.png',
+                          //   titelString: "பிரதோஷம்",
+                          // ),
+                          customvirathadhinamCard(
+                            day: "",
+                            year: currentYear,
+                            month: selectedMonth,
+                            list: offlinePradoshamList,
+                            fileStrin: AppImage.imgPradosham1,
+                            titelString: "பிரதோஷம்",
+                          ),
+                        if (offlineSivarathiriList.isNotEmpty)
+                          // loadVirathaThinamList(
+                          //   day: "",
+                          //   year: currentYear,
+                          //   month: selectedMonth,
+                          //   list: offlineSivarathiriList,
+                          //   fileStrin: 'assets/MaadhaSivarathiri.png',
+                          //   titelString: "மாத சிவராத்திரி",
+                          // ),
+                          customvirathadhinamCard(
+                            day: "",
+                            year: currentYear,
+                            month: selectedMonth,
+                            list: offlineSivarathiriList,
+                            fileStrin: AppImage.imgMaadhaSivarathiri1,
+                            titelString: "மாத சிவராத்திரி",
+                          ),
+                        if (offlineAmmavasaiList.isNotEmpty)
+                          // loadVirathaThinamList(
+                          //   day: "",
+                          //   year: currentYear,
+                          //   month: selectedMonth,
+                          //   list: offlineAmmavasaiList,
+                          //   fileStrin: 'assets/Ammavasai.png',
+                          //   titelString: "அம்மாவாசை",
+                          // ),
+                          customvirathadhinamCard(
+                            day: "",
+                            year: currentYear,
+                            month: selectedMonth,
+                            list: offlineAmmavasaiList,
+                            fileStrin: AppImage.imgAmmavasai1,
+                            titelString: "அம்மாவாசை",
+                          ),
+                        if (offlineShastiList.isNotEmpty)
+                          // loadVirathaThinamList(
+                          //   day: "",
+                          //   year: currentYear,
+                          //   month: selectedMonth,
+                          //   list: offlineShastiList,
+                          //   fileStrin: 'assets/Shasti.png',
+                          //   titelString: "சஸ்டி",
+                          // ),
+                          customvirathadhinamCard(
+                            day: "",
+                            year: currentYear,
+                            month: selectedMonth,
+                            list: offlineShastiList,
+                            fileStrin: AppImage.imgShasti1,
+                            titelString: "சஷ்டி",
+                          ),
+                        if (offlinethiruvonamList.isNotEmpty)
+                          customvirathadhinamCard(
+                            day: "",
+                            year: currentYear,
+                            month: selectedMonth,
+                            list: offlinethiruvonamList,
+                            fileStrin: AppImage.imgthiruvonam,
+                            titelString: "திருவோணம்",
+                          ),
+                        if (offlinekrithikailist.isNotEmpty)
+                          customvirathadhinamCard(
+                            day: "",
+                            year: currentYear,
+                            month: selectedMonth,
+                            list: offlinekrithikailist,
+                            fileStrin: AppImage.imgkarthukai,
+                            titelString: "கிருத்திகை",
+                          ),
+                        if (offlineastamiList.isNotEmpty)
+                          customvirathadhinamCard(
+                            day: "",
+                            year: currentYear,
+                            month: selectedMonth,
+                            list: offlineastamiList,
+                            fileStrin: AppImage.imgastamai,
+                            titelString: "அஷ்டமி",
+                          ),
+                        if (offlinenavamiiList.isNotEmpty)
+                          customvirathadhinamCard(
+                            day: "",
+                            year: currentYear,
+                            month: selectedMonth,
+                            list: offlinenavamiiList,
+                            fileStrin: AppImage.imgnavami,
+                            titelString: "நவமி",
+                          ),
+                        if (offlineEkadhasiList.isNotEmpty)
+                          // loadVirathaThinamList(
+                          //   day: "",
+                          //   year: currentYear,
+                          //   month: selectedMonth,
+                          //   list: offlineEkadhasiList,
+                          //   fileStrin: 'assets/Ekadhasi.png',
+                          //   titelString: "ஏகாதசி",
+                          // ),
+                          customvirathadhinamCard(
+                            day: "",
+                            year: currentYear,
+                            month: selectedMonth,
+                            list: offlineEkadhasiList,
+                            fileStrin: AppImage.imgEkadhasi1,
+                            titelString: "ஏகாதசி",
+                          ),
+                        if (offlinePournamiList.isNotEmpty)
+                          // loadVirathaThinamList(
+                          //   day: "",
+                          //   year: currentYear,
+                          //   month: selectedMonth,
+                          //   list: offlinePournamiList,
+                          //   fileStrin: 'assets/Pournami.png',
+                          //   titelString: "பௌர்ணமி",
+                          // ),
+                          customvirathadhinamCard(
+                            day: "",
+                            year: currentYear,
+                            month: selectedMonth,
+                            list: offlinePournamiList,
+                            fileStrin: AppImage.imgPournami1,
+                            titelString: "பௌர்ணமி",
+                          ),
+                        if (offlineSankataharaList.isNotEmpty)
+                          // loadVirathaThinamList(
+                          //   day: "",
+                          //   year: currentYear,
+                          //   month: selectedMonth,
+                          //   list: offlineSankataharaList,
+                          //   fileStrin: 'assets/Schadhurthi.png',
+                          //   titelString: "சங்கடஹர சதுர்த்தி",
+                          // ),
+                          customvirathadhinamCard(
+                            day: "",
+                            year: currentYear,
+                            month: selectedMonth,
+                            list: offlineSankataharaList,
+                            fileStrin: AppImage.imgSchadhurthi1,
+                            titelString: "சங்கடஹர சதுர்த்தி",
+                          ),
+                        const SizedBox(
+                          height: 10,
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+              ]),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  captureShare({ScreenshotController? screenshotController}) {
+    setState(() {
+      isShareLoading = true;
+    });
+    screenshotController!
+        .capture(delay: const Duration(milliseconds: 10))
+        .then((capturedImage) async {
+      String appName = 'மக்கள் நாட்காட்டி மூலம் பகிரப்பட்டது';
+      String baseURL =
+          'http://play.google.com/store/apps/details?id=com.makkal.calendar';
+      try {
+        Uint8List? capturedImage = await screenshotController.capture(
+          delay: const Duration(milliseconds: 10),
+        );
+
+        if (capturedImage != null) {
+          final directory = await getTemporaryDirectory();
+          final imagePath =
+              await File('${directory.path}/captured_widget.png').create();
+          await imagePath.writeAsBytes(capturedImage);
+          setState(() {
+            isShareLoading = false;
+          });
+          Share.shareXFiles([XFile(imagePath.path, mimeType: 'image/png')],
+              text: '$appName\n$baseURL', subject: 'மக்கள் நாட்காட்டி');
+        }
+      } catch (e) {
+        print("Error capturing image: $e");
+      }
+    }).catchError((onError) {
+      print(onError);
+    });
+  }
+
+  loadVirathaThinamList(
+      {required String day,
+      required String year,
+      required String month,
+      required List<ReligionFestivalData> list,
+      required String fileStrin,
+      required String titelString}) {
+    return Container(
+      height: 120,
+      margin: const EdgeInsets.only(top: 20, left: 10, right: 10),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            Color(0xFFF4DA9D),
+            Color(0xFFFFB607),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(9),
+          topRight: Radius.circular(9),
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            height: 120,
+            width: 120,
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(9),
+                topRight: Radius.circular(9),
+              ),
+              gradient: LinearGradient(
+                colors: [
+                  AppColor.colorExpandHeaderStart,
+                  AppColor.colorExpandHeaderEnd
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+            ),
+            child: Center(
+                child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                    padding: EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle, color: Color(0xFFFFFFFF)),
+                    child: Image.asset(fileStrin, height: 30, width: 30)),
+                SizedBox(height: 10),
+                Text(
+                  textAlign: TextAlign.center,
+                  titelString,
+                  style: AppStyle.txtFieldHeader
+                      .copyWith(color: AppColor.colorWhite),
+                ),
+              ],
+            )),
+          ),
+          Expanded(
+            child: ListView.separated(
+              separatorBuilder: (context, index) {
+                return const Divider(
+                  height: 0,
+                  color: AppColor.colorWhite,
+                );
+              },
+              physics: const NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              itemCount: list.length,
+              itemBuilder: (context, index) {
+                final day = list[index];
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    InkWell(
+                      child: Container(
+                        color: Colors.amber,
+                        alignment: Alignment.centerLeft,
+                        width: 90,
+                        child: Text(
+                          day.dayNo.toString(),
+                          textAlign: TextAlign.left,
+                          style:
+                              AppStyle.textStyleMedium.copyWith(fontSize: 25),
+                        ),
+                      ),
+                      onTap: () {
+                        String selMonth = Constants.monthNameMapNumber[
+                                month.substring(0, 3).toString()]
+                            .toString();
+                        String selDate = day.dayNo.toString().length == 1
+                            ? "0" + day.dayNo.toString()
+                            : day.dayNo.toString();
+                        String chooseDate =
+                            year + "-" + selMonth + "-" + selDate;
+                        navigatePush(
+                            context, DayCalendarScreen(mainDate: chooseDate));
+                      },
+                    ),
+                    Expanded(
+                      child: Container(
+                        color: Colors.amber,
+                        // padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: Text(
+                          "${day.tamilText.toString()}, ${day.tamilDay.toString()}",
+                          textAlign: TextAlign.left,
+                          style:
+                              AppStyle.textStyleMedium.copyWith(fontSize: 25),
+                        ),
+                        // appText(
+                        //   text:
+                        //       ? "${day.tamilDay.toString()}"
+                        //       : "${day.tamilText.toString()}, ${day.tamilDay.toString()}",
+                        //   style: AppStyle.textStyleBold,
+                        // ),
+                        height: 120 / list.length,
+                        decoration: BoxDecoration(
+                          border: Border(
+                            left: BorderSide(
+                              color: Colors.white,
+                              width: 1.0,
+                              style: BorderStyle.solid,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget customvirathadhinamCard(
+      {required String day,
+      required String year,
+      required String month,
+      required List<ReligionFestivalData> list,
+      required String fileStrin,
+      required String titelString}) {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.green),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        children: [
+          Container(
+            height: 35,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              border: Border(
+                  bottom: BorderSide(
+                      color: AppColor.colorsecondPrimary,
+                      width: 1.0,
+                      style: BorderStyle.solid)),
+              color: AppColor.colorwhitegreen.withOpacity(0.5),
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(8),
+                topRight: Radius.circular(8),
+              ),
+            ),
+            padding: EdgeInsets.all(8),
+            child: Center(
+              child: Text(
+                titelString,
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green[900],
+                  fontSize: 13,
+                ),
+              ),
+            ),
+          ),
+          Container(
+            padding: EdgeInsets.all(2),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(5),
+                  bottomRight: Radius.circular(5)),
+              color: AppColor.colorPrimary.withOpacity(0.2),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                    margin: EdgeInsets.all(5),
+                    padding: EdgeInsets.all(5),
+                    decoration: BoxDecoration(
+                        border: Border.all(
+                            color: AppColor.colorsecondPrimary, width: 1.0),
+                        shape: BoxShape.circle,
+                        color: Color(0xFFFFFFFF)),
+                    child: Center(
+                        child: Image.asset(fileStrin, height: 30, width: 30))),
+                SizedBox(width: 10),
+                Expanded(
+                  child: ListView.separated(
+                    separatorBuilder: (context, index) {
+                      return const Divider(
+                        height: 0,
+                        color: AppColor.colorsecondPrimary,
+                      );
+                    },
+                    physics: const NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                    itemCount: list.length,
+                    itemBuilder: (context, index) {
+                      final day = list[index];
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          InkWell(
+                            child: Container(
+                              // color: AppColor.colorPrimaryLight,
+                              padding: EdgeInsets.all(10),
+                              width: MediaQuery.of(context).size.width / 2.5,
+                              child: appText(
+                                text: (day.tamilText.toString() == "")
+                                    ? "${day.tamilDay.toString()}"
+                                    : "${day.tamilText.toString()}, ",
+                                style: AppStyle.textStyleBold.copyWith(
+                                    fontSize: 13, color: AppColor.colorPrimary),
+                              ),
+                            ),
+                            onTap: () {
+                              String selMonth = Constants.monthNameMapNumber[
+                                      month.substring(0, 3).toString()]
+                                  .toString();
+                              String selDate = day.dayNo.toString().length == 1
+                                  ? "0" + day.dayNo.toString()
+                                  : day.dayNo.toString();
+                              String chooseDate =
+                                  year + "-" + selMonth + "-" + selDate;
+                              navigatePush(context,
+                                  DayCalendarScreen(mainDate: chooseDate));
+                            },
+                          ),
+                          Expanded(
+                            child: Container(
+                              // color: AppColor.colorPrimaryDark,
+                              padding: EdgeInsets.all(10),
+                              child: appText(
+                                text: (day.tamilText.toString() == "")
+                                    ? "${day.tamilDay.toString()}"
+                                    : "${day.dayNo.toString()}, ${day.tamilDay.toString()}",
+                                style: AppStyle.textStyleBold.copyWith(
+                                    fontSize: 13, color: AppColor.colorPrimary),
+                              ),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

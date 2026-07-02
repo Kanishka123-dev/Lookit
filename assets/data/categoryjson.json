@@ -1,0 +1,402 @@
+{
+    "maincategories": [
+        {
+            "id": "157",
+            "title": "Arivu+",
+            "subtitle": "One Tap, 100 Facts",
+            "image": "assets/images/categoryicon/Arivu+.webp"
+        },
+        {
+            "id": "158",
+            "title": "Aarokiyam",
+            "subtitle": "Ungal Body oda Friend",
+            "image": "assets/images/categoryicon/arokiyam2.webp"
+        },
+        {
+            "id": "172",
+            "title": "Kalvi",
+            "subtitle": "Open. Learn. Level Up",
+            "image": "assets/images/categoryicon/kalvi2.webp"
+        },
+        {
+            "id": "160",
+            "title": "Pengal",
+            "subtitle": "Namma Pengal Choice",
+            "image": "assets/images/categoryicon/pengal2.webp"
+        },
+        {
+            "id": "178",
+            "title": "TechZone",
+            "subtitle": "Smart tricks for you",
+            "image": "assets/images/categoryicon/techzone2.webp"
+        },
+        {
+            "id": "185",
+            "title": "Law",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/law2.webp"
+        },
+        {
+            "id": "190",
+            "title": "KadhaiWorld",
+            "subtitle": "Oru Kadhai, Oru Unarvu",
+            "image": "assets/images/categoryicon/kadhiworld2.webp"
+        },
+        {
+            "id": "195",
+            "title": "How to Apply",
+            "subtitle": "Follow step Reach your goal",
+            "image": "assets/images/categoryicon/howtoapply2.webp"
+        },
+        {
+            "id": "200",
+            "title": "Success Story",
+            "subtitle": "Real stories. Real inspiration",
+            "image": "assets/images/categoryicon/successstoryic.webp"
+        },
+        {
+            "id": "202",
+            "title": "Motivation",
+            "subtitle": "Start strong,stay stronger",
+            "image": "assets/images/categoryicon/motivation2.webp"
+        },
+        {
+            "id": "210",
+            "title": "AI Prompt",
+            "subtitle": "Where imagination meets AI",
+            "image": "assets/images/categoryicon/aiprompts.webp"
+        },
+        {
+            "id": "214",
+            "title": "Sports",
+            "subtitle": "Game. Glory.Greatness",
+            "image": "assets/images/categoryicon/sports1.webp"
+        },
+        {
+            "id": "224",
+            "title": "Update",
+            "subtitle": "Stay updated.Stay ahead",
+            "image": "assets/images/categoryicon/updates2.webp"
+        }
+    ],
+    "157": [
+        {
+            "id": "161",
+            "title": "FactO! Fact",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/factofact.webp"
+        },
+        {
+            "id": "162",
+            "title": "DailyDose",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/dailydose.webp"
+        },
+        {
+            "id": "163",
+            "title": "Ariviyal 360",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/ariviyal360.webp"
+        },
+        {
+            "id": "164",
+            "title": "FlashBacks",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/flashbacks.webp"
+        }
+    ],
+    "158": [
+        {
+            "id": "159",
+            "title": "Naattu Marundhu+",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/naatumarunth.webp"
+        },
+        {
+            "id": "165",
+            "title": "Namma Sapadu",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/nammasapadu.webp"
+        },
+        {
+            "id": "166",
+            "title": "Doctor +",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/doctor.webp"
+        },
+        {
+            "id": "167",
+            "title": "Yoga +",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/yoga.webp"
+        },
+        {
+            "id": "223",
+            "title": "Human Aura",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/humanaura.webp"
+        }
+    ],
+    "160": [
+        {
+            "id": "168",
+            "title": "Azhagu Buzz",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/alagubuzz.webp"
+        },
+        {
+            "id": "169",
+            "title": "Samayal Shorts",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/samayalshorts.webp"
+        },
+        {
+            "id": "170",
+            "title": "Baby Talks",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/babytalks.webp"
+        },
+        {
+            "id": "171",
+            "title": "She Fit +",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/shefits.webp"
+        }
+    ],
+    "172": [
+        {
+            "id": "173",
+            "title": "Government Exam",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/govtexam.webp"
+        },
+        {
+            "id": "175",
+            "title": "Namma Nadu +",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/nammanadu.webp"
+        },
+        {
+            "id": "177",
+            "title": "University List",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/univercity.webp"
+        },
+        {
+            "id": "176",
+            "title": "College List",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/collegelist.webp"
+        },
+        {
+            "id": "174",
+            "title": "Learn English",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/learnenglish.webp"
+        }
+    ],
+    "178": [
+        {
+            "id": "179",
+            "title": "Mobile Tips&Tricks",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/mobiletips.webp"
+        },
+        {
+            "id": "181",
+            "title": "Payment App Secrets",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/Paymenttips.webp"
+        },
+        {
+            "id": "182",
+            "title": "Social Media Accounts",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/socialmedia.webp"
+        },
+        {
+            "id": "183",
+            "title": "Smart Phone",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/smartphone.webp"
+        },
+        {
+            "id": "184",
+            "title": "Gadget Information",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/gadgetinfo.webp"
+        }
+    ],
+    "185": [
+        {
+            "id": "189",
+            "title": "Explanation Law",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/explanationlaw.webp"
+        },
+        {
+            "id": "188",
+            "title": "Free Law Act",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/freelawact.webp"
+        },
+        {
+            "id": "187",
+            "title": "Legal Rights",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/legalrights.webp"
+        },
+        {
+            "id": "186",
+            "title": "RTI Act",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/rtiact.webp"
+        }
+    ],
+    "190": [
+        {
+            "id": "191",
+            "title": "Sirukadhaigal",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/Sirukadhaigal.webp"
+        },
+        {
+            "id": "192",
+            "title": "Vidukathai",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/Vidukathai.webp"
+        },
+        {
+            "id": "193",
+            "title": "Pazhamozhi",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/Pazhamozhi.webp"
+        },
+        {
+            "id": "194",
+            "title": "Kavithaigal",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/Kavithaigal.webp"
+        }
+    ],
+    "195": [
+        {
+            "id": "196",
+            "title": "Aarasu Padivam",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/AarasuPadivam.webp"
+        },
+        {
+            "id": "197",
+            "title": "Udhavithogai Padivam",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/uthaviform.webp"
+        },
+        {
+            "id": "198",
+            "title": "Bank Form",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/bankform.webp"
+        },
+        {
+            "id": "199",
+            "title": "Parivahan",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/parivahan.webp"
+        }
+    ],
+    "200": [
+        {
+            "id": "201",
+            "title": "Smart Success",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/smartsuccess.webp"
+        },
+        {
+            "id": "218",
+            "title": "Scientist",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/scientist.webp"
+        },
+        {
+            "id": "219",
+            "title": "Revolution Fighter",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/revolutionfighter.webp"
+        }
+    ],
+    "202": [
+        {
+            "id": "203",
+            "title": "Motivational Quotes",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/motivationa.webp"
+        },
+        {
+            "id": "220",
+            "title": "Motivational Poster",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/Motiveposter.webp"
+        }
+    ],
+    "210": [
+        {
+            "id": "211",
+            "title": "Image Prompt",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/imageprompt.webp"
+        },
+        {
+            "id": "212",
+            "title": "Business Prompt",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/businessprompt.webp"
+        },
+        {
+            "id": "213", 
+            "title": "Education Prompt",
+            "subtitle": "nil",
+            "image": "assets/images/categoryicon/educationprompt.webp"
+        }
+    ],
+    "214": [
+        {
+            "id": "215",
+            "title": "General Sports",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/generalsports.webp"
+        },
+        {
+            "id": "216",
+            "title": "Cricket",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/Cricket.webp"
+        },
+        {
+            "id": "217",
+            "title": "Athleteics",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/athletics.webp"
+        }
+    ],
+    "224": [
+        {
+            "id": "225",
+            "title": "Flash",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/Flash.webp"
+        },
+        {
+            "id": "226",
+            "title": "Entertainment",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/Entertainment.webp"
+        },
+        {
+            "id": "227",
+            "title": "Fundamental",
+            "subtitle": "",
+            "image": "assets/images/categoryicon/Fundamental.webp"
+        }
+    ]
+}

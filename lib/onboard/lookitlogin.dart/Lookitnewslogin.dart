@@ -1,0 +1,828 @@
+import 'dart:async';
+
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:makkalcalendar/api_services/APIServices.dart';
+import 'package:makkalcalendar/core/res/AppColor.dart';
+import 'package:makkalcalendar/core/res/AppImage.dart';
+import 'package:makkalcalendar/core/ui/swipebutton.dart';
+import 'package:makkalcalendar/core/utils/AppNavigator.dart';
+import 'package:makkalcalendar/core/utils/Constants.dart';
+import 'package:makkalcalendar/core/utils/Support.dart';
+import 'package:makkalcalendar/core/utils/Widgetcustomlayout.dart';
+import 'package:makkalcalendar/core/widgets/WidgetPopup.dart';
+import 'package:makkalcalendar/onboard/lookitlogin.dart/Loginpage.dart';
+import 'package:makkalcalendar/onboard/lookitlogin.dart/Lookitnewsregister.dart';
+import 'package:makkalcalendar/onboard/lookitlogin.dart/Lookitnewverifyotp.dart';
+import 'package:makkalcalendar/views/Creatersection/CreaterForm.dart';
+import 'package:makkalcalendar/views/lookit2.0/Mainpage.dart';
+import 'package:sms_autofill/sms_autofill.dart';
+import 'package:vibration/vibration.dart';
+
+class Lookitnewslogin extends StatefulWidget {
+  Lookitnewslogin({Key? key}) : super(key: key);
+
+  @override
+  _LookitnewsloginState createState() => _LookitnewsloginState();
+}
+
+class _LookitnewsloginState extends State<Lookitnewslogin> {
+  final TextEditingController _mobileController = TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
+  final _loginFormKey = GlobalKey<FormState>();
+
+  final List<Map<String, String>> _countries = [
+    {'name': 'இந்தியா', 'code': '+91', 'flag': '🇮🇳'},
+  ];
+  String? _selectedCountryCode = '+91';
+  late TextEditingController _ttfMobileNumber = TextEditingController();
+  final FocusNode _focusNode = FocusNode();
+
+  bool isOtpVisible = false;
+  bool isLoading = false;
+  int resendSeconds = 30;
+  Timer? _timer;
+
+  void initState() {
+    super.initState();
+  }
+
+  showsingleButtonPopup(BuildContext context, String message) {
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierLabel: "Single_btn",
+      barrierColor: Colors.black.withOpacity(0.4),
+      transitionDuration: const Duration(milliseconds: 100),
+      pageBuilder: (context, anim1, anim2) {
+        return Center(
+          child: Material(
+            color: Colors.transparent,
+            child: Container(
+              width: MediaQuery.of(context).size.width * 0.85,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // 🔔 Title
+                  Container(
+                    height: 50,
+                    width: 50,
+                    decoration: BoxDecoration(
+                        color: AppColor.colorwhite,
+                        border: Border.all(
+                            width: 1, color: AppColor.colorbordercolor),
+                        shape: BoxShape.circle),
+                    child: Image.asset(
+                      AppImage.lookitexcesmarkicon,
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  // 📝 Message
+                  Text(
+                    message,
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w500,
+                        color: AppColor.colorBlack,
+                        fontSize: 14),
+                  ),
+
+                  const SizedBox(height: 24),
+                  GestureDetector(
+                    onTap: () {
+                      navigatePop(context);
+                    },
+                    child: Container(
+                      height: 45,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: AppColor.colorboxcolor,
+                        border: Border.all(color: AppColor.colorbordercolor),
+                      ),
+                      child: Text(
+                        "OK",
+                        style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w500,
+                            color: AppColor.colorBlack,
+                            fontSize: 14),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _mobileController.dispose();
+    _nameController.dispose();
+
+    super.dispose();
+  }
+
+  bool isloading = false;
+
+  //  final box = Hive.box('appbox');
+  //   bool isbackup = box.get('isbackup', defaultValue: false);
+  //   var strDeviceId = await getDeviceId();
+  //   var strFCMToken = Constants.fcmToken;
+  //   var strDeviceInfo = "";
+  //   print(strFCMToken);
+
+  _verifyotp(
+      BuildContext buildContext, String strMobileNumber, String name) async {
+    print(name);
+    print(strMobileNumber);
+
+    setState(() {
+      isLoading = true;
+    });
+
+    APIServices()
+        .postMobilelookit2login("+91" + strMobileNumber, name, "")
+        .then((value) async {
+      if (value.code == 200) {
+        print(value.message);
+
+        setState(() {
+          isLoading = false;
+        });
+        successSnackBar(context: context, strMessage: value.message);
+        navigatePush(
+            context,
+            OtpVerificationScreen(
+              mobilenumber: "${_selectedCountryCode}${_mobileController.text}",
+              name: name,
+            ));
+      } else {
+        setState(() {
+          isLoading = false;
+        });
+        Vibration.vibrate();
+        failedSnackBar(context: buildContext, strMessage: value.message);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    bool isToggle = Constants.Applanguage == "English" ? false : true;
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            ClipPath(
+              clipper: WaveClipper(),
+              child: Container(
+                height: 200,
+                width: double.infinity,
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    colors: [
+                      Color(0xFF730A85),
+                      Color.fromARGB(255, 155, 12, 181),
+                      Color.fromARGB(255, 168, 14, 195),
+                    ],
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    const SizedBox(height: 50),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          backButton(
+                            onTap: () {
+                              navigatePop(context);
+                            },
+                          ),
+                          GlassToggleButton(
+                            value: isToggle,
+                            onChanged: (value) {
+                              setState(() {
+                                isToggle = value;
+                              });
+                            },
+                            isdark: false,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            /// LOGIN FORM
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Form(
+                key: _loginFormKey,
+                child: Column(
+                  children: [
+                    const SizedBox(height: 10),
+                    Text(
+                      "Login Screen",
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.w900,
+                        color: Colors.black,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      "Welcome Back",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.black54,
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Phone No.",
+                        style: GoogleFonts.poppins(
+                          fontSize: 11,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 6),
+                    Container(
+                      child: Row(
+                        children: [
+                          /// Country Code Dropdown
+                          Expanded(
+                            flex: 2,
+                            child: DropdownButtonFormField2<String>(
+                              isExpanded: true,
+                              value: _selectedCountryCode,
+                              decoration: InputDecoration(
+                                counterText: "",
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 1,
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(6),
+                                  borderSide:
+                                      const BorderSide(color: Colors.black26),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(6),
+                                  borderSide: const BorderSide(
+                                    color: Color(0xFF9700B8),
+                                  ),
+                                ),
+                              ),
+                              buttonStyleData: const ButtonStyleData(
+                                height: 50,
+                                padding: EdgeInsets.zero,
+                              ),
+                              dropdownStyleData: DropdownStyleData(
+                                maxHeight: 250,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                              ),
+                              iconStyleData: const IconStyleData(
+                                iconSize: 15,
+                                icon: Icon(Icons.keyboard_arrow_down),
+                              ),
+                              items: _countries.map((country) {
+                                return DropdownMenuItem<String>(
+                                  value: country['code'],
+                                  child: Center(
+                                    child: Text(
+                                      country['flag'] ?? '',
+                                      style: const TextStyle(fontSize: 15),
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
+                              onChanged: (value) {
+                                setState(() {
+                                  _selectedCountryCode = value!;
+                                });
+                              },
+                            ),
+                          ),
+
+                          const SizedBox(width: 8),
+
+                          Expanded(
+                            flex: 8,
+                            child: TextFormField(
+                              controller: _mobileController,
+                              keyboardType: TextInputType.phone,
+                              maxLength: 10,
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly,
+                              ],
+                              style: GoogleFonts.poppins(
+                                fontSize: 14,
+                                color: Colors.black,
+                              ),
+                              decoration: InputDecoration(
+                                  counterText: "",
+                                  hintText: "Phone No.",
+                                  hintStyle: GoogleFonts.poppins(
+                                    color: Colors.black38,
+                                    fontSize: 14,
+                                  ),
+                                  contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 12, vertical: 14),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(6),
+                                    borderSide:
+                                        const BorderSide(color: Colors.black26),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(6),
+                                    borderSide: const BorderSide(
+                                      color: Color(0xFF9700B8),
+                                    ),
+                                  ),
+                                  errorBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(6),
+                                    borderSide: const BorderSide(
+                                      color: Color.fromARGB(255, 184, 0, 0),
+                                      width: 1.5, // full visible border
+                                    ),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(6),
+                                      borderSide: const BorderSide(
+                                        color: Color.fromARGB(255, 184, 0, 0),
+                                        width: 1.5,
+                                      ))),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 10),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Name",
+                        style: GoogleFonts.poppins(
+                          fontSize: 11,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    TextFormField(
+                      controller: _nameController,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter your name';
+                        }
+                        return null;
+                      },
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z]')),
+                      ],
+                      decoration: InputDecoration(
+                        hintText: "Enter your name",
+                        hintStyle: GoogleFonts.poppins(
+                          color: Colors.black38,
+                          fontSize: 14,
+                        ),
+                        contentPadding:
+                            const EdgeInsets.symmetric(horizontal: 10),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(6),
+                          borderSide: const BorderSide(color: Colors.black26),
+                        ),
+                        errorBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(6),
+                          borderSide: const BorderSide(
+                            color: Color.fromARGB(255, 184, 0, 0),
+                            width: 1.5, // full visible border
+                          ),
+                        ),
+                        focusedErrorBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(6),
+                          borderSide: const BorderSide(
+                            color: Color.fromARGB(255, 184, 0, 0),
+                            width: 1.5,
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(6),
+                          borderSide: const BorderSide(
+                            color: Color(0xFF9700B8),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 26),
+                    isLoading
+                        ? LoadingButton(context)
+                        : commonButton(
+                            context: context,
+                            text: "Continue",
+                            onTap: () {
+                              final mobile = _mobileController.text.trim();
+                              final name = _nameController.text.trim();
+
+                              if (mobile.isEmpty) {
+                                showsingleButtonPopup(
+                                  context,
+                                  "Please enter a valid mobile number to continue.",
+                                );
+                                return;
+                              }
+
+                              if (!RegExp(r'^\d{10}$').hasMatch(mobile)) {
+                                showsingleButtonPopup(
+                                  context,
+                                  "Please enter a valid 10-digit mobile number.",
+                                );
+                                return;
+                              }
+
+                              if (name.isEmpty) {
+                                showsingleButtonPopup(
+                                  context,
+                                  "Please enter your name.",
+                                );
+                                return;
+                              }
+
+                              if (name.length < 3) {
+                                showsingleButtonPopup(
+                                  context,
+                                  "Name should be at least 3 characters long.",
+                                );
+                                return;
+                              }
+
+                              if (!RegExp(r'^[a-zA-Z]+$').hasMatch(name)) {
+                                showsingleButtonPopup(
+                                  context,
+                                  "Name should contain only alphabet letters.",
+                                );
+                                return;
+                              }
+                              _verifyotp(
+                                context,
+                                mobile,
+                                name,
+                              );
+                            },
+                          ),
+                    const SizedBox(height: 28),
+                    // orDivider(),
+                    // const SizedBox(height: 22),
+                    // outlineButton(
+                    //   text: "Continue with Google",
+                    //   icon: "G",
+                    //   iconColor: const Color(0xFF1677FF),
+                    //   onTap: () {},
+                    // ),
+                    // const SizedBox(height: 20),
+                    // whatsappButton(
+                    //   text: "Continue with WhatsApp",
+                    //   onTap: () {},
+                    // ),
+                    const SizedBox(height: 22),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "Don’t have an account? ",
+                          style: GoogleFonts.poppins(fontSize: 14),
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            navigatePush(context, Lookitnewregister());
+                          },
+                          child: Text(
+                            "Create Account",
+                            style: GoogleFonts.poppins(
+                              fontSize: 14,
+                              color: const Color(0xFF006DFF),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 26),
+                    orDivider(),
+                    const SizedBox(height: 10),
+                    GestureDetector(
+                      onTap: () {
+                        navigatePushAndRemoveUntil(context, Mainpage());
+                      },
+                      child: Text(
+                        "Continue as Guest",
+                        style: GoogleFonts.poppins(
+                          fontSize: 16,
+                          color: const Color(0xFF263C46),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class WaveClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    final path = Path();
+
+    final baseHeight = size.height - 30;
+
+    path.lineTo(0, baseHeight);
+
+    /// 1 - UP
+    path.cubicTo(
+      size.width * 0.06,
+      baseHeight - 25,
+      size.width * 0.12,
+      baseHeight - 25,
+      size.width * 0.18,
+      baseHeight,
+    );
+
+    /// 2 - DOWN
+    path.cubicTo(
+      size.width * 0.24,
+      baseHeight + 25,
+      size.width * 0.30,
+      baseHeight + 25,
+      size.width * 0.36,
+      baseHeight,
+    );
+
+    /// 3 - UP
+    path.cubicTo(
+      size.width * 0.42,
+      baseHeight - 25,
+      size.width * 0.48,
+      baseHeight - 25,
+      size.width * 0.54,
+      baseHeight,
+    );
+
+    /// 4 - DOWN
+    path.cubicTo(
+      size.width * 0.60,
+      baseHeight + 25,
+      size.width * 0.66,
+      baseHeight + 25,
+      size.width * 0.72,
+      baseHeight,
+    );
+
+    /// 5 - UP
+    path.cubicTo(
+      size.width * 0.78,
+      baseHeight - 25,
+      size.width * 0.84,
+      baseHeight - 25,
+      size.width * 0.90,
+      baseHeight,
+    );
+
+    /// 6 - DOWN
+    path.cubicTo(
+      size.width * 0.98,
+      baseHeight + 25,
+      size.width,
+      baseHeight + 25,
+      size.width,
+      baseHeight,
+    );
+
+    path.lineTo(size.width, 0);
+    path.lineTo(0, 0);
+    path.close();
+
+    return path;
+  }
+
+  @override
+  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
+}
+
+BoxDecoration inputDecoration() {
+  return BoxDecoration(
+    borderRadius: BorderRadius.circular(6),
+    border: Border.all(color: Colors.black26),
+  );
+}
+
+InputDecoration fieldDecoration(String hint) {
+  return InputDecoration(
+    hintText: hint,
+    hintStyle: GoogleFonts.poppins(
+      color: Colors.black38,
+      fontSize: 14,
+    ),
+    contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(6),
+      borderSide: const BorderSide(color: Colors.black26),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(6),
+      borderSide: const BorderSide(color: Color(0xFF9700B8)),
+    ),
+  );
+}
+
+Widget commonButton({
+  required BuildContext context,
+  required String text,
+  required VoidCallback onTap,
+}) {
+  return GestureDetector(
+    onTap: onTap,
+    child: Container(
+      width: MediaQuery.of(context).size.width * 0.85,
+      height: 50,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(3),
+        gradient: const LinearGradient(
+          colors: [
+            Color(0xFF820093),
+            Color(0xFFD414F5),
+          ],
+        ),
+      ),
+      child: Center(
+        child: Text(
+          text,
+          style: GoogleFonts.poppins(
+            color: Colors.white,
+            fontSize: 17,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+Widget LoadingButton(
+  BuildContext context,
+) {
+  return Container(
+      width: MediaQuery.of(context).size.width * 0.85,
+      height: 50,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(3),
+        gradient: const LinearGradient(
+          colors: [
+            Color(0xFF820093),
+            Color(0xFFD414F5),
+          ],
+        ),
+      ),
+      child: Center(
+        child: CircularProgressIndicator(
+          strokeWidth: 0.7,
+          color: Colors.white,
+        ),
+      ));
+}
+
+Widget outlineButton({
+  required String text,
+  required String icon,
+  required Color iconColor,
+  required VoidCallback onTap,
+}) {
+  return GestureDetector(
+    onTap: onTap,
+    child: Container(
+      height: 36,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(5),
+        border: Border.all(color: Colors.black26),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            icon,
+            style: GoogleFonts.poppins(
+              color: iconColor,
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Text(
+            text,
+            style: GoogleFonts.poppins(
+              color: const Color(0xFF006DFF),
+              fontSize: 14,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget whatsappButton({
+  required String text,
+  required VoidCallback onTap,
+}) {
+  return GestureDetector(
+    onTap: onTap,
+    child: Container(
+      height: 36,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: const Color(0xFF138F43),
+        borderRadius: BorderRadius.circular(5),
+      ),
+      child: Center(
+        child: Text(
+          text,
+          style: GoogleFonts.poppins(
+            color: Colors.white,
+            fontSize: 14,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+Widget orDivider() {
+  return Row(
+    children: [
+      const Expanded(child: Divider(color: Colors.black12)),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        child: Text(
+          "Or",
+          style: GoogleFonts.poppins(fontSize: 14),
+        ),
+      ),
+      const Expanded(child: Divider(color: Colors.black12)),
+    ],
+  );
+}
+
+Widget glassBackButton({
+  required VoidCallback onTap,
+}) {
+  return GestureDetector(
+    onTap: onTap,
+    child: Container(
+      width: 30,
+      height: 30,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: Colors.white.withOpacity(0.18),
+        border: Border.all(color: Colors.white.withOpacity(0.7)),
+      ),
+      child: const Icon(
+        Icons.chevron_left_rounded,
+        color: Colors.white,
+        size: 24,
+      ),
+    ),
+  );
+}

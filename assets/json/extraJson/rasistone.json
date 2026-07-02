@@ -1,0 +1,238 @@
+{
+    "luckystone": {
+        "aswhini": {
+            "luckystone": "மாணிக்கம்",
+            "luckycolor": "சிவப்பு",
+            "luckyday": "செவ்வாய்",
+            "luckynumber": "1, 9"
+        },
+        "bharani": {
+            "luckystone": "மாணிக்கம்",
+            "luckycolor": "சிவப்பு",
+            "luckyday": "வெள்ளி",
+            "luckynumber": "2, 9"
+        },
+        "karthigai": {
+            "luckystone": "மாணிக்கம்",
+            "luckycolor": "சிவப்பு",
+            "luckyday": "ஞாயிறு",
+            "luckynumber": "1, 9"
+        },
+        "rohini": {
+            "luckystone": "வைரம்",
+            "luckycolor": "வெள்ளை",
+            "luckyday": "திங்கள்",
+            "luckynumber": "2, 6"
+        },
+        "mirugasirisham": {
+            "luckystone": "பச்சை மரகதம்",
+            "luckycolor": "பச்சை",
+            "luckyday": "செவ்வாய்",
+            "luckynumber": "3, 5"
+        },
+        "tiruvadhirai": {
+            "luckystone": "பச்சை மரகதம்",
+            "luckycolor": "பச்சை",
+            "luckyday": "புதன்",
+            "luckynumber": "3, 5"
+        },
+        "punarpoosam": {
+            "luckystone": "முத்து",
+            "luckycolor": "வெள்ளை",
+            "luckyday": "வியாழன்",
+            "luckynumber": "2, 7"
+        },
+        "poosam": {
+            "luckystone": "முத்து",
+            "luckycolor": "வெள்ளை",
+            "luckyday": "சனி",
+            "luckynumber": "2, 7"
+        },
+        "ayilyam": {
+            "luckystone": "முத்து",
+            "luckycolor": "வெள்ளை",
+            "luckyday": "புதன்",
+            "luckynumber": "2, 7"
+        },
+        "magam": {
+            "luckystone": "மாணிக்கம்",
+            "luckycolor": "சிவப்பு",
+            "luckyday": "ஞாயிறு",
+            "luckynumber": "1"
+        },
+        "puram": {
+            "luckystone": "மாணிக்கம்",
+            "luckycolor": "சிவப்பு",
+            "luckyday": "வெள்ளி",
+            "luckynumber": "1, 9"
+        },
+        "uthiram": {
+            "luckystone": "மாணிக்கம்",
+            "luckycolor": "சிவப்பு",
+            "luckyday": "ஞாயிறு",
+            "luckynumber": "1"
+        },
+        "hastam": {
+            "luckystone": "பச்சை மரகதம்",
+            "luckycolor": "பச்சை",
+            "luckyday": "திங்கள்",
+            "luckynumber": "5, 6"
+        },
+        "chithirai": {
+            "luckystone": "பச்சை மரகதம்",
+            "luckycolor": "பச்சை",
+            "luckyday": "செவ்வாய்",
+            "luckynumber": "5, 6"
+        },
+        "swaathi": {
+            "luckystone": "வைரம்",
+            "luckycolor": "வெள்ளை",
+            "luckyday": "புதன்",
+            "luckynumber": "6, 9"
+        },
+        "visaakam": {
+            "luckystone": "வைரம்",
+            "luckycolor": "வெள்ளை, மஞ்சள்",
+            "luckyday": "வியாழன்",
+            "luckynumber": "6, 9"
+        },
+        "anusham": {
+            "luckystone": "செங்கழுநீர்",
+            "luckycolor": "சிவப்பு",
+            "luckyday": "சனி",
+            "luckynumber": "6, 9"
+        },
+        "kettai": {
+            "luckystone": "செங்கழுநீர்",
+            "luckycolor": "சிவப்பு",
+            "luckyday": "புதன்",
+            "luckynumber": "9, 1"
+        },
+        "moolam": {
+            "luckystone": "மஞ்சள் புஷ்பராகம்",
+            "luckycolor": "மஞ்சள்",
+            "luckyday": "வியாழன்",
+            "luckynumber": "3, 9"
+        },
+        "pooraadam": {
+            "luckystone": "மஞ்சள் புஷ்பராகம்",
+            "luckycolor": "மஞ்சள்",
+            "luckyday": "வெள்ளி",
+            "luckynumber": "3, 9"
+        },
+        "uthiraadam": {
+            "luckystone": "மஞ்சள் புஷ்பராகம்",
+            "luckycolor": "மஞ்சள்",
+            "luckyday": "ஞாயிறு",
+            "luckynumber": "3"
+        },
+        "thiruvonam": {
+            "luckystone": "நீல புஷ்பராகம்",
+            "luckycolor": "வெள்ளை, நீலம்",
+            "luckyday": "திங்கள்",
+            "luckynumber": "2, 8"
+        },
+        "avittam": {
+            "luckystone": "நீல புஷ்பராகம்",
+            "luckycolor": "சிவப்பு, நீலம்",
+            "luckyday": "செவ்வாய்",
+            "luckynumber": "9, 8"
+        },
+        "sadayam": {
+            "luckystone": "நீல புஷ்பராகம்",
+            "luckycolor": "நீலம்",
+            "luckyday": "சனி",
+            "luckynumber": "4, 8"
+        },
+        "poorattathi": {
+            "luckystone": "மஞ்சள் புஷ்பராகம்",
+            "luckycolor": "மஞ்சள்",
+            "luckyday": "வியாழன்",
+            "luckynumber": "3"
+        },
+        "uthirattathi": {
+            "luckystone": "மஞ்சள் புஷ்பராகம்",
+            "luckycolor": "மஞ்சள், நீலம்",
+            "luckyday": "சனி",
+            "luckynumber": "8, 3"
+        },
+        "revathi": {
+            "luckystone": "மஞ்சள் புஷ்பராகம்",
+            "luck_color": "மஞ்சள், பச்சை",
+            "luckyday": "புதன்",
+            "luckynumber": "5, 3"
+        },
+        "1": {
+            "luckystone": "மாணிக்கம்",
+            "luckycolor": "சிவப்பு",
+            "luckyday": "செவ்வாய்",
+            "luckynumber": "1, 9"
+        },
+        "2": {
+            "luckystone": "வைரம்",
+            "luckycolor": "வெள்ளை",
+            "luckyday": "வெள்ளி",
+            "luckynumber": "2, 6"
+        },
+        "3": {
+            "luckystone": "பச்சை மரகதம்",
+            "luckycolor": "பச்சை",
+            "luckyday": "புதன்",
+            "luckynumber": "3, 5"
+        },
+        "4": {
+            "luckystone": "முத்து",
+            "luckycolor": "வெள்ளை",
+            "luckyday": "திங்கள்",
+            "luckynumber": "2, 7"
+        },
+        "5": {
+            "luckystone": "மாணிக்கம்",
+            "luckycolor": "ஆரஞ்சு",
+            "luckyday": "ஞாயிறு",
+            "luckynumber": "1"
+        },
+        "6": {
+            "luckystone": "பச்சை மரகதம்",
+            "luckycolor": "பச்சை",
+            "luckyday": "புதன்",
+            "luckynumber": "5, 6"
+        },
+        "7": {
+            "luckystone": "வைரம்",
+            "luckycolor": "வெள்ளை",
+            "luckyday": "வெள்ளி",
+            "luckynumber": "6, 9"
+        },
+        "8": {
+            "luckystone": "செங்கழுநீர்",
+            "luckycolor": "சிவப்பு",
+            "luckyday": "செவ்வாய்",
+            "luckynumber": "9, 6"
+        },
+        "9": {
+            "luckystone": "மஞ்சள் புஷ்பராகம்",
+            "luckycolor": "மஞ்சள்",
+            "luckyday": "வியாழன்",
+            "luckynumber": "3, 9"
+        },
+        "10": {
+            "luckystone": "நீல புஷ்பராகம்",
+            "luckycolor": "நீலம்",
+            "luckyday": "சனி",
+            "luckynumber": "8, 4"
+        },
+        "11": {
+            "luckystone": "நீல புஷ்பராகம்",
+            "luckycolor": "நீலம்",
+            "luckyday": "சனி",
+            "luckynumber": "4, 8"
+        },
+        "12": {
+            "luckystone": "மஞ்சள் புஷ்பராகம்",
+            "luckycolor": "மஞ்சள்",
+            "luckyday": "வியாழன்",
+            "luckynumber": "3, 7"
+        }
+    }
+}

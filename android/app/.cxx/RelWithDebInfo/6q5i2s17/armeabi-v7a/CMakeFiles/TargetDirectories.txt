@@ -1,0 +1,2 @@
+D:/new_lookit/MPcalendar_prod/android/app/.cxx/RelWithDebInfo/6q5i2s17/armeabi-v7a/CMakeFiles/edit_cache.dir
+D:/new_lookit/MPcalendar_prod/android/app/.cxx/RelWithDebInfo/6q5i2s17/armeabi-v7a/CMakeFiles/rebuild_cache.dir

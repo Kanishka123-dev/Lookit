@@ -1,0 +1,88 @@
+{
+    "data": [
+        {
+            "id": 1,
+            "name": "மேஷம்",
+            "icon": "Aries_01.png",
+            "star": "அசுவினி,பரணி,கிருத்திகை",
+            "FullImgPath": "https://tnreaders.in/images/rasi"
+        },
+        {
+            "id": 2,
+            "name": "ரிஷபம்",
+            "icon": "Taurus_02.png",
+            "star": "கிருத்திகை,ரோகிணி,மிருகசிரீஷம்",
+            "FullImgPath": "https://tnreaders.in/images/rasi"
+        },
+        {
+            "id": 3,
+            "name": "மிதுனம்",
+            "icon": "Gemini_03.png",
+            "star": "மிருகசிரீஷம்,திருவாதிரை,புனர்பூசம்",
+            "FullImgPath": "https://tnreaders.in/images/rasi"
+        },
+        {
+            "id": 4,
+            "name": "கடகம்",
+            "icon": "Cancer_04.png",
+            "star": "புனர்பூசம்,பூசம்,ஆயில்யம்",
+            "FullImgPath": "https://tnreaders.in/images/rasi"
+        },
+        {
+            "id": 5,
+            "name": "சிம்மம்",
+            "icon": "Leo_05.png",
+            "star": "மகம்,பூரம்,உத்திரம்",
+            "FullImgPath": "https://tnreaders.in/images/rasi"
+        },
+        {
+            "id": 6,
+            "name": "கன்னி ",
+            "icon": "Virgo_06.png",
+            "star": "உத்திரம்,அஸ்தம்,சித்திரை",
+            "FullImgPath": "https://tnreaders.in/images/rasi"
+        },
+        {
+            "id": 7,
+            "name": "துலாம்",
+            "icon": "Libra_07.png",
+            "star": "சித்திரை,சுவாதி,விசாகம்",
+            "FullImgPath": "https://tnreaders.in/images/rasi"
+        },
+        {
+            "id": 8,
+            "name": "விருச்சிகம் ",
+            "icon": "Scorpio_08.png",
+            "star": "விசாகம்,அனுஷம்,கேட்டை",
+            "FullImgPath": "https://tnreaders.in/images/rasi"
+        },
+        {
+            "id": 9,
+            "name": "தனுசு",
+            "icon": "Sagittarius_09.png",
+            "star": "முலம்,பூராடம்,உத்திராடம்",
+            "FullImgPath": "https://tnreaders.in/images/rasi"
+        },
+        {
+            "id": 10,
+            "name": "மகரம்",
+            "icon": "Capricorn_10.png",
+            "star": "உத்திராடம்,திருவோணம்,அவிட்டம்",
+            "FullImgPath": "https://tnreaders.in/images/rasi"
+        },
+        {
+            "id": 11,
+            "name": "கும்பம்",
+            "icon": "Aquarius_11.png",
+            "star": "அவிட்டம், சதயம், பூரட்டாதி",
+            "FullImgPath": "https://tnreaders.in/images/rasi"
+        },
+        {
+            "id": 12,
+            "name": "மீனம்",
+            "icon": "Pisces_12.png",
+            "star": "பூரட்டாதி,உத்திரட்டாதி,ரேவதி",
+            "FullImgPath": "https://tnreaders.in/images/rasi"
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+    "aboutlookit": {
+        "title": "About Lookit",
+        "description": "Lookit is your everyday knowledge companion designed to keep you updated through articles and videos. You can explore useful information across categories like health, education, technology, lifestyle, and more. Fresh content updates help you learn new things in a simple and engaging way. Watch videos, read informative posts, and stay aware of world trends and facts. Success stories, inspirational content, and productivity tips help you stay motivated. The app also includes helpful tools such as BMI Calculator, Age Calculator, Unit Converter, Fuel Price tracker, and Expense calculator. Daily reminders, event alerts, and saved content options make your learning seamless. Lookit supports both short content and long information formats for flexible learning. Whether you want quick tips or detailed knowledge, you will find everything in one place. Stay curious and grow every day with Lookit, where information meets smart living."
+    },
+    "aboutmakkalnaatkaatti": {
+        "title": "About Makkal Calendar",
+        "description": "Makkal Calendar brings you a complete Tamil Panchangam with daily spiritual and time based guidance. You can view Nalla Neram, Raagukaalam, Yamagandam, Kuligai timings, Thithi, Yogam, and Natchathiram details daily. Auspicious and inauspicious timings help you plan important personal and family activities wisely. The calendar includes Tamil Raasipalan, Chandrashtamam, and good time bad time indicators for everyday decisions. You can also track festival days, public holidays, Vratam days, and special religious observances. Monthly view gives clear highlights of Amavasai, Pournami, Ekadasi, Pradosham, Sasti, Karthigai, Sankatahara Chaturthi, and more. Users can set reminders for special days, birthdays, and devotional events. Offline access makes it available anytime without internet. A perfect spiritual and calendar guide for every Tamil household to stay aligned with tradition."
+    },
+    "faq": {
+        "title": "Frequently Asked Questions",
+        "questions": [
+            {
+                "question": "What does this app offer?",
+                "answer": "This app gives you access to astrology insights, daily Panchangam, devotional content, and useful guidance. You can watch videos, read articles, check dates, and explore predictions in one place."
+            },
+            {
+                "question": "Are astrology predictions guaranteed to be accurate?",
+                "answer": "Astrology predictions are based on planetary calculations and traditional methods. They offer guidance, not a guarantee, so use them for awareness and positive direction."
+            },
+            {
+                "question": "Is the app free to use?",
+                "answer": "Yes, the app is completely free to use with all current features available to everyone."
+            },
+            {
+                "question": "Does the app send notifications?",
+                "answer": "Yes, the app will send notifications for daily updates, special events, and predictions. You can enable or disable notifications anytime in your settings."
+            },
+            {
+                "question": "Is my personal data safe?",
+                "answer": "Your privacy is important and we ensure your data is protected with secure practices. We never share personal information without your permission."
+            },
+            {
+                "question": "Can I share content with others?",
+                "answer": "Yes, you can easily share articles, videos, and calendar details with friends and family. Use the share option available inside the app and spread useful information."
+            }
+        ]
+    }
+}
