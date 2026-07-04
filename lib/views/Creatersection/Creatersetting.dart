@@ -14,7 +14,7 @@ class _CreatersettingState extends State<Creatersetting> {
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
-            title: const Text("My App"),
+            title: const Text("MyApp"),
             floating: true,
             snap: true,
             pinned: false,
