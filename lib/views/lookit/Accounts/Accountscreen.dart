@@ -23,7 +23,7 @@ import 'package:makkalcalendar/views/MainHomeScreen.dart';
 import 'package:makkalcalendar/views/lookit/Accounts/Accountupdate.dart';
 import 'package:makkalcalendar/views/Creatersection/Languageseletionscreen.dart';
 import 'package:makkalcalendar/views/lookit/Accounts/Notificationsetting.dart';
-import 'package:makkalcalendar/views/lookit/Accounts/Profileview.dart';
+import 'package:makkalcalendar/views/Creatersection/Profileview.dart';
 import 'package:makkalcalendar/views/lookit/Accounts/ReferralPage.dart';
 import 'package:makkalcalendar/views/lookit/Accounts/Rewardgraph.dart';
 import 'package:makkalcalendar/views/lookit/Accounts/settingscreen.dart';

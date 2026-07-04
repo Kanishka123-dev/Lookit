@@ -190,7 +190,7 @@ class APIServices extends CoreAPIServices {
       APIConfig.authToken = await PreferenceManager.getPrefAccessToken();
 
       finalResponse.code = 200;
-      finalResponse.message = "Login verify Successfully";
+      finalResponse.message = "Login verify successfully";
     }).onError((error, stackTrace) {
       finalResponse.code = 500;
       finalResponse.message = "OTP mismatch or expired, please try again";

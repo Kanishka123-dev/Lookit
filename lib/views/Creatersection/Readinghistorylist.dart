@@ -20,6 +20,7 @@ import 'package:makkalcalendar/views/lookit/share/LoginBottomSheet.dart';
 import 'package:makkalcalendar/views/more/Contentarticleview.dart';
 import 'package:makkalcalendar/views/more/Contentupdateview.dart';
 import 'package:path/path.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -79,8 +80,43 @@ class _ReadinghistorylistState extends State<Readinghistorylist> {
                   Expanded(
                       child: history.length == 0
                           ? Center(
-                              child: Text("no data"),
-                            )
+                              child: Container(
+                              height: MediaQuery.of(context).size.width * 0.75,
+                              width: MediaQuery.of(context).size.width * 0.75,
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                      width: 1,
+                                      color: ThemeStore.isDark
+                                          ? Color(0XFF1E1E24)
+                                          : const Color(0xFFEAEAEA)),
+                                  color: ThemeStore.isDark
+                                      ? Color(0XFF131316)
+                                      : const Color(0xFFF6F6F6)),
+                              child: Column(
+                                children: [
+                                  Lottie.asset("assets/lottie/emptydata.json",
+                                      width: MediaQuery.of(context).size.width *
+                                          0.50,
+                                      height:
+                                          MediaQuery.of(context).size.width *
+                                              0.50,
+                                      repeat: false),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  Text(
+                                    "No data available",
+                                    style: GoogleFonts.poppins(
+                                      fontSize: 15,
+                                      color: ThemeStore.isDark
+                                          ? AppColor.colorlighthighlight
+                                          : AppColor.colorBlack,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ))
                           : ListView.separated(
                               separatorBuilder: (context, index) =>
                                   SizedBox(height: 10),

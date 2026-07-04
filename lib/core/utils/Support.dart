@@ -82,6 +82,28 @@ toast(message) {
       fontSize: 16.0);
 }
 
+successtoast(message) {
+  Fluttertoast.showToast(
+      msg: message,
+      toastLength: Toast.LENGTH_SHORT,
+      gravity: ToastGravity.BOTTOM,
+      timeInSecForIosWeb: 1,
+      backgroundColor: AppColor.colorGreen,
+      textColor: AppColor.colorwhite,
+      fontSize: 16.0);
+}
+
+failedtoast(message) {
+  Fluttertoast.showToast(
+      msg: message,
+      toastLength: Toast.LENGTH_SHORT,
+      gravity: ToastGravity.BOTTOM,
+      timeInSecForIosWeb: 1,
+      backgroundColor: AppColor.colorGreen,
+      textColor: AppColor.colorwhite,
+      fontSize: 16.0);
+}
+
 hideKeyboard(context) {
   FocusScope.of(context).unfocus();
 }

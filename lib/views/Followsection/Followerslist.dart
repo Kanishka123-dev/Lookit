@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:makkalcalendar/Providers/Followprovider.dart';
+import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/utils/AppNavigator.dart';
 import 'package:makkalcalendar/core/utils/theme_store.dart';
 import 'package:makkalcalendar/hive/follow_hive_service.dart';
@@ -10,6 +11,7 @@ import 'package:makkalcalendar/hive/follow_hive_model.dart';
 import 'package:makkalcalendar/views/Followsection/follow_button.dart';
 import 'package:makkalcalendar/views/lookit/Explore/Lookitexplore.dart';
 import 'package:path/path.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 
 class Followerslist extends StatefulWidget {
@@ -54,14 +56,53 @@ class _FollowerslistState extends State<Followerslist> {
                     },
                   ),
                   Expanded(
-                      child: ListView.builder(
-                    itemCount: followchannel.length,
-                    itemBuilder: (context, index) {
-                      final item = followchannel[index];
+                      child: followchannel.length == 0
+                          ? Center(
+                              child: Container(
+                              height: MediaQuery.of(context).size.width * 0.75,
+                              width: MediaQuery.of(context).size.width * 0.75,
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                      width: 1,
+                                      color: ThemeStore.isDark
+                                          ? Color(0XFF1E1E24)
+                                          : const Color(0xFFEAEAEA)),
+                                  color: ThemeStore.isDark
+                                      ? Color(0XFF131316)
+                                      : const Color(0xFFF6F6F6)),
+                              child: Column(
+                                children: [
+                                  Lottie.asset("assets/lottie/emptydata.json",
+                                      width: MediaQuery.of(context).size.width *
+                                          0.50,
+                                      height:
+                                          MediaQuery.of(context).size.width *
+                                              0.50,
+                                      repeat: false),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  Text(
+                                    "No followed creators",
+                                    style: GoogleFonts.poppins(
+                                      fontSize: 15,
+                                      color: ThemeStore.isDark
+                                          ? AppColor.colorlighthighlight
+                                          : AppColor.colorBlack,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ))
+                          : ListView.builder(
+                              itemCount: followchannel.length,
+                              itemBuilder: (context, index) {
+                                final item = followchannel[index];
 
-                      return followcard(item, context);
-                    },
-                  ))
+                                return followcard(item, context);
+                              },
+                            ))
                 ],
               ));
         });

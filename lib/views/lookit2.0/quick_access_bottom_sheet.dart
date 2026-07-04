@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/utils/AppNavigator.dart';
+import 'package:makkalcalendar/core/utils/theme_store.dart';
 import 'package:makkalcalendar/views/lookit/Calender/CalenderHome.dart';
 import 'package:makkalcalendar/views/lookit/Dailyessential/Agecalculator.dart';
 import 'package:makkalcalendar/views/lookit/Dailyessential/Bmicalculator.dart';
@@ -450,162 +451,183 @@ class QuickAccessBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: MediaQuery.of(context).size.height * 0.75,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-        border: Border.all(color: Colors.white.withOpacity(0.35)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.15),
-            blurRadius: 30,
-            offset: const Offset(0, -8),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Align(
-                alignment: Alignment.center,
-                child: Container(
-                  height: 10,
-                  width: 60,
-                  decoration: BoxDecoration(
-                      color: Colors.grey,
-                      borderRadius: BorderRadius.circular(10)),
-                ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Image.asset(AppImage.lookitlogotext, height: 60, width: 80),
-                  GestureDetector(
-                    onTap: () {
-                      navigatePop(context);
-                    },
-                    child: Container(
-                        height: 35,
-                        width: 35,
-                        padding: const EdgeInsets.all(5),
+    return ValueListenableBuilder(
+        valueListenable: ThemeStore.isDarkNotifier,
+        builder: (context, value, child) {
+          final isDark = ThemeStore.isDark;
+          final bgColor = isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
+          final boxColor = isDark ? Color(0XFF131316) : const Color(0xFFF6F6F6);
+          final borderColor =
+              isDark ? Color(0XFF1E1E24) : const Color(0xFFEAEAEA);
+          final bannerborderColor =
+              isDark ? Color(0XFF1E1E24) : const Color(0xFF3B1F6B);
+          final TextColor =
+              isDark ? Color(0XFFDDDDDD) : const Color(0xFF1B1B1B);
+          final highlihtColor =
+              isDark ? Color(0XFF555555) : const Color(0xFF555555);
+          return Container(
+            height: MediaQuery.of(context).size.height * 0.75,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: bgColor,
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(28)),
+              border: Border.all(color: borderColor),
+              // boxShadow: [
+              //   BoxShadow(
+              //     color: Colors.black.withOpacity(0.15),
+              //     blurRadius: 30,
+              //     offset: const Offset(0, -8),
+              //   ),
+              // ],
+            ),
+            child: SafeArea(
+              top: false,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Align(
+                      alignment: Alignment.center,
+                      child: Container(
+                        height: 10,
+                        width: 60,
                         decoration: BoxDecoration(
-                          color: Color(0xFFF6F6F6),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Color(0xFFEAEAEA),
-                          ),
-                        ),
-                        child: Image.asset(
-                            "assets/images/lookithome/Closecircle.png")),
-                  )
-                ],
-              ),
-              _buildBannerCard(() {
-                Navigator.push(
-                  context,
-                  PageRouteBuilder(
-                    transitionDuration: const Duration(milliseconds: 700),
-                    reverseTransitionDuration:
-                        const Duration(milliseconds: 700),
-                    pageBuilder: (_, animation, __) => const CalenderHome(),
-                    transitionsBuilder: (_, animation, __, child) {
-                      final rotate =
-                          Tween<double>(begin: pi / 2, end: 0).animate(
-                        CurvedAnimation(
-                          parent: animation,
-                          curve: Curves.easeOutCubic,
+                            color: Colors.grey,
+                            borderRadius: BorderRadius.circular(10)),
+                      ),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Image.asset(AppImage.lookitlogotext,
+                            height: 60, width: 80),
+                        GestureDetector(
+                          onTap: () {
+                            navigatePop(context);
+                          },
+                          child: Container(
+                              height: 35,
+                              width: 35,
+                              padding: const EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                color: Color(0xFFF6F6F6),
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: Color(0xFFEAEAEA),
+                                ),
+                              ),
+                              child: Image.asset(
+                                  "assets/images/lookithome/Closecircle.png")),
+                        )
+                      ],
+                    ),
+                    _buildBannerCard(() {
+                      Navigator.push(
+                        context,
+                        PageRouteBuilder(
+                          transitionDuration: const Duration(milliseconds: 700),
+                          reverseTransitionDuration:
+                              const Duration(milliseconds: 700),
+                          pageBuilder: (_, animation, __) =>
+                              const CalenderHome(),
+                          transitionsBuilder: (_, animation, __, child) {
+                            final rotate =
+                                Tween<double>(begin: pi / 2, end: 0).animate(
+                              CurvedAnimation(
+                                parent: animation,
+                                curve: Curves.easeOutCubic,
+                              ),
+                            );
+                            return AnimatedBuilder(
+                              animation: rotate,
+                              child: child,
+                              builder: (_, child) => Transform(
+                                alignment: Alignment.centerRight,
+                                transform: Matrix4.identity()
+                                  ..setEntry(3, 2, 0.001)
+                                  ..rotateY(rotate.value),
+                                child: child,
+                              ),
+                            );
+                          },
                         ),
                       );
-                      return AnimatedBuilder(
-                        animation: rotate,
-                        child: child,
-                        builder: (_, child) => Transform(
-                          alignment: Alignment.centerRight,
-                          transform: Matrix4.identity()
-                            ..setEntry(3, 2, 0.001)
-                            ..rotateY(rotate.value),
-                          child: child,
-                        ),
-                      );
-                    },
-                  ),
-                );
-              }),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  _StatusEventCard(
-                    "assets/images/lookithome/status.png",
-                    "assets/images/lookithome/Status.svg",
-                    Color(0xFFFFE5CC),
-                    Color(0xFFF7D7B7),
-                    Color(0xFFC26914),
-                    "Status",
-                    "வாழ்த்துகளை பகிர்ந்து\nமகிழ்ச்சியை பரப்புங்கள்",
-                    () {},
-                  ),
-                  const SizedBox(width: 12),
-                  _StatusEventCard(
-                    "assets/images/lookithome/events.png",
-                    "assets/images/lookithome/Events.svg",
-                    Color(0xFFE9F9B0),
-                    Color(0xFFD9ED93),
-                    Color(0xFF81A110),
-                    "Events",
-                    "உங்கள் திறமையை\nவெளிப்படுத்துங்கள்",
-                    () {},
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              GridView.builder(
-                itemCount: items.length,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 4,
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 0.7,
-                ),
-                itemBuilder: (context, index) {
-                  final item = items[index];
-                  return GestureDetector(
-                      onTap: () {
-                        if (item.object == "petrol") {
-                          navigatePush(context, FuelPriceScreen());
-                        } else if (item.object == "bmi") {
-                          navigatePush(context, BMICalculatorScreen());
-                        } else if (item.object == "unitconverter") {
-                          navigatePush(context, UnitConverterScreen());
-                        } else if (item.object == "age") {
-                          navigatePush(context, AgeCalculatorScreen());
-                        } else if (item.object == "vegetables") {
-                          navigatePush(context, VegetablepriceScreen());
-                        } else if (item.object == "college") {
-                          null;
-                        } else if (item.object == "rto") {
-                          navigatePush(context, RTOListPage());
-                        } else if (item.object == "gold") {
-                          navigatePush(context, GolpriceScreen());
-                        }
+                    }, borderColor),
+                    // const SizedBox(height: 10),
+                    // Row(
+                    //   children: [
+                    //     _StatusEventCard(
+                    //       "assets/images/lookithome/status.png",
+                    //       "assets/images/lookithome/Status.svg",
+                    //       Color(0xFFFFE5CC),
+                    //       Color(0xFFF7D7B7),
+                    //       Color(0xFFC26914),
+                    //       "Status",
+                    //       "வாழ்த்துகளை பகிர்ந்து\nமகிழ்ச்சியை பரப்புங்கள்",
+                    //       () {},
+                    //     ),
+                    //     const SizedBox(width: 12),
+                    //     _StatusEventCard(
+                    //       "assets/images/lookithome/events.png",
+                    //       "assets/images/lookithome/Events.svg",
+                    //       Color(0xFFE9F9B0),
+                    //       Color(0xFFD9ED93),
+                    //       Color(0xFF81A110),
+                    //       "Events",
+                    //       "உங்கள் திறமையை\nவெளிப்படுத்துங்கள்",
+                    //       () {},
+                    //     ),
+                    //   ],
+                    // ),
+                    const SizedBox(height: 20),
+                    GridView.builder(
+                      itemCount: items.length,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 4,
+                        mainAxisSpacing: 10,
+                        crossAxisSpacing: 10,
+                        childAspectRatio: 0.7,
+                      ),
+                      itemBuilder: (context, index) {
+                        final item = items[index];
+                        return GestureDetector(
+                            onTap: () {
+                              if (item.object == "petrol") {
+                                navigatePush(context, FuelPriceScreen());
+                              } else if (item.object == "bmi") {
+                                navigatePush(context, BMICalculatorScreen());
+                              } else if (item.object == "unitconverter") {
+                                navigatePush(context, UnitConverterScreen());
+                              } else if (item.object == "age") {
+                                navigatePush(context, AgeCalculatorScreen());
+                              } else if (item.object == "vegetables") {
+                                navigatePush(context, VegetablepriceScreen());
+                              } else if (item.object == "college") {
+                                null;
+                              } else if (item.object == "rto") {
+                                navigatePush(context, RTOListPage());
+                              } else if (item.object == "gold") {
+                                navigatePush(context, GolpriceScreen());
+                              }
+                            },
+                            child: Circle(
+                                name: item.label,
+                                image: item.image,
+                                boxcolor: boxColor,
+                                bordercolor: borderColor,
+                                textcolor: TextColor));
                       },
-                      child: Circle(
-                        name: item.label,
-                        image: item.image,
-                      ));
-                },
-              )
-            ],
-          ),
-        ),
-      ),
-    );
+                    )
+                  ],
+                ),
+              ),
+            ),
+          );
+        });
   }
 }
 
@@ -770,6 +792,9 @@ Widget _StatusEventCard(
 Widget Circle({
   required String name,
   required String image,
+  required Color boxcolor,
+  required Color bordercolor,
+  required Color textcolor,
 }) {
   return Column(
     mainAxisSize: MainAxisSize.min,
@@ -779,9 +804,9 @@ Widget Circle({
         width: 65,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Color(0xFFF6F6F6),
+          color: boxcolor,
           border: Border.all(
-            color: Color(0xFFEAEAEA),
+            color: bordercolor,
           ),
         ),
         child: Padding(
@@ -801,7 +826,7 @@ Widget Circle({
         overflow: TextOverflow.ellipsis,
         style: GoogleFonts.poppins(
           fontSize: 10,
-          color: Colors.black,
+          color: textcolor,
         ),
       ),
     ],
@@ -872,7 +897,7 @@ class _BannerTile extends StatelessWidget {
   }
 }
 
-Widget _buildBannerCard(VoidCallback onTap) {
+Widget _buildBannerCard(VoidCallback onTap, Color bordercolor) {
   return GestureDetector(
     onTap: onTap,
     child: Container(
@@ -883,7 +908,7 @@ Widget _buildBannerCard(VoidCallback onTap) {
           borderRadius: BorderRadius.circular(15),
           gradient:
               LinearGradient(colors: [Color(0xFFF40752), Color(0xFFF9AB8F)]),
-          border: Border.all(width: 1, color: Color(0xFFEAEAEA))),
+          border: Border.all(width: 1, color: bordercolor)),
       child: Stack(
         clipBehavior: Clip.antiAlias,
         children: [
@@ -984,10 +1009,13 @@ Widget _buildBannerCard(VoidCallback onTap) {
           ),
           Align(
             alignment: Alignment.bottomRight,
-            child: Image.asset(
-              height: 120,
-              "assets/images/lookithome/kopuram.png",
-              fit: BoxFit.cover,
+            child: ClipRRect(
+              borderRadius: BorderRadius.only(bottomRight: Radius.circular(15)),
+              child: Image.asset(
+                height: 120,
+                "assets/images/lookithome/kopuram.png",
+                fit: BoxFit.cover,
+              ),
             ),
           )
         ],

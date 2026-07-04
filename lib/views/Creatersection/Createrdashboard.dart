@@ -127,360 +127,370 @@ class _CreaterdashboardState extends State<Createrdashboard> {
                 ];
 
                 return SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      GestureDetector(
-                        onTap: () {},
-                        child: Container(
-                          height: 135,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 10),
-                          margin: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 5),
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            image: const DecorationImage(
-                              image: AssetImage(AppImage.createrdash),
-                              fit: BoxFit.fitWidth,
+                  child: RefreshIndicator(
+                    onRefresh: () async {
+                      channelprovider.fetchrelatedarticles();
+                    },
+                    child: Column(
+                      children: [
+                        GestureDetector(
+                          onTap: () {},
+                          child: Container(
+                            height: 135,
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 10),
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 5),
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              image: const DecorationImage(
+                                image: AssetImage(AppImage.createrdash),
+                                fit: BoxFit.fitWidth,
+                              ),
+                              borderRadius: BorderRadius.circular(15),
+                              border: Border.all(
+                                  color: bannerborderColor, width: 2),
                             ),
-                            borderRadius: BorderRadius.circular(15),
-                            border:
-                                Border.all(color: bannerborderColor, width: 2),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                      flex: 2,
-                                      child: Container(
-                                        height: 50,
-                                        width: 50,
-                                        margin:
-                                            EdgeInsets.symmetric(horizontal: 5),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                          color: const Color(0xFF2A1A4A),
-                                          border: Border.all(
-                                            width: 1,
-                                            color: const Color(0xFF5B21B6),
-                                          ),
-                                        ),
-                                        child: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                          child: CachedNetworkImage(
-                                            imageUrl: data.profileImage!,
-                                            fit: BoxFit.cover,
-                                            placeholder: (context, url) =>
-                                                const Center(
-                                              child: SizedBox(
-                                                width: 20,
-                                                height: 20,
-                                                child:
-                                                    CircularProgressIndicator(
-                                                        strokeWidth: 2),
-                                              ),
-                                            ),
-                                            errorWidget:
-                                                (context, url, error) =>
-                                                    const Icon(
-                                              Icons.person,
-                                              color: Colors.white,
-                                            ),
-                                          ),
-                                        ),
-                                      )),
-                                  Expanded(
-                                    flex: 5,
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          data.channelName!,
-                                          style: GoogleFonts.dmSans(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w600,
-                                              color: Color(0xffF0F0F0)),
-                                        ),
-
-                                        //                     const data = {
-                                        // "name" : "aaramm",
-                                        // "gram" : "1.100 g"
-                                        //  }
-
-                                        Container(
-                                            // width: double.maxFinite,
-                                            padding: EdgeInsets.all(3),
-                                            decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(5),
-                                                color: Color(0xFF1E1428),
-                                                border: Border.all(
-                                                  width: 1,
-                                                  color: Color(0xFF5B21B6),
-                                                )),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Icon(
-                                                  Icons.star,
-                                                  size: 10,
-                                                  color: Color(0xFFFFBE56),
-                                                ),
-                                                SizedBox(
-                                                  width: 3,
-                                                ),
-                                                Text(
-                                                  "Creater",
-                                                  style: GoogleFonts.dmSans(
-                                                      fontSize: 10,
-                                                      color: Color(0xffC084FC)),
-                                                ),
-                                              ],
-                                            ))
-                                      ],
-                                    ),
-                                  ),
-                                  Expanded(
-                                    flex: 3,
-                                    child: Center(
-                                      child: GestureDetector(
-                                        onTap: () {
-                                          navigatePush(
-                                              context, CreatorFormScreen());
-                                        },
-                                        child: Container(
-                                          height: 30,
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: 10),
-                                          // margin:
-                                          //     EdgeInsets.symmetric(horizontal: 10),
-                                          decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                              gradient: LinearGradient(
-                                                begin: Alignment.centerLeft,
-                                                end: Alignment.centerRight,
-                                                colors: [
-                                                  Color(0xFF720A84),
-                                                  Color(0xFFCA11EA),
-                                                ],
-                                              )),
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              Text(
-                                                "+ Create",
-                                                style: GoogleFonts.dmSans(
-                                                    fontSize: 15,
-                                                    fontWeight: FontWeight.w600,
-                                                    color: Color(0xFFFFFFFF)),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(
-                                height: 20,
-                              ),
-                              Container(
-                                height: 40,
-                                width: double.maxFinite,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(6),
-                                    color: Color(
-                                      0xFF0D0D0F,
-                                    )),
-                                child: Row(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Expanded(
                                         flex: 2,
-                                        child: Row(
-                                          children: [
-                                            SizedBox(
-                                              width: 5,
+                                        child: Container(
+                                          height: 50,
+                                          width: 50,
+                                          margin: EdgeInsets.symmetric(
+                                              horizontal: 5),
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(10),
+                                            color: const Color(0xFF2A1A4A),
+                                            border: Border.all(
+                                              width: 1,
+                                              color: const Color(0xFF5B21B6),
                                             ),
-                                            Image.asset(
-                                                height: 25,
-                                                width: 25,
-                                                "assets/images/categoryicon/graph-increase.png"),
-                                            SizedBox(
-                                              width: 8,
+                                          ),
+                                          child: ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(10),
+                                            child: CachedNetworkImage(
+                                              imageUrl: data.profileImage!,
+                                              fit: BoxFit.cover,
+                                              placeholder: (context, url) =>
+                                                  const Center(
+                                                child: SizedBox(
+                                                  width: 20,
+                                                  height: 20,
+                                                  child:
+                                                      CircularProgressIndicator(
+                                                          strokeWidth: 2),
+                                                ),
+                                              ),
+                                              errorWidget:
+                                                  (context, url, error) =>
+                                                      const Icon(
+                                                Icons.person,
+                                                color: Colors.white,
+                                              ),
                                             ),
-                                            Text(
-                                              textAlign: TextAlign.left,
-                                              "This week's reach:",
-                                              style: GoogleFonts.dmSans(
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w600,
-                                                  color: Color(0xffF0F0F0)),
-                                            ),
-                                          ],
+                                          ),
                                         )),
                                     Expanded(
-                                      flex: 1,
+                                      flex: 5,
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            data.channelName!,
+                                            style: GoogleFonts.dmSans(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w600,
+                                                color: Color(0xffF0F0F0)),
+                                          ),
+
+                                          //                     const data = {
+                                          // "name" : "aaramm",
+                                          // "gram" : "1.100 g"
+                                          //  }
+
+                                          Container(
+                                              // width: double.maxFinite,
+                                              padding: EdgeInsets.all(3),
+                                              decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
+                                                  color: Color(0xFF1E1428),
+                                                  border: Border.all(
+                                                    width: 1,
+                                                    color: Color(0xFF5B21B6),
+                                                  )),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Icon(
+                                                    Icons.star,
+                                                    size: 10,
+                                                    color: Color(0xFFFFBE56),
+                                                  ),
+                                                  SizedBox(
+                                                    width: 3,
+                                                  ),
+                                                  Text(
+                                                    "Creater",
+                                                    style: GoogleFonts.dmSans(
+                                                        fontSize: 10,
+                                                        color:
+                                                            Color(0xffC084FC)),
+                                                  ),
+                                                ],
+                                              ))
+                                        ],
+                                      ),
+                                    ),
+                                    Expanded(
+                                      flex: 3,
                                       child: Center(
-                                        child: Text(
-                                          data.total_week_views!,
-                                          style: GoogleFonts.dmSans(
-                                              fontSize: 15,
-                                              fontWeight: FontWeight.w600,
-                                              color: Color(0xFFFFFFFF)),
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            navigatePush(
+                                                context, CreatorFormScreen());
+                                          },
+                                          child: Container(
+                                            height: 30,
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal: 10),
+                                            // margin:
+                                            //     EdgeInsets.symmetric(horizontal: 10),
+                                            decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                gradient: LinearGradient(
+                                                  begin: Alignment.centerLeft,
+                                                  end: Alignment.centerRight,
+                                                  colors: [
+                                                    Color(0xFF720A84),
+                                                    Color(0xFFCA11EA),
+                                                  ],
+                                                )),
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                Text(
+                                                  "+ Create",
+                                                  style: GoogleFonts.dmSans(
+                                                      fontSize: 15,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                      color: Color(0xFFFFFFFF)),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ),
                                   ],
                                 ),
-                              )
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                Container(
+                                  height: 40,
+                                  width: double.maxFinite,
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(6),
+                                      color: Color(
+                                        0xFF0D0D0F,
+                                      )),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Expanded(
+                                          flex: 2,
+                                          child: Row(
+                                            children: [
+                                              SizedBox(
+                                                width: 5,
+                                              ),
+                                              Image.asset(
+                                                  height: 25,
+                                                  width: 25,
+                                                  "assets/images/categoryicon/graph-increase.png"),
+                                              SizedBox(
+                                                width: 8,
+                                              ),
+                                              Text(
+                                                textAlign: TextAlign.left,
+                                                "This week's reach:",
+                                                style: GoogleFonts.dmSans(
+                                                    fontSize: 16,
+                                                    fontWeight: FontWeight.w600,
+                                                    color: Color(0xffF0F0F0)),
+                                              ),
+                                            ],
+                                          )),
+                                      Expanded(
+                                        flex: 1,
+                                        child: Center(
+                                          child: Text(
+                                            data.total_week_views!,
+                                            style: GoogleFonts.dmSans(
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w600,
+                                                color: Color(0xFFFFFFFF)),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 10),
+                          // height: 300,
+                          child: GridView.builder(
+                            itemCount: channelinsight.length,
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            gridDelegate:
+                                const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              crossAxisSpacing: 12,
+                              mainAxisSpacing: 12,
+                              childAspectRatio: 1.6,
+                            ),
+                            padding: EdgeInsets.zero,
+                            itemBuilder: (context, index) {
+                              final data = channelinsight[index];
+                              return _insightbox(
+                                  headline: data.title!,
+                                  svgimg: data.svgname!,
+                                  counts: data.count!,
+                                  cardColor: data.roundcolor!,
+                                  boxColor: data.svgcolor!,
+                                  textColor: TextColor,
+                                  countcolor: highlihtColor,
+                                  bordercolor: borderColor,
+                                  boxcolor: boxColor);
+                            },
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 10),
+                          child: _StaticContent(
+                              isDark: isDark,
+                              primaryText: primaryText,
+                              secondaryText: secondaryText,
+                              borderColor: borderColor,
+                              boxColor: boxColor),
+                        ),
+                        const SizedBox(height: 10),
+                        Container(
+                            padding: EdgeInsets.symmetric(horizontal: 10),
+                            child: GestureDetector(
+                                onTap: () {
+                                  navigatePush(context, Contentstatus());
+                                },
+                                child: _ContentStatus())),
+                        const SizedBox(height: 10),
+                        Container(
+                            padding: EdgeInsets.symmetric(horizontal: 10),
+                            child: _AcheivementHeader(
+                                "ACHIVEMENTS", primaryText, () {})),
+                        const SizedBox(height: 10),
+                        Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: _AchievementContainer(
+                            svgPaths: [
+                              "assets/images/svg/TopWriter.svg",
+                              "assets/images/svg/Trending.svg",
+                              "assets/images/svg/Verified.svg",
+                              "assets/images/svg/Popular.svg",
+                              "assets/images/svg/Champion.svg",
+                            ],
+                            names: [
+                              "Top Writer",
+                              "Trending",
+                              "Verified",
+                              "Popular",
+                              "Champion",
+                            ],
+                            colors: [
+                              const Color(0xFFA582DD),
+                              const Color(0xFFEA994A),
+                              const Color(0xFF46B667),
+                              const Color(0xFFD44987),
+                              const Color(0xFF5B89DC),
+                            ],
+                            Backgroundcolor: [
+                              Color(0xFF440E99),
+                              Color(0xFFAB621B),
+                              Color(0xFF18622E),
+                              Color(0xFF8F184E),
+                              Color(0xFF073487),
+                            ],
+                            Bordercolor: [
+                              Color(0xFF9854ED),
+                              Color(0xFFE8A840),
+                              Color(0xFF72D582),
+                              Color(0xFFEE5287),
+                              Color(0xFF3A92F0),
                             ],
                           ),
                         ),
-                      ),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      Container(
-                        padding: EdgeInsets.symmetric(horizontal: 10),
-                        // height: 300,
-                        child: GridView.builder(
-                          itemCount: channelinsight.length,
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            crossAxisSpacing: 12,
-                            mainAxisSpacing: 12,
-                            childAspectRatio: 1.6,
-                          ),
-                          padding: EdgeInsets.zero,
-                          itemBuilder: (context, index) {
-                            final data = channelinsight[index];
-                            return _insightbox(
-                                headline: data.title!,
-                                svgimg: data.svgname!,
-                                counts: data.count!,
-                                cardColor: data.roundcolor!,
-                                boxColor: data.svgcolor!,
-                                textColor: TextColor,
-                                countcolor: highlihtColor,
-                                bordercolor: borderColor,
-                                boxcolor: boxColor);
-                          },
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Container(
-                        padding: EdgeInsets.symmetric(horizontal: 10),
-                        child: _StaticContent(
-                            isDark: isDark,
-                            primaryText: primaryText,
-                            secondaryText: secondaryText,
-                            borderColor: borderColor,
-                            boxColor: boxColor),
-                      ),
-                      const SizedBox(height: 10),
-                      Container(
-                          padding: EdgeInsets.symmetric(horizontal: 10),
-                          child: GestureDetector(
-                              onTap: () {
-                                navigatePush(context, Contentstatus());
-                              },
-                              child: _ContentStatus())),
-                      const SizedBox(height: 10),
-                      Container(
-                          padding: EdgeInsets.symmetric(horizontal: 10),
-                          child: _AcheivementHeader(
-                              "ACHIVEMENTS", primaryText, () {})),
-                      const SizedBox(height: 10),
-                      Padding(
-                        padding: const EdgeInsets.all(10),
-                        child: _AchievementContainer(
-                          svgPaths: [
-                            "assets/images/svg/TopWriter.svg",
-                            "assets/images/svg/Trending.svg",
-                            "assets/images/svg/Verified.svg",
-                            "assets/images/svg/Popular.svg",
-                            "assets/images/svg/Champion.svg",
-                          ],
-                          names: [
-                            "Top Writer",
-                            "Trending",
-                            "Verified",
-                            "Popular",
-                            "Champion",
-                          ],
-                          colors: [
-                            const Color(0xFFA582DD),
-                            const Color(0xFFEA994A),
-                            const Color(0xFF46B667),
-                            const Color(0xFFD44987),
-                            const Color(0xFF5B89DC),
-                          ],
-                          Backgroundcolor: [
-                            Color(0xFF440E99),
-                            Color(0xFFAB621B),
-                            Color(0xFF18622E),
-                            Color(0xFF8F184E),
-                            Color(0xFF073487),
-                          ],
-                          Bordercolor: [
-                            Color(0xFF9854ED),
-                            Color(0xFFE8A840),
-                            Color(0xFF72D582),
-                            Color(0xFFEE5287),
-                            Color(0xFF3A92F0),
-                          ],
-                        ),
-                      ),
-                      SizedBox(height: 10),
-                      Container(
-                          padding: EdgeInsets.symmetric(horizontal: 10),
-                          child: _AcheivementHeader(
-                              "TRENDING POSTS", primaryText, () {
-                            navigatePush(context, Contentstatus());
-                          })),
-                      SizedBox(height: 10),
-                      ...(data.latestPosts ?? []).asMap().entries.map((entry) {
-                        final index = entry.key;
-                        final item = entry.value;
+                        SizedBox(height: 10),
+                        Container(
+                            padding: EdgeInsets.symmetric(horizontal: 10),
+                            child: _AcheivementHeader(
+                                "TRENDING POSTS", primaryText, () {
+                              navigatePush(context, Contentstatus());
+                            })),
+                        SizedBox(height: 10),
+                        ...(data.latestPosts ?? [])
+                            .asMap()
+                            .entries
+                            .map((entry) {
+                          final index = entry.key;
+                          final item = entry.value;
 
-                        return GestureDetector(
-                          onTap: () {
-                            navigatePush(
-                              context,
-                              Postcontentviewer(
-                                articles: data.latestPosts!,
-                                initialIndex: index,
-                              ),
-                            );
-                          },
-                          child: _TrendingPostsList(
-                              img: item.image!,
-                              headline: item.title!,
-                              views: item.viewCount!,
-                              likes: item.likesCount!,
-                              textColor: TextColor,
-                              secondaryText: secondaryText,
-                              cardColor: boxColor,
-                              primaryText: borderColor),
-                        );
-                      }).toList(),
-                    ],
+                          return GestureDetector(
+                            onTap: () {
+                              navigatePush(
+                                context,
+                                Postcontentviewer(
+                                  articles: data.latestPosts!,
+                                  initialIndex: index,
+                                ),
+                              );
+                            },
+                            child: _TrendingPostsList(
+                                img: item.image!,
+                                headline: item.title!,
+                                views: item.viewCount!,
+                                likes: item.likesCount!,
+                                textColor: TextColor,
+                                secondaryText: secondaryText,
+                                cardColor: boxColor,
+                                primaryText: borderColor),
+                          );
+                        }).toList(),
+                      ],
+                    ),
                   ),
                 );
               }));

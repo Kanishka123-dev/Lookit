@@ -39,6 +39,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen>
     with TickerProviderStateMixin, CodeAutoFill {
   late bool isToggle;
   bool iserror = false;
+  bool isverifing = false;
   final TextEditingController _otpController = TextEditingController();
   String? mobilbenumer;
   String? errorMessage;
@@ -177,29 +178,33 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen>
     print(otppin);
     print(strMobileNumber);
 
-    if (otppin.isEmpty) {
+    // if (otppin.isEmpty) {
+    //   setState(() {
+    //     iserror = true;
+    //     errorMessage = "Please enter OTP";
+    //   });
+    //   showsingleButtonPopup(
+    //     context,
+    //     "Please enter OTP",
+    //   );
+    //   return;
+    // }
+
+    if (otppin.isEmpty || otppin.length < 6) {
       setState(() {
         iserror = true;
-        errorMessage = "Please enter OTP";
+        errorMessage = "Please enter a 6-digit OTP";
       });
-      showsingleButtonPopup(
-        context,
-        "Please enter OTP",
-      );
       return;
+    } else {
+      setState(() {
+        iserror = false;
+      });
     }
 
-    if (otppin.length < 6) {
-      setState(() {
-        iserror = true;
-        errorMessage = "Please enter 6 digit OTP";
-      });
-      showsingleButtonPopup(
-        context,
-        "Please enter 6 digit OTP",
-      );
-      return;
-    }
+    setState(() {
+      isverifing = true;
+    });
 
     var strDeviceId = await getDeviceId();
     var strFCMToken = Constants.fcmToken;
@@ -222,6 +227,9 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen>
         await follow.initFollowingFromApi();
         await follow.initarticleLikeFromApi();
         await follow.initpostLikeFromApi();
+        setState(() {
+          isverifing = false;
+        });
         successSnackBar(context: context, strMessage: value.message);
         // await context.read<fetchAuthprovider>().fetchProfile();
 
@@ -231,10 +239,10 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen>
       } else if (value.code == 500) {
         setState(() {
           iserror = true;
+          isverifing = false;
           errorMessage = value.message;
         });
         Vibration.vibrate();
-        // failedSnackBar(context: buildContext, strMessage: value.message);
       }
     });
   }
@@ -454,7 +462,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen>
                     )
                   : SizedBox.shrink(),
               const SizedBox(height: 22),
-              isShareLoading
+              isverifing
                   ? LoadingButton(context)
                   : commonButton(
                       context: context,

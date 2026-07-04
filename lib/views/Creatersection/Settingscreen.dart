@@ -14,6 +14,7 @@ import 'package:makkalcalendar/core/widgets/WidgetPopup.dart';
 import 'package:makkalcalendar/hive/Hivekeys.dart';
 import 'package:makkalcalendar/hive/Readinghistory.dart';
 import 'package:makkalcalendar/hive/SavedArticlesPage.dart';
+import 'package:makkalcalendar/onboard/lookitlogin.dart/Lookitnewslogin.dart';
 import 'package:makkalcalendar/views/Creatersection/InviteFriendpage.dart';
 import 'package:makkalcalendar/views/Creatersection/Languageseletionscreen.dart';
 import 'package:makkalcalendar/views/lookit2.0/Mainpage.dart';
@@ -206,25 +207,25 @@ class _SettingsScreenpageState extends State<SettingsScreenpage> {
                             },
                           ),
                         ),
-                        Divider(
-                          height: 1,
-                          thickness: 1,
-                          color: borderColor,
-                          // indent: 10,
-                          // endIndent: 10,
-                        ),
-                        _settingRow(context,
-                            title: "Referral",
-                            subtitle: "Invite Friends",
-                            backcolor: Color(0xFF0F1420),
-                            svgname: "assets/images/svg/follwlist.svg",
-                            trailing: GestureDetector(
-                              onTap: () {
-                                navigatePush(context, InviteFriendpage());
-                              },
-                              child: Icon(Icons.arrow_forward_ios,
-                                  color: highlihtColor),
-                            )),
+                        // Divider(
+                        //   height: 1,
+                        //   thickness: 1,
+                        //   color: borderColor,
+                        //   // indent: 10,
+                        //   // endIndent: 10,
+                        // ),
+                        // _settingRow(context,
+                        //     title: "Referral",
+                        //     subtitle: "Invite Friends",
+                        //     backcolor: Color(0xFF0F1420),
+                        //     svgname: "assets/images/svg/follwlist.svg",
+                        //     trailing: GestureDetector(
+                        //       onTap: () {
+                        //         navigatePush(context, InviteFriendpage());
+                        //       },
+                        //       child: Icon(Icons.arrow_forward_ios,
+                        //           color: highlihtColor),
+                        //     )),
                       ],
                     ),
                   ),
@@ -309,7 +310,8 @@ class _SettingsScreenpageState extends State<SettingsScreenpage> {
                         noButtonName: "Cancel",
                         yesCallBack: (conte) {
                           context.read<fetchAuthprovider>().clearUser();
-                          navigatePushAndRemoveUntil(context, Mainpage());
+                          navigatePushAndRemoveUntil(
+                              context, Lookitnewslogin());
                         },
                         noCallBack: (context) => null,
                       );

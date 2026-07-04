@@ -16,7 +16,7 @@ class InviteFriendpage extends StatefulWidget {
 }
 
 class _InviteFriendpageState extends State<InviteFriendpage> {
-  final TextEditingController referralController = TextEditingController();
+  late TextEditingController referralController = TextEditingController();
 
   @override
   void dispose() {
@@ -30,6 +30,7 @@ class _InviteFriendpageState extends State<InviteFriendpage> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      referralController.text = Constants.strReferralCode;
       context.read<fetchAuthprovider>().fetchreferrals();
     });
   }
@@ -152,8 +153,9 @@ class _InviteFriendpageState extends State<InviteFriendpage> {
 
   Widget _InviteAndEarnCoin(String refercode, VoidCallback copyfunction) {
     return Container(
-      height: 190,
+      height: 200,
       width: double.infinity,
+      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
         image: DecorationImage(
             image: AssetImage(
@@ -169,7 +171,7 @@ class _InviteFriendpageState extends State<InviteFriendpage> {
           Text('★',
               style:
                   GoogleFonts.dmSans(fontSize: 32, color: Color(0xFFF5A623))),
-          const SizedBox(height: 10),
+          const SizedBox(height: 5),
           Text(
             'Invite & Earn Coins',
             textAlign: TextAlign.center,
@@ -179,14 +181,14 @@ class _InviteFriendpageState extends State<InviteFriendpage> {
               color: Colors.white,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Text(
             'Invite friends to Lookit and earn 50 coins for every successful join',
             textAlign: TextAlign.center,
             style: GoogleFonts.dmSans(
                 fontSize: 12, color: Colors.white54, height: 1.5),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Container(
             height: 48,
             padding: const EdgeInsets.fromLTRB(20, 6, 6, 6),

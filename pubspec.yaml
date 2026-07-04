@@ -42,14 +42,14 @@ dependencies:
   firebase_messaging: ^16.0.2
   firebase_analytics: ^12.0.2
   firebase_remote_config: ^6.0.2
-  flutter_local_notifications: ^19.4.2
+  flutter_local_notifications: ^22.0.1
   shared_preferences: ^2.3.2
   jwt_decoder: ^2.0.0
   dotted_border: ^3.1.0
   wechat_assets_picker: ^10.1.2
   wechat_camera_picker: ^4.5.0
-  smooth_page_indicator: ^1.2.0+3
-  google_fonts: ^6.2.1
+  smooth_page_indicator: ^2.0.1
+  google_fonts: ^8.1.0
   path: ^1.8.0
   provider: ^6.1.2
   path_provider: ^2.0.0
@@ -68,39 +68,40 @@ dependencies:
   dots_indicator: ^4.0.1
   dropdown_button2: ^2.3.9
   fluttertoast: ^9.0.0
-  pinput: ^5.0.0
+  pinput: ^6.0.2
   photo_view: ^0.15.0
   flutter_html: ^3.0.0-beta.2
-  app_links: ^6.3.2
+  app_links: ^7.2.0
   lottie: ^3.1.2
   flutter_switch: ^0.3.2
-  webview_flutter: ^4.10.0
   vibration: ^3.1.4
   http_parser: ^4.0.2
   image_picker: ^1.1.2
-  image_cropper: ^11.0.0
+  image_cropper: ^12.2.1
   http: ^1.1.2
   intl: ^0.20.2
   flutter_holo_date_picker: ^2.0.0
+  cupertino_calendar_picker: ^2.2.6
   google_maps_flutter: ^2.9.0
   location: ^8.0.1
   geolocator: ^14.0.1
   geocoding: ^4.0.0
   flutter_rating_bar: ^4.0.1
-  font_awesome_flutter: ^10.8.0
+  font_awesome_flutter: ^11.0.0
   just_audio: ^0.10.5
-  android_id: ^0.4.0
+  android_id: ^0.5.1
   device_info_plus: ^12.1.0
   video_player: ^2.10.1
   shimmer: ^3.0.0
   percent_indicator: ^4.2.5
-  timezone: ^0.10.1
+  timezone: ^0.11.1
   liquid_pull_to_refresh: ^3.0.1
   pin_code_fields: ^8.0.1
   in_app_update: ^4.2.3
   hive: ^2.2.3
   hive_flutter: ^1.1.0
   google_mobile_ads: ^6.0.0
+  webview_flutter: ^4.14.0
   turn_page_transition: ^0.5.0
   youtube_player_flutter: ^9.1.2
   convex_bottom_bar: ^3.2.0
@@ -108,9 +109,9 @@ dependencies:
   chewie: ^1.12.0
   concentric_transition: ^1.0.3
   flip_card: ^0.7.0
-  syncfusion_flutter_gauges: ^31.1.21
-  image_gallery_saver_plus: ^4.0.1
-  file_picker: ^10.3.8
+  syncfusion_flutter_gauges: ^33.2.15
+  image_gallery_saver_plus: ^5.0.0
+  file_picker: ^11.0.2
   alarm: ^5.1.5
   sms_autofill: ^2.3.0
   google_sign_in: ^7.2.0
@@ -120,17 +121,11 @@ dependencies:
   glassmorphism_kit: ^0.2.1
   persistent_bottom_nav_bar_v2: ^6.3.2
   characters: ^1.3.0
-  flutter_quill: ^11.5.0
+  flutter_quill: ^11.5.1
   video_thumbnail: ^0.5.6
-
-
-
 
   flutter_localizations:
     sdk: flutter
-
-
- 
 
 dev_dependencies:
   flutter_test:
@@ -141,7 +136,6 @@ dev_dependencies:
   hive_generator: ^2.0.1
   analyzer: ^6.4.1
   flutter_native_splash: ^2.4.7
-
 
 # Top-level flutter_native_splash configuration (place this ONCE, at top level)
 flutter_native_splash:

@@ -940,14 +940,20 @@ class _MainHomeScreenPage extends State<MainScreen> {
                               children: [
                                 // 🇮🇳 FLAG / COUNTRY CODE → 20%
                                 Expanded(
-                                  flex: 2, // ✅ 20%
+                                  flex: 2,
                                   child: DropdownButtonFormField2<String>(
                                     isExpanded: true,
+                                    value: _selectedCountryCode,
                                     decoration: const InputDecoration(
                                       isDense: true,
-                                      // border: OutlineInputBorder(),
                                       contentPadding: EdgeInsets.symmetric(
-                                          vertical: 6, horizontal: 6),
+                                        vertical: 6,
+                                        horizontal: 6,
+                                      ),
+                                    ),
+                                    buttonStyleData: const ButtonStyleData(
+                                      height: 35,
+                                      padding: EdgeInsets.zero,
                                     ),
                                     dropdownStyleData: const DropdownStyleData(
                                       padding: EdgeInsets.zero,
@@ -955,21 +961,10 @@ class _MainHomeScreenPage extends State<MainScreen> {
                                     iconStyleData: const IconStyleData(
                                       iconSize: 18,
                                     ),
-
-                                    // customButton: Image.asset(
-                                    //   AppImage.lookitrightarrow,
-                                    //   height: 5,
-                                    // ),
-                                    buttonStyleData: const ButtonStyleData(
-                                      padding: EdgeInsets.zero, // 🔥 important
-                                      height: 35,
-                                    ),
-                                    value: _selectedCountryCode,
                                     items: _countries.map((country) {
                                       return DropdownMenuItem<String>(
                                         value: country['code'],
-                                        alignment:
-                                            Alignment.center, // 🔥 center flag
+                                        alignment: Alignment.center,
                                         child: Text(
                                           country['flag'] ?? '',
                                           style: const TextStyle(fontSize: 18),
@@ -977,8 +972,9 @@ class _MainHomeScreenPage extends State<MainScreen> {
                                       );
                                     }).toList(),
                                     onChanged: (value) {
-                                      setState(
-                                          () => _selectedCountryCode = value);
+                                      setState(() {
+                                        _selectedCountryCode = value;
+                                      });
                                     },
                                   ),
                                 ),

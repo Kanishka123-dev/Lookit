@@ -1,47 +1,34 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:makkalcalendar/Providers/Authprovider.dart';
-import 'package:makkalcalendar/Providers/Followprovider.dart';
 import 'package:makkalcalendar/Providers/home_provider.dart';
-import 'package:makkalcalendar/api_services/APIServices.dart';
-import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/ui/swipebutton.dart';
 import 'package:makkalcalendar/core/utils/AppNavigator.dart';
 import 'package:makkalcalendar/core/utils/Constants.dart';
 import 'package:makkalcalendar/core/utils/PreferencesManager.dart';
-import 'package:makkalcalendar/core/utils/Support.dart';
 import 'package:makkalcalendar/core/utils/theme_store.dart';
-import 'package:makkalcalendar/core/widgets/WidgetPopup.dart';
 import 'package:makkalcalendar/hive/Hiveboxes.dart';
 import 'package:makkalcalendar/hive/Hivekeys.dart';
 import 'package:makkalcalendar/hive/SavedArticlesPage.dart';
 import 'package:makkalcalendar/hive/Userhiveservice.dart';
 import 'package:makkalcalendar/hive/follow_hive_service.dart';
 import 'package:makkalcalendar/hive/user_profile_model.dart';
-import 'package:makkalcalendar/onboardingscreen.dart';
 import 'package:makkalcalendar/services/notification_list_page.dart';
 import 'package:makkalcalendar/views/Creatersection/CreaterForm.dart';
 import 'package:makkalcalendar/views/Creatersection/Createrdashboard.dart';
-import 'package:makkalcalendar/views/Creatersection/Creatersetting.dart';
 import 'package:makkalcalendar/views/Creatersection/Creatersunpeded.dart';
 import 'package:makkalcalendar/views/Creatersection/Createsuccess.dart';
 import 'package:makkalcalendar/views/Creatersection/Readinghistorylist.dart';
 import 'package:makkalcalendar/views/Creatersection/Savedposterdetails.dart';
 import 'package:makkalcalendar/views/Creatersection/Settingscreen.dart';
 import 'package:makkalcalendar/views/Followsection/Followerslist.dart';
-import 'package:makkalcalendar/views/lookit/Accounts/Accountscreen.dart';
-import 'package:makkalcalendar/views/lookit/Accounts/Profileview.dart';
-import 'package:makkalcalendar/views/lookit/Accounts/Updateprofile.dart';
+import 'package:makkalcalendar/views/Creatersection/Profileview.dart';
+import 'package:makkalcalendar/views/Creatersection/Updateprofile.dart';
 import 'package:makkalcalendar/views/lookit/Lookithome.dart';
 import 'package:makkalcalendar/views/lookit/share/LoginBottomSheet.dart';
 import 'package:provider/provider.dart';
-import 'package:vibration/vibration.dart';
-import 'package:makkalcalendar/hive/follow_hive_model.dart';
-import 'package:makkalcalendar/hive/SavedArticlesPage.dart';
 
 class CreaterAccount extends StatefulWidget {
   const CreaterAccount({Key? key}) : super(key: key);
@@ -313,7 +300,7 @@ class _CreaterAccountState extends State<CreaterAccount> {
                                                       ),
                                                       Text(
                                                         Constants.strcity == ""
-                                                            ? "not valid"
+                                                            ? ""
                                                             : Constants.strcity,
                                                         style:
                                                             GoogleFonts.poppins(
@@ -703,7 +690,7 @@ class _CreaterAccountState extends State<CreaterAccount> {
                                 ),
                               ),
                               SizedBox(
-                                height: 80,
+                                height: 100,
                               )
                             ],
                           ),

@@ -332,346 +332,448 @@ class _LookitnewregisterState extends State<Lookitnewregister> {
             /// LOGIN FORM
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                children: [
-                  const SizedBox(height: 10),
-                  Text(
-                    "Create Your Account",
-                    style: GoogleFonts.poppins(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.black,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    textAlign: TextAlign.center,
-                    "Join Lookit to explore trending news,articles, and creators.",
-                    style: GoogleFonts.poppins(
-                      fontSize: 13,
-                      color: Colors.black54,
-                    ),
-                  ),
-                  const SizedBox(height: 22),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      "Phone No.",
+              child: Form(
+                key: _loginFormKey,
+                child: Column(
+                  children: [
+                    const SizedBox(height: 10),
+                    Text(
+                      "Create Your Account",
                       style: GoogleFonts.poppins(
-                        fontSize: 11,
-                        color: Colors.black87,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.black,
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Container(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: DropdownButtonFormField2<String>(
-                            isExpanded: true,
-                            value: _selectedCountryCode,
-                            decoration: InputDecoration(
-                              counterText: "",
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 1,
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(6),
-                                borderSide:
-                                    const BorderSide(color: Colors.black26),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(6),
-                                borderSide: const BorderSide(
-                                  color: Color(0xFF9700B8),
-                                ),
-                              ),
+                    const SizedBox(height: 8),
+                    Text(
+                      textAlign: TextAlign.center,
+                      "Join Lookit to explore trending news,articles, and creators.",
+                      style: GoogleFonts.poppins(
+                        fontSize: 13,
+                        color: Colors.black54,
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Phone No.",
+                        style: GoogleFonts.poppins(
+                          fontSize: 11,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    // Container(
+                    //   child: Row(
+                    //     children: [
+                    //       Expanded(
+                    //         flex: 2,
+                    //         child: DropdownButtonFormField2<String>(
+                    //           isExpanded: true,
+                    //           value: _selectedCountryCode,
+                    //           decoration: InputDecoration(
+                    //             counterText: "",
+                    //             contentPadding: const EdgeInsets.symmetric(
+                    //               horizontal: 1,
+                    //             ),
+                    //             enabledBorder: OutlineInputBorder(
+                    //               borderRadius: BorderRadius.circular(6),
+                    //               borderSide:
+                    //                   const BorderSide(color: Colors.black26),
+                    //             ),
+                    //             focusedBorder: OutlineInputBorder(
+                    //               borderRadius: BorderRadius.circular(6),
+                    //               borderSide: const BorderSide(
+                    //                 color: Color(0xFF9700B8),
+                    //               ),
+                    //             ),
+                    //           ),
+                    //           buttonStyleData: const ButtonStyleData(
+                    //             height: 50,
+                    //             padding: EdgeInsets.zero,
+                    //           ),
+                    //           dropdownStyleData: DropdownStyleData(
+                    //             maxHeight: 250,
+                    //             decoration: BoxDecoration(
+                    //               borderRadius: BorderRadius.circular(10),
+                    //             ),
+                    //           ),
+                    //           iconStyleData: const IconStyleData(
+                    //             iconSize: 15,
+                    //             icon: Icon(Icons.keyboard_arrow_down),
+                    //           ),
+                    //           items: _countries.map((country) {
+                    //             return DropdownMenuItem<String>(
+                    //               value: country['code'],
+                    //               child: Center(
+                    //                 child: Text(
+                    //                   country['flag'] ?? '',
+                    //                   style: const TextStyle(fontSize: 15),
+                    //                 ),
+                    //               ),
+                    //             );
+                    //           }).toList(),
+                    //           onChanged: (value) {
+                    //             setState(() {
+                    //               _selectedCountryCode = value!;
+                    //             });
+                    //           },
+                    //         ),
+                    //       ),
+
+                    //       const SizedBox(width: 8),
+
+                    //       /// Mobile Number Field
+                    //       Expanded(
+                    //         flex: 8,
+                    //         child: TextFormField(
+                    //           // controller: mobileController,
+                    //           keyboardType: TextInputType.phone,
+                    //           maxLength: 10,
+
+                    //           inputFormatters: [
+                    //             FilteringTextInputFormatter.digitsOnly,
+                    //           ],
+                    //           style: GoogleFonts.poppins(
+                    //             fontSize: 14,
+                    //             color: Colors.black,
+                    //           ),
+                    //           controller: _mobileController,
+                    //           decoration: InputDecoration(
+                    //             counterText: "",
+                    //             hintText: "Phone No.",
+                    //             hintStyle: GoogleFonts.poppins(
+                    //               color: Colors.black38,
+                    //               fontSize: 14,
+                    //             ),
+                    //             contentPadding: const EdgeInsets.symmetric(
+                    //                 horizontal: 12, vertical: 14),
+                    //             enabledBorder: OutlineInputBorder(
+                    //               borderRadius: BorderRadius.circular(6),
+                    //               borderSide:
+                    //                   const BorderSide(color: Colors.black26),
+                    //             ),
+                    //             focusedBorder: OutlineInputBorder(
+                    //               borderRadius: BorderRadius.circular(6),
+                    //               borderSide: const BorderSide(
+                    //                 color: Color(0xFF9700B8),
+                    //               ),
+                    //             ),
+                    //             errorBorder: OutlineInputBorder(
+                    //               borderRadius: BorderRadius.circular(6),
+                    //               borderSide: const BorderSide(color: Colors.red),
+                    //             ),
+                    //             focusedErrorBorder: OutlineInputBorder(
+                    //               borderRadius: BorderRadius.circular(6),
+                    //               borderSide: const BorderSide(color: Colors.red),
+                    //             ),
+                    //           ),
+                    //           validator: (value) {
+                    //             if (value == null || value.trim().isEmpty) {
+                    //               return "Mobile Number required";
+                    //             }
+
+                    //             if (value.length != 10) {
+                    //               return "Enter valid 10 digit mobile number";
+                    //             }
+
+                    //             return null;
+                    //           },
+                    //         ),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
+                    TextFormField(
+                      controller: _mobileController,
+                      keyboardType: TextInputType.phone,
+                      maxLength: 10,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                      ],
+                      style: GoogleFonts.poppins(
+                        fontSize: 14,
+                        color: Colors.black,
+                      ),
+                      decoration: InputDecoration(
+                        prefixIcon: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Center(
+                            widthFactor: 1,
+                            child: Text(
+                              '🇮🇳',
+                              style: const TextStyle(fontSize: 20),
                             ),
-                            buttonStyleData: const ButtonStyleData(
-                              height: 50,
-                              padding: EdgeInsets.zero,
-                            ),
-                            dropdownStyleData: DropdownStyleData(
-                              maxHeight: 250,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                            ),
-                            iconStyleData: const IconStyleData(
-                              iconSize: 15,
-                              icon: Icon(Icons.keyboard_arrow_down),
-                            ),
-                            items: _countries.map((country) {
-                              return DropdownMenuItem<String>(
-                                value: country['code'],
-                                child: Center(
-                                  child: Text(
-                                    country['flag'] ?? '',
-                                    style: const TextStyle(fontSize: 15),
-                                  ),
-                                ),
-                              );
-                            }).toList(),
-                            onChanged: (value) {
-                              setState(() {
-                                _selectedCountryCode = value!;
-                              });
-                            },
                           ),
                         ),
+                        counterText: "",
+                        hintText: "Phone No.",
+                        hintStyle: GoogleFonts.poppins(
+                          color: Colors.black38,
+                          fontSize: 14,
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 14),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(6),
+                          borderSide: const BorderSide(color: Colors.black26),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(6),
+                          borderSide:
+                              const BorderSide(color: Color(0xFF9700B8)),
+                        ),
+                        errorBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(6),
+                          borderSide: const BorderSide(
+                            color: Color.fromARGB(255, 184, 0, 0),
+                            width: 1.5,
+                          ),
+                        ),
+                        focusedErrorBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(6),
+                          borderSide: const BorderSide(
+                            color: Color.fromARGB(255, 184, 0, 0),
+                            width: 1.5,
+                          ),
+                        ),
+                      ),
+                      validator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return "Mobile number is required";
+                        }
+                        if (value.length != 10) {
+                          return "Enter valid 10 digit mobile number";
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 6),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Name",
+                        style: GoogleFonts.poppins(
+                          fontSize: 11,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    TextFormField(
+                      controller: _nameController,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter your name';
+                        }
 
-                        const SizedBox(width: 8),
+                        if (value.length < 3) {
+                          return "Name should be at least 3 characters long.";
+                        }
+                        return null;
+                      },
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z]')),
+                      ],
+                      decoration: InputDecoration(
+                        hintText: "Enter your name",
+                        hintStyle: GoogleFonts.poppins(
+                          color: Colors.black38,
+                          fontSize: 14,
+                        ),
+                        contentPadding:
+                            const EdgeInsets.symmetric(horizontal: 10),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(6),
+                          borderSide: const BorderSide(color: Colors.black26),
+                        ),
+                        errorBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(6),
+                          borderSide: const BorderSide(
+                            color: Color.fromARGB(255, 184, 0, 0),
+                            width: 1.5, // full visible border
+                          ),
+                        ),
+                        focusedErrorBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(6),
+                          borderSide: const BorderSide(
+                            color: Color.fromARGB(255, 184, 0, 0),
+                            width: 1.5,
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(6),
+                          borderSide: const BorderSide(
+                            color: Color(0xFF9700B8),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Email Address (Optional)",
+                        style: GoogleFonts.poppins(
+                          fontSize: 11,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    TextFormField(
+                      validator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return null; // Optional field
+                        }
+                        final emailRegex =
+                            RegExp(r'^[\w.-]+@([\w-]+\.)+[A-Za-z]{2,}$');
+                        if (!emailRegex.hasMatch(value.trim())) {
+                          return "Please enter a valid email address";
+                        }
+                        return null;
+                      },
+                      controller: _EmailController,
+                      decoration: InputDecoration(
+                          hintText: "Enter your email address",
+                          hintStyle: GoogleFonts.poppins(
+                            color: Colors.black38,
+                            fontSize: 14,
+                          ),
+                          contentPadding:
+                              const EdgeInsets.symmetric(horizontal: 10),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(6),
+                            borderSide: const BorderSide(color: Colors.black26),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(6),
+                            borderSide: const BorderSide(
+                              color: Color(0xFF9700B8),
+                            ),
+                          ),
+                          errorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(6),
+                            borderSide: const BorderSide(
+                              color: Color.fromARGB(255, 184, 0, 0),
+                              width: 1.5,
+                            ),
+                          ),
+                          focusedErrorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(6),
+                            borderSide: const BorderSide(
+                              color: Color.fromARGB(255, 184, 0, 0),
+                              width: 1.5,
+                            ),
+                          )),
+                    ),
+                    const SizedBox(height: 26),
+                    commonButton(
+                      context: context,
+                      text: "Create Account",
+                      onTap: () {
+                        final email = _EmailController.text.trim();
+                        final mobile = _mobileController.text.trim();
+                        final name = _nameController.text.trim();
 
-                        /// Mobile Number Field
-                        Expanded(
-                          flex: 8,
-                          child: TextFormField(
-                            // controller: mobileController,
-                            keyboardType: TextInputType.phone,
-                            maxLength: 10,
+                        if (_loginFormKey.currentState!.validate()) {
+                          showDoubleButtonPopup(context, name, mobile, email);
+                        }
 
-                            inputFormatters: [
-                              FilteringTextInputFormatter.digitsOnly,
-                            ],
+                        // if (mobile.isEmpty) {
+                        //   showsingleButtonPopup(
+                        //     context,
+                        //     "Please enter a valid mobile number to continue.",
+                        //   );
+                        //   return;
+                        // }
+
+                        // if (!RegExp(r'^\d{10}$').hasMatch(mobile)) {
+                        //   showsingleButtonPopup(
+                        //     context,
+                        //     "Please enter a valid 10-digit mobile number.",
+                        //   );
+                        //   return;
+                        // }
+
+                        // if (name.isEmpty) {
+                        //   showsingleButtonPopup(
+                        //     context,
+                        //     "Please enter your name.",
+                        //   );
+                        //   return;
+                        // }
+
+                        // if (name.length < 3) {
+                        //   showsingleButtonPopup(
+                        //     context,
+                        //     "Name should be at least 3 characters long.",
+                        //   );
+                        //   return;
+                        // }
+
+                        // if (!RegExp(r'^[a-zA-Z]+$').hasMatch(name)) {
+                        //   showsingleButtonPopup(
+                        //     context,
+                        //     "Name should contain only alphabet letters.",
+                        //   );
+                        //   return;
+                        // }
+
+                        // if (email.isNotEmpty &&
+                        //     !RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+                        //         .hasMatch(email)) {
+                        //   showsingleButtonPopup(
+                        //     context,
+                        //     "Please enter a valid email address.",
+                        //   );
+                        //   return;
+                        // }
+                      },
+                    ),
+                    const SizedBox(height: 15),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "Already have an account? ",
+                          style: GoogleFonts.poppins(fontSize: 14),
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            navigatePop(context);
+                          },
+                          child: Text(
+                            "Sign In",
                             style: GoogleFonts.poppins(
                               fontSize: 14,
-                              color: Colors.black,
+                              color: const Color(0xFF006DFF),
                             ),
-                            controller: _mobileController,
-                            decoration: InputDecoration(
-                              counterText: "",
-                              hintText: "Phone No.",
-                              hintStyle: GoogleFonts.poppins(
-                                color: Colors.black38,
-                                fontSize: 14,
-                              ),
-                              contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 14),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(6),
-                                borderSide:
-                                    const BorderSide(color: Colors.black26),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(6),
-                                borderSide: const BorderSide(
-                                  color: Color(0xFF9700B8),
-                                ),
-                              ),
-                              errorBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(6),
-                                borderSide: const BorderSide(color: Colors.red),
-                              ),
-                              focusedErrorBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(6),
-                                borderSide: const BorderSide(color: Colors.red),
-                              ),
-                            ),
-                            validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return "Mobile Number required";
-                              }
-
-                              if (value.length != 10) {
-                                return "Enter valid 10 digit mobile number";
-                              }
-
-                              return null;
-                            },
                           ),
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      "Name",
-                      style: GoogleFonts.poppins(
-                        fontSize: 11,
-                        color: Colors.black87,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  TextFormField(
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Name is required';
-                      }
-
-                      return null;
-                    },
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z]')),
-                    ],
-                    controller: _nameController,
-                    decoration: InputDecoration(
-                      hintText: "Enter your name",
-                      hintStyle: GoogleFonts.poppins(
-                        color: Colors.black38,
-                        fontSize: 14,
-                      ),
-                      contentPadding:
-                          const EdgeInsets.symmetric(horizontal: 10),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(6),
-                        borderSide: const BorderSide(color: Colors.black26),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(6),
-                        borderSide: const BorderSide(
-                          color: Color(0xFF9700B8),
+                    const SizedBox(height: 26),
+                    orDivider(),
+                    const SizedBox(height: 10),
+                    GestureDetector(
+                      onTap: () {
+                        navigatePushAndRemoveUntil(context, Mainpage());
+                      },
+                      child: Text(
+                        "Continue as Guest",
+                        style: GoogleFonts.poppins(
+                          fontSize: 16,
+                          color: const Color(0xFF263C46),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      "Email Address (Optional)",
-                      style: GoogleFonts.poppins(
-                        fontSize: 11,
-                        color: Colors.black87,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  TextFormField(
-                    // validator: (value) {
-                    //   if (value == null || value.isEmpty) {
-                    //     return ' Number required';
-                    //   }
-                    //   if (value.length != 10) {
-                    //     return 'Enter valid 10 digit mobile number';
-                    //   }
-                    //   return null;
-                    // },
-                    controller: _EmailController,
-                    decoration: InputDecoration(
-                      hintText: "Enter your email address",
-                      hintStyle: GoogleFonts.poppins(
-                        color: Colors.black38,
-                        fontSize: 14,
-                      ),
-                      contentPadding:
-                          const EdgeInsets.symmetric(horizontal: 10),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(6),
-                        borderSide: const BorderSide(color: Colors.black26),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(6),
-                        borderSide: const BorderSide(
-                          color: Color(0xFF9700B8),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 26),
-                  commonButton(
-                    text: "Create Account",
-                    onTap: () {
-                      final email = _EmailController.text.trim();
-                      final mobile = _mobileController.text.trim();
-                      final name = _nameController.text.trim();
-
-                      if (mobile.isEmpty) {
-                        showsingleButtonPopup(
-                          context,
-                          "Please enter a valid mobile number to continue.",
-                        );
-                        return;
-                      }
-
-                      if (!RegExp(r'^\d{10}$').hasMatch(mobile)) {
-                        showsingleButtonPopup(
-                          context,
-                          "Please enter a valid 10-digit mobile number.",
-                        );
-                        return;
-                      }
-
-                      if (name.isEmpty) {
-                        showsingleButtonPopup(
-                          context,
-                          "Please enter your name.",
-                        );
-                        return;
-                      }
-
-                      if (name.length < 3) {
-                        showsingleButtonPopup(
-                          context,
-                          "Name should be at least 3 characters long.",
-                        );
-                        return;
-                      }
-
-                      if (!RegExp(r'^[a-zA-Z]+$').hasMatch(name)) {
-                        showsingleButtonPopup(
-                          context,
-                          "Name should contain only alphabet letters.",
-                        );
-                        return;
-                      }
-
-                      if (email.isNotEmpty &&
-                          !RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
-                              .hasMatch(email)) {
-                        showsingleButtonPopup(
-                          context,
-                          "Please enter a valid email address.",
-                        );
-                        return;
-                      }
-
-                      showDoubleButtonPopup(context, name, mobile, email);
-                    },
-                  ),
-                  const SizedBox(height: 15),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        "Already have an account? ",
-                        style: GoogleFonts.poppins(fontSize: 14),
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          navigatePop(context);
-                        },
-                        child: Text(
-                          "Sign In",
-                          style: GoogleFonts.poppins(
-                            fontSize: 14,
-                            color: const Color(0xFF006DFF),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 26),
-                  orDivider(),
-                  const SizedBox(height: 10),
-                  GestureDetector(
-                    onTap: () {
-                      navigatePushAndRemoveUntil(context, Mainpage());
-                    },
-                    child: Text(
-                      "Continue as Guest",
-                      style: GoogleFonts.poppins(
-                        fontSize: 16,
-                        color: const Color(0xFF263C46),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                ],
+                    const SizedBox(height: 24),
+                  ],
+                ),
               ),
             ),
           ],
@@ -788,14 +890,15 @@ InputDecoration fieldDecoration(String hint) {
 }
 
 Widget commonButton({
+  required BuildContext context,
   required String text,
   required VoidCallback onTap,
 }) {
   return GestureDetector(
     onTap: onTap,
     child: Container(
-      width: 276,
-      height: 40,
+      width: MediaQuery.of(context).size.width * 0.85,
+      height: 50,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(3),
         gradient: const LinearGradient(

@@ -32,7 +32,7 @@ class NotificationAPI {
 
     const settings = InitializationSettings(android: androidInit, iOS: iosInit);
 
-    await _flutterLocalNotificationsPlugin.initialize(settings);
+    await _flutterLocalNotificationsPlugin.initialize(settings: settings);
 
     const AndroidNotificationChannel alarmChannel = AndroidNotificationChannel(
       'alarm_channel',
@@ -61,10 +61,10 @@ class NotificationAPI {
     NotificationDetails noti =
         _getNotificationDetails(false, bytes, null, null);
     await _flutterLocalNotificationsPlugin.show(
-      2,
-      title,
-      body,
-      noti,
+      id: 2,
+      title: title,
+      body: body,
+      notificationDetails: noti,
       payload: payload,
     );
   }
@@ -81,10 +81,10 @@ class NotificationAPI {
             .asUint8List();
     NotificationDetails noti = _getNotificationDetails(true, bytes, null, null);
     await _flutterLocalNotificationsPlugin.show(
-      2,
-      title,
-      body,
-      noti,
+      id: 2,
+      title: title,
+      body: body,
+      notificationDetails: noti,
       payload: payload,
     );
   }
@@ -134,44 +134,6 @@ class NotificationAPI {
     );
   }
 
-  Future<void> scheduleAlarm({
-    required int id,
-    required String title,
-    required DateTime alarmTime,
-    required int beforeMinutes,
-    String? description,
-    Map<String, dynamic>? payload,
-  }) async {
-    final scheduledTime = alarmTime.subtract(Duration(minutes: beforeMinutes));
-
-    /// 1️⃣ Schedule notification
-    await flutterLocalNotificationsPlugin!.zonedSchedule(
-      id,
-      title,
-      description ?? 'Reminder ⏰',
-      tz.TZDateTime.from(scheduledTime, tz.local),
-      _getSafeReminderDetails(),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      payload: payload != null ? jsonEncode(payload) : null,
-    );
-
-    /// 2️⃣ Save to Hive
-    final alarm = AlarmModel(
-      id: id,
-      title: title,
-      description: description ?? '',
-      dateTime: alarmTime,
-      beforeMinutes: beforeMinutes,
-      isEnabled: true,
-      notificationType: 'reminder',
-      functionType: 'schedule',
-      functionValue: null,
-    );
-
-    final box = Hive.box<AlarmModel>('alarms');
-    await box.put(id, alarm);
-  }
-
   NotificationDetails _getSafeReminderDetails() {
     const android = AndroidNotificationDetails(
       'reminder_channel',
@@ -213,57 +175,29 @@ class NotificationAPI {
     return file.path;
   }
 
-  Future<void> showGradientNotification(Map<String, dynamic> data) async {
-    final imagePath = await downloadImage(data['image']);
-
-    final style = BigPictureStyleInformation(
-      FilePathAndroidBitmap(imagePath),
-      contentTitle: "<b>${data['date']} - ${data['event']}</b>",
-      summaryText: data['note'],
-      htmlFormatContentTitle: true,
-      htmlFormatSummaryText: true,
-    );
-
-    final android = AndroidNotificationDetails(
-      'calendar_channel',
-      'Tamil Calendar',
-      channelDescription: 'Gradient calendar notification',
-      importance: Importance.max,
-      priority: Priority.high,
-      styleInformation: style,
-    );
-
-    flutterLocalNotificationsPlugin!.show(
-      2001,
-      "நித்ரா காலண்டர்",
-      "${data['date']} | ${data['event']}",
-      NotificationDetails(android: android),
-    );
-  }
-
   stopAllNotification() async {
     await _flutterLocalNotificationsPlugin.cancelAll();
   }
 
-  /// Show notification
-  showarticleImageNotification(
-      {required String title,
-      required String body,
-      String? payload,
-      required String imagePath}) async {
-    Uint8List bytes =
-        (await NetworkAssetBundle(Uri.parse(imagePath)).load(imagePath))
-            .buffer
-            .asUint8List();
-    NotificationDetails noti = _getNotificationDetails(true, bytes, null, null);
-    await _flutterLocalNotificationsPlugin.show(
-      2,
-      title,
-      body,
-      noti,
-      payload: payload,
-    );
-  }
+  // /// Show notification
+  // showarticleImageNotification(
+  //     {required String title,
+  //     required String body,
+  //     String? payload,
+  //     required String imagePath}) async {
+  //   Uint8List bytes =
+  //       (await NetworkAssetBundle(Uri.parse(imagePath)).load(imagePath))
+  //           .buffer
+  //           .asUint8List();
+  //   NotificationDetails noti = _getNotificationDetails(true, bytes, null, null);
+  //   await _flutterLocalNotificationsPlugin.show(
+  //     2,
+  //     title,
+  //     body,
+  //     noti,
+  //     payload: payload,
+  //   );
+  // }
 
   /// Auto-Generated notification details
   NotificationDetails _getimageNotificationDetails(

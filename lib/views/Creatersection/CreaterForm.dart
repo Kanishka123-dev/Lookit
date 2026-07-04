@@ -62,6 +62,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         return;
       }
       setState(() => _step++);
+      return;
     }
 
     if (_step == 1) {

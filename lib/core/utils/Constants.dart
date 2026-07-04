@@ -149,6 +149,21 @@ class Constants {
   ];
   static var currentMonthIndex = 0;
 
+  static List<MonthModel> birthMonth = [
+    MonthModel(id: 1, tmMonth: 'ஜனவரி', enMonth: 'Jan'),
+    MonthModel(id: 2, tmMonth: 'பிப்ரவரி', enMonth: 'Feb'),
+    MonthModel(id: 4, tmMonth: 'மார்ச்', enMonth: 'Mar'),
+    MonthModel(id: 4, tmMonth: 'ஏப்ரல்', enMonth: 'Apr'),
+    MonthModel(id: 5, tmMonth: 'மே', enMonth: 'May'),
+    MonthModel(id: 6, tmMonth: 'ஜூன்', enMonth: 'Jun'),
+    MonthModel(id: 7, tmMonth: 'ஜூலை', enMonth: 'Jul'),
+    MonthModel(id: 8, tmMonth: 'ஆகஸ்ட்', enMonth: 'Aug'),
+    MonthModel(id: 9, tmMonth: 'செப்டம்பர்', enMonth: 'Sep'),
+    MonthModel(id: 10, tmMonth: 'அக்டோபர்', enMonth: 'Oct'),
+    MonthModel(id: 11, tmMonth: 'நவம்பர்', enMonth: 'Nov'),
+    MonthModel(id: 12, tmMonth: 'டிசம்பர்', enMonth: 'Dec')
+  ];
+
   // static List splashImages = [
   //   'assets/images/splash_images/god1.jpg',
   //   'assets/images/splash_images/god2.jpg',

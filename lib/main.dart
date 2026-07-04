@@ -84,18 +84,12 @@ initializePushNotification() async {
         payload: jsonEncode(message.data),
       );
     } else {
-      if (message.data["type"] == "CALENDAR_DAY") {
-        print(message.data);
-        print(message.data["type"]);
-        NotificationAPI.instance.showGradientNotification(message.data);
-      } else {
-        await NotificationAPI.instance.showImageNotification(
-          title: message.notification?.title ?? 'New Notifications',
-          body: message.notification?.body ?? 'Check the app',
-          payload: jsonEncode(message.data),
-          imagePath: message.data["image"],
-        );
-      }
+      await NotificationAPI.instance.showImageNotification(
+        title: message.notification?.title ?? 'New Notifications',
+        body: message.notification?.body ?? 'Check the app',
+        payload: jsonEncode(message.data),
+        imagePath: message.data["image"],
+      );
     }
   });
 
@@ -137,7 +131,8 @@ initializePushNotification() async {
 
   flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
-  await flutterLocalNotificationsPlugin!.initialize(initSettings,
+  await flutterLocalNotificationsPlugin!.initialize(
+      settings: initSettings,
       onDidReceiveNotificationResponse: notificationTapBackground,
       onDidReceiveBackgroundNotificationResponse: notificationTapBackground);
 

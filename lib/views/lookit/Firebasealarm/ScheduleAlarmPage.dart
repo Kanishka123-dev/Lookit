@@ -95,15 +95,6 @@ class _ScheduleAlarmPageState extends State<ScheduleAlarmPage> {
                   'image': "" ?? '',
                   'content': "",
                 };
-
-                await NotificationAPI.instance.scheduleAlarm(
-                    id: id,
-                    title: titleCtrl.text,
-                    description: descCtrl.text,
-                    alarmTime: selectedDateTime,
-                    beforeMinutes: beforeMinutes,
-                    payload: payloadData);
-
                 Navigator.pop(context);
               },
               child: const Text('Save Reminder'),

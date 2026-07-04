@@ -1,15 +1,5 @@
 import 'dart:developer';
 import 'dart:io';
-
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:makkalcalendar/core/res/AppColor.dart';
-import 'package:makkalcalendar/core/res/AppImage.dart';
-import 'package:makkalcalendar/core/res/AppStyle.dart';
-import 'package:makkalcalendar/core/widgets/WidgetPopup.dart';
-import 'package:vibration/vibration.dart';
-
 import '../api_services/APIServices.dart';
 import '../core/ui/BottomCurveClipper.dart';
 import '../core/utils/AppNavigator.dart';
