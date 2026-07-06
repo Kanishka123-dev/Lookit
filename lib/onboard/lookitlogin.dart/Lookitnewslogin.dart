@@ -29,7 +29,8 @@ class Lookitnewslogin extends StatefulWidget {
   _LookitnewsloginState createState() => _LookitnewsloginState();
 }
 
-class _LookitnewsloginState extends State<Lookitnewslogin> {
+class _LookitnewsloginState extends State<Lookitnewslogin>
+    with TickerProviderStateMixin {
   final TextEditingController _mobileController = TextEditingController();
   final TextEditingController _nameController = TextEditingController();
   final _loginFormKey = GlobalKey<FormState>();
@@ -45,10 +46,6 @@ class _LookitnewsloginState extends State<Lookitnewslogin> {
   bool isLoading = false;
   int resendSeconds = 30;
   Timer? _timer;
-
-  void initState() {
-    super.initState();
-  }
 
   showsingleButtonPopup(BuildContext context, String message) {
     showGeneralDialog(
@@ -128,22 +125,161 @@ class _LookitnewsloginState extends State<Lookitnewslogin> {
     );
   }
 
-  @override
-  void dispose() {
-    _mobileController.dispose();
-    _nameController.dispose();
-
-    super.dispose();
-  }
-
   bool isloading = false;
 
-  //  final box = Hive.box('appbox');
-  //   bool isbackup = box.get('isbackup', defaultValue: false);
-  //   var strDeviceId = await getDeviceId();
-  //   var strFCMToken = Constants.fcmToken;
-  //   var strDeviceInfo = "";
-  //   print(strFCMToken);
+  showDoubleButtonPopup(BuildContext context) {
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierLabel: "double_btn",
+      barrierColor: Colors.black.withOpacity(0.4),
+      transitionDuration: const Duration(milliseconds: 100),
+      pageBuilder: (context, anim1, anim2) {
+        return Center(
+          child: Material(
+            color: Colors.transparent,
+            child: Container(
+              width: MediaQuery.of(context).size.width * 0.85,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // 🔔 Title
+                  Container(
+                    height: 50,
+                    width: 50,
+                    decoration: BoxDecoration(
+                        color: AppColor.colorwhite,
+                        border: Border.all(
+                            width: 1, color: AppColor.colorbordercolor),
+                        shape: BoxShape.circle),
+                    child: Image.asset(
+                      AppImage.lookitexcesmarkicon,
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  // 📝 Message
+                  Text(
+                    "No account found for this number. Let’s create one to continue.",
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w500,
+                        color: AppColor.colorBlack,
+                        fontSize: 14),
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  // 🔘 Buttons
+                  Row(
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            navigatePop(context);
+                          },
+                          child: Container(
+                            height: 45,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: AppColor.colorboxcolor,
+                              border:
+                                  Border.all(color: AppColor.colorbordercolor),
+                            ),
+                            child: Text(
+                              "Cancel",
+                              style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColor.colorBlack,
+                                  fontSize: 14),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            navigatePushAndRemoveUntil(context, LoginLookit());
+                          },
+                          child: Container(
+                            height: 45,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: Color(0XFF540C97),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              "Continue",
+                              style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColor.colorBlack,
+                                  fontSize: 14),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> bottompopuplogin(String mobilenumber) async {
+    setState(() => isloading = true);
+    try {
+      final String deviceId = await getDeviceId();
+      final String fcmToken = Constants.fcmToken ?? "";
+      final response = await APIServices().postMobilehomelogin(
+        mobilenumber,
+        deviceId,
+        fcmToken,
+      );
+
+      debugPrint("Login response: ${response.message}");
+
+      if (!mounted) return;
+      print(response.message);
+      // 🔴 User Not Found
+      if (response.message == "usernotfound") {
+        setState(() => isLoading = false);
+        showDoubleButtonPopup(context);
+        return;
+      }
+
+      // 🟢 Success
+      if (response.message == "userfound") {
+        navigatePush(
+            context,
+            OtpVerificationScreen(
+              mobilenumber: "${_selectedCountryCode}${_mobileController.text}",
+            ));
+      }
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Login failed")),
+      );
+      debugPrint("Login Error: $e");
+    } finally {
+      if (mounted) {
+        setState(() => isloading = false);
+      }
+    }
+  }
 
   _verifyotp(
       BuildContext buildContext, String strMobileNumber, String name) async {
@@ -168,9 +304,8 @@ class _LookitnewsloginState extends State<Lookitnewslogin> {
         navigatePush(
             context,
             OtpVerificationScreen(
-              mobilenumber: "${_selectedCountryCode}${_mobileController.text}",
-              name: name,
-            ));
+                mobilenumber:
+                    "${_selectedCountryCode}${_mobileController.text}"));
       } else {
         setState(() {
           isLoading = false;
@@ -179,6 +314,27 @@ class _LookitnewsloginState extends State<Lookitnewslogin> {
         failedtoast(value.message);
       }
     });
+  }
+
+  late AnimationController _animationController;
+  late Animation<double> _fadeAnimation;
+
+  void initState() {
+    super.initState();
+
+    _animationController =
+        AnimationController(vsync: this, duration: Duration(milliseconds: 400));
+
+    _fadeAnimation =
+        CurvedAnimation(parent: _animationController, curve: Curves.easeInOut);
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _mobileController.dispose();
+    _animationController.dispose();
+    super.dispose();
   }
 
   @override
@@ -235,8 +391,6 @@ class _LookitnewsloginState extends State<Lookitnewslogin> {
                 ),
               ),
             ),
-
-            /// LOGIN FORM
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Form(
@@ -273,118 +427,7 @@ class _LookitnewsloginState extends State<Lookitnewslogin> {
                     ),
 
                     const SizedBox(height: 6),
-                    // Container(
-                    //   child: Row(
-                    //     children: [
-                    //       /// Country Code Dropdown
-                    //       Expanded(
-                    //         flex: 2,
-                    //         child: DropdownButtonFormField2<String>(
-                    //           isExpanded: true,
-                    //           value: _selectedCountryCode,
-                    //           decoration: InputDecoration(
-                    //             counterText: "",
-                    //             contentPadding: const EdgeInsets.symmetric(
-                    //               horizontal: 1,
-                    //             ),
-                    //             enabledBorder: OutlineInputBorder(
-                    //               borderRadius: BorderRadius.circular(6),
-                    //               borderSide:
-                    //                   const BorderSide(color: Colors.black26),
-                    //             ),
-                    //             focusedBorder: OutlineInputBorder(
-                    //               borderRadius: BorderRadius.circular(6),
-                    //               borderSide: const BorderSide(
-                    //                 color: Color(0xFF9700B8),
-                    //               ),
-                    //             ),
-                    //           ),
-                    //           buttonStyleData: const ButtonStyleData(
-                    //             height: 50,
-                    //             padding: EdgeInsets.zero,
-                    //           ),
-                    //           dropdownStyleData: DropdownStyleData(
-                    //             maxHeight: 250,
-                    //             decoration: BoxDecoration(
-                    //               borderRadius: BorderRadius.circular(10),
-                    //             ),
-                    //           ),
-                    //           iconStyleData: const IconStyleData(
-                    //             iconSize: 15,
-                    //             icon: Icon(Icons.keyboard_arrow_down),
-                    //           ),
-                    //           items: _countries.map((country) {
-                    //             return DropdownMenuItem<String>(
-                    //               value: country['code'],
-                    //               child: Center(
-                    //                 child: Text(
-                    //                   country['flag'] ?? '',
-                    //                   style: const TextStyle(fontSize: 15),
-                    //                 ),
-                    //               ),
-                    //             );
-                    //           }).toList(),
-                    //           onChanged: (value) {
-                    //             setState(() {
-                    //               _selectedCountryCode = value!;
-                    //             });
-                    //           },
-                    //         ),
-                    //       ),
 
-                    //       const SizedBox(width: 8),
-
-                    //       Expanded(
-                    //         flex: 8,
-                    //         child: TextFormField(
-                    //           controller: _mobileController,
-                    //           keyboardType: TextInputType.phone,
-                    //           maxLength: 10,
-                    //           inputFormatters: [
-                    //             FilteringTextInputFormatter.digitsOnly,
-                    //           ],
-                    //           style: GoogleFonts.poppins(
-                    //             fontSize: 14,
-                    //             color: Colors.black,
-                    //           ),
-                    //           decoration: InputDecoration(
-                    //               counterText: "",
-                    //               hintText: "Phone No.",
-                    //               hintStyle: GoogleFonts.poppins(
-                    //                 color: Colors.black38,
-                    //                 fontSize: 14,
-                    //               ),
-                    //               contentPadding: const EdgeInsets.symmetric(
-                    //                   horizontal: 12, vertical: 14),
-                    //               enabledBorder: OutlineInputBorder(
-                    //                 borderRadius: BorderRadius.circular(6),
-                    //                 borderSide:
-                    //                     const BorderSide(color: Colors.black26),
-                    //               ),
-                    //               focusedBorder: OutlineInputBorder(
-                    //                 borderRadius: BorderRadius.circular(6),
-                    //                 borderSide: const BorderSide(
-                    //                   color: Color(0xFF9700B8),
-                    //                 ),
-                    //               ),
-                    //               errorBorder: OutlineInputBorder(
-                    //                 borderRadius: BorderRadius.circular(6),
-                    //                 borderSide: const BorderSide(
-                    //                   color: Color.fromARGB(255, 184, 0, 0),
-                    //                   width: 1.5, // full visible border
-                    //                 ),
-                    //               ),
-                    //               focusedErrorBorder: OutlineInputBorder(
-                    //                   borderRadius: BorderRadius.circular(6),
-                    //                   borderSide: const BorderSide(
-                    //                     color: Color.fromARGB(255, 184, 0, 0),
-                    //                     width: 1.5,
-                    //                   ))),
-                    //         ),
-                    //       ),
-                    //     ],
-                    //   ),
-                    // ),
                     TextFormField(
                       controller: _mobileController,
                       keyboardType: TextInputType.phone,
@@ -449,67 +492,67 @@ class _LookitnewsloginState extends State<Lookitnewslogin> {
                         return null;
                       },
                     ),
-                    const SizedBox(height: 10),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        "Name",
-                        style: GoogleFonts.poppins(
-                          fontSize: 11,
-                          color: Colors.black87,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    TextFormField(
-                      controller: _nameController,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Please enter your name';
-                        }
+                    // const SizedBox(height: 10),
+                    // Align(
+                    //   alignment: Alignment.centerLeft,
+                    //   child: Text(
+                    //     "Name",
+                    //     style: GoogleFonts.poppins(
+                    //       fontSize: 11,
+                    //       color: Colors.black87,
+                    //     ),
+                    //   ),
+                    // ),
+                    // const SizedBox(height: 6),
+                    // TextFormField(
+                    //   controller: _nameController,
+                    //   validator: (value) {
+                    //     if (value == null || value.isEmpty) {
+                    //       return 'Please enter your name';
+                    //     }
 
-                        if (value.length < 3) {
-                          return "Name should be at least 3 characters long.";
-                        }
-                        return null;
-                      },
-                      inputFormatters: [
-                        FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z]')),
-                      ],
-                      decoration: InputDecoration(
-                        hintText: "Enter your name",
-                        hintStyle: GoogleFonts.poppins(
-                          color: Colors.black38,
-                          fontSize: 14,
-                        ),
-                        contentPadding:
-                            const EdgeInsets.symmetric(horizontal: 10),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(6),
-                          borderSide: const BorderSide(color: Colors.black26),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(6),
-                          borderSide: const BorderSide(
-                            color: Color.fromARGB(255, 184, 0, 0),
-                            width: 1.5, // full visible border
-                          ),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(6),
-                          borderSide: const BorderSide(
-                            color: Color.fromARGB(255, 184, 0, 0),
-                            width: 1.5,
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(6),
-                          borderSide: const BorderSide(
-                            color: Color(0xFF9700B8),
-                          ),
-                        ),
-                      ),
-                    ),
+                    //     if (value.length < 3) {
+                    //       return "Name should be at least 3 characters long.";
+                    //     }
+                    //     return null;
+                    //   },
+                    //   inputFormatters: [
+                    //     FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z]')),
+                    //   ],
+                    //   decoration: InputDecoration(
+                    //     hintText: "Enter your name",
+                    //     hintStyle: GoogleFonts.poppins(
+                    //       color: Colors.black38,
+                    //       fontSize: 14,
+                    //     ),
+                    //     contentPadding:
+                    //         const EdgeInsets.symmetric(horizontal: 10),
+                    //     enabledBorder: OutlineInputBorder(
+                    //       borderRadius: BorderRadius.circular(6),
+                    //       borderSide: const BorderSide(color: Colors.black26),
+                    //     ),
+                    //     errorBorder: OutlineInputBorder(
+                    //       borderRadius: BorderRadius.circular(6),
+                    //       borderSide: const BorderSide(
+                    //         color: Color.fromARGB(255, 184, 0, 0),
+                    //         width: 1.5, // full visible border
+                    //       ),
+                    //     ),
+                    //     focusedErrorBorder: OutlineInputBorder(
+                    //       borderRadius: BorderRadius.circular(6),
+                    //       borderSide: const BorderSide(
+                    //         color: Color.fromARGB(255, 184, 0, 0),
+                    //         width: 1.5,
+                    //       ),
+                    //     ),
+                    //     focusedBorder: OutlineInputBorder(
+                    //       borderRadius: BorderRadius.circular(6),
+                    //       borderSide: const BorderSide(
+                    //         color: Color(0xFF9700B8),
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ),
                     const SizedBox(height: 26),
                     isLoading
                         ? LoadingButton(context)
@@ -518,57 +561,12 @@ class _LookitnewsloginState extends State<Lookitnewslogin> {
                             text: "Continue",
                             onTap: () {
                               final mobile = _mobileController.text.trim();
-                              final name = _nameController.text.trim();
+                              // final name = _nameController.text.trim();
 
                               if (_loginFormKey.currentState!.validate()) {
                                 print("Login / Send OTP Button Clicked");
-
-                                _verifyotp(
-                                  context,
-                                  mobile,
-                                  name,
-                                );
+                                bottompopuplogin(mobile);
                               }
-
-                              // if (mobile.isEmpty) {
-                              //   showsingleButtonPopup(
-                              //     context,
-                              //     "Please enter a valid mobile number to continue.",
-                              //   );
-                              //   return;
-                              // }
-
-                              // if (!RegExp(r'^\d{10}$').hasMatch(mobile)) {
-                              //   showsingleButtonPopup(
-                              //     context,
-                              //     "Please enter a valid 10-digit mobile number.",
-                              //   );
-                              //   return;
-                              // }
-
-                              // if (name.isEmpty) {
-                              //   showsingleButtonPopup(
-                              //     context,
-                              //     "Please enter your name.",
-                              //   );
-                              //   return;
-                              // }
-
-                              // if (name.length < 3) {
-                              //   showsingleButtonPopup(
-                              //     context,
-                              //     "Name should be at least 3 characters long.",
-                              //   );
-                              //   return;
-                              // }
-
-                              // if (!RegExp(r'^[a-zA-Z]+$').hasMatch(name)) {
-                              //   showsingleButtonPopup(
-                              //     context,
-                              //     "Name should contain only alphabet letters.",
-                              //   );
-                              //   return;
-                              // }
                             },
                           ),
                     const SizedBox(height: 28),

@@ -27,9 +27,7 @@ import 'package:vibration/vibration.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
   final String mobilenumber;
-  final String name;
-  const OtpVerificationScreen(
-      {super.key, required this.mobilenumber, required this.name});
+  const OtpVerificationScreen({super.key, required this.mobilenumber});
 
   @override
   State<OtpVerificationScreen> createState() => _OtpVerificationScreenState();
@@ -230,7 +228,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen>
         setState(() {
           isverifing = false;
         });
-        successSnackBar(context: context, strMessage: value.message);
+        successtoast(value.message);
         // await context.read<fetchAuthprovider>().fetchProfile();
 
         Future.delayed(Duration(seconds: 2), () {
@@ -257,13 +255,12 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen>
     super.dispose();
   }
 
-  _resndotp(
-      BuildContext buildContext, String strMobileNumber, String name) async {
+  _resndotp(BuildContext buildContext, String strMobileNumber) async {
     print(name);
     print(strMobileNumber);
 
     APIServices()
-        .postMobilelookit2login("+91" + strMobileNumber, name, "")
+        .postMobilelookit2login("+91" + strMobileNumber, "user", "")
         .then((value) async {
       if (value.code == 200) {
         print(value.message);
@@ -502,8 +499,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen>
                       GestureDetector(
                           onTap: () {
                             currentSeconds == 0
-                                ? _resndotp(
-                                    context, widget.mobilenumber, widget.name)
+                                ? _resndotp(context, widget.mobilenumber)
                                 : null;
                           },
                           child: currentSeconds == 0

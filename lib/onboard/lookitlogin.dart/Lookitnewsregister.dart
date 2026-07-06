@@ -64,7 +64,7 @@ class _LookitnewregisterState extends State<Lookitnewregister> {
             context,
             OtpVerificationScreen(
               mobilenumber: "${_selectedCountryCode}${_mobileController.text}",
-              name: name,
+              
             ));
       } else {
         setState(() {

@@ -7,6 +7,7 @@ import 'package:cupertino_calendar_picker/cupertino_calendar_picker.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_holo_date_picker/flutter_holo_date_picker.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
@@ -222,52 +223,6 @@ class _UpdateprofileState extends State<Updateprofile> {
     _loadProfileData();
   }
 
-  Future<DateTime?> onCalendarWidgetTap(BuildContext context) async {
-    final RenderBox? renderBox = context.findRenderObject() as RenderBox?;
-
-    DateTime initialDate = DateTime(2000, 1, 1);
-
-    // If DOB is already selected, use it
-    if (dobController.text.isNotEmpty) {
-      final parts = dobController.text.split('/');
-      if (parts.length == 3) {
-        initialDate = DateTime(
-          int.parse(parts[2]),
-          int.parse(parts[1]),
-          int.parse(parts[0]),
-        );
-      }
-    }
-
-    return showCupertinoCalendarPicker(
-      context,
-      widgetRenderBox: renderBox,
-      minimumDateTime: DateTime(1900, 1, 1),
-      maximumDateTime: DateTime.now(),
-      initialDateTime: initialDate,
-      timeLabel: 'Date of Birth',
-      actions: [
-        CancelCupertinoCalendarAction(
-          label: 'Cancel',
-          onPressed: () {},
-        ),
-        ConfirmCupertinoCalendarAction(
-          label: 'Done',
-          isDefaultAction: true,
-          onPressed: (dateTime) {
-            setState(() {
-              dobController.text = "${dateTime.day.toString().padLeft(2, '0')}/"
-                  "${dateTime.month.toString().padLeft(2, '0')}/"
-                  "${dateTime.year}";
-            });
-
-            Navigator.pop(context, dateTime);
-          },
-        ),
-      ],
-    );
-  }
-
   _loadProfileData() async {
     setState(() {
       isloading = true;
@@ -278,7 +233,8 @@ class _UpdateprofileState extends State<Updateprofile> {
     ).reversed.toList();
     await PreferenceManager.getUserInfo();
     if (Constants.strDOB != "") {
-      dobupdate();
+      // dobupdate();
+      dobController.text = Constants.strDOB;
     }
 
     print(selecteddistrict);
@@ -351,12 +307,13 @@ class _UpdateprofileState extends State<Updateprofile> {
     final gender = selectedgender;
     final mrgstatus = selectedmrg ?? "";
     final email = _ttfemail.text;
-    String? dob;
+    final dateofbirth = dobController.text;
+    // String? dob;
 
-    if (selectedDate != null && selectedMonth != null && selectedYear != null) {
-      dob = "${selectedDate}-${selectedMonth!.id}-${selectedYear}";
-      print(dob);
-    }
+    // if (selectedDate != null && selectedMonth != null && selectedYear != null) {
+    //   dob = "${selectedDate}-${selectedMonth!.id}-${selectedYear}";
+    //   print(dob);
+    // }
 
     String fileName = imgPath.split('/').last;
     FormData formData = FormData.fromMap({
@@ -365,7 +322,7 @@ class _UpdateprofileState extends State<Updateprofile> {
           : "",
       "id": Constants.strUserId,
       "name": strname,
-      "dob": dob,
+      "dob": dateofbirth,
       "mobile": strmobile,
       "email": email,
       "gender": gender,
@@ -377,7 +334,7 @@ class _UpdateprofileState extends State<Updateprofile> {
       "state": "Tamilnadu"
     });
 
-    print(dob);
+    print(dateofbirth);
     print(mrgstatus);
     print(gender);
     print(selecteddistrict);
@@ -818,12 +775,67 @@ class _UpdateprofileState extends State<Updateprofile> {
                                   // ),
                                   TextFormField(
                                     controller: dobController,
-                                    readOnly: true,
-                                    onTap: () => onCalendarWidgetTap(context),
-                                    decoration: const InputDecoration(
-                                      hintText: 'Select Date of Birth',
-                                      suffixIcon: Icon(Icons.calendar_today),
-                                    ),
+                                    style: TextStyle(color: TextColor),
+
+                                    readOnly:
+                                        true, // important (prevents keyboard)
+                                    decoration: InputDecoration(
+                                        hintText:
+                                            'Please enter your date of birth',
+                                        hintStyle: TextStyle(
+                                            fontSize: 12, color: TextColor),
+                                        // suffixIcon: Icon(Icons.calendar_today),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(6),
+                                          borderSide:
+                                              BorderSide(color: highlihtColor),
+                                        ),
+                                        errorBorder: OutlineInputBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(6),
+                                          borderSide: const BorderSide(
+                                            color:
+                                                Color.fromARGB(255, 184, 0, 0),
+                                            width: 1.5, // full visible border
+                                          ),
+                                        ),
+                                        focusedErrorBorder: OutlineInputBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(6),
+                                          borderSide: const BorderSide(
+                                            color:
+                                                Color.fromARGB(255, 184, 0, 0),
+                                            width: 1.5,
+                                          ),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(6),
+                                          borderSide: const BorderSide(
+                                            color: Color(0xFF9700B8),
+                                          ),
+                                        ),
+                                        contentPadding: EdgeInsets.all(0)),
+                                    onTap: () async {
+                                      DateTime? pickedDate =
+                                          await DatePicker.showSimpleDatePicker(
+                                        context,
+                                        firstDate: DateTime(1900),
+                                        lastDate: DateTime.now(),
+                                        initialDate: DateTime(2000),
+                                        dateFormat: "dd-MM-yyyy",
+                                        itemTextStyle:
+                                            const TextStyle(fontSize: 20),
+                                      );
+
+                                      if (pickedDate != null) {
+                                        dobController.text =
+                                            "${pickedDate.day.toString().padLeft(2, '0')}-"
+                                            "${pickedDate.month.toString().padLeft(2, '0')}-"
+                                            "${pickedDate.year}";
+                                      }
+                                    },
                                   ),
                                   SizedBox(
                                     height: 10,

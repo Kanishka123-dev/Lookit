@@ -169,6 +169,19 @@ class APIServices extends CoreAPIServices {
     return Future.value(finalResponse);
   }
 
+  Future<CommonLoginResponse> postMobilelookitchecklogin(
+      String strMobileNumber) async {
+    await appAPIManager.dio.post("login-with-mobile",
+        data: {'mobile': strMobileNumber}).then((response) async {
+      return CommonLoginResponse.fromJson(response.data);
+    }).onError((error, stackTrace) {
+      error as DioException;
+      errorResponse1 = formatCodeError(error);
+      return CommonLoginResponse.fromJson({});
+    });
+    return CommonLoginResponse.fromJson({});
+  }
+
   Future<CommonAPIResponse> postMobilelookit2otpverify(
       {required strMobileNumber,
       required strotp,

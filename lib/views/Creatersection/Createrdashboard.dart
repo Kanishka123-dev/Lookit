@@ -126,11 +126,11 @@ class _CreaterdashboardState extends State<Createrdashboard> {
                   )
                 ];
 
-                return SingleChildScrollView(
-                  child: RefreshIndicator(
-                    onRefresh: () async {
-                      channelprovider.fetchrelatedarticles();
-                    },
+                return RefreshIndicator(
+                  onRefresh: () async {
+                    channelprovider.fetchrelatedarticles();
+                  },
+                  child: SingleChildScrollView(
                     child: Column(
                       children: [
                         GestureDetector(

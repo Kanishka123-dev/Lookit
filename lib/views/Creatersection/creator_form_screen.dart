@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:dio/dio.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_cropper/image_cropper.dart';
@@ -215,7 +216,43 @@ class _CreatorFormScreenState extends State<CreatorFormScreen> {
 
                 Expanded(
                   child: _selected == null
-                      ? const Center(child: Text('No categories available'))
+                      ? Center(
+                          child: Container(
+                          height: MediaQuery.of(context).size.width * 0.75,
+                          width: MediaQuery.of(context).size.width * 0.75,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                  width: 1,
+                                  color: ThemeStore.isDark
+                                      ? Color(0XFF1E1E24)
+                                      : const Color(0xFFEAEAEA)),
+                              color: ThemeStore.isDark
+                                  ? Color(0XFF131316)
+                                  : const Color(0xFFF6F6F6)),
+                          child: Column(
+                            children: [
+                              Lottie.asset("assets/lottie/categoryloading.json",
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.50,
+                                  height:
+                                      MediaQuery.of(context).size.width * 0.50,
+                                  repeat: false),
+                              SizedBox(
+                                height: 10,
+                              ),
+                              Text(
+                                "Your post access loading...",
+                                style: GoogleFonts.poppins(
+                                  fontSize: 15,
+                                  color: ThemeStore.isDark
+                                      ? AppColor.colorlighthighlight
+                                      : AppColor.colorBlack,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ))
                       : _buildForm(_selected!),
                 ),
               ],
