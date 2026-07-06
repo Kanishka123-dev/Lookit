@@ -15,7 +15,7 @@ class LanguageScreen extends StatefulWidget {
 }
 
 class _LanguageScreenState extends State<LanguageScreen> {
-  String selectedLanguage = "English";
+  String selectedLanguage = Constants.Applanguage;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +47,6 @@ class _LanguageScreenState extends State<LanguageScreen> {
                     height: 40,
                   ),
                   _TopBar(
-                    isdarK: ThemeStore.isDark,
                     onBack: () {
                       navigatePop(context);
                     },
@@ -289,27 +288,15 @@ class _LanguageScreenState extends State<LanguageScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title,
-                      style: subtitle == "English"
-                          ? GoogleFonts.poppins(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                              color: AppColor.colorBlack)
-                          : GoogleFonts.anekTamil(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                              color: AppColor.colorBlack)),
-                  Text(
-                    subtitle,
-                    style: subtitle == "English"
-                        ? GoogleFonts.poppins(
-                            fontSize: 12,
-                            color: Colors.grey,
-                          )
-                        : GoogleFonts.poppins(
-                            fontSize: 12,
-                            color: Colors.grey,
-                          ),
-                  ),
+                      style: GoogleFonts.poppins(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: textcolor)),
+                  Text(subtitle,
+                      style: GoogleFonts.poppins(
+                        fontSize: 12,
+                        color: subtextcolor,
+                      )),
                 ],
               ),
             ),
@@ -344,10 +331,9 @@ class _LanguageScreenState extends State<LanguageScreen> {
 }
 
 class _TopBar extends StatelessWidget {
-  final bool isdarK;
   final VoidCallback onBack;
 
-  const _TopBar({required this.isdarK, required this.onBack});
+  const _TopBar({required this.onBack});
 
   @override
   Widget build(BuildContext context) {
@@ -362,7 +348,12 @@ class _TopBar extends StatelessWidget {
     final TextColor = isDark ? Color(0XFFDDDDDD) : const Color(0xFF1B1B1B);
     final highlihtColor = isDark ? Color(0XFF555555) : const Color(0xFF555555);
     return Container(
-      color: Colors.transparent,
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: boxColor,
+          border: Border.all(width: 0.7, color: borderColor)),
+      // margin: EdgeInsets.symmetric(horizontal: 15),
+      // padding: EdgeInsets.all(3),
       child: Row(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -374,20 +365,19 @@ class _TopBar extends StatelessWidget {
                 height: 35,
                 decoration: BoxDecoration(
                     border: Border.all(
-                        width: 2,
-                        color: isdarK ? Color(0xFF232330) : Color(0xFFEAEAEA)),
-                    color: isdarK ? Color(0xFF0B0B0F) : Color(0xFFF6F6F6),
-                    borderRadius: BorderRadius.circular(12)),
-                child: Icon(Icons.chevron_left,
-                    color: isdarK ? Color(0xFF232330) : Color(0xFFEAEAEA),
-                    size: 24),
+                      width: 0.8,
+                      color: borderColor,
+                    ),
+                    color: boxColor,
+                    borderRadius: BorderRadius.circular(10)),
+                child: Icon(Icons.chevron_left, color: TextColor, size: 24),
               ),
             ),
             SizedBox(
               width: 10,
             ),
             Text(
-              "Settings",
+              "Language settings",
               style: GoogleFonts.dmSans(
                   color: TextColor, fontSize: 17, fontWeight: FontWeight.w700),
             )

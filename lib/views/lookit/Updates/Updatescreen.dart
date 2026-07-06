@@ -231,7 +231,7 @@ class _UpdatescreenState extends State<Updatescreen> {
 
   Future<void> fetchnotifications() async {
     // showProgress(context);
-    const String apiUrl = 'https://${APIConfig.appURL}/api/articles?';
+    const String apiUrl = '${APIConfig.appURL}/api/articles?';
     setState(() {
       isLoading = true;
     });
@@ -267,7 +267,7 @@ class _UpdatescreenState extends State<Updatescreen> {
 
   Future<void> fetchnotificationspage() async {
     // showProgress(context);
-    const String apiUrl = 'https://${APIConfig.appURL}/api/articles?';
+    const String apiUrl = '${APIConfig.appURL}/api/articles?';
     setState(() {
       mainLoading = true;
     });
@@ -827,7 +827,7 @@ class _PosterviewerState extends State<Posterviewer> {
 
   Future<void> _fetchPostDetails(int postId) async {
     final url = Uri.parse(
-        'https://${APIConfig.appURL}/api/user/findPostById?id=$postId');
+        '${APIConfig.appURL}/api/user/findPostById?id=$postId');
 
     try {
       final response = await http.get(url);

@@ -951,3 +951,10 @@ String formatCount(int value) {
     return "${result % 1 == 0 ? result.toInt() : result.toStringAsFixed(1)}B";
   }
 }
+
+String formatMobileNumber(String mobile) {
+  if (mobile.startsWith("+91")) {
+    return "+91 ${mobile.substring(3)}";
+  }
+  return mobile;
+}

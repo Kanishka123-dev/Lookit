@@ -357,29 +357,29 @@ class _SavedpreviewpostState extends State<Savedpreviewpost>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Social Share Icons Row
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _socialItem(
-                      "assets/images/gallery/whatsapp.png",
-                      "WhatsApp",
-                    ),
-                    _socialItem("assets/images/gallery/sms.png", "SMS"),
-                    _socialItem(
-                        "assets/images/gallery/facebook.png", "Facebook"),
-                    _socialItem(
-                        "assets/images/gallery/instagram.png", "Instagram"),
-                    _socialItem(
-                        "assets/images/gallery/telegram.png", "Snapchat"),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 5),
+              // // Social Share Icons Row
+              // Padding(
+              //   padding: const EdgeInsets.symmetric(horizontal: 10.0),
+              //   child: Row(
+              //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //     children: [
+              //       _socialItem(
+              //         "assets/images/gallery/whatsapp.png",
+              //         "WhatsApp",
+              //       ),
+              //       _socialItem("assets/images/gallery/sms.png", "SMS"),
+              //       _socialItem(
+              //           "assets/images/gallery/facebook.png", "Facebook"),
+              //       _socialItem(
+              //           "assets/images/gallery/instagram.png", "Instagram"),
+              //       _socialItem(
+              //           "assets/images/gallery/telegram.png", "Snapchat"),
+              //     ],
+              //   ),
+              // ),
+              // const SizedBox(height: 5),
 
-              Divider(thickness: 1, color: Colors.grey.shade300),
+              // Divider(thickness: 1, color: Colors.grey.shade300),
               const SizedBox(height: 5),
 
               // Option List Items
@@ -1330,6 +1330,76 @@ class _SavedpreviewpostState extends State<Savedpreviewpost>
                                         ],
                                       )),
                                 ),
+                                _divider(),
+                                Expanded(
+                                  flex: 2,
+                                  child: ValueListenableBuilder<Box>(
+                                    valueListenable:
+                                        Hive.box(SaveposterHiveService.boxName)
+                                            .listenable(),
+                                    builder: (context, box, child) {
+                                      final id = _postDetails.id ?? "";
+                                      final isSaved = box.containsKey(id);
+
+                                      return InkWell(
+                                        onTap: () async {
+                                          if (isSaved) {
+                                            await SaveposterHiveService
+                                                .removeSavedPoster(id);
+
+                                            customAlertPopupcolorful(
+                                              context,
+                                              "Success",
+                                              "Update",
+                                              "Update removed successfully",
+                                              "OK",
+                                              (_) {},
+                                            );
+                                          } else {
+                                            customAlertPopupcolorful(
+                                              context,
+                                              "Success",
+                                              "Update",
+                                              "Save Update successfully",
+                                              "Save",
+                                              (_) async {
+                                                await SaveposterHiveService
+                                                    .savesuffleposter(
+                                                  _postDetails,
+                                                  "update",
+                                                );
+                                              },
+                                            );
+                                          }
+                                        },
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            SvgPicture.asset(
+                                              height: 20,
+                                              width: 20,
+                                              isSaved
+                                                  ? AppImage.icfeedsavefill
+                                                  : AppImage.icfeedsave,
+                                              color: const Color(0XFFA519BD),
+                                            ),
+                                            const SizedBox(height: 7),
+                                            Text(
+                                              isSaved ? "Saved" : "Save",
+                                              style: GoogleFonts.poppins(
+                                                color: ThemeStore.isDark
+                                                    ? const Color(0XFFBCBCBC)
+                                                    : const Color(0xFF7E7E7E),
+                                                fontSize: 10,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                )
                               ],
                             ),
                           ),

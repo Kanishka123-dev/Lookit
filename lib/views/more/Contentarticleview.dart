@@ -204,8 +204,8 @@ class _SavedpreviewnewsState extends State<Savedpreviewnews>
 
   Future<void> fetchCommentlegth() async {
     final articledid = widget.postId;
-    final response = await http.get(Uri.parse(
-        "https://${APIConfig.appURL}/api/comment-length?post_id=${articledid}"));
+    final response = await http.get(
+        Uri.parse("${APIConfig.appURL}comment-length?post_id=${articledid}"));
 
     try {
       if (response.statusCode == 200) {
@@ -1338,6 +1338,82 @@ class _SavedpreviewnewsState extends State<Savedpreviewnews>
                                                 )
                                               ],
                                             )),
+                                      ),
+                                      _divider(),
+                                      ValueListenableBuilder(
+                                        valueListenable: Hive.box(
+                                                SaveposterHiveService.boxName)
+                                            .listenable(),
+                                        builder: (context, Box box, _) {
+                                          final isSaved =
+                                              box.containsKey(_postDetails.id);
+
+                                          return Expanded(
+                                            flex: 2,
+                                            child: GestureDetector(
+                                              onTap: () async {
+                                                if (isSaved) {
+                                                  await SaveposterHiveService
+                                                      .removeSavedPoster(
+                                                    _postDetails.id!,
+                                                  );
+
+                                                  customAlertPopupcolorful(
+                                                    context,
+                                                    "Success",
+                                                    "Article",
+                                                    "Article removed successfully",
+                                                    "OK",
+                                                    (_) {},
+                                                  );
+                                                } else {
+                                                  await SaveposterHiveService
+                                                      .savesuffleposter(
+                                                    _postDetails,
+                                                    "article",
+                                                  );
+
+                                                  customAlertPopupcolorful(
+                                                    context,
+                                                    "Success",
+                                                    "Article",
+                                                    "Article saved successfully",
+                                                    "OK",
+                                                    (_) {},
+                                                  );
+                                                }
+                                              },
+                                              child: Column(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: [
+                                                  SvgPicture.asset(
+                                                    isSaved
+                                                        ? AppImage
+                                                            .icfeedsavefill
+                                                        : AppImage.icfeedsave,
+                                                    color:
+                                                        const Color(0XFFA519BD),
+                                                    height: 20,
+                                                    width: 20,
+                                                  ),
+                                                  const SizedBox(height: 7),
+                                                  Text(
+                                                    isSaved ? "Saved" : "Save",
+                                                    style: GoogleFonts.poppins(
+                                                      color: ThemeStore.isDark
+                                                          ? const Color(
+                                                              0XFFBCBCBC)
+                                                          : const Color(
+                                                              0xFF7E7E7E),
+                                                      fontSize: 10,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          );
+                                        },
                                       ),
                                     ],
                                   ),

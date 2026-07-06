@@ -196,7 +196,7 @@ class _LookitnewsloginState extends State<Lookitnewslogin>
                             child: Text(
                               "Cancel",
                               style: GoogleFonts.poppins(
-                                  fontWeight: FontWeight.w500,
+                                  fontWeight: FontWeight.w600,
                                   color: AppColor.colorBlack,
                                   fontSize: 14),
                             ),
@@ -207,20 +207,26 @@ class _LookitnewsloginState extends State<Lookitnewslogin>
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
-                            navigatePushAndRemoveUntil(context, LoginLookit());
+                            navigatePop(context);
+                            navigatePush(context, Lookitnewregister());
                           },
                           child: Container(
                             height: 45,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: Color(0XFF540C97),
+                              gradient: const LinearGradient(
+                                colors: [
+                                  Color(0xFF820093),
+                                  Color(0xFFD414F5),
+                                ],
+                              ),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(
                               "Continue",
                               style: GoogleFonts.poppins(
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColor.colorBlack,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColor.colorwhite,
                                   fontSize: 14),
                             ),
                           ),
@@ -554,7 +560,7 @@ class _LookitnewsloginState extends State<Lookitnewslogin>
                     //   ),
                     // ),
                     const SizedBox(height: 26),
-                    isLoading
+                    isloading
                         ? LoadingButton(context)
                         : commonButton(
                             context: context,

@@ -32,6 +32,7 @@ class _CommentsSheetState extends State<CommentsSheet>
   final TextEditingController _controller = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   String username = "";
+  final _loginFormKey = GlobalKey<FormState>();
 
   late AnimationController _animateController;
   late Animation<Alignment> _alignmentAnimation;
@@ -115,12 +116,15 @@ class _CommentsSheetState extends State<CommentsSheet>
     });
   }
 
-  String shortTimeAgoNoTilde(String date) {
-    final Date = DateTime.tryParse(date);
-    final formatted = "${timeago.format(Date!, locale: 'en_short')} ago";
+  String shortTimeAgo(String date) {
+    final parsedDate = DateTime.tryParse(date);
 
-    // remove any leading "~" and any leading whitespace
-    return formatted.replaceFirst(RegExp(r'^[~\s]+'), '');
+    if (parsedDate == null) return "";
+
+    final result = timeago.format(parsedDate, locale: 'en_short');
+    final cleaned = result.replaceFirst(RegExp(r'^[~\s]+'), '');
+
+    return cleaned == "now" ? "now" : "$cleaned ago";
   }
 
   Future<List<Commentresponse>> fetchComments() async {
@@ -135,11 +139,9 @@ class _CommentsSheetState extends State<CommentsSheet>
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
       final List<dynamic> commentsJson = data['data'] ?? [];
-      return commentsJson
-          .map((e) => Commentresponse.fromJson(e))
-          .toList()
-          .reversed
-          .toList();
+      return commentsJson.map((e) => Commentresponse.fromJson(e)).toList();
+      // .reversed
+      // .toList();
     } else {
       throw Exception("Failed to load comments");
     }
@@ -186,6 +188,8 @@ class _CommentsSheetState extends State<CommentsSheet>
     _toggled = !_toggled;
   }
 
+  String commentError = "";
+
   @override
   void dispose() {
     _animateController.dispose();
@@ -211,7 +215,6 @@ class _CommentsSheetState extends State<CommentsSheet>
             height: MediaQuery.of(context).size.height * 0.5,
             child: Column(
               children: [
-                // Comments list area
                 SizedBox(
                   height: MediaQuery.of(context).size.height * 0.4,
                   child: FutureBuilder<List<Commentresponse>>(
@@ -232,11 +235,7 @@ class _CommentsSheetState extends State<CommentsSheet>
                         separatorBuilder: (_, __) => const SizedBox(height: 10),
                         itemBuilder: (context, index) {
                           final item = comments[index];
-                          // final avatarImage =
-                          //     (Constants.profileiamge.isNotEmpty)
-                          //         ? Constants.profileiamge[
-                          //             index % Constants.profileiamge.length]
-                          //         : null;
+                          final avatarImage = item.profile_image;
 
                           return Container(
                             padding: const EdgeInsets.symmetric(
@@ -246,9 +245,8 @@ class _CommentsSheetState extends State<CommentsSheet>
                               children: [
                                 ClipOval(
                                   child: Image.network(
-                                    item.profile_image!,
-                                    // avatarImage ??
-                                    //     "https://tnreaders.in/media/mpeoplesmedia/profile.png",
+                                    avatarImage ??
+                                        "https://tnreaders.in/media/mpeoplesmedia/profile.png",
                                     height: 30,
                                     width: 30,
                                     fit: BoxFit.cover,
@@ -275,6 +273,7 @@ class _CommentsSheetState extends State<CommentsSheet>
                                   ),
                                 ),
                                 const SizedBox(width: 10),
+                                const SizedBox(width: 10),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -293,8 +292,7 @@ class _CommentsSheetState extends State<CommentsSheet>
                                           ),
                                           const SizedBox(width: 8),
                                           Text(
-                                            shortTimeAgoNoTilde(
-                                                item!.createdAt!),
+                                            shortTimeAgo(item!.createdAt!),
                                             style: GoogleFonts.poppins(
                                               fontSize: 9,
                                               color:
@@ -319,130 +317,147 @@ class _CommentsSheetState extends State<CommentsSheet>
                     },
                   ),
                 ),
-
-                Container(
-                  height: inputAreaHeight,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade100,
-                    border: const Border(top: BorderSide(color: Colors.grey)),
-                  ),
-                  child: Stack(
-                    children: [
-                      // Base row (avatar + textfield + spacing reserved for animated button + send icon)
-                      Row(
-                        children: [
-                          ClipOval(
-                            child: Image.network(
-                              Constants.profileiamge.isNotEmpty
-                                  ? Constants.profileiamge[0]
-                                  : "https://tnreaders.in/media/mpeoplesmedia/profile.png",
-                              height: 40,
-                              width: 40,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return Container(
-                                  color: Colors.grey[300],
-                                  child: const Center(
-                                      child: Icon(Icons.person,
-                                          size: 40, color: Colors.black45)),
-                                );
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          // Text field occupies remaining space except reserved area on the right
-                          Expanded(
-                            child: TextFormField(
-                              minLines: 1, // 🔹 minimum 1 line
-                              maxLines: 6,
-                              controller: _controller,
-                              focusNode: _focusNode,
-
-                              decoration: const InputDecoration(
-                                hintText: "Write a comment...",
-                                border: InputBorder.none,
-                                isDense: true,
-                                contentPadding: EdgeInsets.symmetric(
-                                    vertical: 0, horizontal: 0),
+                Form(
+                  key: _loginFormKey,
+                  child: Container(
+                    height: inputAreaHeight,
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade100,
+                      border: const Border(top: BorderSide(color: Colors.grey)),
+                    ),
+                    child: Stack(
+                      children: [
+                        Row(
+                          children: [
+                            ClipOval(
+                              child: Image.network(
+                                Constants.profileiamge.isNotEmpty
+                                    ? Constants.strprofileicon
+                                    : "https://tnreaders.in/media/mpeoplesmedia/profile.png",
+                                height: 40,
+                                width: 40,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Container(
+                                    color: Colors.grey[300],
+                                    child: const Center(
+                                        child: Icon(Icons.person,
+                                            size: 40, color: Colors.black45)),
+                                  );
+                                },
                               ),
-                              onFieldSubmitted: (_) => _sendComment(),
                             ),
-                          ),
-                          // reserved space for animated button + send icon
-                        ],
-                      ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: TextFormField(
+                                minLines: 1,
+                                maxLines: 6,
+                                validator: (value) {
+                                  if (value!.isEmpty) {
+                                    return "Please enter your comment";
+                                  }
+                                  return null;
+                                },
+                                controller: _controller,
+                                focusNode: _focusNode,
 
-                      // // Send icon positioned on the right edge
-                      // Positioned(
-                      //   right: 6,
-                      //   top: 8,
-                      //   bottom: 8,
-                      //   child: SizedBox(
-                      //     width: 48,
-                      //     child: IconButton(
-                      //       padding: EdgeInsets.zero,
-                      //       icon: const Icon(Icons.send, color: Colors.blue),
-                      //       onPressed: _sendComment,
-                      //     ),
-                      //   ),
-                      // ),
+                                decoration: InputDecoration(
+                                  hintText: "Write a comment...",
+                                  border: InputBorder.none,
+                                  errorText: commentError,
+                                  isDense: true,
+                                  contentPadding: EdgeInsets.symmetric(
+                                      vertical: 0, horizontal: 0),
+                                ),
+                                // onFieldSubmitted: (_) {}
+                              ),
+                            ),
+                          ],
+                        ),
+                        AnimatedBuilder(
+                          animation: _animateController,
+                          builder: (context, child) {
+                            final align = _alignmentAnimation.value;
+                            final zRot = _rotationZAnimation.value;
+                            final xRot = _flipXAnimation.value;
 
-                      // Animated comment button (on top of everything, moves along alignmentAnimation)
-                      AnimatedBuilder(
-                        animation: _animateController,
-                        builder: (context, child) {
-                          // get animation values
-                          final align = _alignmentAnimation.value;
-                          final zRot = _rotationZAnimation.value;
-                          final xRot = _flipXAnimation.value;
+                            return Align(
+                              alignment: align,
+                              child: Transform(
+                                alignment: Alignment.center,
+                                transform: Matrix4.identity()
+                                  ..setEntry(3, 2, 0.001)
+                                  ..rotateX(xRot),
+                                child: Transform.rotate(
+                                  angle: zRot,
+                                  child: Material(
+                                    color: Colors.transparent,
+                                    borderRadius: BorderRadius.circular(50),
+                                    // shape: BoxShape.circle,
+                                    child: InkResponse(
+                                      // onTap: () async {
+                                      //   FocusScope.of(context).unfocus();
 
-                          // We use a small FAB-like circle but use Transform for 3D tilt (rotationX)
-                          return Align(
-                            alignment: align,
-                            child: Transform(
-                              alignment: Alignment.center,
-                              transform: Matrix4.identity()
-                                ..setEntry(3, 2, 0.001) // perspective
-                                ..rotateX(xRot),
-                              child: Transform.rotate(
-                                angle: zRot,
-                                child: Material(
-                                  color: Colors.transparent,
-                                  borderRadius: BorderRadius.circular(50),
-                                  // shape: BoxShape.circle,
-                                  child: InkResponse(
-                                    onTap: () => _animateButton(),
-                                    radius: 28,
-                                    splashFactory: InkRipple.splashFactory,
-                                    child: Container(
-                                      height: 40,
-                                      width: 40,
-                                      decoration: BoxDecoration(
-                                        color: AppColor.colorWhite,
-                                        shape: BoxShape.circle,
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color:
-                                                Colors.black.withOpacity(0.2),
-                                            blurRadius: 6,
-                                            offset: const Offset(0, 3),
-                                          ),
-                                        ],
+                                      //   if (!_loginFormKey.currentState!
+                                      //       .validate()) {
+                                      //     await _animateController.forward();
+                                      //     await _animateController.reverse();
+                                      //     return;
+                                      //   }
+
+                                      //   _sendComment();
+                                      //   _animateButton();
+                                      // },
+                                      onTap: () async {
+                                        FocusScope.of(context).unfocus();
+
+                                        if (_controller.text.trim().isEmpty) {
+                                          setState(() {
+                                            commentError =
+                                                "Please enter your comment";
+                                          });
+
+                                          return;
+                                        } else {
+                                          setState(() {
+                                            commentError = "";
+                                          });
+
+                                          _animateButton();
+                                        }
+                                      },
+                                      radius: 28,
+                                      splashFactory: InkRipple.splashFactory,
+                                      child: Container(
+                                        height: 40,
+                                        width: 40,
+                                        decoration: BoxDecoration(
+                                          color: AppColor.colorWhite,
+                                          shape: BoxShape.circle,
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color:
+                                                  Colors.black.withOpacity(0.2),
+                                              blurRadius: 6,
+                                              offset: const Offset(0, 3),
+                                            ),
+                                          ],
+                                        ),
+                                        child: const Icon(Icons.send,
+                                            color: AppColor.colorPrimary,
+                                            size: 20),
                                       ),
-                                      child: const Icon(Icons.send,
-                                          color: AppColor.colorPrimary,
-                                          size: 20),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                          );
-                        },
-                      ),
-                    ],
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -469,7 +484,7 @@ class _CommentspostState extends State<Commentspost>
   final TextEditingController _controller = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   String userid = "";
-
+  String commentError = "";
   late AnimationController _animateController;
   late Animation<Alignment> _alignmentAnimation;
   late Animation<double> _rotationZAnimation;
@@ -551,12 +566,15 @@ class _CommentspostState extends State<Commentspost>
     });
   }
 
-  String shortTimeAgoNoTilde(String date) {
-    final Date = DateTime.tryParse(date);
-    final formatted = "${timeago.format(Date!, locale: 'en_short')} ago";
+  String shortTimeAgo(String date) {
+    final parsedDate = DateTime.tryParse(date);
 
-    // remove any leading "~" and any leading whitespace
-    return formatted.replaceFirst(RegExp(r'^[~\s]+'), '');
+    if (parsedDate == null) return "";
+
+    final result = timeago.format(parsedDate, locale: 'en_short');
+    final cleaned = result.replaceFirst(RegExp(r'^[~\s]+'), '');
+
+    return cleaned == "now" ? "now" : "$cleaned ago";
   }
 
   Future<List<Commentresponse>> fetchComments() async {
@@ -568,11 +586,9 @@ class _CommentspostState extends State<Commentspost>
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
       final List<dynamic> commentsJson = data['data'] ?? [];
-      return commentsJson
-          .map((e) => Commentresponse.fromJson(e))
-          .toList()
-          .reversed
-          .toList();
+      return commentsJson.map((e) => Commentresponse.fromJson(e)).toList();
+      // .reversed
+      // .toList();
     } else {
       throw Exception("Failed to load comments");
     }
@@ -582,7 +598,7 @@ class _CommentspostState extends State<Commentspost>
     PreferenceManager.getUserInfo();
     final id = widget.id;
     await http.post(
-      Uri.parse("https://${APIConfig.appURL}/article/comment"),
+      Uri.parse("${APIConfig.appURL}/article/comment"),
       // Uri.parse("https://tnreaders.in/api/user/saveComment"),
       headers: {"Content-Type": "application/json"},
       body: jsonEncode({
@@ -744,8 +760,7 @@ class _CommentspostState extends State<Commentspost>
                                           ),
                                           const SizedBox(width: 8),
                                           Text(
-                                            shortTimeAgoNoTilde(
-                                                item!.createdAt!),
+                                            shortTimeAgo(item!.createdAt!),
                                             style: AppStyle.textStyleNormal
                                                 .copyWith(
                                               fontSize: 9,
@@ -818,14 +833,15 @@ class _CommentspostState extends State<Commentspost>
                               controller: _controller,
                               focusNode: _focusNode,
 
-                              decoration: const InputDecoration(
+                              decoration: InputDecoration(
                                 hintText: "Write a comment...",
                                 border: InputBorder.none,
                                 isDense: true,
+                                errorText: commentError,
                                 contentPadding: EdgeInsets.symmetric(
                                     vertical: 0, horizontal: 0),
                               ),
-                              onFieldSubmitted: (_) => _sendComment(),
+                              // onFieldSubmitted: (_) => _sendComment(),
                             ),
                           ),
                           // reserved space for animated button + send icon
@@ -870,28 +886,46 @@ class _CommentspostState extends State<Commentspost>
                                   borderRadius: BorderRadius.circular(50),
                                   color: Colors.transparent,
                                   child: InkResponse(
-                                    onTap: () => _animateButton(),
-                                    radius: 28,
-                                    splashFactory: InkRipple.splashFactory,
-                                    child: Container(
-                                      height: 40,
-                                      width: 40,
-                                      decoration: BoxDecoration(
-                                        color: Colors.blue,
-                                        shape: BoxShape.circle,
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color:
-                                                Colors.black.withOpacity(0.2),
-                                            blurRadius: 6,
-                                            offset: const Offset(0, 3),
-                                          ),
-                                        ],
-                                      ),
-                                      child: const Icon(Icons.send,
-                                          color: Colors.white, size: 20),
-                                    ),
-                                  ),
+                                      onTap: () async {
+                                        FocusScope.of(context).unfocus();
+
+                                        if (_controller.text.trim().isEmpty) {
+                                          setState(() {
+                                            commentError =
+                                                "Please enter your comment";
+                                          });
+
+                                          return;
+                                        } else {
+                                          setState(() {
+                                            commentError = "";
+                                          });
+
+                                          _animateButton();
+                                        }
+                                      },
+                                      // onTap: () => _animateButton(),
+                                      radius: 28,
+                                      splashFactory: InkRipple.splashFactory,
+                                      child: Container(
+                                        height: 40,
+                                        width: 40,
+                                        decoration: BoxDecoration(
+                                          color: AppColor.colorWhite,
+                                          shape: BoxShape.circle,
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color:
+                                                  Colors.black.withOpacity(0.2),
+                                              blurRadius: 6,
+                                              offset: const Offset(0, 3),
+                                            ),
+                                          ],
+                                        ),
+                                        child: const Icon(Icons.send,
+                                            color: AppColor.colorPrimary,
+                                            size: 20),
+                                      )),
                                 ),
                               ),
                             ),

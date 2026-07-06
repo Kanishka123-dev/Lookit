@@ -1452,22 +1452,22 @@ class _UpdatefeedviewState extends State<Updatefeedview> {
                                   ),
                                 ),
 
-                                _divider(),
+                                // _divider(),
 
-                                /// MORE
-                                Expanded(
-                                  flex: 2,
-                                  child: InkWell(
-                                    onTap: () {},
-                                    child: Icon(
-                                      Icons.more_vert,
-                                      color: ThemeStore.isDark
-                                          ? Color(0XFFBCBCBC)
-                                          : Color(0xFF7E7E7E),
-                                      size: 20,
-                                    ),
-                                  ),
-                                ),
+                                // /// MORE
+                                // Expanded(
+                                //   flex: 2,
+                                //   child: InkWell(
+                                //     onTap: () {},
+                                //     child: Icon(
+                                //       Icons.more_vert,
+                                //       color: ThemeStore.isDark
+                                //           ? Color(0XFFBCBCBC)
+                                //           : Color(0xFF7E7E7E),
+                                //       size: 20,
+                                //     ),
+                                //   ),
+                                // ),
                               ],
                             ),
                           ),

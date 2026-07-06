@@ -20,26 +20,26 @@ class CommonAPIResponse {
 }
 
 class CommonLoginResponse {
-  String status;
-  String registered;
+  bool status;
+  bool register;
   String message;
 
   CommonLoginResponse({
     required this.status,
-    required this.registered,
+    required this.register,
     required this.message,
   });
 
   factory CommonLoginResponse.fromJson(Map<String, dynamic> json) =>
       CommonLoginResponse(
         status: json["status"],
-        registered: json["registered"],
+        register: json["register"],
         message: json["message"],
       );
 
   Map<String, dynamic> toJson() => {
         "status": status,
-        "registered": registered,
+        "registered": register,
         "message": message,
       };
 }

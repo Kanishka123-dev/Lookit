@@ -170,16 +170,30 @@ class APIServices extends CoreAPIServices {
   }
 
   Future<CommonLoginResponse> postMobilelookitchecklogin(
-      String strMobileNumber) async {
-    await appAPIManager.dio.post("login-with-mobile",
-        data: {'mobile': strMobileNumber}).then((response) async {
+    String mobile,
+    String name,
+    String email,
+  ) async {
+    try {
+      final response = await appAPIManager.dio.post(
+        "send-otp-existing-user",
+        data: {
+          "mobile": mobile,
+          "name": name,
+          "email": email,
+        },
+      );
+
       return CommonLoginResponse.fromJson(response.data);
-    }).onError((error, stackTrace) {
-      error as DioException;
-      errorResponse1 = formatCodeError(error);
-      return CommonLoginResponse.fromJson({});
-    });
-    return CommonLoginResponse.fromJson({});
+    } on DioException catch (e) {
+      errorResponse1 = formatCodeError(e);
+
+      return CommonLoginResponse(
+        status: false,
+        message: "OTP Send failed",
+        register: false,
+      );
+    }
   }
 
   Future<CommonAPIResponse> postMobilelookit2otpverify(
@@ -286,25 +300,23 @@ class APIServices extends CoreAPIServices {
     return false;
   }
 
-  Future<CommonAPIResponse> lookitemailverifySendOTP(
-      strMobileNumber, otpnumber) async {
-    CommonAPIResponse finalResponse = CommonAPIResponse(code: 500, message: "");
-    await appAPIManager.dio.post("verify-login-email-mobile", data: {
-      'login': strMobileNumber,
-      'otp': otpnumber
-    }).then((response) async {
-      await PreferenceManager.setPrefString(
-          PreferenceManager.PREF_TOKEN, response.data["token"]);
-      print(APIConfig.authToken);
-      APIConfig.authToken = await PreferenceManager.getPrefAccessToken();
-      finalResponse.code = 200;
-      finalResponse.message = "login email successful";
+  Future<bool> lookitemailverifySendOTP(
+    String strMobileNumber,
+    String otpnumber,
+  ) async {
+    return await appAPIManager.dio.post(
+      "verify-login-email-mobile",
+      data: {
+        'login': strMobileNumber,
+        'otp': otpnumber,
+      },
+    ).then((response) {
+      return response.data['status'] == true;
     }).onError((error, stackTrace) {
       error as DioException;
       errorResponse1 = formatCodeError(error);
-      finalResponse = errorResponse1;
+      return false;
     });
-    return Future.value(finalResponse);
   }
 
   Future<CommonAPIResponse> lookitcreatechannel(FormData data) async {

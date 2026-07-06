@@ -13,6 +13,7 @@ import 'package:makkalcalendar/hive/Hiveboxes.dart';
 import 'package:makkalcalendar/hive/Hivekeys.dart';
 import 'package:makkalcalendar/hive/SavedArticlesPage.dart';
 import 'package:makkalcalendar/hive/Userhiveservice.dart';
+import 'package:makkalcalendar/hive/follow_hive_model.dart';
 import 'package:makkalcalendar/hive/follow_hive_service.dart';
 import 'package:makkalcalendar/hive/user_profile_model.dart';
 import 'package:makkalcalendar/services/notification_list_page.dart';
@@ -375,120 +376,82 @@ class _CreaterAccountState extends State<CreaterAccount> {
                                     )),
                               ),
                               const SizedBox(height: 10),
-                              ...accountOptions.asMap().entries.map((entry) {
-                                final index = entry.key;
-                                final item = entry.value;
-                                // final isLast = index == accountOptions.length - 1;
-                                return Column(
+                              Container(
+                                child: Column(
                                   children: [
-                                    GestureDetector(
-                                      onTap: () {
-                                        if (item.subtitle == "readinghistory") {
+                                    ValueListenableBuilder(
+                                        valueListenable: Hive.box(
+                                                SaveposterHiveService.boxName)
+                                            .listenable(),
+                                        builder: (context, value, child) {
+                                          final savedpostcount = value.length;
+
+                                          return naviagtecontainer(
+                                              context: context,
+                                              borderColor: borderColor,
+                                              boxcolor: boxColor,
+                                              TextColor: TextColor,
+                                              highlihtColor: highlihtColor,
+                                              item: accountOptions[0],
+                                              ontap: () {
+                                                navigatePush(context,
+                                                    Savedposterslist());
+                                              },
+                                              countdetails:
+                                                  '$savedpostcount contents saved');
+                                        }),
+                                    naviagtecontainer(
+                                        context: context,
+                                        borderColor: borderColor,
+                                        boxcolor: boxColor,
+                                        TextColor: TextColor,
+                                        highlihtColor: highlihtColor,
+                                        item: accountOptions[1],
+                                        ontap: () {
                                           navigatePush(
                                               context, Readinghistorylist());
-                                        } else if (item.subtitle ==
-                                            "creatorslist") {
-                                          if (!loggedin) {
-                                            showLoginBottomSheet();
-                                          } else {
-                                            navigatePush(
-                                                context, Followerslist());
-                                          }
-                                        } else if (item.subtitle ==
-                                            "managesettings") {
+                                        },
+                                        countdetails: accountOptions[1].desc),
+                                    ValueListenableBuilder<
+                                        Box<FollowedChannel>>(
+                                      valueListenable:
+                                          FollowHiveService.box.listenable(),
+                                      builder: (context, box, child) {
+                                        return naviagtecontainer(
+                                          context: context,
+                                          borderColor: borderColor,
+                                          boxcolor: boxColor,
+                                          TextColor: TextColor,
+                                          highlihtColor: highlihtColor,
+                                          item: accountOptions[2],
+                                          ontap: () {
+                                            if (!loggedin) {
+                                              showLoginBottomSheet();
+                                            } else {
+                                              navigatePush(
+                                                  context, Followerslist());
+                                            }
+                                          },
+                                          countdetails:
+                                              "${box.length} creators followed",
+                                        );
+                                      },
+                                    ),
+                                    naviagtecontainer(
+                                        context: context,
+                                        borderColor: borderColor,
+                                        boxcolor: boxColor,
+                                        TextColor: TextColor,
+                                        highlihtColor: highlihtColor,
+                                        item: accountOptions[3],
+                                        ontap: () {
                                           navigatePush(
                                               context, SettingsScreenpage());
-                                        } else if (item.subtitle ==
-                                            "savedarticles") {
-                                          navigatePush(
-                                              context, Savedposterslist());
-                                        }
-                                      },
-                                      child: Container(
-                                        height: 65,
-                                        margin: const EdgeInsets.symmetric(
-                                            horizontal: 10, vertical: 5),
-                                        decoration: BoxDecoration(
-                                          color: boxColor,
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          border:
-                                              Border.all(color: borderColor),
-                                        ),
-                                        child: Row(
-                                          children: [
-                                            Container(
-                                              height: 45,
-                                              width: 45,
-                                              margin: const EdgeInsets.only(
-                                                  left: 10),
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 5,
-                                                      vertical: 5),
-                                              decoration: BoxDecoration(
-                                                color: item.BoxColor,
-                                                borderRadius:
-                                                    BorderRadius.circular(6),
-                                                border: Border.all(
-                                                    width: 1,
-                                                    color: item.BorderColor),
-                                              ),
-                                              child: SvgPicture.asset(
-                                                item.icon,
-                                                height: 16,
-                                                width: 16,
-                                                color: item.svgColor,
-                                              ),
-                                            ),
-                                            // Icon(item.title ?? "", color: Colors.black87),
-                                            const SizedBox(width: 8),
-                                            Expanded(
-                                              child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    item.title,
-                                                    style: GoogleFonts.poppins(
-                                                        fontSize: 15,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        color: TextColor),
-                                                  ),
-                                                  Text(
-                                                    item.desc,
-                                                    style: GoogleFonts.poppins(
-                                                        fontSize: 12,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        color: highlihtColor),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            const Icon(Icons.arrow_forward_ios,
-                                                size: 16,
-                                                color: Colors.black54),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                    // if (!isLast)
-                                    //   const SizedBox(
-                                    //     height: 13,
-                                    //     child: Divider(
-                                    //       color: AppColor.colorbordercolor,
-                                    //       height: 0.3,
-                                    //       indent: 2,
-                                    //       endIndent: 2,
-                                    //     ),
-                                    //   ),
+                                        },
+                                        countdetails: accountOptions[3].desc)
                                   ],
-                                );
-                              }).toList(),
+                                ),
+                              ),
                               Container(
                                 child: ValueListenableBuilder(
                                   valueListenable: Hive.box<UserProfileModel>(
@@ -702,6 +665,75 @@ class _CreaterAccountState extends State<CreaterAccount> {
           });
     });
   }
+}
+
+Widget naviagtecontainer(
+    {required BuildContext context,
+    required Setting item,
+    required VoidCallback ontap,
+    required String countdetails,
+    required Color boxcolor,
+    required Color borderColor,
+    required Color TextColor,
+    required Color highlihtColor}) {
+  return GestureDetector(
+    onTap: ontap,
+    child: Container(
+      height: 65,
+      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: boxcolor,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: borderColor),
+      ),
+      child: Row(
+        children: [
+          Container(
+            height: 45,
+            width: 45,
+            margin: const EdgeInsets.only(left: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+            decoration: BoxDecoration(
+              color: item.BoxColor,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(width: 1, color: item.BorderColor),
+            ),
+            child: SvgPicture.asset(
+              item.icon,
+              height: 16,
+              width: 16,
+              color: item.svgColor,
+            ),
+          ),
+          // Icon(item.title ?? "", color: Colors.black87),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.title,
+                  style: GoogleFonts.poppins(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                      color: TextColor),
+                ),
+                Text(
+                  countdetails,
+                  style: GoogleFonts.poppins(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      color: highlihtColor),
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.black54),
+        ],
+      ),
+    ),
+  );
 }
 
 class RPSCustomPainter extends CustomPainter {

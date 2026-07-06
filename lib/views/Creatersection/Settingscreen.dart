@@ -28,7 +28,7 @@ class SettingsScreenpage extends StatefulWidget {
 }
 
 class _SettingsScreenpageState extends State<SettingsScreenpage> {
-  int _selectedTab = 0;
+  int? _selectedTab;
   final List<String> _tabs = ['Dark Mode', 'Light Mode'];
 
   bool notificationsEnabled = true;
@@ -61,6 +61,7 @@ class _SettingsScreenpageState extends State<SettingsScreenpage> {
   void initState() {
     super.initState();
     loadData();
+    (_selectedTab = ThemeStore.isDarkNotifier.value ? 0 : 1);
   }
 
   final List<_SettingcontItem> menuItems2 = [
@@ -375,8 +376,8 @@ class _SettingsScreenpageState extends State<SettingsScreenpage> {
             child: GestureDetector(
               onTap: () {
                 setState(() => _selectedTab = index);
-                // Sync with ThemeStore: 0 = Dark, 1 = Light
-                ThemeStore.isDarkNotifier.value = index == 0;
+
+                ThemeStore.setDark(index == 0);
               },
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 4),

@@ -898,7 +898,7 @@ class _NewsfeedcardState extends State<Newsfeedcard> {
   Future<void> fetchCommentlegth() async {
     final articledid = widget.postId;
     final response = await http.get(Uri.parse(
-        "https://${APIConfig.appURL}/api/comment-length-post?post_id=${articledid}"));
+        "${APIConfig.appURL}comment-length-post?post_id=${articledid}"));
     try {
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -1286,22 +1286,22 @@ class _NewsfeedcardState extends State<Newsfeedcard> {
                                         ),
                                       ),
 
-                                      _divider(),
+                                      // _divider(),
 
-                                      /// MORE
-                                      Expanded(
-                                        flex: 2,
-                                        child: InkWell(
-                                          onTap: () {},
-                                          child: Icon(
-                                            Icons.more_vert,
-                                            color: ThemeStore.isDark
-                                                ? Color(0XFFBCBCBC)
-                                                : Color(0xFF7E7E7E),
-                                            size: 20,
-                                          ),
-                                        ),
-                                      ),
+                                      // /// MORE
+                                      // Expanded(
+                                      //   flex: 2,
+                                      //   child: InkWell(
+                                      //     onTap: () {},
+                                      //     child: Icon(
+                                      //       Icons.more_vert,
+                                      //       color: ThemeStore.isDark
+                                      //           ? Color(0XFFBCBCBC)
+                                      //           : Color(0xFF7E7E7E),
+                                      //       size: 20,
+                                      //     ),
+                                      //   ),
+                                      // ),
                                     ],
                                   ),
                                 ),
@@ -1530,8 +1530,8 @@ class _UpdatepostfeedviewState extends State<Updatepostfeedview> {
 
   Future<void> fetchCommentlegth() async {
     final articledid = widget.postId;
-    final response = await http.get(Uri.parse(
-        "https://${APIConfig.appURL}/api/comment-length?post_id=${articledid}"));
+    final response = await http.get(
+        Uri.parse("${APIConfig.appURL}comment-length?post_id=${articledid}"));
     try {
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -1917,22 +1917,22 @@ class _UpdatepostfeedviewState extends State<Updatepostfeedview> {
                                   ),
                                 ),
 
-                                _divider(),
+                                // _divider(),
 
-                                /// MORE
-                                Expanded(
-                                  flex: 2,
-                                  child: InkWell(
-                                    onTap: () {},
-                                    child: Icon(
-                                      Icons.more_vert,
-                                      color: ThemeStore.isDark
-                                          ? Color(0XFFBCBCBC)
-                                          : Color(0xFF7E7E7E),
-                                      size: 20,
-                                    ),
-                                  ),
-                                ),
+                                // /// MORE
+                                // Expanded(
+                                //   flex: 2,
+                                //   child: InkWell(
+                                //     onTap: () {},
+                                //     child: Icon(
+                                //       Icons.more_vert,
+                                //       color: ThemeStore.isDark
+                                //           ? Color(0XFFBCBCBC)
+                                //           : Color(0xFF7E7E7E),
+                                //       size: 20,
+                                //     ),
+                                //   ),
+                                // ),
                               ],
                             ),
                           ),

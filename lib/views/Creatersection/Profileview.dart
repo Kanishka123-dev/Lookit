@@ -157,8 +157,14 @@ class _ProfileviewState extends State<Profileview> {
                               TextColor, highlihtColor),
                           formatdatabox("Date Of Birth", Constants.strDOB,
                               TextColor, highlihtColor),
-                          formatdatabox("Gender", Constants.strgender,
-                              TextColor, highlihtColor),
+                         formatdatabox(
+  "Gender",
+  Constants.strgender.isNotEmpty
+      ? "${Constants.strgender[0].toUpperCase()}${Constants.strgender.substring(1).toLowerCase()}"
+      : "",
+  TextColor,
+  highlihtColor,
+),
                           formatdoublebox("District", Constants.strdist, "City",
                               Constants.strcity, TextColor, highlihtColor),
                           formatdoublebox(
@@ -168,8 +174,7 @@ class _ProfileviewState extends State<Profileview> {
                               Constants.strnatchthira,
                               TextColor,
                               highlihtColor),
-                          formatdatabox("Marital Status", Constants.strmarriage,
-                              TextColor, highlihtColor),
+                         
                         ],
                       ),
                     )

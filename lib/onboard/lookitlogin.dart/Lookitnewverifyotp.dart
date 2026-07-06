@@ -392,7 +392,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen>
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    "Code sent to $mobilbenumer",
+                    "Code sent to ${formatMobileNumber(widget.mobilenumber)}",
                     style: GoogleFonts.poppins(
                       fontSize: 11,
                       color: Colors.black54,

@@ -13,6 +13,21 @@ class SaveposterHiveService {
     return await Hive.openBox(boxName);
   }
 
+  /// Check whether a poster is saved
+  static Future<bool> isPosterSaved(String id) async {
+    final box = await _box();
+    return box.containsKey(id);
+  }
+
+  /// Remove a saved poster
+  static Future<void> removeSavedPoster(String id) async {
+    final box = await _box();
+
+    if (box.containsKey(id)) {
+      await box.delete(id);
+    }
+  }
+
   /// Save once. If already viewed, update viewedAt only.
   static Future<void> savesuffleposter(Sufflenews news, String type) async {
     final box = await _box();

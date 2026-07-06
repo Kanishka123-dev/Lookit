@@ -264,7 +264,7 @@ class _FeeddesginState extends State<Feeddesgin> {
   Future<void> fetchCommentlegth() async {
     final articledid = widget.feeddata.id;
     final response = await http.get(Uri.parse(
-        "https://${APIConfig.appURL}/api/comment-length-post?post_id=${articledid}"));
+        "${APIConfig.appURL}comment-length-post?post_id=${articledid}"));
     try {
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -447,39 +447,68 @@ class _FeeddesginState extends State<Feeddesgin> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Social Share Icons Row
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _socialItem(
-                      "assets/images/gallery/whatsapp.png",
-                      "WhatsApp",
+              const SizedBox(height: 5),
+              ValueListenableBuilder(
+                valueListenable:
+                    Hive.box(SaveposterHiveService.boxName).listenable(),
+                builder: (context, Box box, _) {
+                  final isSaved = box.containsKey(widget.feeddata!.id);
+
+                  return ListTile(
+                    dense: true,
+                    leading: SvgPicture.asset(
+                      isSaved ? AppImage.icfeedsavefill : AppImage.icfeedsave,
+                      color: const Color.fromARGB(255, 0, 0, 0),
+                      height: 30,
+                      width: 30,
                     ),
-                    _socialItem("assets/images/gallery/sms.png", "SMS"),
-                    _socialItem(
-                        "assets/images/gallery/facebook.png", "Facebook"),
-                    _socialItem(
-                        "assets/images/gallery/instagram.png", "Instagram"),
-                    _socialItem(
-                        "assets/images/gallery/telegram.png", "Snapchat"),
-                  ],
-                ),
+                    title: Text(
+                      isSaved ? "Saved" : "Save",
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: Colors.black87,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    onTap: () async {
+                      if (isSaved) {
+                        await SaveposterHiveService.removeSavedPoster(
+                          widget.feeddata!.id!,
+                        );
+
+                        customAlertPopupcolorful(
+                          context,
+                          "Success",
+                          "Update",
+                          "Article unsaved successfully",
+                          "OK",
+                          (_) {},
+                        );
+                      } else {
+                        customAlertPopupcolorful(
+                          context,
+                          "Success",
+                          "Update",
+                          "Article saved successfully",
+                          "Save",
+                          (_) async {
+                            await SaveposterHiveService.savesuffleposter(
+                              widget.feeddata!,
+                              "update",
+                            );
+                          },
+                        );
+                      }
+                    },
+                  );
+                },
               ),
-              const SizedBox(height: 5),
-
-              Divider(thickness: 1, color: Colors.grey.shade300),
-              const SizedBox(height: 5),
-
-              // Option List Items
-              _optionItem(Icons.notifications_none, "Post Notification", () {}),
-              _optionItem(Icons.bookmark_border, "Save", () {
-                customAlertPopupcolorful(context, "Success", "Article",
-                    "Save article Successfully", "Save", (context) {
-                  SaveposterHiveService.savesuffleposter(post, "article");
-                });
-              }),
+              // _optionItem(Icons.bookmark_border, "Save", () {
+              //   customAlertPopupcolorful(context, "Success", "Article",
+              //       "Save article Successfully", "Save", (context) {
+              //     SaveposterHiveService.savesuffleposter(post, "update");
+              //   });
+              // }),
               _optionItem(Icons.flag_outlined, "Report", () {
                 showDialog(
                   context: context,
@@ -567,15 +596,12 @@ class _FeeddesginState extends State<Feeddesgin> {
                   await _copy(context, post);
                 },
               ),
-
               _optionItem(Icons.download_outlined, "Download", () {
                 _downloadWithGallerySaverPlus(context, post);
               }),
               _optionItem(Icons.link, "Copy Link", () {
                 _copylink(context, post.blogUrl!);
               }),
-              _optionItem(Icons.phone_iphone, "Share Via Mobile", () {}),
-
               const SizedBox(height: 30),
             ],
           ),
@@ -1048,35 +1074,87 @@ class _FeeddesginState extends State<Feeddesgin> {
                                                       },
                                                     ),
                                                     const SizedBox(width: 6),
-                                                    GestureDetector(
-                                                      onTap: () {
-                                                        showShareBottomSheet(
-                                                            context,
-                                                            feedarticle!);
-                                                      },
-                                                      child: Container(
-                                                        height: 35,
-                                                        width: 35,
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(5),
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(10),
-                                                          color: boxColor,
-                                                          border: Border.all(
-                                                            width: 1,
-                                                            color: borderColor,
+                                                    ValueListenableBuilder(
+                                                      valueListenable: Hive.box(
+                                                              SaveposterHiveService
+                                                                  .boxName)
+                                                          .listenable(),
+                                                      builder: (context,
+                                                          Box box, _) {
+                                                        final isSaved = box
+                                                            .containsKey(widget
+                                                                .feeddata!.id);
+
+                                                        return GestureDetector(
+                                                          onTap: () async {
+                                                            if (isSaved) {
+                                                              await SaveposterHiveService
+                                                                  .removeSavedPoster(
+                                                                widget.feeddata!
+                                                                    .id!,
+                                                              );
+
+                                                              customAlertPopupcolorful(
+                                                                context,
+                                                                "Success",
+                                                                "Article",
+                                                                "Article unsaved successfully",
+                                                                "OK",
+                                                                (_) {},
+                                                              );
+                                                            } else {
+                                                              await SaveposterHiveService
+                                                                  .savesuffleposter(
+                                                                widget
+                                                                    .feeddata!,
+                                                                "article",
+                                                              );
+
+                                                              customAlertPopupcolorful(
+                                                                context,
+                                                                "Success",
+                                                                "Article",
+                                                                "Article saved successfully",
+                                                                "OK",
+                                                                (_) {},
+                                                              );
+                                                            }
+                                                          },
+                                                          child: Container(
+                                                            height: 35,
+                                                            width: 35,
+                                                            padding:
+                                                                const EdgeInsets
+                                                                    .all(7),
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          10),
+                                                              color: boxColor,
+                                                              border:
+                                                                  Border.all(
+                                                                width: 1,
+                                                                color:
+                                                                    borderColor,
+                                                              ),
+                                                            ),
+                                                            child: SvgPicture
+                                                                .asset(
+                                                              isSaved
+                                                                  ? AppImage
+                                                                      .icfeedsavefill
+                                                                  : AppImage
+                                                                      .icfeedsave,
+                                                              color: const Color(
+                                                                  0XFFA519BD),
+                                                              height: 20,
+                                                              width: 20,
+                                                            ),
                                                           ),
-                                                        ),
-                                                        child: SvgPicture.asset(
-                                                          AppImage.icfeedsave,
-                                                          color:
-                                                              Color(0xFFA519BD),
-                                                        ),
-                                                      ),
+                                                        );
+                                                      },
                                                     ),
                                                     const SizedBox(width: 6),
                                                     GestureDetector(
