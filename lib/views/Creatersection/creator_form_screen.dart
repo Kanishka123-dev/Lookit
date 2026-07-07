@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:dio/dio.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_holo_date_picker/flutter_holo_date_picker.dart';
 import 'package:lottie/lottie.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -15,6 +16,7 @@ import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppStyle.dart';
 import 'package:makkalcalendar/core/utils/AppNavigator.dart';
 import 'package:makkalcalendar/core/utils/Constants.dart';
+import 'package:makkalcalendar/core/utils/Support.dart';
 import 'package:makkalcalendar/core/utils/theme_store.dart';
 import 'package:makkalcalendar/core/widgets/WidgetPopup.dart';
 import 'package:makkalcalendar/views/Creatersection/Contentstatus.dart';
@@ -483,7 +485,7 @@ class _ArticleFormState extends State<_ArticleForm> {
                     },
                   ),
                   _DropdownField(
-                    hint: "Select Category",
+                    hint: "Select Sub category",
                     value: _subCategoryId,
                     isDark: isDark,
                     items: provider.listSubCategories,
@@ -1415,7 +1417,7 @@ class PostupdatefromState extends State<Postupdatefrom> {
                   CustomTextField(
                     hint: "Enter poster title...",
                     controller: _titleCtrl,
-                    maxLength: 100,
+                    maxLength: 50,
                     showWordCount: true,
                   ),
                   Padding(
@@ -1424,14 +1426,14 @@ class PostupdatefromState extends State<Postupdatefrom> {
                     child: Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        "Short Caption",
+                        "Short description",
                         style: GoogleFonts.dmSans(
                             color: highlihtColor, fontSize: 10),
                       ),
                     ),
                   ),
                   CustomTextField(
-                    hint: "Descri goes here...",
+                    hint: "Short description",
                     controller: _descCtrl,
                     maxLength: 100,
                     maxLines: 3,
@@ -2022,18 +2024,13 @@ class _CreatePollPageState extends State<CreatePollPage> {
     try {
       setState(() => loading = true);
 
-      if (questionController.text.isEmpty == null) {
-        failedSnackBar(context: context, strMessage: "Please select category");
+      if (startDate == null) {
+        failedtoast("Please select start date");
         return;
       }
 
-      if (optionControllers[0].text.isEmpty) {
-        failedSnackBar(context: context, strMessage: "Please enter Option 1");
-        return;
-      }
-
-      if (optionControllers[1].text.isEmpty) {
-        failedSnackBar(context: context, strMessage: "Please enter Option 2");
+      if (endDate == null) {
+        failedtoast("Please select end date");
         return;
       }
 
@@ -2096,29 +2093,35 @@ class _CreatePollPageState extends State<CreatePollPage> {
   DateTime? endDate;
 
   Future<void> _pickDate(bool isStart) async {
-    final DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: isStart
-          ? (startDate ?? DateTime.now())
-          : (endDate ?? startDate ?? DateTime.now()),
-      firstDate: DateTime(2020),
-      lastDate: DateTime(2100),
+    final DateTime now = DateTime.now();
+
+    DateTime? picked = await DatePicker.showSimpleDatePicker(
+      context,
+      initialDate: isStart ? (startDate ?? now) : (endDate ?? startDate ?? now),
+      firstDate: isStart ? DateTime(2020) : startDate!,
+      lastDate: DateTime(now.year + 5),
+      dateFormat: "dd-MMMM-yyyy",
+      looping: false,
+      locale: DateTimePickerLocale.en_us,
+      titleText: isStart ? "Select Start Date" : "Select End Date",
+      cancelText: "Cancel",
+      confirmText: "OK",
     );
 
-    if (picked == null) return;
+    if (picked != null) {
+      setState(() {
+        if (isStart) {
+          startDate = picked;
 
-    setState(() {
-      if (isStart) {
-        startDate = picked;
-
-        // Reset end date if before start date
-        if (endDate != null && endDate!.isBefore(startDate!)) {
-          endDate = null;
+          // Reset end date if invalid
+          if (endDate != null && endDate!.isBefore(startDate!)) {
+            endDate = null;
+          }
+        } else {
+          endDate = picked;
         }
-      } else {
-        endDate = picked;
-      }
-    });
+      });
+    }
   }
 
   String _format(DateTime? date) {
@@ -2211,19 +2214,50 @@ class _CreatePollPageState extends State<CreatePollPage> {
                             child: buildDatePicker(
                               label: "End Date",
                               date: endDate,
-                              onTap: startDate == null
-                                  ? () => ScaffoldMessenger.of(context)
-                                          .showSnackBar(
-                                        const SnackBar(
-                                          content: Text(
-                                              "Please select Start Date first"),
-                                        ),
-                                      )
-                                  : () => _pickDate(false),
+                              onTap: () {
+                                if (startDate == null) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                          "Please select Start Date first"),
+                                    ),
+                                  );
+                                  return;
+                                }
+
+                                _pickDate(false);
+                              },
                             ),
                           ),
                         ],
                       ),
+                      // Row(
+                      //   children: [
+                      //     Expanded(
+                      //       child: buildDatePicker(
+                      //         label: "Start Date",
+                      //         date: startDate,
+                      //         onTap: () => _pickDate(true),
+                      //       ),
+                      //     ),
+                      //     const SizedBox(width: 12),
+                      //     Expanded(
+                      //       child: buildDatePicker(
+                      //         label: "End Date",
+                      //         date: endDate,
+                      //         onTap: startDate == null
+                      //             ? () => ScaffoldMessenger.of(context)
+                      //                     .showSnackBar(
+                      //                   const SnackBar(
+                      //                     content: Text(
+                      //                         "Please select Start Date first"),
+                      //                   ),
+                      //                 )
+                      //             : () => _pickDate(false),
+                      //       ),
+                      //     ),
+                      //   ],
+                      // ),
                       const SizedBox(height: 10),
                       Padding(
                         padding: const EdgeInsets.only(bottom: 6.0),
@@ -2249,55 +2283,64 @@ class _CreatePollPageState extends State<CreatePollPage> {
                         ),
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return "Please enter question";
+                            return "Please enter your question";
                           }
                           return null;
                         },
                       ),
                       // const SizedBox(height: 10),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 6.0),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            "Options",
-                            style: GoogleFonts.dmSans(
-                                color: highlihtColor, fontSize: 10),
-                          ),
-                        ),
-                      ),
+
                       const SizedBox(height: 10),
                       ...List.generate(optionControllers.length, (index) {
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 5),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                        return Container(
+                          margin: const EdgeInsets.symmetric(vertical: 3),
+                          // padding: const EdgeInsets.only(bottom: 5),
+                          child: Column(
                             children: [
-                              Expanded(
-                                child: TextFormField(
-                                  controller: optionControllers[index],
-                                  maxLength: 15,
-                                  style: GoogleFonts.dmSans(
-                                    color: isDark ? Colors.white : Colors.black,
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 5.0),
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    "Option ${index + 1}",
+                                    style: GoogleFonts.dmSans(
+                                        color: highlihtColor, fontSize: 10),
                                   ),
-                                  decoration: commonInputDecoration(
-                                    hintText: "Option ${index + 1}",
-                                    isDark: isDark,
-                                  ),
-                                  validator: (value) {
-                                    if (value == null || value.trim().isEmpty) {
-                                      return "Required";
-                                    }
-                                    return null;
-                                  },
                                 ),
                               ),
-                              if (index >= 2)
-                                IconButton(
-                                  onPressed: () => removeOption(index),
-                                  icon: const Icon(Icons.close,
-                                      color: Colors.red),
-                                ),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: TextFormField(
+                                      controller: optionControllers[index],
+                                      maxLength: 15,
+                                      style: GoogleFonts.dmSans(
+                                        color: isDark
+                                            ? Colors.white
+                                            : Colors.black,
+                                      ),
+                                      decoration: commonInputDecoration(
+                                        hintText: "Option ${index + 1}",
+                                        isDark: isDark,
+                                      ),
+                                      validator: (value) {
+                                        if (value == null ||
+                                            value.trim().isEmpty) {
+                                          return "Option ${index + 1} is required";
+                                        }
+                                        return null;
+                                      },
+                                    ),
+                                  ),
+                                  if (index >= 2)
+                                    IconButton(
+                                      onPressed: () => removeOption(index),
+                                      icon: const Icon(Icons.close,
+                                          color: Colors.red),
+                                    ),
+                                ],
+                              ),
                             ],
                           ),
                         );

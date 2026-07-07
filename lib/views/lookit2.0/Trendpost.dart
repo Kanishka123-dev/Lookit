@@ -977,9 +977,29 @@ class _UpdatefeedviewState extends State<Updatefeedview> {
 
     if (result == true) {
       print("✅ User closed with back press");
-      // fetchCommentlegth();
+      fetchCommentlegth();
     } else {
       print("❌ Closed in some other way");
+    }
+  }
+
+  Future<void> fetchCommentlegth() async {
+    final articledid = widget.postId;
+    final response = await http.get(
+        Uri.parse("${APIConfig.appURL}comment-length?post_id=${articledid}"));
+    try {
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        final count = data["comment_count"];
+
+        context
+            .read<HomeProvider>()
+            .updateCommentCount(articledid, count.toString());
+      } else {
+        throw Exception("Failed to load comments");
+      }
+    } catch (e) {
+      print("Error parsing JSON: $e");
     }
   }
 
@@ -1045,10 +1065,23 @@ class _UpdatefeedviewState extends State<Updatefeedview> {
                                 flex: 6,
                                 child: Row(
                                   children: [
-                                    Image.asset(
-                                      AppImage.lookitprofile,
-                                      height: 25,
-                                      width: 25,
+                                    CircleAvatar(
+                                      radius: 15,
+                                      backgroundColor: Colors.grey.shade200,
+                                      child: ClipOval(
+                                        child: CachedNetworkImage(
+                                          imageUrl:
+                                              _postDetails!.profile_image!,
+                                          width: 25,
+                                          height: 25,
+                                          fit: BoxFit.cover,
+                                          errorWidget: (_, __, ___) =>
+                                              Image.asset(
+                                                  AppImage.lookitprofile),
+                                          placeholder: (_, __) =>
+                                              const CircularProgressIndicator(),
+                                        ),
+                                      ),
                                     ),
                                     SizedBox(width: 5),
                                     Text(

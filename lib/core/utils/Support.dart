@@ -99,7 +99,7 @@ failedtoast(message) {
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
       timeInSecForIosWeb: 1,
-      backgroundColor: AppColor.colorGreen,
+      backgroundColor: AppColor.colorRed,
       textColor: AppColor.colorwhite,
       fontSize: 16.0);
 }

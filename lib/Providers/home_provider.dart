@@ -274,7 +274,6 @@ class HomeProvider extends ChangeNotifier {
       updated = true;
     }
 
-    // Update list model
     final index = posterList.indexWhere((a) => a.id == articleId);
 
     if (index != -1) {
@@ -291,12 +290,39 @@ class HomeProvider extends ChangeNotifier {
   }
 
   void updateCommentCount(String articleId, String commentCount) {
+    bool updated = false;
+
+    if (articlebyid!.id == articleId) {
+      print("Articlecommentcount");
+      articlebyid = articlebyid!.copyWith(commentCount: commentCount);
+      updated = true;
+    }
+
+    if (Updatesbyid?.id == articleId) {
+      print("updatecommentcount");
+      Updatesbyid = Updatesbyid!.copyWith(commentCount: commentCount);
+      updated = true;
+    }
+
     print(articleId);
     final index = trendingNewsList.indexWhere((a) => a.id == articleId);
     if (index != -1) {
       trendingNewsList[index] = trendingNewsList[index].copyWith(
         commentCount: commentCount,
       );
+      updated = true;
+    }
+
+    final updateindex = posterList.indexWhere((a) => a.id == articleId);
+
+    if (updateindex != -1) {
+      posterList[updateindex] = posterList[updateindex].copyWith(
+        commentCount: commentCount,
+      );
+      updated = true;
+    }
+
+    if (updated) {
       notifyListeners();
     }
   }
@@ -481,6 +507,19 @@ class HomeProvider extends ChangeNotifier {
     isPosterLoadMore = false;
 
     notifyListeners();
+  }
+
+  void update2CommentCount(String articleId, String commentCount) {
+    bool updated = false;
+
+    print(articleId);
+    final index = trendingNewsList.indexWhere((a) => a.id == articleId);
+    if (index != -1) {
+      trendingNewsList[index] = trendingNewsList[index].copyWith(
+        commentCount: commentCount,
+      );
+      notifyListeners();
+    }
   }
 
   Future<void> refreshPoster() async {

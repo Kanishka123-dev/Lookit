@@ -22,6 +22,8 @@ import 'package:makkalcalendar/views/Creatersection/creator_form_screen.dart';
 import 'package:makkalcalendar/views/lookit/Lookithome.dart';
 import 'package:makkalcalendar/views/lookit2.0/Feeddesgin.dart';
 import 'package:makkalcalendar/views/lookit2.0/Paperfoldview.dart';
+import 'package:makkalcalendar/views/more/Contentarticleview.dart';
+import 'package:makkalcalendar/views/more/Contentupdateview.dart';
 import 'package:provider/provider.dart';
 
 class Createrdashboard extends StatefulWidget {
@@ -73,12 +75,12 @@ class _CreaterdashboardState extends State<Createrdashboard> {
                 ),
                 actions: [
                   // GestureDetector(onTap: () async {}, child: Icon(Icons.face)),
-                  InkWell(
-                    onTap: () {
-                      navigatePush(context, const NotificationListPage());
-                    },
-                    child: NotificationIcon(),
-                  ),
+                  // InkWell(
+                  //   onTap: () {
+                  //     navigatePush(context, const NotificationListPage());
+                  //   },
+                  //   child: NotificationIcon(),
+                  // ),
                   SunMoonToggle(isDark: isDark, onToggle: ThemeStore.toggle),
                   const SizedBox(width: 10),
                 ],
@@ -411,7 +413,7 @@ class _CreaterdashboardState extends State<Createrdashboard> {
                         Container(
                             padding: EdgeInsets.symmetric(horizontal: 10),
                             child: _AcheivementHeader(
-                                "ACHIVEMENTS", primaryText, () {})),
+                                "ACHIVEMENTS", primaryText, () {}, false)),
                         const SizedBox(height: 10),
                         Padding(
                           padding: const EdgeInsets.all(10),
@@ -459,7 +461,7 @@ class _CreaterdashboardState extends State<Createrdashboard> {
                             child: _AcheivementHeader(
                                 "TRENDING POSTS", primaryText, () {
                               navigatePush(context, Contentstatus());
-                            })),
+                            }, true)),
                         SizedBox(height: 10),
                         ...(data.latestPosts ?? [])
                             .asMap()
@@ -470,13 +472,14 @@ class _CreaterdashboardState extends State<Createrdashboard> {
 
                           return GestureDetector(
                             onTap: () {
-                              navigatePush(
-                                context,
-                                Postcontentviewer(
-                                  articles: data.latestPosts!,
-                                  initialIndex: index,
-                                ),
-                              );
+                              print(item.type);
+                              if (item.type == "post") {
+                                navigatePush(context,
+                                    Savedpreviewnews(postId: item.id!));
+                              } else if (item.type == "updates") {
+                                navigatePush(context,
+                                    Savedpreviewpost(postId: item.id!));
+                              }
                             },
                             child: _TrendingPostsList(
                                 img: item.image!,
@@ -887,7 +890,8 @@ Widget _ContentStatus() {
   );
 }
 
-Widget _AcheivementHeader(String title, Color isdark, VoidCallback ontap) {
+Widget _AcheivementHeader(
+    String title, Color isdark, VoidCallback ontap, bool seeall) {
   return Container(
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -900,22 +904,29 @@ Widget _AcheivementHeader(String title, Color isdark, VoidCallback ontap) {
             color: Color(0xFF7B2CBF),
           ),
         ),
-        GestureDetector(
-          onTap: ontap,
-          child: Row(
-            children: [
-              Text(
-                "see all",
-                style: GoogleFonts.dmSans(
-                    fontWeight: FontWeight.w300, fontSize: 11, color: isdark),
-              ),
-              SizedBox(
-                width: 5,
-              ),
-              Icon(Icons.arrow_forward_ios, size: 10, color: isdark)
-            ],
-          ),
-        ),
+        seeall
+            ? GestureDetector(
+                onTap: ontap,
+                child: Row(
+                  children: [
+                    Text(
+                      "See all",
+                      style: GoogleFonts.dmSans(
+                        fontWeight: FontWeight.w300,
+                        fontSize: 11,
+                        color: isdark,
+                      ),
+                    ),
+                    const SizedBox(width: 5),
+                    Icon(
+                      Icons.arrow_forward_ios,
+                      size: 10,
+                      color: isdark,
+                    ),
+                  ],
+                ),
+              )
+            : const SizedBox.shrink(),
       ],
     ),
   );

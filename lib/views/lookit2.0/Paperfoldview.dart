@@ -25,6 +25,7 @@ import 'package:makkalcalendar/core/utils/AppNavigator.dart';
 import 'package:makkalcalendar/core/utils/Constants.dart';
 import 'package:makkalcalendar/core/utils/PreferencesManager.dart';
 import 'package:makkalcalendar/core/utils/Support.dart';
+import 'package:makkalcalendar/core/utils/Widgetcustomlayout.dart';
 import 'package:makkalcalendar/core/utils/theme_store.dart';
 import 'package:makkalcalendar/core/widgets/WidgetPopup.dart';
 import 'package:makkalcalendar/core/widgets/WidgetSupport.dart';
@@ -662,83 +663,10 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
               ),
 
               _optionItem(Icons.flag_outlined, "Report", () {
-                showDialog(
+                CommonReportDialog.show(
                   context: context,
-                  builder: (context) {
-                    TextEditingController nameCtrl = TextEditingController();
-                    TextEditingController msgCtrl = TextEditingController();
-                    final formKey = GlobalKey<FormState>();
-
-                    return Dialog(
-                      backgroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16)),
-                      child: Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: Form(
-                          key: formKey,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Text(
-                                "Report Content",
-                                style: TextStyle(
-                                    fontSize: 18, fontWeight: FontWeight.w700),
-                              ),
-                              const SizedBox(height: 15),
-                              TextFormField(
-                                controller: nameCtrl,
-                                decoration: InputDecoration(
-                                  labelText: "Name",
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                                validator: (v) => v == null || v.trim().isEmpty
-                                    ? "Enter your name"
-                                    : null,
-                              ),
-                              const SizedBox(height: 12),
-                              TextFormField(
-                                controller: msgCtrl,
-                                maxLines: 3,
-                                decoration: InputDecoration(
-                                  labelText: "Message",
-                                  alignLabelWithHint: true,
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                                validator: (v) => v == null || v.trim().isEmpty
-                                    ? "Enter your message"
-                                    : null,
-                              ),
-                              const SizedBox(height: 20),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  TextButton(
-                                    child: const Text("Cancel"),
-                                    onPressed: () => Navigator.pop(context),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  ElevatedButton(
-                                    child: const Text("Submit"),
-                                    onPressed: () {
-                                      if (formKey.currentState!.validate()) {
-                                        print("Name: ${nameCtrl.text}");
-                                        print("Message: ${msgCtrl.text}");
-                                      }
-                                    },
-                                  ),
-                                ],
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+                  id: post.id!,
+                  type: "article",
                 );
               }),
               _optionItem(
@@ -749,9 +677,9 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
                 },
               ),
 
-              _optionItem(Icons.download_outlined, "Download", () {
-                _downloadWithGallerySaverPlus(context, post);
-              }),
+              // _optionItem(Icons.download_outlined, "Download", () {
+              //   _downloadWithGallerySaverPlus(context, post);
+              // }),
               _optionItem(Icons.link, "Copy Link", () {
                 _copylink(context, post!);
               }),
@@ -1150,24 +1078,43 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
                                         children: [
                                           Row(
                                             children: [
-                                              Container(
-                                                height: 40,
-                                                width: 40,
-                                                decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.only(
-                                                            topLeft:
-                                                                Radius.circular(
-                                                                    10),
-                                                            topRight:
-                                                                Radius.circular(
-                                                                    10),
-                                                            bottomLeft:
-                                                                Radius.circular(
-                                                                    10)),
-                                                    image: DecorationImage(
-                                                        image: AssetImage(
-                                                            "assets/images/categoryicon/followprofile.png"))),
+                                              ClipRRect(
+                                                borderRadius:
+                                                    const BorderRadius.only(
+                                                  topLeft: Radius.circular(10),
+                                                  topRight: Radius.circular(10),
+                                                  bottomLeft:
+                                                      Radius.circular(10),
+                                                ),
+                                                child: Image.network(
+                                                  _postDetails!.profile_image!,
+                                                  width: 40,
+                                                  height: 40,
+                                                  fit: BoxFit.cover,
+                                                  errorBuilder: (context, error,
+                                                      stackTrace) {
+                                                    return Image.asset(
+                                                      "assets/images/categoryicon/followprofile.png",
+                                                      width: 40,
+                                                      height: 40,
+                                                      fit: BoxFit.cover,
+                                                    );
+                                                  },
+                                                  loadingBuilder: (context,
+                                                      child, loadingProgress) {
+                                                    if (loadingProgress == null)
+                                                      return child;
+                                                    return const SizedBox(
+                                                      width: 40,
+                                                      height: 40,
+                                                      child: Center(
+                                                        child:
+                                                            CircularProgressIndicator(
+                                                                strokeWidth: 2),
+                                                      ),
+                                                    );
+                                                  },
+                                                ),
                                               ),
                                               SizedBox(width: 5),
                                               Column(
@@ -1453,9 +1400,73 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
                                             Expanded(
                                               flex: 2,
                                               child: InkWell(
-                                                onTap: () {
-                                                  showShareBottomSheet(
-                                                      context, _postDetails!);
+                                                onTap: () async {
+                                                  String slug =
+                                                      "${_postDetails!.blogUrl}" ??
+                                                          '';
+                                                  String title =
+                                                      _postDetails!.title ??
+                                                          'No title';
+                                                  String id =
+                                                      _postDetails!.id ?? "";
+                                                  String desc = _postDetails!
+                                                      .description!;
+                                                  String? imageUrl =
+                                                      _postDetails!
+                                                          .webThumbnail;
+                                                  // <-- make sure you have image
+
+                                                  // if (!slug.contains("https://www")) {
+                                                  //   slug = slug.replaceAll(
+                                                  //       "https://", "https://www.");
+                                                  // }
+                                                  String trimdesc = desc.trim();
+                                                  if (trimdesc.length > 50) {
+                                                    trimdesc = trimdesc
+                                                            .substring(0, 50) +
+                                                        "... " +
+                                                        "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
+                                                  }
+                                                  apisharecountadd(
+                                                      _postDetails!.id!);
+
+                                                  if (imageUrl != null &&
+                                                      imageUrl.isNotEmpty) {
+                                                    try {
+                                                      // download image and save locally
+                                                      final response =
+                                                          await http.get(
+                                                              Uri.parse(
+                                                                  imageUrl));
+                                                      final bytes =
+                                                          response.bodyBytes;
+
+                                                      final tempDir =
+                                                          await getTemporaryDirectory();
+                                                      final file = File(
+                                                          '${tempDir.path}/shared_image.jpg');
+                                                      await file
+                                                          .writeAsBytes(bytes);
+
+                                                      // Share text + image
+                                                      await Share.shareXFiles(
+                                                        [XFile(file.path)],
+                                                        text:
+                                                            "*📱$title*\n\n👉$trimdesc📰 \n  \n 🌏$slug\n\n",
+                                                      );
+                                                    } catch (e) {
+                                                      debugPrint(
+                                                          "❌ Error sharing with image: $e");
+
+                                                      // fallback: share only text if image fails
+                                                      await Share.share(
+                                                          "$title\n\n$slug\n\n");
+                                                    }
+                                                  } else {
+                                                    // if no image available, just share text
+                                                    await Share.share(
+                                                        "$title\n\n$slug\n\n");
+                                                  }
                                                 },
                                                 child: Column(
                                                   mainAxisAlignment:
@@ -2153,90 +2164,12 @@ class _FoldpostpreviewpageState extends State<Foldpostpreviewpage>
                   );
                 },
               ),
-              // _optionItem(Icons.bookmark_border, "Save", () {
-              //   customAlertPopupcolorful(context, "Success", "Article",
-              //       "Save article Successfully", "Save", (context) {
-              //     SaveposterHiveService.savesuffleposter(post, "update");
-              //   });
-              // }),
-              _optionItem(Icons.flag_outlined, "Report", () {
-                showDialog(
-                  context: context,
-                  builder: (context) {
-                    TextEditingController nameCtrl = TextEditingController();
-                    TextEditingController msgCtrl = TextEditingController();
-                    final formKey = GlobalKey<FormState>();
 
-                    return Dialog(
-                      backgroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16)),
-                      child: Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: Form(
-                          key: formKey,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Text(
-                                "Report Content",
-                                style: TextStyle(
-                                    fontSize: 18, fontWeight: FontWeight.w700),
-                              ),
-                              const SizedBox(height: 15),
-                              TextFormField(
-                                controller: nameCtrl,
-                                decoration: InputDecoration(
-                                  labelText: "Name",
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                                validator: (v) => v == null || v.trim().isEmpty
-                                    ? "Enter your name"
-                                    : null,
-                              ),
-                              const SizedBox(height: 12),
-                              TextFormField(
-                                controller: msgCtrl,
-                                maxLines: 3,
-                                decoration: InputDecoration(
-                                  labelText: "Message",
-                                  alignLabelWithHint: true,
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                                validator: (v) => v == null || v.trim().isEmpty
-                                    ? "Enter your message"
-                                    : null,
-                              ),
-                              const SizedBox(height: 20),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  TextButton(
-                                    child: const Text("Cancel"),
-                                    onPressed: () => Navigator.pop(context),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  ElevatedButton(
-                                    child: const Text("Submit"),
-                                    onPressed: () {
-                                      if (formKey.currentState!.validate()) {
-                                        print("Name: ${nameCtrl.text}");
-                                        print("Message: ${msgCtrl.text}");
-                                      }
-                                    },
-                                  ),
-                                ],
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+              _optionItem(Icons.flag_outlined, "Report", () {
+                CommonReportDialog.show(
+                  context: context,
+                  id: post.id!,
+                  type: "update",
                 );
               }),
               _optionItem(
@@ -2246,9 +2179,9 @@ class _FoldpostpreviewpageState extends State<Foldpostpreviewpage>
                   await _copy(context, post);
                 },
               ),
-              _optionItem(Icons.download_outlined, "Download", () {
-                _downloadWithGallerySaverPlus(context, post);
-              }),
+              // _optionItem(Icons.download_outlined, "Download", () {
+              //   _downloadWithGallerySaverPlus(context, post);
+              // }),
               _optionItem(Icons.link, "Copy Link", () {
                 _copylink(context, post.blogUrl!);
               }),
@@ -2603,24 +2536,43 @@ class _FoldpostpreviewpageState extends State<Foldpostpreviewpage>
                                         children: [
                                           Row(
                                             children: [
-                                              Container(
-                                                height: 40,
-                                                width: 40,
-                                                decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.only(
-                                                            topLeft:
-                                                                Radius.circular(
-                                                                    10),
-                                                            topRight:
-                                                                Radius.circular(
-                                                                    10),
-                                                            bottomLeft:
-                                                                Radius.circular(
-                                                                    10)),
-                                                    image: DecorationImage(
-                                                        image: AssetImage(
-                                                            "assets/images/categoryicon/followprofile.png"))),
+                                              ClipRRect(
+                                                borderRadius:
+                                                    const BorderRadius.only(
+                                                  topLeft: Radius.circular(10),
+                                                  topRight: Radius.circular(10),
+                                                  bottomLeft:
+                                                      Radius.circular(10),
+                                                ),
+                                                child: Image.network(
+                                                  _postDetails!.profile_image!,
+                                                  width: 40,
+                                                  height: 40,
+                                                  fit: BoxFit.cover,
+                                                  errorBuilder: (context, error,
+                                                      stackTrace) {
+                                                    return Image.asset(
+                                                      "assets/images/categoryicon/followprofile.png",
+                                                      width: 40,
+                                                      height: 40,
+                                                      fit: BoxFit.cover,
+                                                    );
+                                                  },
+                                                  loadingBuilder: (context,
+                                                      child, loadingProgress) {
+                                                    if (loadingProgress == null)
+                                                      return child;
+                                                    return const SizedBox(
+                                                      width: 40,
+                                                      height: 40,
+                                                      child: Center(
+                                                        child:
+                                                            CircularProgressIndicator(
+                                                                strokeWidth: 2),
+                                                      ),
+                                                    );
+                                                  },
+                                                ),
                                               ),
                                               SizedBox(width: 5),
                                               Column(

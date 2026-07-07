@@ -17,6 +17,8 @@ import 'package:makkalcalendar/models/home/Trendingnews.dart';
 import 'package:makkalcalendar/services/notification_list_page.dart';
 import 'package:makkalcalendar/views/Creatersection/Contentviewer.dart';
 import 'package:makkalcalendar/views/lookit/Lookithome.dart';
+import 'package:makkalcalendar/views/more/Contentarticleview.dart';
+import 'package:makkalcalendar/views/more/Contentupdateview.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -69,18 +71,18 @@ class _ContentstatusState extends State<Contentstatus> {
                   width: 80,
                 ),
                 actions: [
-                  GestureDetector(
-                      onTap: () async {
-                        context.read<fetchAuthprovider>().fetchProfile();
-                        // _refreshUserInfo();
-                      },
-                      child: Icon(Icons.face)),
-                  InkWell(
-                    onTap: () {
-                      navigatePush(context, const NotificationListPage());
-                    },
-                    child: NotificationIcon(),
-                  ),
+                  // GestureDetector(
+                  //     onTap: () async {
+                  //       context.read<fetchAuthprovider>().fetchProfile();
+                  //       // _refreshUserInfo();
+                  //     },
+                  //     child: Icon(Icons.face)),
+                  // InkWell(
+                  //   onTap: () {
+                  //     navigatePush(context, const NotificationListPage());
+                  //   },
+                  //   child: NotificationIcon(),
+                  // ),
                   SunMoonToggle(isDark: isDark, onToggle: ThemeStore.toggle),
                   const SizedBox(width: 10),
                 ],
@@ -522,14 +524,25 @@ Widget _buildArticleList() {
 
             return GestureDetector(
               onTap: () {
-                navigatePush(
-                  _ContentstatusState,
-                  Postcontentviewer(
-                    articles: list,
-                    initialIndex: index,
-                  ),
-                );
+                print(article.type);
+                if (article.type == "post") {
+                  navigatePush(_ContentstatusState,
+                      Savedpreviewnews(postId: article.id!));
+                } else if (article.type == "updates") {
+                  navigatePush(_ContentstatusState,
+                      Savedpreviewpost(postId: article.id!));
+                }
               },
+              // onTap: () {
+
+              // navigatePush(
+              //   _ContentstatusState,
+              //   Postcontentviewer(
+              //     articles: list,
+              //     initialIndex: index,
+              //   ),
+              // );
+              // },
               child: _TrendingPostsList(
                   selectedcategory: p.contentlistCategory,
                   data: article,

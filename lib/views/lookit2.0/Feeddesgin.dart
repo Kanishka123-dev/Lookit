@@ -21,6 +21,8 @@ import 'package:makkalcalendar/core/ui/Animatecount.dart';
 import 'package:makkalcalendar/core/utils/AppNavigator.dart';
 import 'package:makkalcalendar/core/utils/Constants.dart';
 import 'package:makkalcalendar/core/utils/PreferencesManager.dart';
+import 'package:makkalcalendar/core/utils/Support.dart';
+import 'package:makkalcalendar/core/utils/Widgetcustomlayout.dart';
 import 'package:makkalcalendar/core/utils/theme_store.dart';
 import 'package:makkalcalendar/core/widgets/WidgetPopup.dart';
 import 'package:makkalcalendar/hive/Hiveboxes.dart';
@@ -510,84 +512,12 @@ class _FeeddesginState extends State<Feeddesgin> {
               //   });
               // }),
               _optionItem(Icons.flag_outlined, "Report", () {
-                showDialog(
+                CommonReportDialog.show(
                   context: context,
-                  builder: (context) {
-                    TextEditingController nameCtrl = TextEditingController();
-                    TextEditingController msgCtrl = TextEditingController();
-                    final formKey = GlobalKey<FormState>();
-
-                    return Dialog(
-                      backgroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16)),
-                      child: Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: Form(
-                          key: formKey,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Text(
-                                "Report Content",
-                                style: TextStyle(
-                                    fontSize: 18, fontWeight: FontWeight.w700),
-                              ),
-                              const SizedBox(height: 15),
-                              TextFormField(
-                                controller: nameCtrl,
-                                decoration: InputDecoration(
-                                  labelText: "Name",
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                                validator: (v) => v == null || v.trim().isEmpty
-                                    ? "Enter your name"
-                                    : null,
-                              ),
-                              const SizedBox(height: 12),
-                              TextFormField(
-                                controller: msgCtrl,
-                                maxLines: 3,
-                                decoration: InputDecoration(
-                                  labelText: "Message",
-                                  alignLabelWithHint: true,
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                                validator: (v) => v == null || v.trim().isEmpty
-                                    ? "Enter your message"
-                                    : null,
-                              ),
-                              const SizedBox(height: 20),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  TextButton(
-                                    child: const Text("Cancel"),
-                                    onPressed: () => Navigator.pop(context),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  ElevatedButton(
-                                    child: const Text("Submit"),
-                                    onPressed: () {
-                                      if (formKey.currentState!.validate()) {
-                                        print("Name: ${nameCtrl.text}");
-                                        print("Message: ${msgCtrl.text}");
-                                      }
-                                    },
-                                  ),
-                                ],
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+                  id: post.id!,
+                  type: "article",
                 );
+                // showReportDialog(context, widget.feeddata);
               }),
               _optionItem(
                 Icons.copy,
@@ -605,6 +535,149 @@ class _FeeddesginState extends State<Feeddesgin> {
               const SizedBox(height: 30),
             ],
           ),
+        );
+      },
+    );
+  }
+
+  Future<void> showReportDialog(BuildContext context, Sufflenews post) async {
+    final formKey = GlobalKey<FormState>();
+
+    final TextEditingController nameCtrl = TextEditingController();
+    final TextEditingController msgCtrl = TextEditingController();
+
+    bool isLoading = false;
+
+    await showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            Future<void> submitReport() async {
+              if (!formKey.currentState!.validate()) return;
+
+              setState(() {
+                isLoading = true;
+              });
+
+              final response = await APIServices().postcontentreport(
+                id: post.id!,
+                type: "article",
+                tile: nameCtrl.text.trim(),
+                content: msgCtrl.text.trim(),
+              );
+
+              if (response.code == 200) {
+                successtoast("Report submitted successfully.");
+                navigatePop(context);
+                setState(() {
+                  isLoading = true;
+                });
+              } else {
+                successtoast("Report submitted failed");
+                navigatePop(context);
+                setState(() {
+                  isLoading = true;
+                });
+              }
+            }
+
+            return Dialog(
+              backgroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text(
+                        "Report Content",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      TextFormField(
+                        controller: nameCtrl,
+                        enabled: !isLoading,
+                        decoration: InputDecoration(
+                          labelText: "Name",
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return "Enter your name";
+                          }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 15),
+                      TextFormField(
+                        controller: msgCtrl,
+                        enabled: !isLoading,
+                        maxLines: 4,
+                        decoration: InputDecoration(
+                          labelText: "Reason",
+                          alignLabelWithHint: true,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return "Enter report reason";
+                          }
+
+                          if (value.trim().length < 10) {
+                            return "Minimum 10 characters";
+                          }
+
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 25),
+                      if (isLoading)
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: 20),
+                          child: CircularProgressIndicator(),
+                        ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton(
+                              onPressed: isLoading
+                                  ? null
+                                  : () {
+                                      Navigator.pop(dialogContext);
+                                    },
+                              child: const Text("Cancel"),
+                            ),
+                          ),
+                          const SizedBox(width: 15),
+                          Expanded(
+                            child: ElevatedButton(
+                              onPressed: isLoading ? null : submitReport,
+                              child: Text(
+                                isLoading ? "Submitting..." : "Submit",
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
         );
       },
     );

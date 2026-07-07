@@ -292,7 +292,7 @@ $link
                         ),
                         const SizedBox(width: 5),
                         Text(
-                          formatCount(int.parse(widget.poll.id!)),
+                          formatCount(int.parse(widget.poll.share_count!)),
                           style: GoogleFonts.poppins(
                             fontSize: 13,
                             color: ThemeStore.isDark
@@ -339,6 +339,168 @@ $link
     );
   }
 }
+
+Widget _verticldivider() {
+  return Divider(
+    indent: 10,
+    endIndent: 10,
+    thickness: 1,
+    color: ThemeStore.isDark
+        ? AppColor.colordarkborder
+        : AppColor.colorlightborder,
+  );
+}
+
+// class Polltop extends StatefulWidget {
+//   final PollModel poll;
+//   final bool hasVoted;
+//   const Polltop({required this.poll, required this.hasVoted});
+
+//   @override
+//   State<Polltop> createState() => _PolltopState();
+// }
+
+// class _PolltopState extends State<Polltop> {
+//   showLoginBottomSheet() {
+//     showModalBottomSheet(
+//       context: context,
+//       isScrollControlled: true,
+//       backgroundColor: Colors.transparent,
+//       builder: (_) => const LoginBottomSheet(),
+//     );
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     final muted = Theme.of(context).colorScheme.onSurface.withOpacity(0.4);
+//     final bool loggedin = AppSettingsHiveService.getLoggedIn();
+//     return Column(
+//       children: [
+//         Container(
+//           height: 40,
+//           padding: const EdgeInsets.symmetric(
+//             horizontal: 4,
+//             vertical: 2,
+//           ),
+//           child: IntrinsicHeight(
+//             child: Row(
+//               children: [
+//                 // /// COMMENT
+//                 // Expanded(
+//                 //   flex: 3,
+//                 //   child: InkWell(
+//                 //     onTap: () {},
+//                 //     child: Row(
+//                 //       mainAxisAlignment: MainAxisAlignment.center,
+//                 //       children: [],
+//                 //     ),
+//                 //   ),
+//                 // ),
+
+//                 Expanded(
+//                     flex: 2,
+//                     child: Row(
+//                       children: [
+//                         if (!widget.hasVoted)
+//                           Text(
+//                             'Tap to vote',
+//                             style: GoogleFonts.dmSans(
+//                               fontSize: 15,
+//                               fontWeight: FontWeight.w500,
+//                               color: ThemeStore.isDark
+//                                   ? Colors.white
+//                                   : Colors.black,
+//                             ),
+//                           ),
+//                         if (widget.hasVoted)
+//                           Row(
+//                             children: [
+//                               Icon(Icons.check_circle_rounded,
+//                                   size: 12,
+//                                   color: Theme.of(context).colorScheme.primary),
+//                               const SizedBox(width: 3),
+//                               Text(
+//                                 'You voted',
+//                                 style: GoogleFonts.dmSans(
+//                                   fontSize: 15,
+//                                   fontWeight: FontWeight.w500,
+//                                   color: ThemeStore.isDark
+//                                       ? Colors.white
+//                                       : Colors.black,
+//                                 ),
+//                               ),
+//                             ],
+//                           ),
+//                       ],
+//                     )),
+
+//                 _divider(),
+
+//                 Expanded(
+//                   flex: 2,
+//                   child: InkWell(
+//                     onTap: () async {
+//                       sharePoll();
+//                     },
+//                     child: Row(
+//                       mainAxisAlignment: MainAxisAlignment.center,
+//                       children: [
+//                         SvgPicture.asset(
+//                           AppImage.ic_share_post,
+//                           color: ThemeStore.isDark
+//                               ? Color(0XFFBCBCBC)
+//                               : Color(0xFF7E7E7E),
+//                           height: 20,
+//                         ),
+//                         const SizedBox(width: 5),
+//                         Text(
+//                           formatCount(int.parse(widget.poll.id!)),
+//                           style: GoogleFonts.poppins(
+//                             fontSize: 13,
+//                             color: ThemeStore.isDark
+//                                 ? Color(0XFFBCBCBC)
+//                                 : Color(0xFF7E7E7E),
+//                           ),
+//                         ),
+//                       ],
+//                     ),
+//                   ),
+//                 ),
+
+//                 _divider(),
+
+//                 /// MORE
+//                 Expanded(
+//                   flex: 2,
+//                   child: Row(
+//                     mainAxisAlignment: MainAxisAlignment.center,
+//                     children: [
+//                       Icon(
+//                         Icons.people_outline,
+//                         size: 13,
+//                         color: ThemeStore.isDark ? Colors.white : Colors.black,
+//                       ),
+//                       const SizedBox(width: 4),
+//                       Text(
+//                         '${widget.poll.totalCount} vote${widget.poll.totalCount != 1 ? 's' : ''}',
+//                         style: GoogleFonts.dmSans(
+//                           fontSize: 15,
+//                           fontWeight: FontWeight.w500,
+//                           color:
+//                               ThemeStore.isDark ? Colors.white : Colors.black,
+//                         ),
+//                       ),
+//                     ],
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ),
+//       ],
+//     );
+//   }
+// }
 
 class PopupPollCard extends StatefulWidget {
   final PollModel poll;

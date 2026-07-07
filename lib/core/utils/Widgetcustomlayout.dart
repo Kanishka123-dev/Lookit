@@ -1,10 +1,16 @@
 import 'dart:ui';
 
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:makkalcalendar/Core/res/AppStyle.dart';
+import 'package:makkalcalendar/api_services/APIServices.dart';
+import 'package:makkalcalendar/core/model/CommonAPIResponse.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
+import 'package:makkalcalendar/core/utils/Support.dart';
+import 'package:makkalcalendar/core/utils/theme_store.dart';
+import 'package:makkalcalendar/views/Creatersection/CreaterForm.dart';
 import 'package:shimmer/shimmer.dart';
 
 class Widgetcustomlayout extends StatelessWidget {
@@ -541,3 +547,254 @@ formatoptitle(
 //     ),
 //   );
 // }
+
+class CommonReportDialog {
+  static Future<void> show({
+    required BuildContext context,
+    required String id,
+    required String type,
+    VoidCallback? onSuccess,
+  }) async {
+    final formKey = GlobalKey<FormState>();
+
+    final TextEditingController messageCtrl = TextEditingController();
+
+    bool isLoading = false;
+
+    const List<String> reasons = [
+      "Abusive Content",
+      "Spam",
+      "False Information",
+      "Harassment",
+      "Hate Speech",
+      "Violence",
+      "Adult Content",
+      "Child Safety",
+      "Copyright Violation",
+      "Other",
+    ];
+
+    String? selectedReason;
+
+    await showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            Future<void> submit() async {
+              if (!formKey.currentState!.validate()) return;
+
+              setState(() => isLoading = true);
+
+              try {
+                CommonAPIResponse response =
+                    await APIServices().postcontentreport(
+                  id: id,
+                  type: type,
+                  tile: selectedReason!,
+                  content: messageCtrl.text.trim(),
+                );
+
+                setState(() => isLoading = false);
+
+                if (!dialogContext.mounted) return;
+
+                if (response.code == 200) {
+                  Navigator.pop(dialogContext);
+
+                  successtoast("Report successfully");
+
+                  onSuccess?.call();
+                } else {
+                  successtoast("Report failed");
+                }
+              } catch (e) {
+                setState(() => isLoading = false);
+                failedtoast("Report failed");
+              }
+            }
+
+            return ValueListenableBuilder(
+                valueListenable: ThemeStore.isDarkNotifier,
+                builder: (context, value, child) {
+                  final isDark = ThemeStore.isDark;
+                  final bgColor =
+                      isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
+                  final boxColor =
+                      isDark ? Color(0XFF131316) : const Color(0xFFF6F6F6);
+                  final borderColor =
+                      isDark ? Color(0XFF1E1E24) : const Color(0xFFEAEAEA);
+                  final bannerborderColor =
+                      isDark ? Color(0XFF1E1E24) : const Color(0xFF3B1F6B);
+                  final TextColor =
+                      isDark ? Color(0XFFDDDDDD) : const Color(0xFF1B1B1B);
+                  final highlihtColor =
+                      isDark ? Color(0XFF555555) : const Color(0xFF555555);
+                  return Dialog(
+                    backgroundColor: bgColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Form(
+                        key: formKey,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              "Report Content",
+                              style: GoogleFonts.poppins(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                  color: TextColor),
+                            ),
+                            const SizedBox(height: 20),
+                            DropdownButtonFormField2<String>(
+                              value: selectedReason,
+                              decoration: _decoration("Select reason"),
+                              dropdownStyleData: _dropdownStyle(boxColor),
+                              items: reasons
+                                  .map(
+                                    (e) => DropdownMenuItem(
+                                      value: e,
+                                      child: Text(
+                                        e,
+                                        style: TextStyle(color: TextColor),
+                                      ),
+                                    ),
+                                  )
+                                  .toList(),
+                              validator: (v) =>
+                                  v == null ? "Select report reason" : null,
+                              onChanged: isLoading
+                                  ? null
+                                  : (v) {
+                                      setState(() {
+                                        selectedReason = v;
+                                      });
+                                    },
+                            ),
+                            const SizedBox(height: 15),
+                            TextFormField(
+                              controller: messageCtrl,
+                              enabled: !isLoading,
+                              maxLines: 4,
+                              style: TextStyle(color: TextColor),
+                              decoration: InputDecoration(
+                                  // label: Text("Mobile Number"),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(6),
+                                    borderSide:
+                                        BorderSide(color: highlihtColor),
+                                  ),
+                                  errorBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(6),
+                                    borderSide: const BorderSide(
+                                      color: Color.fromARGB(255, 184, 0, 0),
+                                      width: 1.5, // full visible border
+                                    ),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(6),
+                                    borderSide: const BorderSide(
+                                      color: Color.fromARGB(255, 184, 0, 0),
+                                      width: 1.5,
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(6),
+                                    borderSide: const BorderSide(
+                                      color: Color(0xFF9700B8),
+                                    ),
+                                  ),
+                                  hintText: 'Please enter your Email',
+                                  hintStyle:
+                                      TextStyle(fontSize: 12, color: TextColor),
+                                  isDense: true,
+                                  counterText: "", // 🔥 hide 0/10
+                                  contentPadding: EdgeInsets.symmetric(
+                                    vertical: 5,
+                                    horizontal: 2,
+                                  )),
+                              validator: (v) {
+                                if (v == null || v.trim().isEmpty) {
+                                  return "Please enter details";
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(height: 20),
+                            if (isLoading)
+                              const Padding(
+                                padding: EdgeInsets.only(bottom: 20),
+                                child: CircularProgressIndicator(),
+                              ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: OutlinedButton(
+                                    onPressed: isLoading
+                                        ? null
+                                        : () => Navigator.pop(dialogContext),
+                                    child: const Text("Cancel"),
+                                  ),
+                                ),
+                                const SizedBox(width: 15),
+                                Expanded(
+                                  child: ElevatedButton(
+                                    onPressed: isLoading ? null : submit,
+                                    child: Text(
+                                      isLoading ? "Submitting..." : "Submit",
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                });
+          },
+        );
+      },
+    );
+  }
+}
+
+InputDecoration _decoration(String label) {
+  return InputDecoration(
+    labelText: label,
+    focusedBorder: OutlineInputBorder(
+      borderSide: const BorderSide(color: AppColor.colorGray, width: 1),
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderSide: const BorderSide(color: AppColor.colorbordercolor, width: 1),
+    ),
+    errorBorder: OutlineInputBorder(
+      borderSide: const BorderSide(color: AppColor.colorRed, width: 1),
+    ),
+    isDense: true,
+    contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 2),
+  );
+}
+
+DropdownStyleData _dropdownStyle(Color boxcolor) {
+  return DropdownStyleData(
+    maxHeight: 250,
+    elevation: 4,
+    decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        color: boxcolor,
+        border: Border.all(width: 1, color: AppColor.colorbordercolor)),
+    offset: const Offset(-20, 0),
+    scrollbarTheme: ScrollbarThemeData(
+      radius: const Radius.circular(40),
+      thickness: MaterialStateProperty.all(6),
+      thumbVisibility: MaterialStateProperty.all(true),
+    ),
+  );
+}

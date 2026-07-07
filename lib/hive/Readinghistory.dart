@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'package:makkalcalendar/models/home/Trendingnews.dart';
 import 'package:makkalcalendar/models/news/ResultNews.dart';
@@ -11,6 +12,13 @@ class ReadingHistoryHiveService {
       return Hive.box(boxName);
     }
     return await Hive.openBox(boxName);
+  }
+
+  static final ValueNotifier<String> storageNotifier =
+      ValueNotifier<String>("0 KB");
+
+  static Future<void> refreshStorageSize() async {
+    storageNotifier.value = await getHistoryStorageSize();
   }
 
   /// Save once. If already viewed, update viewedAt only.
@@ -106,6 +114,8 @@ class ReadingHistoryHiveService {
   static Future<void> clearHistory() async {
     final box = await _box();
     await box.clear();
+
+    await refreshStorageSize();
   }
 
   /// Get Hive box storage size

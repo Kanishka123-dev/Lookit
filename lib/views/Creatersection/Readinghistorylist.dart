@@ -38,6 +38,7 @@ class _ReadinghistorylistState extends State<Readinghistorylist> {
   void initState() {
     super.initState();
     loadHistory();
+    ReadingHistoryHiveService.refreshStorageSize();
   }
 
   Future<void> loadHistory() async {

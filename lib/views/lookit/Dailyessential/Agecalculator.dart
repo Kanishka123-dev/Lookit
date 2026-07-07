@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'dart:math';
-
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:makkalcalendar/Core/res/AppColor.dart';
@@ -11,13 +11,17 @@ import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/utils/AppNavigator.dart';
 import 'package:makkalcalendar/core/utils/Constants.dart';
 import 'package:makkalcalendar/core/utils/PreferencesManager.dart';
+import 'package:makkalcalendar/core/utils/theme_store.dart';
 import 'package:makkalcalendar/core/widgets/WidgetPopup.dart';
+import 'package:makkalcalendar/core/widgets/WidgetSupport.dart';
 import 'package:makkalcalendar/core/widgets/WidgetText.dart';
 import 'package:makkalcalendar/onboard/lookitlogin.dart/Loginpage.dart';
+import 'package:makkalcalendar/onboard/lookitlogin.dart/Lookitnewslogin.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:flutter_holo_date_picker/flutter_holo_date_picker.dart';
 
 class AgeCalculatorScreen extends StatefulWidget {
   const AgeCalculatorScreen({Key? key}) : super(key: key);
@@ -28,6 +32,7 @@ class AgeCalculatorScreen extends StatefulWidget {
 
 class _AgeCalculatorScreenState extends State<AgeCalculatorScreen> {
   DateTime? _dob;
+  final TextEditingController dobController = TextEditingController();
   int yearsget = 0;
   int monthsget = 0;
   int daysget = 0;
@@ -175,448 +180,546 @@ class _AgeCalculatorScreenState extends State<AgeCalculatorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-          backgroundColor: Colors.white,
-          title: Text(
-            "Age Calculator",
-            style: AppStyle.textStyleSemiBold
-                .copyWith(fontSize: 16, color: AppColor.colorBlack),
-          ),
-          leading: IconButton(
-            onPressed: () {
-              AdMobHelper.showInterstitialarticlesection();
-              navigatePop(context);
-            },
-            icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
-          )),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text(
-                "Select your Date of Birth",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-              ),
-              const SizedBox(height: 20),
-              GestureDetector(
-                onTap: _pickDate,
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: AppColor.colorPrimary,
+    return ValueListenableBuilder(
+        valueListenable: ThemeStore.isDarkNotifier,
+        builder: (context, value, child) {
+          final isDark = ThemeStore.isDark;
+          final primaryText = isDark ? Colors.white : Colors.black;
+          final secondaryText = isDark ? Colors.white70 : Colors.black54;
+          final bgColor = isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
+          final boxColor = isDark ? Color(0XFF131316) : const Color(0xFFF6F6F6);
+          final borderColor =
+              isDark ? Color(0XFF1E1E24) : const Color(0xFFEAEAEA);
+          final bannerborderColor =
+              isDark ? Color(0XFF2A1A4A) : const Color(0xFF3B1F6B);
+          final TextColor =
+              isDark ? Color(0XFFDDDDDD) : const Color(0xFF1B1B1B);
+          final highlihtColor =
+              isDark ? Color(0XFF555555) : const Color(0xFF555555);
+
+          return Scaffold(
+            backgroundColor: bgColor,
+            // appBar: AppBar(
+            //     backgroundColor: bgColor,
+            //     title: Text(
+            //       "Age Calculator",
+            //       style: AppStyle.textStyleSemiBold
+            //           .copyWith(fontSize: 16, color: AppColor.colorBlack),
+            //     ),
+            //     leading: IconButton(
+            //       onPressed: () {
+            //         AdMobHelper.showInterstitialarticlesection();
+            //         navigatePop(context);
+            //       },
+            //       icon: Image.asset(AppImage.lookitnavback,
+            //           height: 24, width: 24),
+            //     )),
+            body: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 30,
                     ),
-                    borderRadius: BorderRadius.circular(10),
-                    color: Colors.white,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        _dob == null
-                            ? "Choose Date"
-                            : DateFormat("dd MMM yyyy").format(_dob!),
-                        style: const TextStyle(fontSize: 16),
-                      ),
-                      const Icon(
-                        Icons.calendar_today,
-                        color: AppColor.colorPrimary,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  minimumSize: const Size(double.infinity, 50),
-                  backgroundColor: AppColor.colorTFFFocus,
-                ),
-                onPressed: () {
-                  if (_dob == null) {
-                    customAlertPopupcolorful(context, "Alert", "DOB",
-                        "Please select the DOB", "OK", (context) => null);
-                  } else {
-                    _calculateAge();
-                  }
-                },
-                child: Text("Calculate Age",
-                    style: AppStyle.textStyleSemiBold
-                        .copyWith(fontSize: 16, color: AppColor.colorwhite)),
-              ),
-              const SizedBox(height: 30),
-              if (_ageResult.isNotEmpty)
-                Screenshot(
-                  controller: _screenshotController,
-                  child: Column(
-                    children: [
-                      Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          Container(
-                            width: double.infinity,
-                            // height: 500,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              border: Border.all(
-                                color: AppColor.colorTFFFocus,
-                                width: 0.5,
-                              ),
-                              borderRadius: BorderRadius.circular(20),
+                    CommonAppBar(
+                      title: "Age Calculator",
+                      onBack: () {
+                        navigatePop(context);
+                      },
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    Text(
+                      "Select your Date of Birth",
+                      style: GoogleFonts.dmSans(
+                          color: TextColor,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 20),
+                    TextFormField(
+                      controller: dobController,
+                      style: TextStyle(color: TextColor),
+
+                      readOnly: true, // important (prevents keyboard)
+                      decoration: InputDecoration(
+                          hintText: 'Please enter your date of birth',
+                          hintStyle: TextStyle(fontSize: 12, color: TextColor),
+                          // suffixIcon: Icon(Icons.calendar_today),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(6),
+                            borderSide: BorderSide(color: highlihtColor),
+                          ),
+                          errorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(6),
+                            borderSide: const BorderSide(
+                              color: Color.fromARGB(255, 184, 0, 0),
+                              width: 1.5, // full visible border
                             ),
-                            child: Column(
+                          ),
+                          focusedErrorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(6),
+                            borderSide: const BorderSide(
+                              color: Color.fromARGB(255, 184, 0, 0),
+                              width: 1.5,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(6),
+                            borderSide: const BorderSide(
+                              color: Color(0xFF9700B8),
+                            ),
+                          ),
+                          contentPadding: EdgeInsets.all(0)),
+                      onTap: () async {
+                        DateTime? pickedDate =
+                            await DatePicker.showSimpleDatePicker(
+                          context,
+                          firstDate: DateTime(1900),
+                          lastDate: DateTime.now(),
+                          initialDate: DateTime(2000),
+                          dateFormat: "dd-MM-yyyy",
+                          itemTextStyle: const TextStyle(fontSize: 20),
+                        );
+
+                        if (pickedDate != null) {
+                          _dob = pickedDate;
+
+                          dobController.text =
+                              "${pickedDate.day.toString().padLeft(2, '0')}-"
+                              "${pickedDate.month.toString().padLeft(2, '0')}-"
+                              "${pickedDate.year}";
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 20),
+                    commonButton(
+                        context: context,
+                        text: "Calculate Age",
+                        onTap: () {
+                          if (_dob == null) {
+                            customAlertPopupcolorful(
+                                context,
+                                "Alert",
+                                "DOB",
+                                "Please select the DOB",
+                                "OK",
+                                (context) => null);
+                          } else {
+                            _calculateAge();
+                          }
+                        }),
+                    const SizedBox(height: 30),
+                    if (_ageResult.isNotEmpty)
+                      Screenshot(
+                        controller: _screenshotController,
+                        child: Column(
+                          children: [
+                            Stack(
+                              clipBehavior: Clip.none,
                               children: [
                                 Container(
-                                  height: 40,
-                                  decoration: BoxDecoration(
-                                    color: AppColor.colorTFFFocus,
-                                    borderRadius: BorderRadius.only(
-                                      topLeft: Radius.circular(18),
-                                      topRight: Radius.circular(18),
-                                    ),
-                                  ),
-                                ),
-                                Container(
-                                  color: AppColor.colorTFFFocus,
-                                  child: Row(
-                                    children: [
-                                      const SizedBox(width: 20),
-                                      Container(
-                                        height: 60,
-                                        width: 60,
-                                        padding: const EdgeInsets.all(3),
-                                        decoration: const BoxDecoration(
-                                          gradient: LinearGradient(colors: [
-                                            Color(0xFFFFE0B2),
-                                            Color(0xFFFFCC80),
-                                            Color(0xFFFFB74D),
-                                          ]),
-                                          shape: BoxShape.circle,
-                                        ),
-                                        child: Container(
-                                          child: ClipOval(
-                                            child: Image.network(
-                                              Constants
-                                                  .profileiamge[randomIndex]!,
-                                              // "https://tnreaders.in/media/mpeoplesmedia/profile.png",
-                                              height: 50,
-                                              width: 50,
-                                              fit: BoxFit.cover,
-                                              loadingBuilder:
-                                                  (context, child, progress) {
-                                                if (progress == null)
-                                                  return child;
-                                                return Shimmer.fromColors(
-                                                  highlightColor: Colors.white,
-                                                  baseColor: Colors.grey,
-                                                  child: Container(
-                                                    color: Colors.grey,
-                                                    height: 180,
-                                                    width: double.infinity,
-                                                  ),
-                                                );
-                                              },
-                                              errorBuilder:
-                                                  (context, error, stackTrace) {
-                                                return Container(
-                                                  color: Colors.grey[300],
-                                                  child: const Center(
-                                                    child: Icon(Icons.person,
-                                                        size: 40,
-                                                        color: Colors.black45),
-                                                  ),
-                                                );
-                                              },
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 20),
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            children: [
-                                              Icon(
-                                                Icons.person,
-                                                color: Colors.white,
-                                                size: 16,
-                                              ),
-                                              Text(
-                                                username,
-                                                style: AppStyle
-                                                    .textStyleSemiBold
-                                                    .copyWith(
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.bold,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          SizedBox(
-                                            height: 10,
-                                          ),
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            children: [
-                                              Icon(
-                                                Icons.cake,
-                                                color: Colors.white,
-                                                size: 16,
-                                              ),
-                                              Text(
-                                                _dob == null
-                                                    ? "Choose Date"
-                                                    : DateFormat("dd MMM yyyy")
-                                                        .format(_dob!),
-                                                style: AppStyle
-                                                    .textStyleSemiBold
-                                                    .copyWith(
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.bold,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          SizedBox(
-                                            height: 10,
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                appText(
-                                  text: "Your Age Right Now",
-                                  style: AppStyle.textStyleMedium.copyWith(
-                                      color: AppColor.colorTFFFocus,
-                                      fontSize: 14),
-                                ),
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: formatbox(
-                                        "Years",
-                                        yearsget.toString(),
-                                        const Color.fromARGB(255, 211, 34, 175),
-                                        AppColor.colorwhite,
-                                        // MediaQuery.of(context).size.width / 3
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: formatbox(
-                                        "Months",
-                                        monthsget.toString(),
-                                        const Color.fromARGB(255, 0, 117, 4),
-                                        AppColor.colorwhite,
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: formatbox(
-                                        "Days",
-                                        daysget.toString(),
-                                        const Color.fromARGB(248, 7, 102, 255),
-                                        AppColor.colorwhite,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Column(
-                                  children: [
-                                    formatbox1(
-                                      AppColor.colorTFFFocus,
-                                      "Total Months",
-                                      totalMonthsget.toString(),
-                                      Colors.white,
-                                      Colors.white,
-                                      AppColor.colorBlack,
-                                    ),
-                                    formatbox1(
-                                      AppColor.colorTFFFocus,
-                                      "Total Weeks",
-                                      totalWeeksget.toString(),
-                                      Colors.white,
-                                      Colors.white,
-                                      AppColor.colorBlack,
-                                    ),
-                                    formatbox1(
-                                      AppColor.colorTFFFocus,
-                                      "Total Days",
-                                      totalDaysget.toString(),
-                                      Colors.white,
-                                      Colors.white,
-                                      AppColor.colorBlack,
-                                    ),
-                                    formatbox1(
-                                      AppColor.colorTFFFocus,
-                                      "Total Hours",
-                                      totalHoursget.toString(),
-                                      Colors.white,
-                                      Colors.white,
-                                      AppColor.colorBlack,
-                                    ),
-                                    formatbox1(
-                                      AppColor.colorTFFFocus,
-                                      "Total Minutes",
-                                      totalMinutesget.toString(),
-                                      Colors.white,
-                                      Colors.white,
-                                      AppColor.colorBlack,
-                                    ),
-                                    formatbox1(
-                                      AppColor.colorTFFFocus,
-                                      "Total Seconds",
-                                      totalSecondsget.toString(),
-                                      Colors.white,
-                                      Colors.white,
-                                      AppColor.colorBlack,
-                                    ),
-                                    const SizedBox(height: 10),
-                                  ],
-                                ),
-                                // Suppose DOB is 1990-10-05 (no specific time)
-                                Container(
                                   width: double.infinity,
-                                  margin: const EdgeInsets.all(10),
-                                  padding: const EdgeInsets.all(16),
+                                  // height: 500,
                                   decoration: BoxDecoration(
-                                    color: Colors.deepPurple.withOpacity(0.1),
-                                    borderRadius: BorderRadius.circular(12),
+                                    color: Colors.white,
+                                    border: Border.all(
+                                      color: Color(0xFF820093),
+                                      width: 0.5,
+                                    ),
+                                    borderRadius: BorderRadius.circular(20),
                                   ),
                                   child: Column(
                                     children: [
+                                      Container(
+                                        height: 40,
+                                        decoration: BoxDecoration(
+                                          gradient: const LinearGradient(
+                                            colors: [
+                                              Color(0xFF820093),
+                                              Color(0xFFD414F5),
+                                            ],
+                                          ),
+                                          borderRadius: BorderRadius.only(
+                                            topLeft: Radius.circular(18),
+                                            topRight: Radius.circular(18),
+                                          ),
+                                        ),
+                                      ),
+                                      Container(
+                                        decoration: BoxDecoration(
+                                          gradient: const LinearGradient(
+                                            colors: [
+                                              Color(0xFF820093),
+                                              Color(0xFFD414F5),
+                                            ],
+                                          ),
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            const SizedBox(width: 20),
+                                            Container(
+                                              height: 60,
+                                              width: 60,
+                                              padding: const EdgeInsets.all(3),
+                                              decoration: const BoxDecoration(
+                                                gradient:
+                                                    LinearGradient(colors: [
+                                                  Color(0xFFFFE0B2),
+                                                  Color(0xFFFFCC80),
+                                                  Color(0xFFFFB74D),
+                                                ]),
+                                                shape: BoxShape.circle,
+                                              ),
+                                              child: Container(
+                                                child: ClipOval(
+                                                  child: Image.network(
+                                                    Constants.strprofileicon,
+                                                    // "https://tnreaders.in/media/mpeoplesmedia/profile.png",
+                                                    height: 50,
+                                                    width: 50,
+                                                    fit: BoxFit.cover,
+                                                    loadingBuilder: (context,
+                                                        child, progress) {
+                                                      if (progress == null)
+                                                        return child;
+                                                      return Shimmer.fromColors(
+                                                        highlightColor:
+                                                            Colors.white,
+                                                        baseColor: Colors.grey,
+                                                        child: Container(
+                                                          color: Colors.grey,
+                                                          height: 180,
+                                                          width:
+                                                              double.infinity,
+                                                        ),
+                                                      );
+                                                    },
+                                                    errorBuilder: (context,
+                                                        error, stackTrace) {
+                                                      return Container(
+                                                        color: Colors.grey[300],
+                                                        child: const Center(
+                                                          child: Icon(
+                                                              Icons.person,
+                                                              size: 40,
+                                                              color: Colors
+                                                                  .black45),
+                                                        ),
+                                                      );
+                                                    },
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(width: 20),
+                                            Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Icon(
+                                                      Icons.person,
+                                                      color: Colors.white,
+                                                      size: 16,
+                                                    ),
+                                                    Text(
+                                                      username,
+                                                      style: AppStyle
+                                                          .textStyleSemiBold
+                                                          .copyWith(
+                                                        fontSize: 16,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: Colors.white,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                                SizedBox(
+                                                  height: 10,
+                                                ),
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Icon(
+                                                      Icons.cake,
+                                                      color: Colors.white,
+                                                      size: 16,
+                                                    ),
+                                                    Text(
+                                                      _dob == null
+                                                          ? "Choose Date"
+                                                          : DateFormat(
+                                                                  "dd MMM yyyy")
+                                                              .format(_dob!),
+                                                      style: AppStyle
+                                                          .textStyleSemiBold
+                                                          .copyWith(
+                                                        fontSize: 16,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: Colors.white,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                                SizedBox(
+                                                  height: 10,
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
                                       appText(
-                                        text: "Next Birthday Countdown",
+                                        text: "Your Age Right Now",
                                         style: AppStyle.textStyleMedium
                                             .copyWith(
-                                                color: AppColor.colorPrimary,
+                                                color: Color(0xFF820093),
                                                 fontSize: 14),
                                       ),
-                                      NextBirthdayCountdown(
-                                        dateOfBirth: DateTime(
-                                            _dob!.year, _dob!.month, _dob!.day),
-                                        showTotalSeconds: true,
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: formatbox(
+                                              "Years",
+                                              yearsget.toString(),
+                                              const Color.fromARGB(
+                                                  255, 211, 34, 175),
+                                              AppColor.colorwhite,
+                                              // MediaQuery.of(context).size.width / 3
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: formatbox(
+                                              "Months",
+                                              monthsget.toString(),
+                                              const Color.fromARGB(
+                                                  255, 0, 117, 4),
+                                              AppColor.colorwhite,
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: formatbox(
+                                              "Days",
+                                              daysget.toString(),
+                                              const Color.fromARGB(
+                                                  248, 7, 102, 255),
+                                              AppColor.colorwhite,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Column(
+                                        children: [
+                                          formatbox1(
+                                            Color(0xFF820093),
+                                            "Total Months",
+                                            totalMonthsget.toString(),
+                                            Colors.white,
+                                            Colors.white,
+                                            AppColor.colorBlack,
+                                          ),
+                                          formatbox1(
+                                            Color(0xFF820093),
+                                            "Total Weeks",
+                                            totalWeeksget.toString(),
+                                            Colors.white,
+                                            Colors.white,
+                                            AppColor.colorBlack,
+                                          ),
+                                          formatbox1(
+                                            Color(0xFF820093),
+                                            "Total Days",
+                                            totalDaysget.toString(),
+                                            Colors.white,
+                                            Colors.white,
+                                            AppColor.colorBlack,
+                                          ),
+                                          formatbox1(
+                                            Color(0xFF820093),
+                                            "Total Hours",
+                                            totalHoursget.toString(),
+                                            Colors.white,
+                                            Colors.white,
+                                            AppColor.colorBlack,
+                                          ),
+                                          formatbox1(
+                                            Color(0xFF820093),
+                                            "Total Minutes",
+                                            totalMinutesget.toString(),
+                                            Colors.white,
+                                            Colors.white,
+                                            AppColor.colorBlack,
+                                          ),
+                                          formatbox1(
+                                            Color(0xFF820093),
+                                            "Total Seconds",
+                                            totalSecondsget.toString(),
+                                            Colors.white,
+                                            Colors.white,
+                                            AppColor.colorBlack,
+                                          ),
+                                          const SizedBox(height: 10),
+                                        ],
+                                      ),
+                                      // Suppose DOB is 1990-10-05 (no specific time)
+                                      Container(
+                                        width: double.infinity,
+                                        margin: const EdgeInsets.all(10),
+                                        padding: const EdgeInsets.all(16),
+                                        decoration: BoxDecoration(
+                                          color: Colors.deepPurple
+                                              .withOpacity(0.1),
+                                          borderRadius:
+                                              BorderRadius.circular(12),
+                                        ),
+                                        child: Column(
+                                          children: [
+                                            appText(
+                                              text: "Next Birthday Countdown",
+                                              style: AppStyle.textStyleMedium
+                                                  .copyWith(
+                                                      color:
+                                                          AppColor.colorPrimary,
+                                                      fontSize: 14),
+                                            ),
+                                            NextBirthdayCountdown(
+                                              dateOfBirth: DateTime(_dob!.year,
+                                                  _dob!.month, _dob!.day),
+                                              showTotalSeconds: true,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Container(
+                                        margin: const EdgeInsets.all(10),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius:
+                                              BorderRadius.circular(12),
+                                          gradient: const LinearGradient(
+                                            colors: [Colors.white, Colors.grey],
+                                            begin: Alignment.topCenter,
+                                            end: Alignment.bottomCenter,
+                                          ),
+                                        ),
                                       ),
                                     ],
                                   ),
                                 ),
-                                Container(
-                                  margin: const EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(12),
-                                    gradient: const LinearGradient(
-                                      colors: [Colors.white, Colors.grey],
-                                      begin: Alignment.topCenter,
-                                      end: Alignment.bottomCenter,
-                                    ),
+                                Positioned(
+                                  top: -15,
+                                  left: 13,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: List.generate(13, (index) {
+                                      return Container(
+                                        width: 7,
+                                        height: 30,
+                                        margin:
+                                            EdgeInsets.symmetric(horizontal: 8),
+                                        decoration: BoxDecoration(
+                                          color: Colors.grey.shade300,
+                                          borderRadius:
+                                              BorderRadius.circular(12),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: Colors.black26,
+                                              blurRadius: 4,
+                                              offset: const Offset(2, 2),
+                                            )
+                                          ],
+                                        ),
+                                      );
+                                    }),
                                   ),
                                 ),
                               ],
                             ),
-                          ),
-                          Positioned(
-                            top: -15,
-                            left: 13,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: List.generate(13, (index) {
-                                return Container(
-                                  width: 7,
-                                  height: 30,
-                                  margin: EdgeInsets.symmetric(horizontal: 8),
-                                  decoration: BoxDecoration(
-                                    color: Colors.grey.shade300,
-                                    borderRadius: BorderRadius.circular(12),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black26,
-                                        blurRadius: 4,
-                                        offset: const Offset(2, 2),
-                                      )
-                                    ],
-                                  ),
-                                );
-                              }),
+                            // GestureDetector(
+
+                            //   child: Container(
+                            //     height: 50,
+                            //     width: double.infinity,
+                            //     margin: const EdgeInsets.symmetric(
+                            //         horizontal: 20, vertical: 20),
+                            //     padding:
+                            //         const EdgeInsets.symmetric(horizontal: 10),
+                            //     decoration: BoxDecoration(
+                            //       color: AppColor.colorTFFFocus,
+                            //       borderRadius: BorderRadius.circular(12),
+                            //     ),
+                            //     child: Row(
+                            //       mainAxisAlignment: MainAxisAlignment.center,
+                            //       children: [
+                            //         const Icon(
+                            //           Icons.share,
+                            //           color: AppColor.colorwhite,
+                            //         ),
+                            //         Text(
+                            //           "பகிரவும்",
+                            //           textAlign: TextAlign.center,
+                            //           style: const TextStyle(
+                            //             fontSize: 20,
+                            //             fontWeight: FontWeight.bold,
+                            //             color: Colors.white,
+                            //           ),
+                            //         ),
+                            //       ],
+                            //     ),
+                            //   ),
+                            // ),
+                            SizedBox(
+                              height: 10,
                             ),
-                          ),
-                        ],
-                      ),
-                      GestureDetector(
-                        onTap: () async {
-                          // Capture screenshot
-                          final image = await _screenshotController.capture();
+                            commonButton(
+                              context: context,
+                              text: "பகிரவும்",
+                              onTap: () async {
+                                // Capture screenshot
+                                final image =
+                                    await _screenshotController.capture();
 
-                          if (image != null) {
-                            final directory =
-                                await getApplicationDocumentsDirectory();
-                            final imagePath =
-                                await File('${directory.path}/result.png')
-                                    .create();
-                            await imagePath.writeAsBytes(image);
+                                if (image != null) {
+                                  final directory =
+                                      await getApplicationDocumentsDirectory();
+                                  final imagePath =
+                                      await File('${directory.path}/result.png')
+                                          .create();
+                                  await imagePath.writeAsBytes(image);
 
-                            // Share with Tamil text + app link
-                            await Share.shareXFiles(
-                              [XFile(imagePath.path)],
-                              text: "📱 உங்கள் வயது கணிப்பு 🕒\n\n"
-                                  "👉 மேலும் கணக்கிட MyApp ஐ பதிவிறக்கவும்:\n"
-                                  "${Constants.playStoreURL}\n\n",
-                            );
-                          }
-                        },
-                        child: Container(
-                          height: 50,
-                          width: double.infinity,
-                          margin: const EdgeInsets.symmetric(
-                              horizontal: 20, vertical: 20),
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          decoration: BoxDecoration(
-                            color: AppColor.colorTFFFocus,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(
-                                Icons.share,
-                                color: AppColor.colorwhite,
-                              ),
-                              Text(
-                                "பகிரவும்",
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ],
-                          ),
+                                  // Share with Tamil text + app link
+                                  await Share.shareXFiles(
+                                    [XFile(imagePath.path)],
+                                    text: "📱 உங்கள் வயது கணிப்பு 🕒\n\n"
+                                        "👉 மேலும் கணக்கிட MyApp ஐ பதிவிறக்கவும்:\n"
+                                        "${Constants.playStoreURL}\n\n",
+                                  );
+                                }
+                              },
+                            )
+                          ],
                         ),
                       ),
-                    ],
-                  ),
+                  ],
                 ),
-            ],
-          ),
-        ),
-      ),
-    );
+              ),
+            ),
+          );
+        });
   }
 }
 

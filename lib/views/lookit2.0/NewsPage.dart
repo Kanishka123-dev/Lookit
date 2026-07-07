@@ -1361,56 +1361,6 @@ class _UpdatepostfeedviewState extends State<Updatepostfeedview> {
     setState(() => isLoading = false);
   }
 
-  // Future<void> handleReaction({
-  //   required Box box,
-  //   required String postId,
-  //   required String newReaction, // "like" or "dislike"
-  //   required BuildContext context,
-  // }) async {
-  //   final currentReaction = box.get(postId);
-  //   print(Constants.isLoggedIn);
-
-  //   if (currentReaction == null) {
-  //     // First time reaction
-  //     await box.put(postId, newReaction);
-
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //       // apiLikeNewsnew(context, postId, newReaction, "");
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, "");
-  //     }
-  //   } else if (currentReaction == newReaction) {
-  //     // Remove same reaction
-  //     await box.delete(postId);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //       // apiLikeNewsnew(context, postId, "", newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, "", newReaction);
-  //     }
-  //   } else if (currentReaction != "like") {
-  //     // Switching reaction
-  //     await box.put(postId, newReaction);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //       // apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     }
-  //   } else if (currentReaction != "dislike") {
-  //     // Switching reaction
-  //     await box.put(postId, newReaction);
-  //     print(APIConfig.authToken);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //       // apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     }
-  //   }
-  // }
-
   Future<void> handlelikReaction({
     required Box box,
     required String postId,

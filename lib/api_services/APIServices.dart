@@ -927,6 +927,29 @@ class APIServices extends CoreAPIServices {
     return Future.value(finalResponse);
   }
 
+  Future<CommonAPIResponse> postcontentreport(
+      {required String id,
+      required String type,
+      required String tile,
+      required String content}) async {
+    CommonAPIResponse finalResponse =
+        CommonAPIResponse(code: 500, message: "Report Failed");
+    await appAPIManager.dio.post("reports", data: {
+      "post_id": id,
+      "type": type,
+      "message": content,
+      "title": tile
+    }).then((response) async {
+      finalResponse.code = 200;
+      finalResponse.message = "Report successfully";
+    }).onError((error, stackTrace) {
+      error as DioException;
+      errorResponse1 = formatCodeError(error);
+      finalResponse = errorResponse1;
+    });
+    return Future.value(finalResponse);
+  }
+
   Future<ResultLikeStatus> fetchNewsLikeStatus(data) async {
     return await appAPIManager.dio
         .post("post-likecheck", data: data)

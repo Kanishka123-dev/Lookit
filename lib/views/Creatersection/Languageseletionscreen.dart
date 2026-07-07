@@ -14,8 +14,70 @@ class LanguageScreen extends StatefulWidget {
   State<LanguageScreen> createState() => _LanguageScreenState();
 }
 
-class _LanguageScreenState extends State<LanguageScreen> {
+class _LanguageScreenState extends State<LanguageScreen>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  late Animation<Offset> _logoAnimation;
+  late Animation<Offset> _contentAnimation;
+  late Animation<Offset> _buttonAnimation;
+
+  late Animation<double> _fadeAnimation;
+
   String selectedLanguage = Constants.Applanguage;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1200),
+    );
+
+    _fadeAnimation = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOut,
+    );
+
+    _logoAnimation = Tween<Offset>(
+      begin: const Offset(0, -0.4),
+      end: Offset.zero,
+    ).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.0, 0.4, curve: Curves.easeOut),
+      ),
+    );
+
+    _contentAnimation = Tween<Offset>(
+      begin: const Offset(0, 0.3),
+      end: Offset.zero,
+    ).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.2, 0.8, curve: Curves.easeOut),
+      ),
+    );
+
+    _buttonAnimation = Tween<Offset>(
+      begin: const Offset(0, 1),
+      end: Offset.zero,
+    ).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.6, 1, curve: Curves.easeOut),
+      ),
+    );
+
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,54 +114,79 @@ class _LanguageScreenState extends State<LanguageScreen> {
                     },
                   ),
                   const SizedBox(height: 35),
-                  SizedBox(
-                    height: 130,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          width: 95,
-                          height: 90,
-                          margin: const EdgeInsets.only(left: 80),
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade200,
-                            borderRadius: BorderRadius.circular(8),
+                  FadeTransition(
+                    opacity: _fadeAnimation,
+                    child: SlideTransition(
+                        position: _logoAnimation,
+                        child: SizedBox(
+                          height: 130,
+                          width: 180,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: selectedLanguage == "English"
+                                ? [
+                                    _tamilCard(),
+                                    _englishCard(),
+                                  ]
+                                : [
+                                    _englishCard(),
+                                    _tamilCard(),
+                                  ],
                           ),
-                          child: Center(
-                            child: Text(
-                              "த",
-                              style: GoogleFonts.anekTamil(
-                                fontSize: 52,
-                                color: Colors.grey,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
+                        )
+                        //  SizedBox(
+                        //   height: 130,
+                        //   child: Stack(
+                        //     alignment: Alignment.center,
+                        //     children: [
+                        //       Container(
+                        //         width: 95,
+                        //         height: 90,
+                        //         margin: const EdgeInsets.only(left: 80),
+                        //         decoration: BoxDecoration(
+                        //           color: Colors.grey.shade200,
+                        //           borderRadius: BorderRadius.circular(8),
+                        //         ),
+                        //         child: Center(
+                        //           child: Text(
+                        //             "த",
+                        //             style: GoogleFonts.anekTamil(
+                        //               fontSize: 52,
+                        //               color: Colors.grey,
+                        //               fontWeight: FontWeight.w600,
+                        //             ),
+                        //           ),
+                        //         ),
+                        //       ),
+                        //       Container(
+                        //         width: 95,
+                        //         height: 110,
+                        //         margin: const EdgeInsets.only(right: 60),
+                        //         decoration: BoxDecoration(
+                        //           gradient: LinearGradient(
+                        //               begin: Alignment.topLeft,
+                        //               end: Alignment.bottomLeft,
+                        //               colors: [
+                        //                 Color(0xFF720A84),
+                        //                 Color(0XFFCA11EA)
+                        //               ]),
+                        //           borderRadius: BorderRadius.circular(8),
+                        //         ),
+                        //         child: Center(
+                        //           child: Text(
+                        //             "E",
+                        //             style: GoogleFonts.dancingScript(
+                        //               fontSize: 52,
+                        //               color: Colors.white,
+                        //               fontWeight: FontWeight.w700,
+                        //             ),
+                        //           ),
+                        //         ),
+                        //       ),
+                        //     ],
+                        //   ),
+                        // ),
                         ),
-                        Container(
-                          width: 95,
-                          height: 110,
-                          margin: const EdgeInsets.only(right: 60),
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomLeft,
-                                colors: [Color(0xFF720A84), Color(0XFFCA11EA)]),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Center(
-                            child: Text(
-                              "E",
-                              style: GoogleFonts.dancingScript(
-                                fontSize: 52,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
                   ),
                   const SizedBox(height: 15),
                   Text(
@@ -120,7 +207,8 @@ class _LanguageScreenState extends State<LanguageScreen> {
                     ),
                   ),
                   const SizedBox(height: 28),
-                  Container(
+                  AnimatedContainer(
+                    duration: Duration(seconds: 2),
                     padding: EdgeInsets.all(10),
                     decoration: BoxDecoration(
                         color: boxColor,
@@ -129,6 +217,8 @@ class _LanguageScreenState extends State<LanguageScreen> {
                     child: Column(
                       children: [
                         languageTile(
+                          bordercolor: borderColor,
+                          boxcolor: boxColor,
                           textcolor: TextColor,
                           subtextcolor: highlihtColor,
                           iconText: "A",
@@ -136,8 +226,9 @@ class _LanguageScreenState extends State<LanguageScreen> {
                           subtitle: "English",
                           value: "English",
                         ),
-                        const Divider(height: 1),
                         languageTile(
+                          bordercolor: borderColor,
+                          boxcolor: boxColor,
                           textcolor: TextColor,
                           subtextcolor: highlihtColor,
                           iconText: "த",
@@ -239,7 +330,109 @@ class _LanguageScreenState extends State<LanguageScreen> {
   Future<void> _fakeRefresh() async =>
       await Future.delayed(const Duration(milliseconds: 800));
 
+  // Widget languageTile({
+  //   required Color boxcolor,
+  //   required Color bordercolor,
+  //   required Color textcolor,
+  //   required Color subtextcolor,
+  //   required String iconText,
+  //   required String title,
+  //   required String subtitle,
+  //   required String value,
+  // }) {
+  //   final bool isSelected = selectedLanguage == value;
+
+  //   return InkWell(
+  //     onTap: () {
+  //       setState(() {
+  //         selectedLanguage = value;
+  //       });
+  //     },
+  //     child: Container(
+  //       margin: const EdgeInsets.symmetric(vertical: 10),
+  //       padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 10),
+  //       decoration: BoxDecoration(
+  //           color: boxcolor,
+  //           borderRadius: BorderRadius.circular(15),
+  //           border: Border.all(
+  //             width: isSelected ? 3 : 1,
+  //             color: isSelected ? textcolor : bordercolor,
+  //           )),
+  //       child: Row(
+  //         children: [
+  //           Container(
+  //             height: 50,
+  //             width: 50,
+  //             decoration: BoxDecoration(
+  //                 shape: BoxShape.circle,
+  //                 color: boxcolor,
+  //                 border: Border.all(
+  //                   width: isSelected ? 3 : 1,
+  //                   color: isSelected ? textcolor : bordercolor,
+  //                 )),
+  //             child: Center(
+  //               child: Text(iconText,
+  //                   style: subtitle == "English"
+  //                       ? GoogleFonts.poppins(
+  //                           fontSize: 18,
+  //                           fontWeight: FontWeight.w600,
+  //                           color: AppColor.appbartitlecolor)
+  //                       : GoogleFonts.anekTamil(
+  //                           fontSize: 18,
+  //                           fontWeight: FontWeight.w600,
+  //                           color: AppColor.appbartitlecolor)),
+  //             ),
+  //           ),
+  //           const SizedBox(width: 15),
+  //           Expanded(
+  //             child: Column(
+  //               crossAxisAlignment: CrossAxisAlignment.start,
+  //               children: [
+  //                 Text(title,
+  //                     style: GoogleFonts.poppins(
+  //                         fontSize: 15,
+  //                         fontWeight: FontWeight.w600,
+  //                         color: textcolor)),
+  //                 Text(subtitle,
+  //                     style: GoogleFonts.poppins(
+  //                       fontSize: 12,
+  //                       color: subtextcolor,
+  //                     )),
+  //               ],
+  //             ),
+  //           ),
+  //           Container(
+  //             width: 18,
+  //             height: 18,
+  //             decoration: BoxDecoration(
+  //               shape: BoxShape.circle,
+  //               border: Border.all(
+  //                 color: const Color(0xffF2994A),
+  //                 width: 1.4,
+  //               ),
+  //             ),
+  //             child: isSelected
+  //                 ? Center(
+  //                     child: Container(
+  //                       width: 9,
+  //                       height: 9,
+  //                       decoration: const BoxDecoration(
+  //                         color: Color(0xffF2994A),
+  //                         shape: BoxShape.circle,
+  //                       ),
+  //                     ),
+  //                   )
+  //                 : null,
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
+
   Widget languageTile({
+    required Color boxcolor,
+    required Color bordercolor,
     required Color textcolor,
     required Color subtextcolor,
     required String iconText,
@@ -250,36 +443,64 @@ class _LanguageScreenState extends State<LanguageScreen> {
     final bool isSelected = selectedLanguage == value;
 
     return InkWell(
+      borderRadius: BorderRadius.circular(15),
       onTap: () {
         setState(() {
           selectedLanguage = value;
         });
       },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 18),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+        margin: const EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 10),
+        decoration: BoxDecoration(
+          color:
+              isSelected ? const Color(0xFF720A84).withOpacity(0.06) : boxcolor,
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(
+            width: isSelected ? 3 : 1,
+            color: isSelected ? textcolor : bordercolor,
+          ),
+          boxShadow: [
+            if (isSelected)
+              BoxShadow(
+                color: const Color(0xFF720A84).withOpacity(.15),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+          ],
+        ),
         child: Row(
           children: [
-            Container(
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
               height: 50,
               width: 50,
               decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColor.colorboxcolor,
-                  border: Border.all(
-                    width: 1,
-                    color: AppColor.colorbordercolor,
-                  )),
+                shape: BoxShape.circle,
+                color: boxcolor,
+                border: Border.all(
+                  width: isSelected ? 3 : 1,
+                  color: isSelected ? textcolor : bordercolor,
+                ),
+              ),
               child: Center(
-                child: Text(iconText,
-                    style: subtitle == "English"
-                        ? GoogleFonts.poppins(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                            color: AppColor.appbartitlecolor)
-                        : GoogleFonts.anekTamil(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                            color: AppColor.appbartitlecolor)),
+                child: Text(
+                  iconText,
+                  style: subtitle == "English"
+                      ? GoogleFonts.merriweather(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: AppColor.appbartitlecolor,
+                        )
+                      : GoogleFonts.anekTamil(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: AppColor.appbartitlecolor,
+                        ),
+                ),
               ),
             ),
             const SizedBox(width: 15),
@@ -287,16 +508,21 @@ class _LanguageScreenState extends State<LanguageScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title,
-                      style: GoogleFonts.poppins(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: textcolor)),
-                  Text(subtitle,
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: subtextcolor,
-                      )),
+                  Text(
+                    title,
+                    style: GoogleFonts.poppins(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: textcolor,
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    style: GoogleFonts.poppins(
+                      fontSize: 12,
+                      color: subtextcolor,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -310,24 +536,84 @@ class _LanguageScreenState extends State<LanguageScreen> {
                   width: 1.4,
                 ),
               ),
-              child: isSelected
-                  ? Center(
-                      child: Container(
-                        width: 9,
-                        height: 9,
-                        decoration: const BoxDecoration(
-                          color: Color(0xffF2994A),
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                    )
-                  : null,
+              child: Center(
+                child: AnimatedScale(
+                  duration: const Duration(milliseconds: 250),
+                  curve: Curves.easeInOut,
+                  scale: isSelected ? 1 : 0,
+                  child: Container(
+                    width: 9,
+                    height: 9,
+                    decoration: const BoxDecoration(
+                      color: Color(0xffF2994A),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
+              ),
             ),
           ],
         ),
       ),
     );
   }
+}
+
+Widget _englishCard() {
+  return AnimatedPositioned(
+    duration: const Duration(milliseconds: 400),
+    left: 20,
+    top: 10,
+    child: Container(
+      width: 95,
+      height: 110,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [
+            Color(0xFF720A84),
+            Color(0xFFCA11EA),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Center(
+        child: Text(
+          "E",
+          style: GoogleFonts.merriweather(
+            fontSize: 52,
+            color: Colors.white,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+Widget _tamilCard() {
+  return AnimatedPositioned(
+    duration: const Duration(milliseconds: 400),
+    left: 60,
+    top: 20,
+    child: Container(
+      width: 95,
+      height: 90,
+      decoration: BoxDecoration(
+        color: Colors.grey.shade200,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Center(
+        child: Text(
+          "த",
+          style: GoogleFonts.anekTamil(
+            fontSize: 52,
+            color: Colors.grey,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _TopBar extends StatelessWidget {

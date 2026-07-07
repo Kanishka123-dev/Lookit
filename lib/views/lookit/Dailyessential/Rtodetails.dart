@@ -6,6 +6,8 @@ import 'package:makkalcalendar/Core/res/AppColor.dart';
 import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/res/AppStyle.dart';
+import 'package:makkalcalendar/core/utils/theme_store.dart';
+import 'package:lottie/lottie.dart';
 import 'package:makkalcalendar/core/widgets/WidgetSupport.dart';
 
 class RTOListPage extends StatefulWidget {
@@ -148,7 +150,50 @@ class _RTOListPageState extends State<RTOListPage> {
                           ),
                           Expanded(
                             child: filteredList.isEmpty
-                                ? fullScreenLoader()
+                                ? Center(
+                                    child: Container(
+                                    height: MediaQuery.of(context).size.width *
+                                        0.75,
+                                    width: MediaQuery.of(context).size.width *
+                                        0.75,
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(10),
+                                        border: Border.all(
+                                            width: 1,
+                                            color: ThemeStore.isDark
+                                                ? Color(0XFF1E1E24)
+                                                : const Color(0xFFEAEAEA)),
+                                        color: ThemeStore.isDark
+                                            ? Color(0XFF131316)
+                                            : const Color(0xFFF6F6F6)),
+                                    child: Column(
+                                      children: [
+                                        Lottie.asset(
+                                            "assets/lottie/emptydata.json",
+                                            width: MediaQuery.of(context)
+                                                    .size
+                                                    .width *
+                                                0.50,
+                                            height: MediaQuery.of(context)
+                                                    .size
+                                                    .width *
+                                                0.50,
+                                            repeat: false),
+                                        SizedBox(
+                                          height: 10,
+                                        ),
+                                        Text(
+                                          "No RTO found",
+                                          style: GoogleFonts.poppins(
+                                            fontSize: 15,
+                                            color: ThemeStore.isDark
+                                                ? AppColor.colorlighthighlight
+                                                : AppColor.colorBlack,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ))
                                 : ListView.builder(
                                     itemCount: filteredList.length,
                                     itemBuilder: (context, index) {
