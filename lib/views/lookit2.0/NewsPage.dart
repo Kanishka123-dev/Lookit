@@ -1480,13 +1480,14 @@ class _UpdatepostfeedviewState extends State<Updatepostfeedview> {
 
   Future<void> fetchCommentlegth() async {
     final articledid = widget.postId;
-    final response = await http.get(
-        Uri.parse("${APIConfig.appURL}comment-length?post_id=${articledid}"));
+    final api = "${APIConfig.appURL}comment-length?post_id=${articledid}";
+    print(api);
+    final response = await http.get(Uri.parse(api));
     try {
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
         final count = data["comment_count"];
-
+        print(count);
         context
             .read<HomeProvider>()
             .updateCommentCount(articledid, count.toString());

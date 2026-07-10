@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
-
+import 'package:lottie/lottie.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -136,27 +136,94 @@ class _SavedpreviewnewsState extends State<Savedpreviewnews>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {}
 
-  Future<void> shareToWhatsApp({
-    required String title,
-    required String desc,
-    required String slug,
-  }) async {
+  // Future<void> shareToWhatsApp({
+  //   required String title,
+  //   required String desc,
+  //   required String slug,
+  // }) async {
+  //   String trimDesc = desc.trim();
+  //   if (trimDesc.length > 50) {
+  //     trimDesc = trimDesc.substring(0, 50) +
+  //         "... " +
+  //         "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
+  //   }
+
+  //   final message = "*📱$title*\n\n👉$trimDesc📰 \n\n🌏$slug\n\n";
+  //   final encoded = Uri.encodeComponent(message);
+  //   final url = "whatsapp://send?text=$encoded";
+  //   apisharecountadd(_postDetails!.id!);
+
+  //   if (await canLaunchUrl(Uri.parse(url))) {
+  //     await launchUrl(Uri.parse(url));
+  //   } else {
+  //     debugPrint("❌ WhatsApp is not installed!");
+  //   }
+  // }
+
+  Future<void> shareToWhatsApp(Sufflenews data) async {
+    final article = data;
+
+    print("mvknvfknfv");
+    print(article.blogUrl);
+    print(article.title);
+    print(article.description);
+
+    if (article == null) {
+      if (!mounted) return;
+
+      failedtoast("Article information is not available");
+      return;
+    }
+
+    print("mvknvfknfv");
+
+    final title = article.title!.trim() ?? "";
+    final desc = article.description!.trim() ?? "";
+    final shareUrl = article.blogUrl!.trim() ?? "";
+
+    print("mvknvfknfv");
+
     String trimDesc = desc.trim();
     if (trimDesc.length > 50) {
+      print("mvknvfknfv444");
       trimDesc = trimDesc.substring(0, 50) +
           "... " +
           "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
     }
 
-    final message = "*📱$title*\n\n👉$trimDesc📰 \n\n🌏$slug\n\n";
-    final encoded = Uri.encodeComponent(message);
-    final url = "whatsapp://send?text=$encoded";
-    apisharecountadd(_postDetails!.id!);
+    if (title.isEmpty && trimDesc.isEmpty && shareUrl.isEmpty) {
+      if (!mounted) return;
+      failedtoast("No content available to share");
+      return;
+    }
 
-    if (await canLaunchUrl(Uri.parse(url))) {
-      await launchUrl(Uri.parse(url));
-    } else {
-      debugPrint("❌ WhatsApp is not installed!");
+    final message = [
+      if (title.isNotEmpty) title,
+      if (trimDesc.isNotEmpty) trimDesc,
+      if (shareUrl.isNotEmpty) shareUrl,
+    ].join("\n\n");
+    print("mvknvfknfv444");
+    print(message);
+
+    final whatsappUrl = Uri.parse(
+      "https://wa.me/?text=${Uri.encodeComponent(message)}",
+    );
+
+    try {
+      final launched = await launchUrl(
+        whatsappUrl,
+        mode: LaunchMode.externalApplication,
+      );
+
+      if (!launched && mounted) {
+        failedtoast("Unable to open WhatsApp");
+      }
+    } catch (error) {
+      debugPrint("WhatsApp sharing error: $error");
+
+      if (!mounted) return;
+
+      failedtoast("Unable to share this article");
     }
   }
 
@@ -606,111 +673,20 @@ class _SavedpreviewnewsState extends State<Savedpreviewnews>
   String shortTimeAgoNoTilde(String date) {
     final Date = DateTime.tryParse(date);
     final formatted = timeago.format(Date!, locale: 'en_short');
-
-    // remove any leading "~" and any leading whitespace
     return formatted.replaceFirst(RegExp(r'^[~\s]+'), '');
   }
-
-  // Future<void> handleReaction({
-  //   required Box box,
-  //   required String postId,
-  //   required String newReaction, // "like" or "dislike"
-  //   required BuildContext context,
-  // }) async {
-  //   final currentReaction = box.get(postId);
-  //   print(Constants.isLoggedIn);
-
-  //   if (currentReaction == null) {
-  //     // First time reaction
-  //     await box.put(postId, newReaction);
-
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, "");
-  //     }
-  //   } else if (currentReaction == newReaction) {
-  //     // Remove same reaction
-  //     await box.delete(postId);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, "", newReaction);
-  //     }
-  //   } else if (currentReaction != "like") {
-  //     // Switching reaction
-  //     await box.put(postId, newReaction);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     }
-  //   } else if (currentReaction != "dislike") {
-  //     // Switching reaction
-  //     await box.put(postId, newReaction);
-  //     print(APIConfig.authToken);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     }
-  //   }
-  // }
-
-  // apiLikeloginlike(BuildContext buildContext, postid, action) async {
-  //   PreferenceManager.getUserInfo();
-  //   var request = {
-  //     'user_id': Constants.strUserId,
-  //     'post_id': postid,
-  //     'action': action,
-  //   };
-
-  //   try {
-  //     final response = await APIServices().postArticleLike(request);
-  //     if (!mounted) return; //
-  //     if (response.success == true && context.mounted) {
-  //       setState(() {
-  //         userLike = response.like == true ? true : false;
-  //         userdislike = response.dislike == true ? true : false;
-  //         likecount = response!.likesCount!;
-  //         dislikecount = response!.dislikeCount!;
-  //       });
-  //     }
-  //   } catch (e) {
-  //     print("Like check failed: $e");
-  //   }
-  // }
-
-  // apiLikeNewsnew(BuildContext buildContext, postid, String increase,
-  //     String decrease) async {
-  //   var request = {'id': postid, 'increment': increase, 'decrement': decrease};
-
-  //   try {
-  //     final response = await APIServices().putarticlelike(request);
-  //     if (response.success == true && context.mounted) {
-  //       setState(() {
-  //         likecount = response!.likesCount!;
-  //         dislikecount = response!.dislikeCount!;
-  //       });
-  //     }
-  //   } catch (e) {
-  //     print("Like check failed: $e");
-  //   }
-  // }
 
   Future<void> handlelikReaction({
     required Box box,
     required String postId,
-    required String newReaction, // "like" or "dislike"
+    required String newReaction,
     required BuildContext context,
   }) async {
     final currentReaction = box.get(postId);
     print(Constants.isLoggedIn);
     print('vnnfv1');
     if (currentReaction == null) {
-      // First time reaction
       await box.put(postId, newReaction);
-
       if (Constants.isLoggedIn) {
         print("login like");
         apiLikeloginlike(context, postId, newReaction);
@@ -792,10 +768,57 @@ class _SavedpreviewnewsState extends State<Savedpreviewnews>
               backgroundColor: bgColor,
               body: Consumer<HomeProvider>(builder: (context, val, child) {
                 if (val.articlebyidLoading) {
-                  return fullScreenLoader();
+                  return Center(
+                    child: Container(
+                        height: 250,
+                        width: 250,
+                        child: Center(
+                            child: Lottie.asset(
+                                "assets/lottie/Searchfiles.json",
+                                width: MediaQuery.of(context).size.width * 0.50,
+                                height:
+                                    MediaQuery.of(context).size.width * 0.50,
+                                repeat: false))),
+                  );
                 }
 
-                if (val.articlebyid == null) return fullScreenLoader();
+                if (val.articlebyid == null) {
+                  return Center(
+                      child: Container(
+                    height: MediaQuery.of(context).size.width * 0.75,
+                    width: MediaQuery.of(context).size.width * 0.75,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                            width: 1,
+                            color: ThemeStore.isDark
+                                ? Color(0XFF1E1E24)
+                                : const Color(0xFFEAEAEA)),
+                        color: ThemeStore.isDark
+                            ? Color(0XFF131316)
+                            : const Color(0xFFF6F6F6)),
+                    child: Column(
+                      children: [
+                        Lottie.asset("assets/lottie/emptydata.json",
+                            width: MediaQuery.of(context).size.width * 0.50,
+                            height: MediaQuery.of(context).size.width * 0.50,
+                            repeat: false),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        Text(
+                          "No data",
+                          style: GoogleFonts.poppins(
+                            fontSize: 15,
+                            color: ThemeStore.isDark
+                                ? AppColor.colorlighthighlight
+                                : AppColor.colorBlack,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ));
+                }
 
                 final _postDetails = val.articlebyid;
 
@@ -1269,23 +1292,30 @@ class _SavedpreviewnewsState extends State<Savedpreviewnews>
                                             flex: 2,
                                             child: InkWell(
                                               onTap: () async {
+                                                String slug =
+                                                    "${_postDetails.blogUrl}" ??
+                                                        '';
                                                 String title =
-                                                    _postDetails!.title ??
+                                                    _postDetails.title ??
                                                         'No title';
+                                                String id =
+                                                    _postDetails.id ?? "";
                                                 String desc =
-                                                    _postDetails!.description!;
+                                                    _postDetails.description!;
                                                 String? imageUrl =
-                                                    _postDetails!.image;
-                                                String blogurl =
-                                                    _postDetails!.blogUrl ?? "";
-                                                // <-- make sure you have image
+                                                    _postDetails.webThumbnail;
 
-                                                if (!blogurl
-                                                    .contains("https://www")) {
-                                                  blogurl = blogurl.replaceAll(
-                                                      "https://",
-                                                      "https://www.");
-                                                }
+                                                // <-- make sure you have image
+                                                print(slug);
+                                                print(id);
+                                                print(slug);
+                                                print(desc);
+                                                print(imageUrl);
+
+                                                // if (!slug.contains("https://www")) {
+                                                //   slug = slug.replaceAll(
+                                                //       "https://", "https://www.");
+                                                // }
                                                 String trimdesc = desc.trim();
                                                 if (trimdesc.length > 50) {
                                                   trimdesc = trimdesc.substring(
@@ -1293,10 +1323,13 @@ class _SavedpreviewnewsState extends State<Savedpreviewnews>
                                                       "... " +
                                                       "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
                                                 }
+                                                apisharecountadd(
+                                                    _postDetails!.id!);
 
                                                 if (imageUrl != null &&
                                                     imageUrl.isNotEmpty) {
                                                   try {
+                                                    // download image and save locally
                                                     final response = await http
                                                         .get(Uri.parse(
                                                             imageUrl));
@@ -1310,23 +1343,85 @@ class _SavedpreviewnewsState extends State<Savedpreviewnews>
                                                     await file
                                                         .writeAsBytes(bytes);
 
+                                                    // Share text + image
                                                     await Share.shareXFiles(
                                                       [XFile(file.path)],
                                                       text:
-                                                          "*📱$title*\n\n👉$trimdesc📰 \n  \n 🌏$blogurl\n\n",
+                                                          "*📱$title*\n\n👉$trimdesc📰 \n  \n 🌏$slug\n\n",
                                                     );
                                                   } catch (e) {
                                                     debugPrint(
                                                         "❌ Error sharing with image: $e");
 
+                                                    // fallback: share only text if image fails
                                                     await Share.share(
-                                                        "*📱$title*\n\n👉$trimdesc📰 \n  \n 🌏$blogurl\n\n");
+                                                        "$title\n\n$slug\n\n");
                                                   }
                                                 } else {
+                                                  // if no image available, just share text
                                                   await Share.share(
-                                                      "*📱$title*\n\n👉$trimdesc📰 \n  \n 🌏$blogurl\n\n");
+                                                      "$title\n\n$slug\n\n");
                                                 }
                                               },
+                                              // onTap: () async {
+                                              //   String title =
+                                              //       _postDetails!.title ??
+                                              //           'No title';
+                                              //   String desc =
+                                              //       _postDetails!.description!;
+                                              //   String? imageUrl =
+                                              //       _postDetails!.image;
+                                              //   String blogurl =
+                                              //       _postDetails!.blogUrl ?? "";
+                                              //   // <-- make sure you have image
+
+                                              //   if (!blogurl
+                                              //       .contains("https://www")) {
+                                              //     blogurl = blogurl.replaceAll(
+                                              //         "https://",
+                                              //         "https://www.");
+                                              //   }
+                                              //   String trimdesc = desc.trim();
+                                              //   if (trimdesc.length > 50) {
+                                              //     trimdesc = trimdesc.substring(
+                                              //             0, 50) +
+                                              //         "... " +
+                                              //         "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
+                                              //   }
+
+                                              //   if (imageUrl != null &&
+                                              //       imageUrl.isNotEmpty) {
+                                              //     try {
+                                              //       final response = await http
+                                              //           .get(Uri.parse(
+                                              //               imageUrl));
+                                              //       final bytes =
+                                              //           response.bodyBytes;
+
+                                              //       final tempDir =
+                                              //           await getTemporaryDirectory();
+                                              //       final file = File(
+                                              //           '${tempDir.path}/shared_image.jpg');
+                                              //       await file
+                                              //           .writeAsBytes(bytes);
+
+                                              //       await Share.shareXFiles(
+                                              //         [XFile(file.path)],
+                                              //         text:
+                                              //             "*📱$title*\n\n👉$trimdesc📰 \n  \n 🌏$blogurl\n\n",
+                                              //       );
+                                              //     } catch (e) {
+                                              //       debugPrint(
+                                              //           "❌ Error sharing with image: $e");
+
+                                              //       await Share.share(
+                                              //           "*📱$title*\n\n👉$trimdesc📰 \n  \n 🌏$blogurl\n\n");
+                                              //     }
+                                              //   } else {
+                                              //     await Share.share(
+                                              //         "*📱$title*\n\n👉$trimdesc📰 \n  \n 🌏$blogurl\n\n");
+                                              //   }
+                                              // },
                                               child: Column(
                                                 mainAxisAlignment:
                                                     MainAxisAlignment.center,
@@ -1385,31 +1480,34 @@ class _SavedpreviewnewsState extends State<Savedpreviewnews>
                                             flex: 2,
                                             child: InkWell(
                                                 onTap: () async {
-                                                  String slug =
-                                                      _postDetails!.blogUrl ??
-                                                          '';
-                                                  String title =
-                                                      _postDetails!.title ??
-                                                          "No title";
-                                                  String desc = _postDetails!
-                                                          .description ??
-                                                      "";
-                                                  String? imageUrl =
-                                                      _postDetails!
-                                                          .webThumbnail;
+                                                  await apisharecountadd(
+                                                      _postDetails!.id!);
+                                                  shareToWhatsApp(_postDetails);
+                                                  // String slug =
+                                                  //     _postDetails!.blogUrl ??
+                                                  //         '';
+                                                  // String title =
+                                                  //     _postDetails!.title ??
+                                                  //         "No title";
+                                                  // String desc = _postDetails!
+                                                  //         .description ??
+                                                  //     "";
+                                                  // String? imageUrl =
+                                                  //     _postDetails!
+                                                  //         .webThumbnail;
 
-                                                  String trimdesc = desc.trim();
-                                                  if (trimdesc.length > 50) {
-                                                    trimdesc = trimdesc
-                                                            .substring(0, 50) +
-                                                        "... " +
-                                                        "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
-                                                  }
+                                                  // String trimdesc = desc.trim();
+                                                  // if (trimdesc.length > 50) {
+                                                  //   trimdesc = trimdesc
+                                                  //           .substring(0, 50) +
+                                                  //       "... " +
+                                                  //       "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
+                                                  // }
 
-                                                  await shareToWhatsApp(
-                                                      title: title,
-                                                      desc: trimdesc,
-                                                      slug: slug);
+                                                  // await shareToWhatsApp(
+                                                  //     title: title,
+                                                  //     desc: trimdesc,
+                                                  //     slug: slug);
                                                 },
                                                 child: Column(
                                                   mainAxisAlignment:

@@ -1,16 +1,22 @@
 import 'dart:ui';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:makkalcalendar/Providers/Followprovider.dart';
 import 'package:makkalcalendar/Providers/home_provider.dart';
 import 'package:makkalcalendar/api_services/APIServices.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/utils/Support.dart';
 import 'package:makkalcalendar/core/utils/theme_store.dart';
+import 'package:makkalcalendar/hive/Hiveboxes.dart';
 import 'package:makkalcalendar/hive/Hivekeys.dart';
 import 'package:makkalcalendar/hive/Pollvotehiveservice.dart';
+import 'package:makkalcalendar/services/notification_list_page.dart';
+import 'package:makkalcalendar/views/Followsection/follow_button.dart';
 import 'package:makkalcalendar/views/lookit/share/LoginBottomSheet.dart';
 import 'package:provider/provider.dart';
 import 'package:makkalcalendar/models/game/Pollquestionresponse.dart';
@@ -80,6 +86,9 @@ class _PollCardState extends State<PollCard> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Polltop(
+                      poll: widget.poll,
+                    ),
                     Text(
                       widget.poll.question ?? '',
                       style: GoogleFonts.dmSans(
@@ -351,156 +360,111 @@ Widget _verticldivider() {
   );
 }
 
-// class Polltop extends StatefulWidget {
-//   final PollModel poll;
-//   final bool hasVoted;
-//   const Polltop({required this.poll, required this.hasVoted});
+class Polltop extends StatefulWidget {
+  final PollModel poll;
+  const Polltop({required this.poll});
 
-//   @override
-//   State<Polltop> createState() => _PolltopState();
-// }
+  @override
+  State<Polltop> createState() => _PolltopState();
+}
 
-// class _PolltopState extends State<Polltop> {
-//   showLoginBottomSheet() {
-//     showModalBottomSheet(
-//       context: context,
-//       isScrollControlled: true,
-//       backgroundColor: Colors.transparent,
-//       builder: (_) => const LoginBottomSheet(),
-//     );
-//   }
+class _PolltopState extends State<Polltop> {
+  showLoginBottomSheet() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => const LoginBottomSheet(),
+    );
+  }
 
-//   @override
-//   Widget build(BuildContext context) {
-//     final muted = Theme.of(context).colorScheme.onSurface.withOpacity(0.4);
-//     final bool loggedin = AppSettingsHiveService.getLoggedIn();
-//     return Column(
-//       children: [
-//         Container(
-//           height: 40,
-//           padding: const EdgeInsets.symmetric(
-//             horizontal: 4,
-//             vertical: 2,
-//           ),
-//           child: IntrinsicHeight(
-//             child: Row(
-//               children: [
-//                 // /// COMMENT
-//                 // Expanded(
-//                 //   flex: 3,
-//                 //   child: InkWell(
-//                 //     onTap: () {},
-//                 //     child: Row(
-//                 //       mainAxisAlignment: MainAxisAlignment.center,
-//                 //       children: [],
-//                 //     ),
-//                 //   ),
-//                 // ),
+  @override
+  Widget build(BuildContext context) {
+    final store = context.read<FollowStore>();
+    return ValueListenableBuilder(
+        valueListenable: Hive.box(HiveBoxes.appBox).listenable(
+          keys: [AppSettingsHiveService.isLoggedIn],
+        ),
+        builder: (context, value, child) {
+          final bool loggedin = AppSettingsHiveService.getLoggedIn();
 
-//                 Expanded(
-//                     flex: 2,
-//                     child: Row(
-//                       children: [
-//                         if (!widget.hasVoted)
-//                           Text(
-//                             'Tap to vote',
-//                             style: GoogleFonts.dmSans(
-//                               fontSize: 15,
-//                               fontWeight: FontWeight.w500,
-//                               color: ThemeStore.isDark
-//                                   ? Colors.white
-//                                   : Colors.black,
-//                             ),
-//                           ),
-//                         if (widget.hasVoted)
-//                           Row(
-//                             children: [
-//                               Icon(Icons.check_circle_rounded,
-//                                   size: 12,
-//                                   color: Theme.of(context).colorScheme.primary),
-//                               const SizedBox(width: 3),
-//                               Text(
-//                                 'You voted',
-//                                 style: GoogleFonts.dmSans(
-//                                   fontSize: 15,
-//                                   fontWeight: FontWeight.w500,
-//                                   color: ThemeStore.isDark
-//                                       ? Colors.white
-//                                       : Colors.black,
-//                                 ),
-//                               ),
-//                             ],
-//                           ),
-//                       ],
-//                     )),
-
-//                 _divider(),
-
-//                 Expanded(
-//                   flex: 2,
-//                   child: InkWell(
-//                     onTap: () async {
-//                       sharePoll();
-//                     },
-//                     child: Row(
-//                       mainAxisAlignment: MainAxisAlignment.center,
-//                       children: [
-//                         SvgPicture.asset(
-//                           AppImage.ic_share_post,
-//                           color: ThemeStore.isDark
-//                               ? Color(0XFFBCBCBC)
-//                               : Color(0xFF7E7E7E),
-//                           height: 20,
-//                         ),
-//                         const SizedBox(width: 5),
-//                         Text(
-//                           formatCount(int.parse(widget.poll.id!)),
-//                           style: GoogleFonts.poppins(
-//                             fontSize: 13,
-//                             color: ThemeStore.isDark
-//                                 ? Color(0XFFBCBCBC)
-//                                 : Color(0xFF7E7E7E),
-//                           ),
-//                         ),
-//                       ],
-//                     ),
-//                   ),
-//                 ),
-
-//                 _divider(),
-
-//                 /// MORE
-//                 Expanded(
-//                   flex: 2,
-//                   child: Row(
-//                     mainAxisAlignment: MainAxisAlignment.center,
-//                     children: [
-//                       Icon(
-//                         Icons.people_outline,
-//                         size: 13,
-//                         color: ThemeStore.isDark ? Colors.white : Colors.black,
-//                       ),
-//                       const SizedBox(width: 4),
-//                       Text(
-//                         '${widget.poll.totalCount} vote${widget.poll.totalCount != 1 ? 's' : ''}',
-//                         style: GoogleFonts.dmSans(
-//                           fontSize: 15,
-//                           fontWeight: FontWeight.w500,
-//                           color:
-//                               ThemeStore.isDark ? Colors.white : Colors.black,
-//                         ),
-//                       ),
-//                     ],
-//                   ),
-//                 ),
-//               ],
-//             ),
-//           ),
-//         ),
-//       ],
-//     );
-//   }
-// }
+          return Container(
+            height: 40,
+            padding: const EdgeInsets.symmetric(
+              horizontal: 4,
+              vertical: 2,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Expanded(
+                    flex: 6,
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 15,
+                          backgroundColor: Colors.grey.shade200,
+                          child: ClipOval(
+                            child: CachedNetworkImage(
+                              imageUrl: widget.poll.profileImage!,
+                              width: 25,
+                              height: 25,
+                              fit: BoxFit.cover,
+                              errorWidget: (_, __, ___) =>
+                                  Image.asset(AppImage.lookitprofile),
+                              placeholder: (_, __) =>
+                                  const CircularProgressIndicator(),
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 5),
+                        Text(
+                          widget.poll.channelName!,
+                          style: GoogleFonts.poppins(
+                            fontSize: 10,
+                            color: ThemeStore.isDark
+                                ? AppColor.colorlighthighlight
+                                : AppColor.colorBlack,
+                          ),
+                        ),
+                        SizedBox(width: 5),
+                        Text(
+                          " ${shortTimeAgoNoTilde(widget.poll.startDate!)} ago",
+                          style: GoogleFonts.poppins(
+                            fontSize: 10,
+                            color: ThemeStore.isDark
+                                ? AppColor.colorlighthighlight
+                                : AppColor.colorBlack,
+                          ),
+                        ),
+                      ],
+                    )),
+                FollowButton(
+                  channelId: widget.poll.channelId!,
+                  channelName: widget.poll.channelName!,
+                  channelImageUrl: "image",
+                  authToken: "",
+                  compact: true,
+                  ontap: () async {
+                    if (!loggedin) {
+                      showLoginBottomSheet();
+                      // navigatePush(context, Lookitnewslogin());
+                    } else {
+                      store.toggleFollow(
+                        channelId: widget.poll.channelId!,
+                        channelName: widget.poll.channelName!,
+                        channelImageUrl: widget.poll.profileImage,
+                        authToken: "",
+                      );
+                    }
+                  },
+                ),
+              ],
+            ),
+          );
+        });
+  }
+}
 
 class PopupPollCard extends StatefulWidget {
   final PollModel poll;

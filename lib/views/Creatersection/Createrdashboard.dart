@@ -19,6 +19,7 @@ import 'package:makkalcalendar/services/notification_list_page.dart';
 import 'package:makkalcalendar/views/Creatersection/Contentstatus.dart';
 import 'package:makkalcalendar/views/Creatersection/Contentviewer.dart';
 import 'package:makkalcalendar/views/Creatersection/creator_form_screen.dart';
+import 'package:makkalcalendar/views/Creatersection/poll_list_screen.dart';
 import 'package:makkalcalendar/views/lookit/Lookithome.dart';
 import 'package:makkalcalendar/views/lookit2.0/Feeddesgin.dart';
 import 'package:makkalcalendar/views/lookit2.0/Paperfoldview.dart';
@@ -127,6 +128,9 @@ class _CreaterdashboardState extends State<Createrdashboard> {
                     roundcolor: const Color(0xFFFFF5E1),
                   )
                 ];
+
+                bool pollvisible =
+                    channelprovider.visibleTabs.contains(ContentType.polls);
 
                 return RefreshIndicator(
                   onRefresh: () async {
@@ -408,7 +412,22 @@ class _CreaterdashboardState extends State<Createrdashboard> {
                                 onTap: () {
                                   navigatePush(context, Contentstatus());
                                 },
-                                child: _ContentStatus())),
+                                child: _ContentStatus(
+                                  "CONTENT STATUS",
+                                  "Just Click and see your content status",
+                                ))),
+                        const SizedBox(height: 10),
+                        if (pollvisible)
+                          Container(
+                              padding: EdgeInsets.symmetric(horizontal: 10),
+                              child: GestureDetector(
+                                  onTap: () {
+                                    navigatePush(context, PollListScreen());
+                                  },
+                                  child: _ContentStatus(
+                                    "POLL STATUS",
+                                    "Just Click and see your poll list",
+                                  ))),
                         const SizedBox(height: 10),
                         Container(
                             padding: EdgeInsets.symmetric(horizontal: 10),
@@ -845,7 +864,7 @@ class _GlassShimmerState extends State<GlassShimmer>
   }
 }
 
-Widget _ContentStatus() {
+Widget _ContentStatus(String title, String desc) {
   return Container(
     height: 60,
     decoration: BoxDecoration(
@@ -866,7 +885,7 @@ Widget _ContentStatus() {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "CONTENT STATUS",
+              title,
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 16,
@@ -875,7 +894,7 @@ Widget _ContentStatus() {
             ),
             SizedBox(height: 5),
             Text(
-              "Just Click and see your content status",
+              desc,
               style: TextStyle(color: Colors.white70, fontSize: 12),
             ),
           ],

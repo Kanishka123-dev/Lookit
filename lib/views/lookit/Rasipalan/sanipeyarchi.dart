@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:makkalcalendar/api_services/APIServices.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
+import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/res/AppStyle.dart';
 import 'package:makkalcalendar/core/utils/AppNavigator.dart';
 import 'package:makkalcalendar/core/utils/Support.dart';
@@ -191,19 +192,60 @@ class _SanipeyarchiState extends State<Sanipeyarchi> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        surfaceTintColor: AppColor.colorWhite,
-        elevation: 3,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColor.colorPrimary),
-          onPressed: () {
-            navigatePop(context);
-          },
-        ),
+        backgroundColor: Colors.white,
         title: Text(
           "மக்கள் நாட்காட்டி",
-          style: AppStyle.txtTitle
-              .copyWith(fontSize: 20, color: AppColor.colorPrimary),
+          style: GoogleFonts.anekTamil(
+              fontSize: 15,
+              color: AppColor.colorBlack,
+              fontWeight: FontWeight.w700),
         ),
+        leading: IconButton(
+          icon: Image.asset(
+            AppImage.lookitnavback,
+            height: 24,
+            width: 24,
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+        actions: [
+          // TextButton(
+          //   onPressed: _increaseFontSize,
+          //   child: const Text(
+          //     'A+',
+          //     style: TextStyle(color: AppColor.colorPrimary, fontSize: 18),
+          //   ),
+          // ),
+          // TextButton(
+          //   onPressed: _decreaseFontSize,
+          //   child: const Text(
+          //     'A-',
+          //     style: TextStyle(color: AppColor.colorPrimary, fontSize: 18),
+          //   ),
+          // ),
+          // IconButton(
+          //     onPressed: () async {
+          //       String formatShareURL =
+          //           "https://www.readersmenu.com/rasi-common?id=${widget.id}";
+
+          //       final imgpath = "assets/images/rasipalan/rasicommon.webp";
+
+          //       ByteData bytes = await rootBundle.load(imgpath);
+          //       Uint8List list = bytes.buffer.asUint8List();
+          //       final tempDir = await getTemporaryDirectory();
+          //       final file = await File('${tempDir.path}/sample.png').create();
+          //       await file.writeAsBytes(list);
+          //       Share.shareXFiles([XFile(file.path, mimeType: 'image/png')],
+          //           subject: "மக்கள் நாட்காட்டி",
+          //           text: Uri.encodeFull(formatShareURL));
+          //     },
+          //     icon: Icon(
+          //       Icons.share,
+          //       color: AppColor.colorPrimary,
+          //     ))
+        ],
       ),
       body: isloading
           ? Column(

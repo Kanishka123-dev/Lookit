@@ -81,14 +81,19 @@ class _NewSplashscreenState extends State<NewSplashscreen> {
       await initDeepLinks();
       await initnotification();
       _prefetchProviders();
-    } else {
-      unawaited(
-        context.read<CalendarProvider>().load().catchError(
-              (e) => debugPrint('CalendarProvider bg error: $e'),
-            ),
-      );
-    }
+    } 
+    // else {
+    //   unawaited(
+    //     context.read<CalendarProvider>().load().catchError(
+    //           (e) => debugPrint('CalendarProvider bg error: $e'),
+    //         ),
+    //   );
+    // }
 
+    context.read<CalendarProvider>().load().catchError(
+              (e) => debugPrint('CalendarProvider bg error: $e'),
+            );
+    
     if (!mounted) return;
     _navigate();
   }
@@ -133,7 +138,7 @@ class _NewSplashscreenState extends State<NewSplashscreen> {
     }
 
     if (Constants.notificationType == "POSTER") {
-      context.read<HomeProvider>().fetchpollbyid(Constants.notificationId);
+      context.read<HomeProvider>().fetchupdatesbyid(Constants.notificationId);
     }
 
     if (Constants.notificationType == "NEWS-UPDATE") {

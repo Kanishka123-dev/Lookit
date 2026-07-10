@@ -2,11 +2,13 @@ import 'dart:convert';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
+import 'package:makkalcalendar/core/APIConfig.dart';
 import 'package:makkalcalendar/core/utils/Constants.dart';
 import 'package:makkalcalendar/core/utils/PreferencesManager.dart';
 import 'package:makkalcalendar/core/utils/Support.dart';
 import 'package:makkalcalendar/hive/Hivekeys.dart';
 import 'package:makkalcalendar/hive/Pollvotehiveservice.dart';
+import 'package:makkalcalendar/hive/Readinghistory.dart';
 import 'package:makkalcalendar/hive/Userhiveservice.dart';
 import 'package:makkalcalendar/hive/user_profile_model.dart';
 import 'package:makkalcalendar/models/home/Feeditemmodal.dart';
@@ -291,14 +293,16 @@ class HomeProvider extends ChangeNotifier {
 
   void updateCommentCount(String articleId, String commentCount) {
     bool updated = false;
+    print(commentCount);
+    print(articleId);
 
-    if (articlebyid!.id == articleId) {
+    if (articlebyid != null && articlebyid!.id == articleId) {
       print("Articlecommentcount");
       articlebyid = articlebyid!.copyWith(commentCount: commentCount);
       updated = true;
     }
 
-    if (Updatesbyid?.id == articleId) {
+    if (Updatesbyid != null && Updatesbyid!.id == articleId) {
       print("updatecommentcount");
       Updatesbyid = Updatesbyid!.copyWith(commentCount: commentCount);
       updated = true;
@@ -402,6 +406,11 @@ class HomeProvider extends ChangeNotifier {
     String likeCount,
     String dislikeCount,
   ) {
+    if (articlebyid != null && articlebyid!.id == articleId) {
+      print("feedlikecount");
+      articlebyid = articlebyid!.copyWith(likesCount: likeCount);
+    }
+
     void updateList(List<Sufflenews> list) {
       final index = list.indexWhere((a) => a.id == articleId);
 
@@ -434,6 +443,11 @@ class HomeProvider extends ChangeNotifier {
           commentCount: commentcount,
         );
       }
+    }
+
+    if (articlebyid != null && articlebyid!.id == articleId) {
+      print("feedlikecount");
+      articlebyid = articlebyid!.copyWith(commentCount: commentcount);
     }
 
     updateList(trendingArticleList);
@@ -654,6 +668,7 @@ class HomeProvider extends ChangeNotifier {
     if (isrelatedarticlesLoading) return;
 
     isrelatedarticlesLoading = true;
+    relatedarticles.clear();
     notifyListeners();
 
     try {
@@ -670,11 +685,20 @@ class HomeProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> updatearticleid(String categoryid) async {
-    if (relatedarticleid == categoryid) return;
-    relatedarticleid = categoryid;
-    relatedarticles.clear();
+  Future<void> updatearticleid(String articleid) async {
+    print("knfjf");
+    print(articleid);
     print(relatedarticleid);
+    if (relatedarticleid == articleid) return;
+    print("knfjf");
+    relatedarticleid = articleid;
+    print(relatedarticleid);
+    await fetcharticlebyid(articleid);
+
+    //  Future.delayed(const Duration(seconds: 2), () {
+
+    // });
+
     notifyListeners();
     await fetchrelatedarticles();
   }
@@ -1178,7 +1202,7 @@ class HomeProvider extends ChangeNotifier {
 
   Future<void> fetcharticlebyid(String getarticleid) async {
     if (articlebyidLoading) return;
-
+    print("knfjf");
     articlebyidLoading = true;
     notifyListeners();
 
@@ -1196,6 +1220,9 @@ class HomeProvider extends ChangeNotifier {
 
         trendingArticleList.insert(0, articlebyid!);
       }
+
+      ReadingHistoryHiveService.saveHistory(articlebyid!, "article");
+      APIServices().updateviewsarticeviews(articlebyid!.id!);
 
       debugPrint("ARTICLE TITLE: ${articlebyid?.title}");
     } catch (e) {

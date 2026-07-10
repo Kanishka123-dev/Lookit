@@ -74,16 +74,14 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
             iserror = true;
             errormsg = "Please enter a 6-digit OTP";
           });
+          return;
         }
 
-        // if () {
-        //   failedSnackBar(
-        //       context: context, strMessage: "Please enter the 6-digit OTP.");
-        // }
+        _verifyOtp(_otpController.text);
       } else if (_otpSent && _otpVerified) {
         setState(() => _step++);
+        return;
       }
-      return;
     }
 
     if (_step == 2) {
@@ -218,8 +216,17 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
   void _prev() {
     print(_step);
 
-    if (_step == 1) {
+    if (_step == 0) {
       navigatePop(context);
+      return;
+    }
+
+    if (_step == 1) {
+      _otpSent = false;
+      _otpVerified = false;
+      otpsendloading = false;
+      _otpController.clear();
+      _step--;
       return;
     }
 
@@ -228,11 +235,13 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       _otpVerified = false;
       otpsendloading = false;
       _otpController.clear();
+      _step--;
+      return;
     }
 
-    setState(() {
-      _step--;
-    });
+    // setState(() {
+
+    // });
   }
 
   void _startTimer() {
@@ -715,7 +724,7 @@ class _TopBar extends StatelessWidget {
         children: [
           Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
             GestureDetector(
-              onTap: canGoBack ? onBack : null,
+              onTap: onBack,
               child: Container(
                 width: 35,
                 height: 35,
@@ -1007,77 +1016,66 @@ class _Step1BasicDetailsState extends State<Step1BasicDetails> {
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (_) => ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(24)),
-              color: widget.isDark
-                  ? Colors.white.withOpacity(0.07)
-                  : Colors.white.withOpacity(0.45),
-              border: Border(
-                top: BorderSide(
+      builder: (_) => Container(
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          color: widget.isDark ? Colors.black : Colors.white,
+          border: Border(
+            top: BorderSide(
+              color: widget.isDark ? Colors.white : Colors.black,
+              width: 1,
+            ),
+          ),
+        ),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 25),
+              // Drag handle
+              Container(
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2),
                   color: widget.isDark
-                      ? Colors.white.withOpacity(0.12)
-                      : Colors.white.withOpacity(0.7),
-                  width: 1,
+                      ? Colors.white.withOpacity(0.2)
+                      : Colors.black.withOpacity(0.15),
                 ),
               ),
-            ),
-            child: SafeArea(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const SizedBox(height: 25),
-                  // Drag handle
-                  Container(
-                    width: 36,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(2),
-                      color: widget.isDark
-                          ? Colors.white.withOpacity(0.2)
-                          : Colors.black.withOpacity(0.15),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  _GlassSheetTile(
-                    icon: Icons.camera_alt_outlined,
-                    label: 'Camera',
-                    isDark: widget.isDark,
-                    onTap: () {
-                      Navigator.pop(context);
-                      // _pickFromCamera();
-                      _pickImage(ImageSource.camera);
-                    },
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Divider(
-                      height: 1,
-                      thickness: 0.5,
-                      color: widget.isDark
-                          ? Colors.white.withOpacity(0.1)
-                          : Colors.black.withOpacity(0.08),
-                    ),
-                  ),
-                  _GlassSheetTile(
-                    icon: Icons.photo_library_outlined,
-                    label: 'Gallery',
-                    isDark: widget.isDark,
-                    onTap: () {
-                      Navigator.pop(context);
-                      // _pickFromGallery();
-                      _pickImage(ImageSource.gallery);
-                    },
-                  ),
-                  const SizedBox(height: 25),
-                ],
+              const SizedBox(height: 20),
+              _GlassSheetTile(
+                icon: Icons.camera_alt_outlined,
+                label: 'Camera',
+                isDark: widget.isDark,
+                onTap: () {
+                  Navigator.pop(context);
+                  // _pickFromCamera();
+                  _pickImage(ImageSource.camera);
+                },
               ),
-            ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Divider(
+                  height: 1,
+                  thickness: 0.5,
+                  color: widget.isDark
+                      ? Colors.white.withOpacity(0.1)
+                      : Colors.black.withOpacity(0.08),
+                ),
+              ),
+              _GlassSheetTile(
+                icon: Icons.photo_library_outlined,
+                label: 'Gallery',
+                isDark: widget.isDark,
+                onTap: () {
+                  Navigator.pop(context);
+                  // _pickFromGallery();
+                  _pickImage(ImageSource.gallery);
+                },
+              ),
+              const SizedBox(height: 25),
+            ],
           ),
         ),
       ),

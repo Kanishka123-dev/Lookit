@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
-
+import 'package:shimmer/shimmer.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +25,7 @@ import 'package:makkalcalendar/core/utils/Support.dart';
 import 'package:makkalcalendar/core/utils/Widgetcustomlayout.dart';
 import 'package:makkalcalendar/core/utils/theme_store.dart';
 import 'package:makkalcalendar/core/widgets/WidgetPopup.dart';
+import 'package:makkalcalendar/core/widgets/WidgetSupport.dart';
 import 'package:makkalcalendar/hive/Hiveboxes.dart';
 import 'package:makkalcalendar/hive/Hivekeys.dart';
 import 'package:makkalcalendar/hive/Readinghistory.dart';
@@ -46,16 +47,9 @@ import 'package:makkalcalendar/models/home/Trendingnews.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class Feeddesgin extends StatefulWidget {
-  Sufflenews feeddata;
-  int index;
-  List<Sufflenews> listdata;
+  String feeddataid;
 
-  Feeddesgin(
-      {Key? key,
-      required this.feeddata,
-      required this.listdata,
-      required this.index})
-      : super(key: key);
+  Feeddesgin({Key? key, required this.feeddataid}) : super(key: key);
 
   @override
   _FeeddesginState createState() => _FeeddesginState();
@@ -63,129 +57,18 @@ class Feeddesgin extends StatefulWidget {
 
 class _FeeddesginState extends State<Feeddesgin> {
   bool isloading = false;
-  Sufflenews? feedarticle;
   bool userLike = false;
   bool userdislike = false;
-  // int likecount = 0;
-  // int dislikecount = 0;
-  // int commentcount = 0;
-  // int sharecount = 0;
-  // int viewscount = 0;
 
   @override
   void initState() {
     super.initState();
-    feedarticle = widget.feeddata;
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
-      updateinsights();
-      context.read<HomeProvider>().updatearticleid(feedarticle!.id!);
-
-      Future.delayed(const Duration(seconds: 2), () {
-        ReadingHistoryHiveService.saveHistory(feedarticle!, "article");
-      });
+      context.read<HomeProvider>().updatearticleid(widget.feeddataid);
+      print(APIConfig.authToken);
     });
   }
 
-  updateinsights() {
-    // likecount = int.tryParse(feedarticle!.likesCount!) ?? 0;
-    // dislikecount = int.tryParse(feedarticle!.dislikeCount!) ?? 0;
-    // commentcount = int.tryParse(feedarticle!.commentCount!) ?? 0;
-    // sharecount = int.tryParse(feedarticle!.shareCount!) ?? 0;
-    // viewscount = int.tryParse(feedarticle!.viewCount!) ?? 0;
-    handleView(feedarticle!.id!);
-  }
-
-  Future<void> handleView(String postId) async {
-    APIServices().updateviewsarticeviews(postId);
-    print("viewsadded");
-  }
-
-  // Future<void> handleReaction({
-  //   required Box box,
-  //   required String postId,
-  //   required String newReaction, // "like" or "dislike"
-  //   required BuildContext context,
-  // }) async {
-  //   final currentReaction = box.get(postId);
-  //   print(Constants.isLoggedIn);
-
-  //   if (currentReaction == null) {
-  //     // First time reaction
-  //     await box.put(postId, newReaction);
-
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, "");
-  //     }
-  //   } else if (currentReaction == newReaction) {
-  //     // Remove same reaction
-  //     await box.delete(postId);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, "", newReaction);
-  //     }
-  //   } else if (currentReaction != "like") {
-  //     // Switching reaction
-  //     await box.put(postId, newReaction);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     }
-  //   } else if (currentReaction != "dislike") {
-  //     // Switching reaction
-  //     await box.put(postId, newReaction);
-  //     print(APIConfig.authToken);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     }
-  //   }
-  // }
-
-  // apiLikeloginlike(BuildContext buildContext, postid, action) async {
-  //   PreferenceManager.getUserInfo();
-  //   var request = {
-  //     'user_id': Constants.strUserId,
-  //     'post_id': postid,
-  //     'action': action,
-  //   };
-
-  //   try {
-  //     final response = await APIServices().postArticleLike(request);
-  //     if (!mounted) return; //
-  //     if (response.success == true && context.mounted) {
-  //       setState(() {
-  //         userLike = response.like == true ? true : false;
-  //         userdislike = response.dislike == true ? true : false;
-  //         likecount = response!.likesCount!;
-  //         dislikecount = response!.dislikeCount!;
-  //       });
-  //     }
-  //   } catch (e) {
-  //     print("Like check failed: $e");
-  //   }
-  // }
-
-  // apiLikeNewsnew(BuildContext buildContext, postid, String increase,
-  //     String decrease) async {
-  //   var request = {'id': postid, 'increment': increase, 'decrement': decrease};
-
-  //   try {
-  //     final response = await APIServices().putarticlelike(request);
-  //     if (response.success == true && context.mounted) {
-  //       setState(() {
-  //         likecount = response!.likesCount!;
-  //         dislikecount = response!.dislikeCount!;
-  //       });
-  //     }
-  //   } catch (e) {
-  //     print("Like check failed: $e");
-  //   }
-  // }
   final player = AudioPlayer();
 
   Future<void> _playCoinSound() async {
@@ -263,8 +146,44 @@ class _FeeddesginState extends State<Feeddesgin> {
     }
   }
 
-  Future<void> fetchCommentlegth() async {
-    final articledid = widget.feeddata.id;
+  showLoginBottomSheet() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => const LoginBottomSheet(),
+    );
+  }
+
+  void openComments(BuildContext context, String postid) async {
+    final result = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColor.colorwhite,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (context) {
+        return WillPopScope(
+          onWillPop: () async {
+            Navigator.pop(context, true); // ✅ send true on back press
+            return false; // prevent default pop (since we already did it)
+          },
+          child: CommentsSheet(id: postid),
+        );
+      },
+    );
+
+    if (result == true) {
+      print("✅ User closed with back press");
+      fetchCommentlegth(postid);
+    } else {
+      print("❌ Closed in some other way");
+    }
+  }
+
+  Future<void> fetchCommentlegth(String postid) async {
+    final articledid = postid;
     final response = await http.get(Uri.parse(
         "${APIConfig.appURL}comment-length-post?post_id=${articledid}"));
     try {
@@ -275,22 +194,13 @@ class _FeeddesginState extends State<Feeddesgin> {
 
         context
             .read<HomeProvider>()
-            .updateArticlecommentCount(articledid!, commentcount.toString());
+            .updateCommentCount(articledid, commentcount.toString());
       } else {
         throw Exception("Failed to load comments");
       }
     } catch (e) {
       print("Error parsing JSON: $e");
     }
-  }
-
-  showLoginBottomSheet() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => const LoginBottomSheet(),
-    );
   }
 
   Future<void> shareToWhatsApp({
@@ -317,52 +227,6 @@ class _FeeddesginState extends State<Feeddesgin> {
       debugPrint("❌ WhatsApp is not installed!");
     }
   }
-
-  void openComments(BuildContext context, String postid) async {
-    final result = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColor.colorwhite,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-      ),
-      builder: (context) {
-        return WillPopScope(
-          onWillPop: () async {
-            Navigator.pop(context, true); // ✅ send true on back press
-            return false; // prevent default pop (since we already did it)
-          },
-          child: CommentsSheet(id: postid),
-        );
-      },
-    );
-
-    if (result == true) {
-      print("✅ User closed with back press");
-      fetchCommentlegth();
-    } else {
-      print("❌ Closed in some other way");
-    }
-  }
-
-  // Future<void> fetchCommentlegth() async {
-  //   final articledid = feedarticle!.id;
-  //   final response = await http.get(Uri.parse(
-  //       "https://tnreaders.in/api/comment-length?post_id=${articledid}"));
-  //   try {
-  //     if (response.statusCode == 200) {
-  //       final data = json.decode(response.body);
-  //       print(data["comment_count"]);
-  //       setState(() {
-  //         commentcount = data["comment_count"];
-  //       });
-  //     } else {
-  //       throw Exception("Failed to load comments");
-  //     }
-  //   } catch (e) {
-  //     print("Error parsing JSON: $e");
-  //   }
-  // }
 
   Future<void> _downloadWithGallerySaverPlus(
       BuildContext context, Sufflenews post) async {
@@ -454,7 +318,7 @@ class _FeeddesginState extends State<Feeddesgin> {
                 valueListenable:
                     Hive.box(SaveposterHiveService.boxName).listenable(),
                 builder: (context, Box box, _) {
-                  final isSaved = box.containsKey(widget.feeddata!.id);
+                  final isSaved = box.containsKey(post.id);
 
                   return ListTile(
                     dense: true,
@@ -475,13 +339,13 @@ class _FeeddesginState extends State<Feeddesgin> {
                     onTap: () async {
                       if (isSaved) {
                         await SaveposterHiveService.removeSavedPoster(
-                          widget.feeddata!.id!,
+                          post.id!,
                         );
 
                         customAlertPopupcolorful(
                           context,
                           "Success",
-                          "Update",
+                          "Article",
                           "Article unsaved successfully",
                           "OK",
                           (_) {},
@@ -495,8 +359,8 @@ class _FeeddesginState extends State<Feeddesgin> {
                           "Save",
                           (_) async {
                             await SaveposterHiveService.savesuffleposter(
-                              widget.feeddata!,
-                              "update",
+                              post,
+                              "",
                             );
                           },
                         );
@@ -702,31 +566,27 @@ class _FeeddesginState extends State<Feeddesgin> {
             "... \n\nமேலும் படிக்க 👇\n👉 Click the Link";
       }
 
-      // Build slug safely from fields of `post`
       String blogUrl = post.blogUrl ?? '';
       String seo = post.seoSlug ?? '';
-      // Remove accidental extra slashes
+
       blogUrl = blogUrl.trim().replaceAll(RegExp(r'\/+$'), '');
       seo = seo.trim().replaceAll(RegExp(r'^\/+'), '');
       String slug = blogUrl.isNotEmpty ? '$blogUrl/${seo}' : seo;
 
-      // Ensure scheme and www where appropriate
       if (slug.startsWith('http://') || slug.startsWith('https://')) {
         if (!slug.contains('www.')) {
           slug = slug.replaceFirst('https://', 'https://www.');
           slug = slug.replaceFirst('http://', 'http://www.');
         }
       } else if (slug.isNotEmpty) {
-        slug = 'https://www.$slug'; // fallback if user stored only domain/path
+        slug = 'https://www.$slug';
       }
 
       final String clipboardText =
           "*📱$title*\n\n👉$trimdesc📰 \n  \n 🌏$slug\n\n";
 
-      // Copy and await
       await Clipboard.setData(ClipboardData(text: clipboardText));
 
-      // Show success snackbar
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -736,11 +596,7 @@ class _FeeddesginState extends State<Feeddesgin> {
           ),
         );
       }
-
-      // Optional debug print
-      // print('Copied text: $clipboardText');
     } catch (e, st) {
-      // If copy fails, show error to user and log
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -749,7 +605,6 @@ class _FeeddesginState extends State<Feeddesgin> {
           ),
         );
       }
-      // print('Copy error: $e\n$st');
     }
   }
 
@@ -764,73 +619,6 @@ class _FeeddesginState extends State<Feeddesgin> {
         ),
       );
     }
-  }
-
-  Widget _socialItem(String icon, String text) {
-    return InkWell(
-      onTap: () async {
-        String slug = "${feedarticle!.blogUrl}" ?? '';
-        String title = feedarticle!.title ?? 'No title';
-        String id = feedarticle!.id ?? "";
-        String desc = feedarticle!.description!;
-        String? imageUrl = feedarticle!.webThumbnail;
-        // <-- make sure you have image
-
-        if (!slug.contains("https://www")) {
-          slug = slug.replaceAll("https://", "https://www.");
-        }
-        String trimdesc = desc.trim();
-        if (trimdesc.length > 50) {
-          trimdesc = trimdesc.substring(0, 50) +
-              "... " +
-              "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
-        }
-
-        if (imageUrl != null && imageUrl.isNotEmpty) {
-          try {
-            // download image and save locally
-            final response = await http.get(Uri.parse(imageUrl));
-            final bytes = response.bodyBytes;
-
-            final tempDir = await getTemporaryDirectory();
-            final file = File('${tempDir.path}/shared_image.jpg');
-            await file.writeAsBytes(bytes);
-
-            // Share text + image
-            await Share.shareXFiles(
-              [XFile(file.path)],
-              text: "*📱$title*\n\n👉$trimdesc📰 \n  \n 🌏$slug\n\n",
-            );
-          } catch (e) {
-            debugPrint("❌ Error sharing with image: $e");
-
-            // fallback: share only text if image fails
-            await Share.share("$title\n\n$slug\n\n");
-          }
-        } else {
-          // if no image available, just share text
-          await Share.share("$title\n\n$slug\n\n");
-        }
-      },
-      child: Column(
-        children: [
-          Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-              ),
-              child: Image.asset(
-                icon,
-                height: 45,
-                width: 45,
-              )),
-          const SizedBox(height: 6),
-          Text(
-            text,
-            style: const TextStyle(fontSize: 12, color: Colors.black),
-          ),
-        ],
-      ),
-    );
   }
 
   Widget _optionItem(IconData icon, String text, VoidCallback onTap) {
@@ -863,9 +651,9 @@ class _FeeddesginState extends State<Feeddesgin> {
   }
 
   Future<void> resetrelateditem(Sufflenews item) async {
-    setState(() {
-      feedarticle = item;
-    });
+    // setState(() {
+    //   feedarticle = item;
+    // });
 
     if (sheetController.isAttached) {
       sheetController.animateTo(
@@ -876,8 +664,8 @@ class _FeeddesginState extends State<Feeddesgin> {
     }
 
     context.read<HomeProvider>().updatearticleid(item.id!);
-    await context.read<HomeProvider>().fetchrelatedarticles();
-    handleView(item.id!);
+    // await context.read<HomeProvider>().fetchrelatedarticles();
+    // handleView(item.id!);
   }
 
   @override
@@ -886,786 +674,727 @@ class _FeeddesginState extends State<Feeddesgin> {
     final store = context.read<FollowStore>();
     return Scaffold(
         backgroundColor: Colors.white,
-        body: feedarticle == null
-            ? Center(child: CircularProgressIndicator())
-            : Consumer<HomeProvider>(builder: (_, p, __) {
+        body: Consumer<HomeProvider>(builder: (_, p, __) {
+          if (p.articlebyidLoading) {
+            return ArticleDetailShimmer(isDark: ThemeStore.isDark);
+          }
+
+          if (p.articlebyid == null) {
+            return ArticleDetailEmptyState(
+              isDark: ThemeStore.isDark,
+              onRefresh: () async {
+                p.fetcharticlebyid(widget.feeddataid);
+              },
+            );
+          }
+
+          final feedarticle = p.articlebyid;
+
+          return ValueListenableBuilder(
+              valueListenable: ThemeStore.isDarkNotifier,
+              builder: (context, value, child) {
+                final isDark = ThemeStore.isDark;
+                final bgColor =
+                    isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
+                final boxColor =
+                    isDark ? Color(0XFF131316) : const Color(0xFFF6F6F6);
+                final borderColor =
+                    isDark ? Color(0XFF1E1E24) : const Color(0xFFEAEAEA);
+                final bannerborderColor =
+                    isDark ? Color(0XFF1E1E24) : const Color(0xFF3B1F6B);
+                final TextColor =
+                    isDark ? Color(0XFFDDDDDD) : const Color(0xFF1B1B1B);
+                final desctextColor =
+                    isDark ? Color(0XFFCBD5E1) : const Color(0xFF1B1B1B);
+                final highlihtColor =
+                    isDark ? Color(0XFF555555) : const Color(0xFF555555);
+                final IconColor =
+                    isDark ? Color(0XFF7E7E8F) : const Color(0XFF595151);
                 return ValueListenableBuilder(
-                    valueListenable: ThemeStore.isDarkNotifier,
+                    valueListenable: Hive.box(HiveBoxes.appBox).listenable(
+                      keys: [AppSettingsHiveService.isLoggedIn],
+                    ),
                     builder: (context, value, child) {
-                      final isDark = ThemeStore.isDark;
-                      final bgColor =
-                          isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
-                      final boxColor =
-                          isDark ? Color(0XFF131316) : const Color(0xFFF6F6F6);
-                      final borderColor =
-                          isDark ? Color(0XFF1E1E24) : const Color(0xFFEAEAEA);
-                      final bannerborderColor =
-                          isDark ? Color(0XFF1E1E24) : const Color(0xFF3B1F6B);
-                      final TextColor =
-                          isDark ? Color(0XFFDDDDDD) : const Color(0xFF1B1B1B);
-                      final desctextColor =
-                          isDark ? Color(0XFFCBD5E1) : const Color(0xFF1B1B1B);
-                      final highlihtColor =
-                          isDark ? Color(0XFF555555) : const Color(0xFF555555);
-                      final IconColor =
-                          isDark ? Color(0XFF7E7E8F) : const Color(0XFF595151);
-                      return ValueListenableBuilder(
-                          valueListenable:
-                              Hive.box(HiveBoxes.appBox).listenable(
-                            keys: [AppSettingsHiveService.isLoggedIn],
+                      final bool loggedin =
+                          AppSettingsHiveService.getLoggedIn();
+                      return Stack(
+                        children: [
+                          /// Background Image
+                          Positioned(
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            child: AspectRatio(
+                              aspectRatio: 6 / 6,
+                              child: CachedNetworkImage(
+                                imageUrl: feedarticle?.webThumbnail ?? "",
+                                width: double.infinity,
+                                fit: BoxFit.fill,
+                                placeholder: (context, url) => Container(
+                                  color: Colors.grey.shade200,
+                                  child: const Center(
+                                    child: CircularProgressIndicator(
+                                        strokeWidth: 2),
+                                  ),
+                                ),
+                                errorWidget: (context, url, error) {
+                                  return Image.asset(
+                                    "assets/images/lookithome/emptywebthumbnail.webp",
+                                    fit: BoxFit.cover,
+                                  );
+                                },
+                              ),
+                            ),
                           ),
-                          builder: (context, value, child) {
-                            final bool loggedin =
-                                AppSettingsHiveService.getLoggedIn();
-                            return Stack(
-                              children: [
-                                /// Background Image
-                                Positioned(
-                                  top: 0,
-                                  left: 0,
-                                  right: 0,
-                                  child: AspectRatio(
-                                    aspectRatio: 6 / 6,
-                                    child: CachedNetworkImage(
-                                      imageUrl: feedarticle?.webThumbnail ?? "",
-                                      width: double.infinity,
-                                      fit: BoxFit.cover,
-                                      placeholder: (context, url) => Container(
-                                        color: Colors.grey.shade200,
-                                        child: const Center(
-                                          child: CircularProgressIndicator(
-                                              strokeWidth: 2),
-                                        ),
-                                      ),
-                                      errorWidget: (context, url, error) {
-                                        return Image.asset(
-                                          "assets/images/lookithome/emptywebthumbnail.webp",
-                                          fit: BoxFit.cover,
-                                        );
-                                      },
-                                    ),
+
+                          /// TOP FLOATING CATEGORY PILL
+                          Positioned(
+                            top: MediaQuery.of(context).size.height * 0.30,
+                            left: 20,
+                            child: IntrinsicWidth(
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 4),
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                    width: 1,
+                                    color: AppColor.colorbordercolor,
+                                  ),
+                                  borderRadius: BorderRadius.circular(30),
+                                  gradient: const LinearGradient(
+                                    colors: [
+                                      Color(0xFF720A84),
+                                      Color(0xFFCA11EA),
+                                    ],
                                   ),
                                 ),
+                                child: Text(
+                                  feedarticle!.categoryName!,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            top: 50,
+                            left: 0,
+                            right: 0,
+                            child: _TopBar(
+                              isdarK: isDark,
+                              onmorevert: () {
+                                showShareBottomSheet(context, feedarticle!);
+                              },
+                              onBack: () {
+                                navigatePop(context);
+                              },
+                            ),
+                          ),
 
-                                /// TOP FLOATING CATEGORY PILL
-                                Positioned(
-                                  top:
-                                      MediaQuery.of(context).size.height * 0.30,
-                                  left: 20,
-                                  child: IntrinsicWidth(
-                                    child: Container(
+                          /// Draggable Sheet
+                          DraggableScrollableSheet(
+                            controller: sheetController,
+                            initialChildSize: 0.65,
+                            minChildSize: 0.65, // important
+                            maxChildSize: 0.95,
+                            builder: (context, scrollController) {
+                              return Container(
+                                decoration: BoxDecoration(
+                                  color: bgColor,
+                                  borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(30),
+                                  ),
+                                ),
+                                child: Column(
+                                  children: [
+                                    const SizedBox(height: 10),
+
+                                    /// HANDLE
+                                    Container(
+                                      width: 45,
+                                      height: 5,
+                                      decoration: BoxDecoration(
+                                        color: Colors.grey.shade400,
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                    ),
+
+                                    const SizedBox(height: 15),
+
+                                    /// HEADER
+                                    Padding(
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 10, vertical: 4),
-                                      decoration: BoxDecoration(
-                                        border: Border.all(
-                                          width: 1,
-                                          color: AppColor.colorbordercolor,
-                                        ),
-                                        borderRadius: BorderRadius.circular(30),
-                                        gradient: const LinearGradient(
-                                          colors: [
-                                            Color(0xFF720A84),
-                                            Color(0xFFCA11EA),
-                                          ],
-                                        ),
-                                      ),
-                                      child: Text(
-                                        feedarticle!.categoryName!,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                Positioned(
-                                  top: 50,
-                                  left: 0,
-                                  right: 0,
-                                  child: _TopBar(
-                                    isdarK: isDark,
-                                    onmorevert: () {
-                                      showShareBottomSheet(
-                                          context, feedarticle!);
-                                    },
-                                    onBack: () {
-                                      navigatePop(context);
-                                    },
-                                  ),
-                                ),
-
-                                /// Draggable Sheet
-                                DraggableScrollableSheet(
-                                  controller: sheetController,
-                                  initialChildSize: 0.65,
-                                  minChildSize: 0.65, // important
-                                  maxChildSize: 0.95,
-                                  builder: (context, scrollController) {
-                                    return Container(
-                                      decoration: BoxDecoration(
-                                        color: bgColor,
-                                        borderRadius: BorderRadius.vertical(
-                                          top: Radius.circular(30),
-                                        ),
-                                      ),
-                                      child: Column(
+                                          horizontal: 10),
+                                      child: Row(
                                         children: [
-                                          const SizedBox(height: 10),
-
-                                          /// HANDLE
-                                          Container(
-                                            width: 45,
-                                            height: 5,
-                                            decoration: BoxDecoration(
-                                              color: Colors.grey.shade400,
-                                              borderRadius:
-                                                  BorderRadius.circular(20),
-                                            ),
-                                          ),
-
-                                          const SizedBox(height: 15),
-
-                                          /// HEADER
-                                          Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 10),
+                                          /// LEFT SIDE
+                                          Expanded(
+                                            flex: 2,
                                             child: Row(
                                               children: [
-                                                /// LEFT SIDE
+                                                ClipOval(
+                                                  child: CachedNetworkImage(
+                                                    imageUrl: feedarticle!
+                                                        .profile_image!,
+                                                    width: 40,
+                                                    height: 40,
+                                                    fit: BoxFit.cover,
+                                                    placeholder: (_, __) =>
+                                                        const CircularProgressIndicator(),
+                                                    errorWidget: (_, __, ___) =>
+                                                        const Icon(
+                                                            Icons.person),
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 8),
                                                 Expanded(
-                                                  flex: 2,
-                                                  child: Row(
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
                                                     children: [
-                                                      ClipOval(
-                                                        child:
-                                                            CachedNetworkImage(
-                                                          imageUrl: feedarticle!
-                                                              .profile_image!,
-                                                          width: 40,
-                                                          height: 40,
-                                                          fit: BoxFit.cover,
-                                                          placeholder: (_,
-                                                                  __) =>
-                                                              const CircularProgressIndicator(),
-                                                          errorWidget: (_, __,
-                                                                  ___) =>
-                                                              const Icon(
-                                                                  Icons.person),
+                                                      Text(
+                                                        feedarticle
+                                                                .channelName ??
+                                                            "User",
+                                                        maxLines: 1,
+                                                        overflow: TextOverflow
+                                                            .ellipsis,
+                                                        style:
+                                                            GoogleFonts.poppins(
+                                                          fontSize: 13,
+                                                          fontWeight:
+                                                              FontWeight.w600,
+                                                          color: highlihtColor,
                                                         ),
                                                       ),
-                                                      const SizedBox(width: 8),
-                                                      Expanded(
-                                                        child: Column(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
-                                                          mainAxisSize:
-                                                              MainAxisSize.min,
-                                                          children: [
-                                                            Text(
-                                                              feedarticle!
-                                                                  .channelName!,
-                                                              maxLines: 1,
-                                                              overflow:
-                                                                  TextOverflow
-                                                                      .ellipsis,
-                                                              style: GoogleFonts
-                                                                  .poppins(
-                                                                fontSize: 13,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600,
-                                                                color:
-                                                                    highlihtColor,
-                                                              ),
+                                                      Row(
+                                                        children: [
+                                                          Text(
+                                                            shortTimeAgoNoTilde(
+                                                                feedarticle!
+                                                                        .createdAt ??
+                                                                    ""),
+                                                            style: GoogleFonts
+                                                                .poppins(
+                                                              fontSize: 10,
+                                                              color:
+                                                                  highlihtColor,
                                                             ),
-                                                            Row(
-                                                              children: [
-                                                                Text(
-                                                                  shortTimeAgoNoTilde(
-                                                                      feedarticle!
-                                                                              .createdAt ??
-                                                                          ""),
-                                                                  style: GoogleFonts
-                                                                      .poppins(
-                                                                    fontSize:
-                                                                        10,
-                                                                    color:
-                                                                        highlihtColor,
-                                                                  ),
-                                                                ),
-                                                                const SizedBox(
-                                                                    width: 5),
-                                                                SvgPicture
-                                                                    .asset(
-                                                                  AppImage
-                                                                      .icworldcircle,
-                                                                  height: 12,
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ],
-                                                        ),
+                                                          ),
+                                                          const SizedBox(
+                                                              width: 5),
+                                                          SvgPicture.asset(
+                                                            AppImage
+                                                                .icworldcircle,
+                                                            height: 12,
+                                                          ),
+                                                        ],
                                                       ),
                                                     ],
                                                   ),
                                                 ),
+                                              ],
+                                            ),
+                                          ),
 
-                                                /// RIGHT SIDE
-                                                Row(
-                                                  children: [
-                                                    FollowButton(
+                                          /// RIGHT SIDE
+                                          Row(
+                                            children: [
+                                              FollowButton(
+                                                channelId:
+                                                    feedarticle!.channelId!,
+                                                channelName:
+                                                    feedarticle!.channelName!,
+                                                channelImageUrl: "image",
+                                                authToken: "",
+                                                compact: true,
+                                                ontap: () async {
+                                                  if (!loggedin) {
+                                                    showLoginBottomSheet();
+                                                  } else {
+                                                    store.toggleFollow(
                                                       channelId: feedarticle!
                                                           .channelId!,
                                                       channelName: feedarticle!
                                                           .channelName!,
-                                                      channelImageUrl: "image",
+                                                      channelImageUrl: feedarticle!
+                                                              .profile_image ??
+                                                          "",
                                                       authToken: "",
-                                                      compact: true,
-                                                      ontap: () async {
-                                                        if (!loggedin) {
-                                                          showLoginBottomSheet();
-                                                        } else {
-                                                          store.toggleFollow(
-                                                            channelId:
-                                                                feedarticle!
-                                                                    .channelId!,
-                                                            channelName:
-                                                                feedarticle!
-                                                                    .channelName!,
-                                                            channelImageUrl:
-                                                                feedarticle!
-                                                                        .profile_image ??
-                                                                    "",
-                                                            authToken: "",
-                                                          );
-                                                        }
-                                                      },
-                                                    ),
-                                                    const SizedBox(width: 6),
-                                                    ValueListenableBuilder(
-                                                      valueListenable: Hive.box(
-                                                              SaveposterHiveService
-                                                                  .boxName)
-                                                          .listenable(),
-                                                      builder: (context,
-                                                          Box box, _) {
-                                                        final isSaved = box
-                                                            .containsKey(widget
-                                                                .feeddata!.id);
+                                                    );
+                                                  }
+                                                },
+                                              ),
+                                              const SizedBox(width: 6),
+                                              ValueListenableBuilder(
+                                                valueListenable: Hive.box(
+                                                        SaveposterHiveService
+                                                            .boxName)
+                                                    .listenable(),
+                                                builder: (context, Box box, _) {
+                                                  final isSaved =
+                                                      box.containsKey(
+                                                          feedarticle.id);
 
-                                                        return GestureDetector(
-                                                          onTap: () async {
-                                                            if (isSaved) {
-                                                              await SaveposterHiveService
-                                                                  .removeSavedPoster(
-                                                                widget.feeddata!
-                                                                    .id!,
-                                                              );
-
-                                                              customAlertPopupcolorful(
-                                                                context,
-                                                                "Success",
-                                                                "Article",
-                                                                "Article unsaved successfully",
-                                                                "OK",
-                                                                (_) {},
-                                                              );
-                                                            } else {
-                                                              await SaveposterHiveService
-                                                                  .savesuffleposter(
-                                                                widget
-                                                                    .feeddata!,
-                                                                "article",
-                                                              );
-
-                                                              customAlertPopupcolorful(
-                                                                context,
-                                                                "Success",
-                                                                "Article",
-                                                                "Article saved successfully",
-                                                                "OK",
-                                                                (_) {},
-                                                              );
-                                                            }
-                                                          },
-                                                          child: Container(
-                                                            height: 35,
-                                                            width: 35,
-                                                            padding:
-                                                                const EdgeInsets
-                                                                    .all(7),
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                          10),
-                                                              color: boxColor,
-                                                              border:
-                                                                  Border.all(
-                                                                width: 1,
-                                                                color:
-                                                                    borderColor,
-                                                              ),
-                                                            ),
-                                                            child: SvgPicture
-                                                                .asset(
-                                                              isSaved
-                                                                  ? AppImage
-                                                                      .icfeedsavefill
-                                                                  : AppImage
-                                                                      .icfeedsave,
-                                                              color: const Color(
-                                                                  0XFFA519BD),
-                                                              height: 20,
-                                                              width: 20,
-                                                            ),
-                                                          ),
+                                                  return GestureDetector(
+                                                    onTap: () async {
+                                                      if (isSaved) {
+                                                        await SaveposterHiveService
+                                                            .removeSavedPoster(
+                                                          feedarticle.id!,
                                                         );
-                                                      },
-                                                    ),
-                                                    const SizedBox(width: 6),
-                                                    GestureDetector(
-                                                      onTap: () async {
-                                                        String slug =
-                                                            feedarticle!
-                                                                    .blogUrl ??
-                                                                "";
-                                                        String title =
-                                                            feedarticle!
-                                                                    .title ??
-                                                                "No title";
-                                                        String desc = feedarticle!
-                                                                .description ??
-                                                            "";
 
-                                                        String id =
-                                                            feedarticle!.id ??
-                                                                "";
+                                                        customAlertPopupcolorful(
+                                                          context,
+                                                          "Success",
+                                                          "Article",
+                                                          "Article unsaved successfully",
+                                                          "OK",
+                                                          (_) {},
+                                                        );
+                                                      } else {
+                                                        await SaveposterHiveService
+                                                            .savesuffleposter(
+                                                          feedarticle,
+                                                          "article",
+                                                        );
 
-                                                        String trimdesc =
-                                                            title.trim();
-                                                        if (trimdesc.length >
-                                                            50) {
-                                                          trimdesc = trimdesc
-                                                                  .substring(
-                                                                      0, 50) +
-                                                              "... " +
-                                                              "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
-                                                        }
-
-                                                        await shareToWhatsApp(
-                                                            title: title,
-                                                            desc: trimdesc,
-                                                            slug: slug,
-                                                            id: id);
-                                                      },
-                                                      child: Container(
-                                                        height: 35,
-                                                        width: 35,
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(7),
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(10),
-                                                          color: boxColor,
-                                                          border: Border.all(
-                                                            width: 1,
-                                                            color: borderColor,
-                                                          ),
-                                                        ),
-                                                        child: Image.asset(
-                                                          AppImage.lookitwticon,
+                                                        customAlertPopupcolorful(
+                                                          context,
+                                                          "Success",
+                                                          "Article",
+                                                          "Article saved successfully",
+                                                          "OK",
+                                                          (_) {},
+                                                        );
+                                                      }
+                                                    },
+                                                    child: Container(
+                                                      height: 35,
+                                                      width: 35,
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              7),
+                                                      decoration: BoxDecoration(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(10),
+                                                        color: boxColor,
+                                                        border: Border.all(
+                                                          width: 1,
+                                                          color: borderColor,
                                                         ),
                                                       ),
+                                                      child: SvgPicture.asset(
+                                                        isSaved
+                                                            ? AppImage
+                                                                .icfeedsavefill
+                                                            : AppImage
+                                                                .icfeedsave,
+                                                        color: const Color(
+                                                            0XFFA519BD),
+                                                        height: 20,
+                                                        width: 20,
+                                                      ),
                                                     ),
-                                                  ],
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-
-                                          const SizedBox(height: 10),
-
-                                          Expanded(
-                                            child: ListView(
-                                              controller: scrollController,
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                horizontal: 12,
-                                                vertical: 5,
-                                              ),
-                                              children: [
-                                                SizedBox(
-                                                  height: 10,
-                                                ),
-                                                Text(
-                                                  feedarticle?.title ?? "",
-                                                  style: GoogleFonts.notoSans(
-                                                    fontSize: 15,
-                                                    fontWeight: FontWeight.w600,
-                                                    color: TextColor,
-                                                    height: 1,
-                                                  ),
-                                                ),
-                                                SizedBox(
-                                                  height: 10,
-                                                ),
-                                                SizedBox(
-                                                  height: 20,
-                                                  child: Divider(
-                                                    indent: 2,
-                                                    endIndent: 2,
-                                                    height: 1,
-                                                    color: highlihtColor,
-                                                  ),
-                                                ),
-                                                IntrinsicHeight(
-                                                  child: Padding(
-                                                    padding: const EdgeInsets
-                                                        .symmetric(
-                                                        horizontal: 10.0),
-                                                    child: Row(
-                                                      children: [
-                                                        Expanded(
-                                                            child: Column(
-                                                          children: [
-                                                            SvgPicture.asset(
-                                                              AppImage
-                                                                  .icfeedviews,
-                                                              color: IconColor,
-                                                            ),
-                                                            SizedBox(width: 3),
-                                                            Text(
-                                                              "${widget.feeddata.viewCount.toString()}",
-                                                              style: GoogleFonts
-                                                                  .poppins(
-                                                                fontSize: 10,
-                                                                color:
-                                                                    IconColor,
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        )),
-                                                        VerticalDivider(),
-                                                        Expanded(
-                                                          child:
-                                                              ValueListenableBuilder(
-                                                            valueListenable:
-                                                                likebox
-                                                                    .listenable(
-                                                                        keys: [
-                                                                  feedarticle!
-                                                                      .id
-                                                                ]),
-                                                            builder: (context,
-                                                                Box box, _) {
-                                                              final reaction =
-                                                                  box.get(
-                                                                      feedarticle!
-                                                                          .id);
-
-                                                              final isLiked =
-                                                                  reaction ==
-                                                                      "like";
-                                                              final isDisliked =
-                                                                  reaction ==
-                                                                      "dislike";
-
-                                                              return Column(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .center,
-                                                                children: [
-                                                                  FeedlikeSvg(
-                                                                    assetPath:
-                                                                        AppImage
-                                                                            .icfeedlikes,
-                                                                    isliked:
-                                                                        isLiked,
-                                                                    size: 25,
-                                                                    fontsize:
-                                                                        12,
-                                                                    tilte: widget
-                                                                        .listdata![
-                                                                            widget.index!]
-                                                                        .likesCount!,
-                                                                    // widget
-                                                                    //     .feeddata
-                                                                    //     .likesCount
-                                                                    //     .toString(),
-                                                                    // tilte: likecount.toString(),
-                                                                    isposter:
-                                                                        false,
-                                                                    onLiked:
-                                                                        () async {
-                                                                      await handlelikReaction(
-                                                                        box:
-                                                                            likebox,
-                                                                        postId: widget
-                                                                            .feeddata
-                                                                            .id!,
-                                                                        newReaction:
-                                                                            "like",
-                                                                        context:
-                                                                            context,
-                                                                      );
-
-                                                                      final current = box.get(widget
-                                                                          .feeddata
-                                                                          .id!);
-                                                                      if (current ==
-                                                                          "like") {
-                                                                        _playCoinSound();
-                                                                      }
-                                                                    },
-                                                                  )
-
-                                                                  /// 👍 LIKE BUTTON
-                                                                ],
-                                                              );
-                                                            },
-                                                          ),
-                                                        ),
-                                                        VerticalDivider(),
-                                                        Expanded(
-                                                          child: InkWell(
-                                                            onTap: () {
-                                                              if (!loggedin) {
-                                                                showLoginBottomSheet();
-                                                                // showLockedAnimatedBottomPopup(context);
-                                                              } else {
-                                                                openComments(
-                                                                    context,
-                                                                    feedarticle!
-                                                                        .id!);
-                                                              }
-                                                            },
-                                                            child: Column(
-                                                              children: [
-                                                                SvgPicture.asset(
-                                                                    AppImage
-                                                                        .ic_svgcommenticon,
-                                                                    color:
-                                                                        IconColor,
-                                                                    height: 25),
-                                                                const SizedBox(
-                                                                  width: 5,
-                                                                ),
-                                                                Container(
-                                                                    // height: 40,
-                                                                    alignment:
-                                                                        Alignment
-                                                                            .bottomCenter,
-                                                                    child:
-                                                                        RollingNumber(
-                                                                      value: int
-                                                                          .parse(
-                                                                        widget
-                                                                            .listdata![widget.index!]
-                                                                            .commentCount!,
-                                                                      ),
-                                                                      style: GoogleFonts.poppins(
-                                                                          fontSize:
-                                                                              13,
-                                                                          color:
-                                                                              IconColor),
-                                                                    ))
-                                                              ],
-                                                            ),
-                                                          ),
-                                                        ),
-                                                        VerticalDivider(),
-                                                        Expanded(
-                                                            child:
-                                                                GestureDetector(
-                                                          onTap: () async {
-                                                            String slug =
-                                                                "${feedarticle!.blogUrl}" ??
-                                                                    '';
-                                                            String title =
-                                                                feedarticle!
-                                                                        .title ??
-                                                                    'No title';
-                                                            String id =
-                                                                feedarticle!
-                                                                        .id ??
-                                                                    "";
-                                                            String desc =
-                                                                feedarticle!
-                                                                    .description!;
-                                                            String? imageUrl =
-                                                                feedarticle!
-                                                                    .webThumbnail;
-                                                            // <-- make sure you have image
-
-                                                            // if (!slug.contains("https://www")) {
-                                                            //   slug = slug.replaceAll(
-                                                            //       "https://", "https://www.");
-                                                            // }
-                                                            String trimdesc =
-                                                                desc.trim();
-                                                            if (trimdesc
-                                                                    .length >
-                                                                50) {
-                                                              trimdesc = trimdesc
-                                                                      .substring(
-                                                                          0,
-                                                                          50) +
-                                                                  "... " +
-                                                                  "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
-                                                            }
-                                                            apisharecountadd(
-                                                                feedarticle!
-                                                                    .id!);
-
-                                                            if (imageUrl !=
-                                                                    null &&
-                                                                imageUrl
-                                                                    .isNotEmpty) {
-                                                              try {
-                                                                // download image and save locally
-                                                                final response =
-                                                                    await http.get(
-                                                                        Uri.parse(
-                                                                            imageUrl));
-                                                                final bytes =
-                                                                    response
-                                                                        .bodyBytes;
-
-                                                                final tempDir =
-                                                                    await getTemporaryDirectory();
-                                                                final file = File(
-                                                                    '${tempDir.path}/shared_image.jpg');
-                                                                await file
-                                                                    .writeAsBytes(
-                                                                        bytes);
-
-                                                                // Share text + image
-                                                                await Share
-                                                                    .shareXFiles(
-                                                                  [
-                                                                    XFile(file
-                                                                        .path)
-                                                                  ],
-                                                                  text:
-                                                                      "*📱$title*\n\n👉$trimdesc📰 \n  \n 🌏$slug\n\n",
-                                                                );
-                                                              } catch (e) {
-                                                                debugPrint(
-                                                                    "❌ Error sharing with image: $e");
-
-                                                                // fallback: share only text if image fails
-                                                                await Share.share(
-                                                                    "$title\n\n$slug\n\n");
-                                                              }
-                                                            } else {
-                                                              // if no image available, just share text
-                                                              await Share.share(
-                                                                  "$title\n\n$slug\n\n");
-                                                            }
-                                                          },
-                                                          child: Column(
-                                                            children: [
-                                                              SvgPicture.asset(
-                                                                AppImage
-                                                                    .icfeedshare,
-                                                                color:
-                                                                    IconColor,
-                                                              ),
-                                                              SizedBox(
-                                                                  width: 3),
-                                                              Text(
-                                                                "Share",
-                                                                style:
-                                                                    GoogleFonts
-                                                                        .poppins(
-                                                                  fontSize: 10,
-                                                                  color:
-                                                                      IconColor,
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                        ))
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                                SizedBox(
-                                                  height: 20,
-                                                ),
-
-                                                /// DESCRIPTION
-                                                Text(
-                                                  extractTextFromHtml(
-                                                    feedarticle?.description ??
-                                                        "No description",
-                                                  ),
-                                                  style: GoogleFonts.notoSans(
-                                                    fontSize: 16,
-                                                    fontWeight: FontWeight.w400,
-                                                    color: desctextColor,
-                                                    height: 1.3,
-                                                  ),
-                                                ),
-
-                                                const SizedBox(height: 30),
-                                                ...p.relatedarticles
-                                                    .asMap()
-                                                    .entries
-                                                    .map((entry) {
-                                                  final index = entry.key;
-                                                  final item = entry.value;
-                                                  final isLast = index ==
-                                                      p.relatedarticles.length -
-                                                          1;
-                                                  return Column(
-                                                    children: [
-                                                      GestureDetector(
-                                                          onTap: () {
-                                                            resetrelateditem(
-                                                                item);
-                                                          },
-                                                          child:
-                                                              _ArticleRowCard(
-                                                            post: item,
-                                                          )),
-                                                      if (!isLast)
-                                                        SizedBox(
-                                                          height: 20,
-                                                          child: Divider(
-                                                            color:
-                                                                highlihtColor,
-                                                            height: 0.3,
-                                                            indent: 5,
-                                                            endIndent: 5,
-                                                          ),
-                                                        ),
-                                                    ],
                                                   );
-                                                }).toList(),
-                                              ],
-                                            ),
+                                                },
+                                              ),
+                                              const SizedBox(width: 6),
+                                              GestureDetector(
+                                                onTap: () async {
+                                                  String slug =
+                                                      feedarticle!.blogUrl ??
+                                                          "";
+                                                  String title =
+                                                      feedarticle!.title ??
+                                                          "No title";
+                                                  String desc = feedarticle!
+                                                          .description ??
+                                                      "";
+
+                                                  String id =
+                                                      feedarticle!.id ?? "";
+
+                                                  String trimdesc =
+                                                      title.trim();
+                                                  if (trimdesc.length > 50) {
+                                                    trimdesc = trimdesc
+                                                            .substring(0, 50) +
+                                                        "... " +
+                                                        "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
+                                                  }
+
+                                                  await shareToWhatsApp(
+                                                      title: title,
+                                                      desc: trimdesc,
+                                                      slug: slug,
+                                                      id: id);
+                                                },
+                                                child: Container(
+                                                  height: 35,
+                                                  width: 35,
+                                                  padding:
+                                                      const EdgeInsets.all(7),
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            10),
+                                                    color: boxColor,
+                                                    border: Border.all(
+                                                      width: 1,
+                                                      color: borderColor,
+                                                    ),
+                                                  ),
+                                                  child: Image.asset(
+                                                    AppImage.lookitwticon,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ],
                                       ),
-                                    );
-                                  },
+                                    ),
+
+                                    const SizedBox(height: 10),
+
+                                    Expanded(
+                                      child: ListView(
+                                        controller: scrollController,
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 12,
+                                          vertical: 5,
+                                        ),
+                                        children: [
+                                          SizedBox(
+                                            height: 10,
+                                          ),
+                                          Text(
+                                            feedarticle?.title ?? "",
+                                            style: GoogleFonts.notoSans(
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w600,
+                                              color: TextColor,
+                                              height: 1,
+                                            ),
+                                          ),
+                                          SizedBox(
+                                            height: 10,
+                                          ),
+                                          SizedBox(
+                                            height: 20,
+                                            child: Divider(
+                                              indent: 2,
+                                              endIndent: 2,
+                                              height: 1,
+                                              color: highlihtColor,
+                                            ),
+                                          ),
+                                          IntrinsicHeight(
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 10.0),
+                                              child: Row(
+                                                children: [
+                                                  Expanded(
+                                                      child: Column(
+                                                    children: [
+                                                      SvgPicture.asset(
+                                                        AppImage.icfeedviews,
+                                                        color: IconColor,
+                                                      ),
+                                                      SizedBox(width: 3),
+                                                      Text(
+                                                        feedarticle.viewCount!,
+                                                        style:
+                                                            GoogleFonts.poppins(
+                                                          fontSize: 10,
+                                                          color: IconColor,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  )),
+                                                  VerticalDivider(),
+                                                  Expanded(
+                                                    child:
+                                                        ValueListenableBuilder(
+                                                      valueListenable: likebox
+                                                          .listenable(keys: [
+                                                        feedarticle!.id
+                                                      ]),
+                                                      builder: (context,
+                                                          Box box, _) {
+                                                        final reaction =
+                                                            box.get(feedarticle!
+                                                                .id);
+
+                                                        final isLiked =
+                                                            reaction == "like";
+                                                        final isDisliked =
+                                                            reaction ==
+                                                                "dislike";
+
+                                                        return Column(
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .center,
+                                                          children: [
+                                                            FeedlikeSvg(
+                                                              assetPath: AppImage
+                                                                  .icfeedlikes,
+                                                              isliked: isLiked,
+                                                              size: 25,
+                                                              fontsize: 12,
+                                                              tilte: feedarticle
+                                                                  .likesCount!,
+                                                              // widget
+                                                              //     .feeddata
+                                                              //     .likesCount
+                                                              //     .toString(),
+                                                              // tilte: likecount.toString(),
+                                                              isposter: false,
+                                                              onLiked:
+                                                                  () async {
+                                                                await handlelikReaction(
+                                                                  box: likebox,
+                                                                  postId:
+                                                                      feedarticle
+                                                                          .id!,
+                                                                  newReaction:
+                                                                      "like",
+                                                                  context:
+                                                                      context,
+                                                                );
+
+                                                                final current =
+                                                                    box.get(
+                                                                        feedarticle
+                                                                            .id!);
+                                                                if (current ==
+                                                                    "like") {
+                                                                  _playCoinSound();
+                                                                }
+                                                              },
+                                                            )
+
+                                                            /// 👍 LIKE BUTTON
+                                                          ],
+                                                        );
+                                                      },
+                                                    ),
+                                                  ),
+                                                  VerticalDivider(),
+                                                  Expanded(
+                                                    child: InkWell(
+                                                      onTap: () {
+                                                        if (!loggedin) {
+                                                          showLoginBottomSheet();
+                                                          // showLockedAnimatedBottomPopup(context);
+                                                        } else {
+                                                          openComments(context,
+                                                              feedarticle!.id!);
+                                                        }
+                                                      },
+                                                      child: Column(
+                                                        children: [
+                                                          SvgPicture.asset(
+                                                              AppImage
+                                                                  .ic_svgcommenticon,
+                                                              color: IconColor,
+                                                              height: 25),
+                                                          const SizedBox(
+                                                            width: 5,
+                                                          ),
+                                                          Container(
+                                                              // height: 40,
+                                                              alignment: Alignment
+                                                                  .bottomCenter,
+                                                              child:
+                                                                  RollingNumber(
+                                                                value: int.parse(
+                                                                    feedarticle
+                                                                        .commentCount!),
+                                                                style: GoogleFonts
+                                                                    .poppins(
+                                                                        fontSize:
+                                                                            13,
+                                                                        color:
+                                                                            IconColor),
+                                                              ))
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  VerticalDivider(),
+                                                  Expanded(
+                                                      child: GestureDetector(
+                                                    onTap: () async {
+                                                      String slug =
+                                                          "${feedarticle!.blogUrl}" ??
+                                                              '';
+                                                      String title =
+                                                          feedarticle!.title ??
+                                                              'No title';
+                                                      String id =
+                                                          feedarticle!.id ?? "";
+                                                      String desc = feedarticle!
+                                                          .description!;
+                                                      String? imageUrl =
+                                                          feedarticle!
+                                                              .webThumbnail;
+                                                      // <-- make sure you have image
+
+                                                      // if (!slug.contains("https://www")) {
+                                                      //   slug = slug.replaceAll(
+                                                      //       "https://", "https://www.");
+                                                      // }
+                                                      String trimdesc =
+                                                          desc.trim();
+                                                      if (trimdesc.length >
+                                                          50) {
+                                                        trimdesc = trimdesc
+                                                                .substring(
+                                                                    0, 50) +
+                                                            "... " +
+                                                            "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
+                                                      }
+                                                      apisharecountadd(
+                                                          feedarticle!.id!);
+
+                                                      if (imageUrl != null &&
+                                                          imageUrl.isNotEmpty) {
+                                                        try {
+                                                          // download image and save locally
+                                                          final response =
+                                                              await http.get(
+                                                                  Uri.parse(
+                                                                      imageUrl));
+                                                          final bytes = response
+                                                              .bodyBytes;
+
+                                                          final tempDir =
+                                                              await getTemporaryDirectory();
+                                                          final file = File(
+                                                              '${tempDir.path}/shared_image.jpg');
+                                                          await file
+                                                              .writeAsBytes(
+                                                                  bytes);
+
+                                                          // Share text + image
+                                                          await Share
+                                                              .shareXFiles(
+                                                            [XFile(file.path)],
+                                                            text:
+                                                                "*📱$title*\n\n👉$trimdesc📰 \n  \n 🌏$slug\n\n",
+                                                          );
+                                                        } catch (e) {
+                                                          debugPrint(
+                                                              "❌ Error sharing with image: $e");
+
+                                                          // fallback: share only text if image fails
+                                                          await Share.share(
+                                                              "$title\n\n$slug\n\n");
+                                                        }
+                                                      } else {
+                                                        // if no image available, just share text
+                                                        await Share.share(
+                                                            "$title\n\n$slug\n\n");
+                                                      }
+                                                    },
+                                                    child: Column(
+                                                      children: [
+                                                        SvgPicture.asset(
+                                                          AppImage.icfeedshare,
+                                                          color: IconColor,
+                                                        ),
+                                                        SizedBox(width: 3),
+                                                        Text(
+                                                          "Share",
+                                                          style: GoogleFonts
+                                                              .poppins(
+                                                            fontSize: 10,
+                                                            color: IconColor,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ))
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(
+                                            height: 20,
+                                          ),
+
+                                          /// DESCRIPTION
+                                          Text(
+                                            extractTextFromHtml(
+                                              feedarticle?.description ??
+                                                  "No description",
+                                            ),
+                                            style: GoogleFonts.notoSans(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w400,
+                                              color: desctextColor,
+                                              height: 1.3,
+                                            ),
+                                          ),
+
+                                          const SizedBox(height: 30),
+                                          ...p.relatedarticles
+                                              .asMap()
+                                              .entries
+                                              .map((entry) {
+                                            final index = entry.key;
+                                            final item = entry.value;
+                                            final isLast = index ==
+                                                p.relatedarticles.length - 1;
+                                            return Column(
+                                              children: [
+                                                GestureDetector(
+                                                    onTap: () {
+                                                      resetrelateditem(item);
+                                                    },
+                                                    child: _ArticleRowCard(
+                                                      post: item,
+                                                    )),
+                                                if (!isLast)
+                                                  SizedBox(
+                                                    height: 20,
+                                                    child: Divider(
+                                                      color: highlihtColor,
+                                                      height: 0.3,
+                                                      indent: 5,
+                                                      endIndent: 5,
+                                                    ),
+                                                  ),
+                                              ],
+                                            );
+                                          }).toList(),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            );
-                          });
+                              );
+                            },
+                          ),
+                        ],
+                      );
                     });
-              }));
+              });
+        }));
   }
 }
 
@@ -1814,6 +1543,436 @@ class _TopBar extends StatelessWidget {
               ),
               // SunMoonToggle(isDark: ThemeStore.isDark, onToggle: ThemeStore.toggle),
             ]),
+      ),
+    );
+  }
+}
+
+class ArticleDetailShimmer extends StatelessWidget {
+  const ArticleDetailShimmer({
+    super.key,
+    required this.isDark,
+    this.relatedItemCount = 3,
+  });
+
+  final bool isDark;
+  final int relatedItemCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final bgColor = isDark ? const Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
+    final boxColor = isDark ? const Color(0XFF131316) : const Color(0xFFF6F6F6);
+    final borderColor =
+        isDark ? const Color(0XFF1E1E24) : const Color(0xFFEAEAEA);
+
+    // Shimmer base/highlight tuned for each mode.
+    final baseColor =
+        isDark ? const Color(0xFF1C1C22) : const Color(0xFFE9E4E0);
+    final highlightColor =
+        isDark ? const Color(0xFF2B2B33) : const Color(0xFFF8F5F2);
+
+    return Container(
+      color: bgColor,
+      child: Shimmer.fromColors(
+        baseColor: baseColor,
+        highlightColor: highlightColor,
+        period: const Duration(milliseconds: 1400),
+        child: Stack(
+          children: [
+            Positioned(
+              top: MediaQuery.of(context).size.height * 0.25,
+              left: 25,
+              child: Container(
+                width: 90,
+                height: 22,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(30),
+                ),
+              ),
+            ),
+
+            /// Top bar placeholder (back + more)
+            Positioned(
+              top: 50,
+              left: 0,
+              right: 0,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _circle(36),
+                    _circle(36),
+                  ],
+                ),
+              ),
+            ),
+
+            /// Draggable sheet placeholder
+            Positioned(
+              top: MediaQuery.of(context).size.height * 0.35,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: bgColor.withOpacity(0.3),
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+                ),
+                child: SingleChildScrollView(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 10),
+
+                      /// Handle
+                      Center(
+                        child: Container(
+                          width: 45,
+                          height: 5,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 15),
+
+                      /// Header row: avatar + name + actions
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: Row(
+                          children: [
+                            _circle(40),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  _bar(width: 110, height: 12),
+                                  const SizedBox(height: 6),
+                                  _bar(width: 70, height: 10),
+                                ],
+                              ),
+                            ),
+                            _pillButton(
+                                width: 70,
+                                height: 28,
+                                boxColor: boxColor,
+                                borderColor: borderColor),
+                            const SizedBox(width: 6),
+                            _squareIcon(
+                                boxColor: boxColor, borderColor: borderColor),
+                            const SizedBox(width: 6),
+                            _squareIcon(
+                                boxColor: boxColor, borderColor: borderColor),
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(height: 10),
+
+                      /// Stats row: views / like / comment / share
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: Row(
+                          children: [
+                            Expanded(child: _statPlaceholder()),
+                            const _VDivider(),
+                            Expanded(child: _statPlaceholder()),
+                            const _VDivider(),
+                            Expanded(child: _statPlaceholder()),
+                            const _VDivider(),
+                            Expanded(child: _statPlaceholder()),
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      /// Title placeholder (2 lines)
+                      _bar(width: double.infinity, height: 15),
+                      const SizedBox(height: 8),
+                      _bar(width: 220, height: 15),
+
+                      const SizedBox(height: 20),
+
+                      /// Description placeholder (several lines)
+                      _bar(width: double.infinity, height: 12),
+                      const SizedBox(height: 8),
+                      _bar(width: double.infinity, height: 12),
+                      const SizedBox(height: 8),
+                      _bar(width: double.infinity, height: 12),
+                      const SizedBox(height: 8),
+                      _bar(width: 180, height: 12),
+
+                      const SizedBox(height: 30),
+
+                      /// Related article rows
+                      ...List.generate(relatedItemCount, (index) {
+                        final isLast = index == relatedItemCount - 1;
+                        return Column(
+                          children: [
+                            _relatedArticleRow(),
+                            if (!isLast)
+                              const SizedBox(
+                                height: 20,
+                                child: Divider(
+                                    height: 0.3, indent: 5, endIndent: 5),
+                              ),
+                          ],
+                        );
+                      }),
+
+                      const SizedBox(height: 20),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _circle(double size) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        shape: BoxShape.circle,
+      ),
+    );
+  }
+
+  Widget _bar({required double width, required double height}) {
+    return Container(
+      width: width,
+      height: height,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(4),
+      ),
+    );
+  }
+
+  Widget _pillButton({
+    required double width,
+    required double height,
+    required Color boxColor,
+    required Color borderColor,
+  }) {
+    return Container(
+      width: width,
+      height: height,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+      ),
+    );
+  }
+
+  Widget _squareIcon({required Color boxColor, required Color borderColor}) {
+    return Container(
+      height: 35,
+      width: 35,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+      ),
+    );
+  }
+
+  Widget _statPlaceholder() {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Container(
+          width: 22,
+          height: 22,
+          decoration:
+              const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+        ),
+        const SizedBox(height: 6),
+        Container(
+          width: 24,
+          height: 10,
+          decoration: BoxDecoration(
+              color: Colors.white, borderRadius: BorderRadius.circular(4)),
+        ),
+      ],
+    );
+  }
+
+  Widget _relatedArticleRow() {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 90,
+          height: 70,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _bar(width: double.infinity, height: 12),
+              const SizedBox(height: 8),
+              _bar(width: double.infinity, height: 12),
+              const SizedBox(height: 8),
+              _bar(width: 100, height: 10),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _VDivider extends StatelessWidget {
+  const _VDivider();
+
+  @override
+  Widget build(BuildContext context) {
+    return const SizedBox(
+      height: 40,
+      child: VerticalDivider(width: 20),
+    );
+  }
+}
+
+class ArticleDetailEmptyState extends StatelessWidget {
+  const ArticleDetailEmptyState({
+    super.key,
+    required this.isDark,
+    required this.onRefresh,
+    this.isRefreshing = false,
+    this.title = "Something went wrong",
+    this.message =
+        "We couldn't load this article. Please check your connection and try again.",
+  });
+
+  final bool isDark;
+  final VoidCallback onRefresh;
+  final bool isRefreshing;
+  final String title;
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final bgColor = isDark ? const Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
+    final boxColor = isDark ? const Color(0XFF131316) : const Color(0xFFF6F6F6);
+    final borderColor =
+        isDark ? const Color(0XFF1E1E24) : const Color(0xFFEAEAEA);
+    final titleColor =
+        isDark ? const Color(0XFFDDDDDD) : const Color(0xFF1B1B1B);
+    final messageColor =
+        isDark ? const Color(0XFF9A9AA5) : const Color(0xFF6B6B6B);
+    final iconColor =
+        isDark ? const Color(0XFF7E7E8F) : const Color(0XFF595151);
+
+    return Container(
+      color: bgColor,
+      width: double.infinity,
+      height: double.infinity,
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                height: 72,
+                width: 72,
+                decoration: BoxDecoration(
+                  color: boxColor,
+                  shape: BoxShape.circle,
+                  border: Border.all(width: 1, color: borderColor),
+                ),
+                child: Icon(
+                  Icons.wifi_off_rounded,
+                  color: iconColor,
+                  size: 32,
+                ),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.notoSans(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: titleColor,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(
+                  fontSize: 13,
+                  color: messageColor,
+                  height: 1.4,
+                ),
+              ),
+              const SizedBox(height: 24),
+              GestureDetector(
+                onTap: isRefreshing ? null : onRefresh,
+                child: Container(
+                  height: 44,
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30),
+                    gradient: const LinearGradient(
+                      colors: [
+                        Color(0xFF720A84),
+                        Color(0xFFCA11EA),
+                      ],
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (isRefreshing)
+                        const SizedBox(
+                          height: 16,
+                          width: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      else
+                        const Icon(Icons.refresh_rounded,
+                            color: Colors.white, size: 18),
+                      const SizedBox(width: 8),
+                      Text(
+                        isRefreshing ? "Refreshing..." : "Retry",
+                        style: GoogleFonts.poppins(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

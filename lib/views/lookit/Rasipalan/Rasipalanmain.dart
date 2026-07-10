@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import 'package:makkalcalendar/core/utils/theme_store.dart';
 import 'package:lottie/lottie.dart';
 import 'package:makkalcalendar/api_services/APIServices.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
@@ -53,17 +54,34 @@ class _RasipalanmainState extends State<Rasipalanmain> {
     });
     print("function triggered $duration $date");
 
-    final response =
-        await APIServices().getAccessrasipalandailyapi(duration, date);
-    if (!mounted) return;
-    print(response.data!.length);
+    await APIServices()
+        .getAccessrasipalandailyapi(duration, date)
+        .then(((value) {
+      if (value.status == "200") {
+        setState(() {
+          rasidata = value.data!;
+          rasidatamain = rasidata[intinitailindex];
+          isLoading = false;
+          print(rasidata.length);
+        });
+      } else {
+        setState(() {
+          isLoading = false;
+        });
+      }
+    }));
 
-    setState(() {
-      rasidata = response.data!;
-      rasidatamain = rasidata[intinitailindex];
-      isLoading = false;
-      print(rasidata.length);
-    });
+    // final response =
+    //     await APIServices().getAccessrasipalandailyapi(duration, date);
+    // if (!mounted) return;
+    // print(response.data!.length);
+
+    // setState(() {
+    //   rasidata = response.data!;
+    //   rasidatamain = rasidata[intinitailindex];
+    //   isLoading = false;
+    //   print(rasidata.length);
+    // });
   }
 
   @override
@@ -418,209 +436,254 @@ class _RasipalanmainState extends State<Rasipalanmain> {
               ? Container(
                   height: 250,
                   width: 250,
-                  child: Center(child: fullScreenLoader()))
-              : Container(
-                  decoration: BoxDecoration(
-                      color: Color(0xFFF6F6F6),
-                      borderRadius: BorderRadius.circular(12)),
-                  margin:
-                      EdgeInsets.symmetric(horizontal: 25.0, vertical: 10.0),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        height: 40,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(10.0),
-                              topRight: Radius.circular(10.0)),
-                          color: Color(0xFF024173F),
-                        ),
-                        child: Center(
-                          child: Text(
-                            "இன்றைய ராசிபலன்",
-                            style: GoogleFonts.anekTamil(
-                                fontSize: 15,
-                                color: AppColor.colorwhite,
-                                fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                      ),
-                      Container(
-                        height: 40,
-                        width: double.infinity,
-                        color: Color(0xFFF6EED9),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Image.asset(
-                              formatImage(
-                                rasidata[selectedIndex].rasiId!,
-                              ),
-                              height: 30,
-                              width: 30,
-                            ),
-                            SizedBox(
-                              width: 10,
-                            ),
-                            Text(
-                              rasidata[selectedIndex].name!,
-                              style: GoogleFonts.anekTamil(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(
-                                    0xFF810302,
-                                  )),
-                            )
-                          ],
-                        ),
-                      ),
-
-                      // LEFT/RIGHT CURVE
-                      Stack(
-                        clipBehavior: Clip.none,
+                  child: Center(
+                      child: Lottie.asset("assets/lottie/rasipalanloading.json",
+                          width: MediaQuery.of(context).size.width * 0.50,
+                          height: MediaQuery.of(context).size.width * 0.50,
+                          repeat: false)))
+              : rasidata.isEmpty
+                  ? Container(
+                      height: screenwigth * 0.60,
+                      width: screenwigth * 0.80,
+                      child: Stack(
                         children: [
-                          Container(
-                            height: 150,
-                            width: double.infinity,
-                            color: Color(0xFFF6F6F6),
-                            child: Row(
-                              children: [
-                                Container(
-                                  height: 46,
-                                  width: 25,
-                                  decoration: BoxDecoration(
-                                    color: AppColor.calenderprimay,
-                                    borderRadius: const BorderRadius.horizontal(
-                                      right: Radius.circular(200),
-                                    ),
-                                  ),
-                                ),
-                                Expanded(
-                                  child: Text(
-                                    rasidata[selectedIndex].summary!,
-                                    textAlign: TextAlign.center,
-                                    style: GoogleFonts.anekTamil(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                  ),
-                                ),
-                                Container(
-                                  height: 46,
-                                  width: 25,
-                                  decoration: BoxDecoration(
-                                    color: AppColor.calenderprimay,
-                                    borderRadius: const BorderRadius.horizontal(
-                                      left: Radius.circular(200),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Positioned(
-                            left: -19,
-                            top: 54,
-                            child: InkWell(
-                              onTap: () {
-                                setState(() {
-                                  selectedIndex =
-                                      (selectedIndex - 1 + rasiCount) %
-                                          rasiCount;
-                                });
-                              },
-                              child: Container(
-                                height: 42,
-                                width: 42,
-                                decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Color(0xFFF6F6F6),
-                                    border: Border.all(
-                                        color: AppColor.colorbordercolor,
-                                        width: 1.0)),
-                                padding: EdgeInsets.all(8.0),
-                                // alignment: Alignment.centerRight,
-                                child: Image.asset(AppImage.lookitleftarrow),
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            right: -19,
-                            top: 54,
-                            child: InkWell(
-                              onTap: () {
-                                setState(() {
-                                  selectedIndex =
-                                      (selectedIndex + 1 - rasiCount) %
-                                          rasiCount;
-                                });
-                              },
-                              child: Container(
-                                height: 42,
-                                width: 42,
-                                padding: EdgeInsets.all(8.0),
-                                decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Color(0xFFF6F6F6),
-                                    border: Border.all(
-                                        color: AppColor.colorbordercolor,
-                                        width: 1.0)),
+                          Align(
+                            alignment: Alignment.center,
+                            child: Container(
+                                height: 150,
+                                width: 150,
                                 child: Center(
-                                    child:
-                                        Image.asset(AppImage.lookitrightarrow)),
+                                    child: Lottie.asset(
+                                        "assets/lottie/Astrologyold.json",
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.50,
+                                        height:
+                                            MediaQuery.of(context).size.width *
+                                                0.50,
+                                        repeat: false))),
+                          ),
+                          Align(
+                            alignment: Alignment.bottomCenter,
+                            child: Text(
+                              "🌟 இன்றைய ராசிபலன் தகவல் இல்லை 🌟",
+                              textAlign: TextAlign.center,
+                              style: GoogleFonts.anekTamil(
+                                fontSize: 12,
+                                height: 1.3,
+                                color: AppColor.colorwhite,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           )
                         ],
                       ),
-
-                      // BOTTOM STRIP
-                      Container(
-                        // height: 40,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                            color: Color(0xFFF6F6F6),
-                            borderRadius: BorderRadius.only(
-                                bottomLeft: Radius.circular(10.0),
-                                bottomRight: Radius.circular(10.0))),
-                        child: Center(
-                          child: InkWell(
-                            onTap: () {
-                              navigatePush(
-                                  context,
-                                  Dailyrasiviews(
-                                    data: rasidata[selectedIndex],
-                                    date: currentTime,
-                                  ));
-                            },
-                            child: Container(
-                              margin: EdgeInsets.only(
-                                bottom: 10.0,
-                              ),
-                              padding: EdgeInsets.symmetric(
-                                  vertical: 10.0, horizontal: 5.0),
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(30),
-                                  border: Border.all(
-                                      width: 1,
-                                      color: AppColor.colorbordercolor),
-                                  color: Color(0xFF810302)),
+                    )
+                  : Container(
+                      decoration: BoxDecoration(
+                          color: Color(0xFFF6F6F6),
+                          borderRadius: BorderRadius.circular(12)),
+                      margin: EdgeInsets.symmetric(
+                          horizontal: 25.0, vertical: 10.0),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            height: 40,
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(10.0),
+                                  topRight: Radius.circular(10.0)),
+                              color: Color(0xFF024173F),
+                            ),
+                            child: Center(
                               child: Text(
-                                "மேலும் விவரங்கள்",
+                                "இன்றைய ராசிபலன்",
                                 style: GoogleFonts.anekTamil(
-                                    fontSize: 11,
+                                    fontSize: 15,
                                     color: AppColor.colorwhite,
-                                    fontWeight: FontWeight.w500),
+                                    fontWeight: FontWeight.w600),
                               ),
                             ),
                           ),
-                        ),
+                          Container(
+                            height: 40,
+                            width: double.infinity,
+                            color: Color(0xFFF6EED9),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.asset(
+                                  formatImage(
+                                    rasidata[selectedIndex].rasiId!,
+                                  ),
+                                  height: 30,
+                                  width: 30,
+                                ),
+                                SizedBox(
+                                  width: 10,
+                                ),
+                                Text(
+                                  rasidata[selectedIndex].name!,
+                                  style: GoogleFonts.anekTamil(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w700,
+                                      color: Color(
+                                        0xFF810302,
+                                      )),
+                                )
+                              ],
+                            ),
+                          ),
+
+                          // LEFT/RIGHT CURVE
+                          Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              Container(
+                                height: 150,
+                                width: double.infinity,
+                                color: Color(0xFFF6F6F6),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      height: 46,
+                                      width: 25,
+                                      decoration: BoxDecoration(
+                                        color: AppColor.calenderprimay,
+                                        borderRadius:
+                                            const BorderRadius.horizontal(
+                                          right: Radius.circular(200),
+                                        ),
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: Text(
+                                        rasidata[selectedIndex].summary!,
+                                        textAlign: TextAlign.center,
+                                        style: GoogleFonts.anekTamil(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ),
+                                    ),
+                                    Container(
+                                      height: 46,
+                                      width: 25,
+                                      decoration: BoxDecoration(
+                                        color: AppColor.calenderprimay,
+                                        borderRadius:
+                                            const BorderRadius.horizontal(
+                                          left: Radius.circular(200),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Positioned(
+                                left: -19,
+                                top: 54,
+                                child: InkWell(
+                                  onTap: () {
+                                    setState(() {
+                                      selectedIndex =
+                                          (selectedIndex - 1 + rasiCount) %
+                                              rasiCount;
+                                    });
+                                  },
+                                  child: Container(
+                                    height: 42,
+                                    width: 42,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: Color(0xFFF6F6F6),
+                                        border: Border.all(
+                                            color: AppColor.colorbordercolor,
+                                            width: 1.0)),
+                                    padding: EdgeInsets.all(8.0),
+                                    // alignment: Alignment.centerRight,
+                                    child:
+                                        Image.asset(AppImage.lookitleftarrow),
+                                  ),
+                                ),
+                              ),
+                              Positioned(
+                                right: -19,
+                                top: 54,
+                                child: InkWell(
+                                  onTap: () {
+                                    setState(() {
+                                      selectedIndex =
+                                          (selectedIndex + 1 - rasiCount) %
+                                              rasiCount;
+                                    });
+                                  },
+                                  child: Container(
+                                    height: 42,
+                                    width: 42,
+                                    padding: EdgeInsets.all(8.0),
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: Color(0xFFF6F6F6),
+                                        border: Border.all(
+                                            color: AppColor.colorbordercolor,
+                                            width: 1.0)),
+                                    child: Center(
+                                        child: Image.asset(
+                                            AppImage.lookitrightarrow)),
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
+
+                          // BOTTOM STRIP
+                          Container(
+                            // height: 40,
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                                color: Color(0xFFF6F6F6),
+                                borderRadius: BorderRadius.only(
+                                    bottomLeft: Radius.circular(10.0),
+                                    bottomRight: Radius.circular(10.0))),
+                            child: Center(
+                              child: InkWell(
+                                onTap: () {
+                                  navigatePush(
+                                      context,
+                                      Dailyrasiviews(
+                                        data: rasidata[selectedIndex],
+                                        date: currentTime,
+                                      ));
+                                },
+                                child: Container(
+                                  margin: EdgeInsets.only(
+                                    bottom: 10.0,
+                                  ),
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: 10.0, horizontal: 5.0),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(30),
+                                      border: Border.all(
+                                          width: 1,
+                                          color: AppColor.colorbordercolor),
+                                      color: Color(0xFF810302)),
+                                  child: Text(
+                                    "மேலும் விவரங்கள்",
+                                    style: GoogleFonts.anekTamil(
+                                        fontSize: 11,
+                                        color: AppColor.colorwhite,
+                                        fontWeight: FontWeight.w500),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
+                    ),
           formatDurationCard(context),
         ],
       ),

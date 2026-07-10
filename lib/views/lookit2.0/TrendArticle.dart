@@ -590,11 +590,7 @@ class _TrendArticleState extends State<TrendArticle> {
                               reverseTransitionDuration:
                                   const Duration(milliseconds: 700),
                               pageBuilder: (_, animation, __) {
-                                return Feeddesgin(
-                                  listdata: list,
-                                  index: index,
-                                  feeddata: article,
-                                );
+                                return Feeddesgin(feeddataid: article.id!);
                               },
                               transitionsBuilder: (_, animation, __, child) {
                                 final rotate = Tween<double>(
@@ -704,9 +700,7 @@ class _TrendArticleState extends State<TrendArticle> {
                       navigatePush(
                           context,
                           Feeddesgin(
-                            listdata: list,
-                            index: index,
-                            feeddata: item,
+                            feeddataid: item.id!,
                           ));
                     },
                     child: Container(
@@ -850,9 +844,7 @@ class _TrendArticleState extends State<TrendArticle> {
                     navigatePush(
                         context,
                         Feeddesgin(
-                          listdata: list,
-                          index: index,
-                          feeddata: item,
+                          feeddataid: item.id!,
                         ));
                   },
                   child: Container(

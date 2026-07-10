@@ -252,6 +252,14 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
         _showContentPopup(image: image, content: content);
 
       case 'ARTICLE':
+        navigatePush(
+          context,
+          Feeddesgin(
+            feeddataid: id,
+          ),
+        );
+        break;
+
       case 'DEEPLINK-ARTICLE':
         final provider = context.read<HomeProvider>();
         if (id.isEmpty) return;
@@ -265,12 +273,7 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
         navigatePush(
           context,
           Feeddesgin(
-            feeddata: article!,
-            index: 0,
-            listdata: [
-              article,
-              ...provider.trendingArticleList,
-            ],
+            feeddataid: article.id!,
           ),
         );
         break;
@@ -739,7 +742,7 @@ class CustomBottomNavBar extends StatelessWidget {
       height: _barHeight + bottomPadding + _centerButtonSize / 2,
       child: Stack(
         clipBehavior: Clip.none,
-        alignment: Alignment.bottomCenter,                                                    
+        alignment: Alignment.bottomCenter,
         children: [
           /// SAFE AREA COLOR ONLY
           Positioned(

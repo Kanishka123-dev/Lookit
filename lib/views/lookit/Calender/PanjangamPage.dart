@@ -605,6 +605,36 @@ class _PanjangamPageState extends State<PanjangamPage>
         ));
   }
 
+  showComingSoonPopup(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: const Text(
+            "Coming Soon 🚀",
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          content: const Text(
+            "Future update will be available soon!",
+            textAlign: TextAlign.center,
+          ),
+          actionsAlignment: MainAxisAlignment.center,
+          actions: [
+            ElevatedButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("OK"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   loadContainer2() {
     return Column(
       children: [
@@ -664,7 +694,9 @@ class _PanjangamPageState extends State<PanjangamPage>
                 child: Align(
                   alignment: const Alignment(0, 0),
                   child: InkWell(
-                    onTap: () => showEventDetails(context),
+                    onTap: () {
+                      showComingSoonPopup(context);
+                    },
                     child: Container(
                       height: 35,
                       width: 35,

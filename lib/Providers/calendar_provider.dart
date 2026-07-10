@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
+import '../core/utils/Support.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:makkalcalendar/core/utils/Constants.dart';
 import 'package:makkalcalendar/models/ModelCalendar.dart';
@@ -25,6 +26,7 @@ class CalendarProvider extends ChangeNotifier {
     _setState(CalendarState.loading);
 
     try {
+      await format2025Menu1();
       await _readAppPrefs();
       await _parseCalendarJson();
       await _subscribeToTopics();

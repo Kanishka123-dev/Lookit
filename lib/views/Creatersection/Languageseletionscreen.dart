@@ -240,36 +240,36 @@ class _LanguageScreenState extends State<LanguageScreen>
                     ),
                   ),
                   const Spacer(),
-                  RichText(
-                    textAlign: TextAlign.center,
-                    text: TextSpan(
-                      style: GoogleFonts.poppins(
-                        fontSize: 11,
-                        color: Colors.grey,
-                      ),
-                      children: const [
-                        TextSpan(text: "Our "),
-                        TextSpan(
-                          text: "Terms of Use",
-                          style: TextStyle(
-                            color: Color(0xff6B6FEA),
-                            fontWeight: FontWeight.w600,
-                            decoration: TextDecoration.underline,
-                          ),
-                        ),
-                        TextSpan(text: " and "),
-                        TextSpan(
-                          text: "Privacy Policy",
-                          style: TextStyle(
-                            color: Color(0xff6B6FEA),
-                            fontWeight: FontWeight.w600,
-                            decoration: TextDecoration.underline,
-                          ),
-                        ),
-                        TextSpan(text: " allow you to choose\nyour language."),
-                      ],
-                    ),
-                  ),
+                  // RichText(
+                  //   textAlign: TextAlign.center,
+                  //   text: TextSpan(
+                  //     style: GoogleFonts.poppins(
+                  //       fontSize: 11,
+                  //       color: Colors.grey,
+                  //     ),
+                  //     children: const [
+                  //       TextSpan(text: "Our "),
+                  //       TextSpan(
+                  //         text: "Terms of Use",
+                  //         style: TextStyle(
+                  //           color: Color(0xff6B6FEA),
+                  //           fontWeight: FontWeight.w600,
+                  //           decoration: TextDecoration.underline,
+                  //         ),
+                  //       ),
+                  //       TextSpan(text: " and "),
+                  //       TextSpan(
+                  //         text: "Privacy Policy",
+                  //         style: TextStyle(
+                  //           color: Color(0xff6B6FEA),
+                  //           fontWeight: FontWeight.w600,
+                  //           decoration: TextDecoration.underline,
+                  //         ),
+                  //       ),
+                  //       TextSpan(text: " allow you to choose\nyour language."),
+                  //     ],
+                  //   ),
+                  // ),
                   const SizedBox(height: 14),
                   GestureDetector(
                     onTap: () async {

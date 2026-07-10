@@ -11,7 +11,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:vibration/vibration.dart';
-
+import 'package:html/parser.dart' as html_parser;
 import '../../core/res/AppImage.dart';
 import '../../models/DeviceAndAppInfo.dart';
 import '../../models/MenuList.dart';
@@ -292,6 +292,10 @@ Container showSquareImageNonFit(
               imageErrorBuilder: (context, error, stackTrace) {
                 return Image.asset(placeholder);
               }));
+}
+
+String stripHtml(String htmlText) {
+  return html_parser.parse(htmlText).documentElement?.text ?? "";
 }
 
 format2025Menu1() {

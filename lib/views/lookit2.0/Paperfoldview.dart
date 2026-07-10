@@ -2676,6 +2676,8 @@ class _FoldpostpreviewpageState extends State<Foldpostpreviewpage>
                                             .copyWith(textScaleFactor: 1.0),
                                         child: Text(
                                           _postDetails!.title!,
+                                          overflow: TextOverflow.ellipsis,
+                                          maxLines: 3,
                                           textAlign: TextAlign.start,
                                           style: GoogleFonts.notoSans(
                                             fontSize: 17,

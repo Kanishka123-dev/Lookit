@@ -1,5 +1,53 @@
 import 'package:makkalcalendar/core/utils/Support.dart';
 
+// class PollOption {
+//   String? key;
+//   String? value;
+//   String? count;
+
+//   PollOption({
+//     this.key,
+//     this.value,
+//     this.count,
+//   });
+
+//   PollOption copyWith({
+//     String? key,
+//     String? value,
+//     String? count,
+//   }) {
+//     return PollOption(
+//       key: key ?? this.key,
+//       value: value ?? this.value,
+//       count: count ?? this.count,
+//     );
+//   }
+
+//   factory PollOption.fromJson(Map<String, dynamic> j) => PollOption(
+//         key: formatResponseData(j['key'].toString()),
+//         value: formatResponseData(j['value'].toString()),
+//         count: formatResponseData(j['count'].toString()),
+//       );
+
+//   Map<String, dynamic> toJson() => {
+//         'key': key,
+//         'value': value,
+//         'count': count,
+//       };
+
+//   double percentOf(int total) {
+//     final c = double.tryParse(count ?? '') ?? 0;
+//     if (total <= 0 || c <= 0) return 0;
+
+//     final pct = (c / total) * 100;
+//     if (pct.isNaN || pct.isInfinite) return 0;
+
+//     return pct.clamp(0, 100).toDouble();
+//   }
+// }
+
+import 'package:makkalcalendar/core/utils/Support.dart';
+
 class PollOption {
   String? key;
   String? value;
@@ -34,6 +82,19 @@ class PollOption {
         'value': value,
         'count': count,
       };
+
+  /// Percentage this option's votes make up of [total].
+  /// Safe against: null count, unparsable count, total <= 0,
+  /// and NaN/Infinity from a 0/0 or x/0 division.
+  double percentOf(int total) {
+    final c = double.tryParse(count ?? '') ?? 0;
+    if (total <= 0 || c <= 0) return 0;
+
+    final pct = (c / total) * 100;
+    if (pct.isNaN || pct.isInfinite) return 0;
+
+    return pct.clamp(0, 100).toDouble();
+  }
 }
 
 class PollModel {
@@ -41,6 +102,7 @@ class PollModel {
   String? userId;
   String? channelId;
   String? channelName;
+  String? profileImage;
   String? question;
   List<PollOption>? options;
   String? totalCount;
@@ -55,6 +117,7 @@ class PollModel {
     this.userId,
     this.channelId,
     this.channelName,
+    this.profileImage,
     this.question,
     this.options,
     this.blog_url,
@@ -70,6 +133,7 @@ class PollModel {
     String? userId,
     String? channelId,
     String? channelName,
+    String? profileImage,
     String? question,
     String? blog_url,
     String? share_count,
@@ -84,6 +148,7 @@ class PollModel {
       userId: userId ?? this.userId,
       channelId: channelId ?? this.channelId,
       channelName: channelName ?? this.channelName,
+      profileImage: profileImage ?? this.profileImage,
       question: question ?? this.question,
       blog_url: blog_url ?? this.blog_url,
       share_count: share_count ?? this.share_count,
@@ -96,20 +161,21 @@ class PollModel {
   }
 
   factory PollModel.fromJson(Map<String, dynamic> j) => PollModel(
-        id: j['id']?.toString(),
-        userId: j['user_id']?.toString(),
-        channelId: j['channel_id']?.toString(),
-        channelName: j['channel_name']?.toString(),
-        question: j['question']?.toString(),
-        blog_url: j['blog_url']?.toString(),
-        share_count: j['share_count']?.toString(),
+        id: formatResponseData(j['id'].toString()),
+        userId: formatResponseData(j['user_id'].toString()),
+        channelId: formatResponseData(j['channel_id'].toString()),
+        channelName: formatResponseData(j['channel_name'].toString()),
+        profileImage: formatResponseData(j['profile_image'].toString()),
+        question: formatResponseData(j['question'].toString()),
+        blog_url: formatResponseData(j['blog_url'].toString()),
+        share_count: formatResponseData(j['share_count'].toString()),
         options: (j['options'] as List? ?? [])
             .map((e) => PollOption.fromJson(Map<String, dynamic>.from(e)))
             .toList(),
-        totalCount: j['total_count']?.toString(),
-        startDate: j['start_date']?.toString(),
-        endDate: j['end_date']?.toString(),
-        status: j['status']?.toString(),
+        totalCount: formatResponseData(j['total_count'].toString()),
+        startDate: formatResponseData(j['start_date'].toString()),
+        endDate: formatResponseData(j['end_date'].toString()),
+        status: formatResponseData(j['status'].toString()),
       );
 
   Map<String, dynamic> toJson() => {
@@ -117,6 +183,7 @@ class PollModel {
         'user_id': userId,
         'channel_id': channelId,
         'channel_name': channelName,
+        'profileImage': profileImage,
         'question': question,
         'blog_url': blog_url,
         'share_count': share_count,
@@ -174,4 +241,71 @@ class PollVotechangeResponse {
       newoptionCount: int.tryParse(json['new_option_count'].toString()) ?? 0,
     );
   }
+}
+
+class PollListModel {
+  bool? success;
+  List<PollModel>? data;
+  Pagination? pagination;
+
+  PollListModel({
+    this.success,
+    this.data,
+    this.pagination,
+  });
+
+  factory PollListModel.fromJson(Map<String, dynamic> json) => PollListModel(
+        success: json["success"],
+        data: json["data"] == null
+            ? []
+            : List<PollModel>.from(
+                json["data"].map((x) => PollModel.fromJson(x))),
+        pagination: json["pagination"] == null
+            ? null
+            : Pagination.fromJson(json["pagination"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "success": success,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+        "pagination": pagination?.toJson(),
+      };
+}
+
+class Pagination {
+  int? currentPage;
+  int? perpage;
+  int? total;
+  int? lastPage;
+  int? from;
+  int? to;
+
+  Pagination({
+    this.currentPage,
+    this.perpage,
+    this.total,
+    this.lastPage,
+    this.from,
+    this.to,
+  });
+
+  factory Pagination.fromJson(Map<String, dynamic> json) => Pagination(
+        currentPage: json["current_page"],
+        perpage: json["perpage"],
+        total: json["total"],
+        lastPage: json["last_page"],
+        from: json["from"],
+        to: json["to"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "current_page": currentPage,
+        "perpage": perpage,
+        "total": total,
+        "last_page": lastPage,
+        "from": from,
+        "to": to,
+      };
 }

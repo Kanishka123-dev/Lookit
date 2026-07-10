@@ -304,6 +304,7 @@ class APIServices extends CoreAPIServices {
     String strMobileNumber,
     String otpnumber,
   ) async {
+    print("its working1");
     return await appAPIManager.dio.post(
       "verify-login-email-mobile",
       data: {
@@ -311,10 +312,10 @@ class APIServices extends CoreAPIServices {
         'otp': otpnumber,
       },
     ).then((response) {
-      return response.data['status'] == true;
+      print("its working2");
+      return response.data['status'];
     }).onError((error, stackTrace) {
-      error as DioException;
-      errorResponse1 = formatCodeError(error);
+      print("its working3");
       return false;
     });
   }
@@ -1065,30 +1066,16 @@ class APIServices extends CoreAPIServices {
 //   }
 // }
 
-  Future<ResultLikeStatus> fetchNewssharecountadd(String postid) async {
+  Future<void> fetchNewssharecountadd(String postid) async {
     return await appAPIManager.dio
         .get("share-post?post_id=$postid")
-        //  baseAPIManager2.dio
-        //     .get("share-post?post_id=$postid")
-        .then((response) {
-      return ResultLikeStatus.fromJson(response.data);
-    }).onError((error, stackTrace) {
-      error as DioException;
-      errorResponse = formatError(error);
-      return ResultLikeStatus(code: 500, data: "false");
-    });
+        .then((value) {});
   }
 
-  Future<ResultLikeStatus> fetchpostsharecountadd(String postid) async {
+  Future<void> fetchpostsharecountadd(String postid) async {
     return await appAPIManager.dio
         .get("share-post-image?post_id=$postid")
-        .then((response) {
-      return ResultLikeStatus.fromJson(response.data);
-    }).onError((error, stackTrace) {
-      error as DioException;
-      errorResponse = formatError(error);
-      return ResultLikeStatus(code: 500, data: "false");
-    });
+        .then((response) {});
   }
 
   Future<ResultLikeStatus> fetchpollsharecountadd(String postid) async {
@@ -1235,9 +1222,11 @@ class APIServices extends CoreAPIServices {
       print(response.data[0]);
       return Rasipalandata.fromJson(response.data[0]);
     }).onError((error, stackTrace) {
-      error as DioException;
-      errorResponse = formatError(error);
-      return Rasipalandata();
+      // error as DioException;
+      // errorResponse = formatError(error);
+      return Rasipalandata(
+        status: "500",
+      );
     });
   }
 
@@ -1251,26 +1240,52 @@ class APIServices extends CoreAPIServices {
       print(response.data);
       return Weeklyrasipalanmodal.fromJson(response.data);
     }).onError((error, stackTrace) {
-      error as DioException;
-      errorResponse = formatError(error);
+      // error as DioException;
+      // errorResponse = formatError(error);
       return Weeklyrasipalanmodal.fromJson({});
     });
   }
 
-  Future<Monthlyrasipalanmodal> getAccessrasipalanmonthlyapi(
+  // Future<Monthlyrasipalanmodal> getAccessrasipalanmonthlyapi(
+  //   String rasiid,
+  //   String date,
+  // ) async {
+  //   return await baseAPIManager.dio
+  //       .get("listmonthly?date=${date}&rasiId=${rasiid}")
+  //       .then((response) {
+  //     print(response.data);
+  //     print("succ");
+  //     return Monthlyrasipalanmodal.fromJson(response.data);
+  //   }).onError((error, stackTrace) {
+  //     print("failed");
+  //     // error as DioException;
+  //     // errorResponse = formatError(error);
+  //     return null;
+  //   });
+  // }
+
+  Future<Monthlyrasipalanmodal?> getAccessrasipalanmonthlyapi(
     String rasiid,
     String date,
   ) async {
-    return await baseAPIManager.dio
-        .get("listmonthly?date=${date}&rasiId=${rasiid}")
-        .then((response) {
+    try {
+      final response = await baseAPIManager.dio.get(
+        "listmonthly?date=$date&rasiId=$rasiid",
+      );
+
       print(response.data);
+      print("succ");
+
+      if (response.data == null || response.data is! Map<String, dynamic>) {
+        return null;
+      }
+
       return Monthlyrasipalanmodal.fromJson(response.data);
-    }).onError((error, stackTrace) {
-      error as DioException;
-      errorResponse = formatError(error);
-      return Monthlyrasipalanmodal.fromJson({});
-    });
+    } catch (e) {
+      print("failed");
+      print(e);
+      return null;
+    }
   }
 
   Future<YearlyRasiResponse> getAccessrasipalanyearlyapi(
@@ -2207,6 +2222,18 @@ class APIServices extends CoreAPIServices {
         print("Unexpected error: $error");
       }
       return [];
+    }
+  }
+
+  Future<PollListModel> getchannelpollslist() async {
+    print("Channelpols api");
+    try {
+      final response = await appAPIManager.dio.get("polls-list-token");
+      print(response.data);
+
+      return PollListModel.fromJson(response.data);
+    } catch (error, stackTrace) {
+      return PollListModel();
     }
   }
 

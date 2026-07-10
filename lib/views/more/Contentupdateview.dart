@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
-
+import 'package:lottie/lottie.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -78,6 +78,7 @@ class _SavedpreviewpostState extends State<Savedpreviewpost>
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      print(widget.postId);
       context.read<HomeProvider>().fetchupdatesbyid(widget.postId);
     });
   }
@@ -121,27 +122,95 @@ class _SavedpreviewpostState extends State<Savedpreviewpost>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {}
 
-  Future<void> shareToWhatsApp({
-    required String title,
-    required String desc,
-    required String slug,
-  }) async {
-    String trimDesc = desc.trim();
-    if (trimDesc.length > 50) {
-      trimDesc = trimDesc.substring(0, 50) +
-          "... " +
-          "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
+  // Future<void> shareToWhatsApp({
+  //   required String title,
+  //   required String desc,
+  //   required String slug,
+  // }) async {
+  //   String trimDesc = desc.trim();
+  //   if (trimDesc.length > 50) {
+  //     trimDesc = trimDesc.substring(0, 50) +
+  //         "... " +
+  //         "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
+  //   }
+
+  //   final message = "*📱$title*\n\n👉$trimDesc📰 \n\n🌏$slug\n\n";
+  //   final encoded = Uri.encodeComponent(message);
+  //   final url = "whatsapp://send?text=$encoded";
+  //   apisharecountadd(_postDetails!.id!);
+
+  //   if (await canLaunchUrl(Uri.parse(url))) {
+  //     await launchUrl(Uri.parse(url));
+  //   } else {
+  //     debugPrint("❌ WhatsApp is not installed!");
+  //   }
+  // }
+
+  Future<void> shareToWhatsApp(Sufflenews Updatesbyid) async {
+    final post = Updatesbyid;
+
+    if (post == null) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Post information is not available"),
+        ),
+      );
+      return;
     }
 
-    final message = "*📱$title*\n\n👉$trimDesc📰 \n\n🌏$slug\n\n";
-    final encoded = Uri.encodeComponent(message);
-    final url = "whatsapp://send?text=$encoded";
-    apisharecountadd(_postDetails!.id!);
+    final title = post.title?.trim() ?? "";
+    final content = post.description?.trim() ?? "";
+    final shareUrl = post.blogUrl?.trim() ?? "";
 
-    if (await canLaunchUrl(Uri.parse(url))) {
-      await launchUrl(Uri.parse(url));
-    } else {
-      debugPrint("❌ WhatsApp is not installed!");
+    final messageParts = <String>[
+      if (title.isNotEmpty) title,
+      if (content.isNotEmpty) content,
+      if (shareUrl.isNotEmpty) shareUrl,
+    ];
+
+    if (messageParts.isEmpty) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("No content available to share"),
+        ),
+      );
+      return;
+    }
+
+    final message = messageParts.join("\n\n");
+
+    final uri = Uri.parse(
+      "https://wa.me/?text=${Uri.encodeComponent(message)}",
+    );
+
+    try {
+      final opened = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+
+      if (!opened && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Unable to open WhatsApp"),
+          ),
+        );
+      }
+    } catch (error, stackTrace) {
+      debugPrint("WhatsApp share error: $error");
+      debugPrintStack(stackTrace: stackTrace);
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Unable to share this post"),
+        ),
+      );
     }
   }
 
@@ -776,11 +845,57 @@ class _SavedpreviewpostState extends State<Savedpreviewpost>
               backgroundColor: bgColor,
               body: Consumer<HomeProvider>(builder: (context, val, child) {
                 if (val.UpdatesbyidLoading) {
-                  return Expanded(child: fullScreenLoader());
+                  return Center(
+                    child: Container(
+                        height: 250,
+                        width: 250,
+                        child: Center(
+                            child: Lottie.asset(
+                                "assets/lottie/Searchfiles.json",
+                                width: MediaQuery.of(context).size.width * 0.50,
+                                height:
+                                    MediaQuery.of(context).size.width * 0.50,
+                                repeat: false))),
+                  );
                 }
 
-                if (val.Updatesbyid == null)
-                  return Expanded(child: fullScreenLoader());
+                if (val.Updatesbyid == null) {
+                  return Center(
+                      child: Container(
+                    height: MediaQuery.of(context).size.width * 0.75,
+                    width: MediaQuery.of(context).size.width * 0.75,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                            width: 1,
+                            color: ThemeStore.isDark
+                                ? Color(0XFF1E1E24)
+                                : const Color(0xFFEAEAEA)),
+                        color: ThemeStore.isDark
+                            ? Color(0XFF131316)
+                            : const Color(0xFFF6F6F6)),
+                    child: Column(
+                      children: [
+                        Lottie.asset("assets/lottie/emptydata.json",
+                            width: MediaQuery.of(context).size.width * 0.50,
+                            height: MediaQuery.of(context).size.width * 0.50,
+                            repeat: false),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        Text(
+                          "No data",
+                          style: GoogleFonts.poppins(
+                            fontSize: 15,
+                            color: ThemeStore.isDark
+                                ? AppColor.colorlighthighlight
+                                : AppColor.colorBlack,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ));
+                }
 
                 final _postDetails = val.Updatesbyid;
 
@@ -1002,6 +1117,8 @@ class _SavedpreviewpostState extends State<Savedpreviewpost>
                                     .copyWith(textScaleFactor: 1.0),
                                 child: Text(
                                   _postDetails!.title!,
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
                                   textAlign: TextAlign.start,
                                   style: GoogleFonts.notoSans(
                                     fontSize: 17,
@@ -1282,26 +1399,32 @@ class _SavedpreviewpostState extends State<Savedpreviewpost>
                                       flex: 2,
                                       child: InkWell(
                                           onTap: () async {
-                                            String slug =
-                                                _postDetails!.blogUrl ?? "";
-                                            String title =
-                                                _postDetails!.title ??
-                                                    "No title";
-                                            String desc =
-                                                _postDetails!.description ?? "";
+                                            await apisharecountadd(
+                                                _postDetails!.id!);
+                                            shareToWhatsApp(_postDetails);
+                                            // String slug =
+                                            //     _postDetails.seoSlug ?? "";
+                                            // String title = _postDetails.title ??
+                                            //     "No title";
+                                            // String desc =
+                                            //     _postDetails.description ?? "";
 
-                                            String trimdesc = title.trim();
-                                            if (trimdesc.length > 50) {
-                                              trimdesc = trimdesc.substring(
-                                                      0, 50) +
-                                                  "... " +
-                                                  "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
-                                            }
+                                            // String trimdesc = title.trim();
+                                            // if (trimdesc.length > 50) {
+                                            //   trimdesc = trimdesc.substring(
+                                            //           0, 50) +
+                                            //       "... " +
+                                            //       "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
+                                            // }
 
-                                            await shareToWhatsApp(
-                                                title: title,
-                                                desc: trimdesc,
-                                                slug: slug);
+                                            // print(title);
+                                            // print(trimdesc);
+                                            // print(slug);
+
+                                            // await shareToWhatsApp(
+                                            //     title: title,
+                                            //     desc: trimdesc,
+                                            //     slug: slug);
                                           },
                                           child: Column(
                                             mainAxisAlignment:

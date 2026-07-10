@@ -729,29 +729,112 @@ class CommonReportDialog {
                             if (isLoading)
                               const Padding(
                                 padding: EdgeInsets.only(bottom: 20),
-                                child: CircularProgressIndicator(),
+                                child: CircularProgressIndicator(
+                                  color: Colors.grey,
+                                  strokeWidth: 0.5,
+                                ),
                               ),
+                            // Row(
+                            //   children: [
+
+                            //     Expanded(
+                            //       child: OutlinedButton(
+                            //         onPressed:
+                            //         child: const Text("Cancel"),
+                            //       ),
+                            //     ),
+                            //     const SizedBox(width: 15),
+
+                            //     Expanded(
+                            //       child: ElevatedButton(
+                            //         onPressed:
+                            //         child: Text(
+
+                            //         ),
+                            //       ),
+                            //     ),
+                            //   ],
+                            // ),
+
                             Row(
                               children: [
+                                /// Cancel Button
                                 Expanded(
-                                  child: OutlinedButton(
-                                    onPressed: isLoading
+                                  child: GestureDetector(
+                                    onTap: isLoading
                                         ? null
                                         : () => Navigator.pop(dialogContext),
-                                    child: const Text("Cancel"),
+                                    child: Container(
+                                      height: 52,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        color: Theme.of(context).brightness ==
+                                                Brightness.dark
+                                            ? Colors.grey.shade900
+                                            : Colors.white,
+                                        borderRadius: BorderRadius.circular(14),
+                                        border: Border.all(
+                                          color: Colors.grey.shade400,
+                                          width: 1.2,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        "Cancel",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                          color: Theme.of(context).brightness ==
+                                                  Brightness.dark
+                                              ? Colors.white
+                                              : Colors.black87,
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
+
                                 const SizedBox(width: 15),
+
+                                /// Submit Button
                                 Expanded(
-                                  child: ElevatedButton(
-                                    onPressed: isLoading ? null : submit,
-                                    child: Text(
-                                      isLoading ? "Submitting..." : "Submit",
+                                  child: GestureDetector(
+                                    onTap: isLoading ? null : submit,
+                                    child: Container(
+                                      height: 52,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(14),
+                                        gradient: const LinearGradient(
+                                          colors: [
+                                            Color(0xFF6A5AE0),
+                                            Color(0xFF8E6CFF),
+                                          ],
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                        ),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Color(0xFF6A5AE0)
+                                                .withOpacity(0.35),
+                                            blurRadius: 12,
+                                            offset: const Offset(0, 6),
+                                          ),
+                                        ],
+                                      ),
+                                      child: Text(
+                                        isLoading ? "Submitting..." : "Submit",
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          letterSpacing: 0.5,
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
                               ],
-                            ),
+                            )
                           ],
                         ),
                       ),
