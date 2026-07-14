@@ -1107,13 +1107,13 @@ class HomeProvider extends ChangeNotifier {
 
       articlebyslug = response;
 
-      if (articlebyslug != null) {
-        trendingNewsList.removeWhere(
-          (item) => item.id == articlebyslug!.id,
-        );
+      // if (articlebyslug != null) {
+      //   trendingNewsList.removeWhere(
+      //     (item) => item.id == articlebyslug!.id,
+      //   );
 
-        trendingNewsList.insert(0, articlebyslug!);
-      }
+      //   trendingNewsList.insert(0, articlebyslug!);
+      // }
 
       debugPrint("ARTICLE TITLE: ${articlebyslug?.title}");
     } catch (e) {

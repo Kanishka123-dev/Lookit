@@ -174,20 +174,43 @@ class _TrendArticleState extends State<TrendArticle> {
     // }
   }
 
-  void _onCategoryTap(String categoryValue) {
-    final p = context.read<HomeProvider>();
-    if (p.trendingArticleCategory == categoryValue) return;
-    p.changeTrendingArticleCategory(categoryValue);
+  // void _onCategoryTap(String categoryValue) {
+  //   final p = context.read<HomeProvider>();
+  //   if (p.trendingArticleCategory == categoryValue) return;
+  //   p.changeTrendingArticleCategory(categoryValue);
 
-    if (_scrollController.hasClients) {
-      _scrollController.animateTo(0,
-          duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+  //   if (_scrollController.hasClients) {
+  //     _scrollController.animateTo(0,
+  //         duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+  //   }
+  // }
+
+  void _onCategoryTap(String categoryValue) {
+    final provider = context.read<HomeProvider>();
+
+    if (provider.trendingArticleCategory.toString() == categoryValue) {
+      return;
     }
+
+    provider.changeTrendingArticleCategory(categoryValue);
+
+    final primaryController = PrimaryScrollController.maybeOf(context);
+
+    if (primaryController != null && primaryController.hasClients) {
+      primaryController.animateTo(
+        primaryController.position.minScrollExtent,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    }
+
+    _scrollToSelectedArticleCategory(categoryValue);
   }
 
   @override
   void dispose() {
     _scrollController.dispose();
+    _articleCategoryScrollController.dispose();
     super.dispose();
   }
 
@@ -1179,79 +1202,215 @@ class _TrendArticleState extends State<TrendArticle> {
   }
 
   // ── Category bar ───────────────────────────────────────────────
+  // Widget _buildCategoryBar() {
+  //   return Consumer<HomeProvider>(
+  //     builder: (_, p, __) => SizedBox(
+  //       height: 40, // 40
+  //       child: ListView.separated(
+  //         scrollDirection: Axis.horizontal,
+  //         padding: const EdgeInsets.symmetric(horizontal: 5),
+  //         physics: const BouncingScrollPhysics(),
+  //         itemCount: alltabs.length,
+  //         separatorBuilder: (_, __) => const SizedBox(width: 8),
+  //         itemBuilder: (_, i) {
+  //           final cat = alltabs[i];
+  //           final isSelected = p.trendingArticleCategory == cat.id;
+  //           final isDark = ThemeStore.isDark;
+  //           return GestureDetector(
+  //             onTap: () => _onCategoryTap(cat.id!),
+  //             child: AnimatedContainer(
+  //               duration: const Duration(milliseconds: 200),
+  //               curve: Curves.easeOut,
+  //               padding:
+  //                   const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+  //               decoration: BoxDecoration(
+  //                 border: Border.all(
+  //                   width: 1,
+  //                   color: ThemeStore.isDark
+  //                       ? AppColor.colordarkborder
+  //                       : AppColor.colorlightborder,
+  //                 ),
+  //                 color: isSelected
+  //                     ? null
+  //                     : isDark
+  //                         ? const Color(0xFF12121A)
+  //                         : Color(0xFFF6F6F6),
+  //                 gradient: isSelected
+  //                     ? const LinearGradient(
+  //                         begin: Alignment.centerLeft,
+  //                         end: Alignment.centerRight,
+  //                         colors: [Color(0xFF720A84), Color(0xFFCA11EA)],
+  //                       )
+  //                     : null,
+  //                 borderRadius: BorderRadius.circular(24),
+  //               ),
+  //               child: Text(
+  //                 Constants.Applanguage == "English"
+  //                     ? cat.title!
+  //                     : cat.tamiltitle!,
+  //                 style: Constants.Applanguage == "English"
+  //                     ? GoogleFonts.poppins(
+  //                         fontSize: 13,
+  //                         fontWeight:
+  //                             isSelected ? FontWeight.w700 : FontWeight.w500,
+  //                         color: isSelected
+  //                             ? AppColor.colorWhite
+  //                             : isDark
+  //                                 ? const Color(0xFFB8B8C7)
+  //                                 : const Color(0xFF595151),
+  //                       )
+  //                     : GoogleFonts.anekTamil(
+  //                         fontSize: 13,
+  //                         fontWeight:
+  //                             isSelected ? FontWeight.w700 : FontWeight.w500,
+  //                         color: isSelected
+  //                             ? AppColor.colorWhite
+  //                             : isDark
+  //                                 ? const Color(0xFFB8B8C7)
+  //                                 : const Color(0xFF595151),
+  //                       ),
+  //               ),
+  //             ),
+  //           );
+  //         },
+  //       ),
+  //     ),
+  //   );
+  // }
+
+  final ScrollController _articleCategoryScrollController = ScrollController();
+
+  final Map<String, GlobalKey> _articleCategoryKeys = {};
+
+  String? _previousArticleCategory;
+
+  void _scrollToSelectedArticleCategory(String categoryId) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      final key = _articleCategoryKeys[categoryId];
+      final selectedContext = key?.currentContext;
+
+      if (selectedContext == null) return;
+
+      Scrollable.ensureVisible(
+        selectedContext,
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeInOut,
+        alignment: 0.0,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.explicit,
+      );
+    });
+  }
+
   Widget _buildCategoryBar() {
     return Consumer<HomeProvider>(
-      builder: (_, p, __) => SizedBox(
-        height: 40, // 40
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 5),
-          physics: const BouncingScrollPhysics(),
-          itemCount: alltabs.length,
-          separatorBuilder: (_, __) => const SizedBox(width: 8),
-          itemBuilder: (_, i) {
-            final cat = alltabs[i];
-            final isSelected = p.trendingArticleCategory == cat.id;
-            final isDark = ThemeStore.isDark;
-            return GestureDetector(
-              onTap: () => _onCategoryTap(cat.id!),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeOut,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    width: 1,
-                    color: ThemeStore.isDark
-                        ? AppColor.colordarkborder
-                        : AppColor.colorlightborder,
+      builder: (_, p, __) {
+        final selectedCategory = p.trendingArticleCategory?.toString();
+
+        // Handles both tap changes and automatic provider changes.
+        if (_previousArticleCategory != selectedCategory) {
+          _previousArticleCategory = selectedCategory;
+
+          if (selectedCategory != null && selectedCategory.isNotEmpty) {
+            _scrollToSelectedArticleCategory(selectedCategory);
+          }
+        }
+
+        return SizedBox(
+          height: 40,
+          child: ListView.separated(
+            controller: _articleCategoryScrollController,
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 5),
+            physics: const BouncingScrollPhysics(),
+            itemCount: alltabs.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 8),
+            itemBuilder: (_, i) {
+              final cat = alltabs[i];
+              final categoryId = cat.id.toString();
+
+              _articleCategoryKeys.putIfAbsent(
+                categoryId,
+                GlobalKey.new,
+              );
+
+              final isSelected = selectedCategory == categoryId;
+              final isDark = ThemeStore.isDark;
+
+              return Container(
+                key: _articleCategoryKeys[categoryId],
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _onCategoryTap(categoryId),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    curve: Curves.easeOut,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        width: 1,
+                        color: isSelected
+                            ? Colors.transparent
+                            : isDark
+                                ? AppColor.colordarkborder
+                                : AppColor.colorlightborder,
+                      ),
+                      color: isSelected
+                          ? null
+                          : isDark
+                              ? const Color(0xFF12121A)
+                              : const Color(0xFFF6F6F6),
+                      gradient: isSelected
+                          ? const LinearGradient(
+                              begin: Alignment.centerLeft,
+                              end: Alignment.centerRight,
+                              colors: [
+                                Color(0xFF720A84),
+                                Color(0xFFCA11EA),
+                              ],
+                            )
+                          : null,
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Text(
+                      Constants.Applanguage == "English"
+                          ? cat.title ?? ""
+                          : cat.tamiltitle ?? "",
+                      style: Constants.Applanguage == "English"
+                          ? GoogleFonts.poppins(
+                              fontSize: 13,
+                              fontWeight: isSelected
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                              color: isSelected
+                                  ? AppColor.colorWhite
+                                  : isDark
+                                      ? const Color(0xFFB8B8C7)
+                                      : const Color(0xFF595151),
+                            )
+                          : GoogleFonts.anekTamil(
+                              fontSize: 13,
+                              fontWeight: isSelected
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                              color: isSelected
+                                  ? AppColor.colorWhite
+                                  : isDark
+                                      ? const Color(0xFFB8B8C7)
+                                      : const Color(0xFF595151),
+                            ),
+                    ),
                   ),
-                  color: isSelected
-                      ? null
-                      : isDark
-                          ? const Color(0xFF12121A)
-                          : Color(0xFFF6F6F6),
-                  gradient: isSelected
-                      ? const LinearGradient(
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                          colors: [Color(0xFF720A84), Color(0xFFCA11EA)],
-                        )
-                      : null,
-                  borderRadius: BorderRadius.circular(24),
                 ),
-                child: Text(
-                  Constants.Applanguage == "English"
-                      ? cat.title!
-                      : cat.tamiltitle!,
-                  style: Constants.Applanguage == "English"
-                      ? GoogleFonts.poppins(
-                          fontSize: 13,
-                          fontWeight:
-                              isSelected ? FontWeight.w700 : FontWeight.w500,
-                          color: isSelected
-                              ? AppColor.colorWhite
-                              : isDark
-                                  ? const Color(0xFFB8B8C7)
-                                  : const Color(0xFF595151),
-                        )
-                      : GoogleFonts.anekTamil(
-                          fontSize: 13,
-                          fontWeight:
-                              isSelected ? FontWeight.w700 : FontWeight.w500,
-                          color: isSelected
-                              ? AppColor.colorWhite
-                              : isDark
-                                  ? const Color(0xFFB8B8C7)
-                                  : const Color(0xFF595151),
-                        ),
-                ),
-              ),
-            );
-          },
-        ),
-      ),
+              );
+            },
+          ),
+        );
+      },
     );
   }
 }

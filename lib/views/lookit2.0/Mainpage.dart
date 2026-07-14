@@ -286,7 +286,7 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
               initialIndex: 0,
             ));
 
-      case 'POSTERS':
+      case 'POSTER':
       case 'DEEPLINK-POST':
         navigatePush(
             context,
