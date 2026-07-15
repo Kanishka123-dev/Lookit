@@ -1,0 +1,1871 @@
+{
+  "institutesOfNationalImportance": [
+    {
+      "name": "All India Institute of Medical Sciences, Madurai",
+      "location": "Madurai",
+      "dateEstablished": "2021",
+      "specialization": "Medicine"
+    },
+    {
+      "name": "Indian Institute of Information Technology, Design and Manufacturing, Kancheepuram",
+      "location": "Chennai",
+      "dateEstablished": "2007",
+      "specialization": "IT Enabled Design and Manufacturing"
+    },
+    {
+      "name": "Indian Institute of Information Technology, Tiruchirappalli",
+      "location": "Tiruchirappalli",
+      "dateEstablished": "2013",
+      "specialization": "Engineering and Technology"
+    },
+    {
+      "name": "Indian Institute of Management, Tiruchirappalli",
+      "location": "Tiruchirappalli",
+      "dateEstablished": "4 January 2011",
+      "specialization": "Management"
+    },
+    {
+      "name": "Indian Institute of Technology, Madras",
+      "location": "Chennai",
+      "dateEstablished": "1959",
+      "specialization": "Multidisciplinary (STEM)"
+    },
+    {
+      "name": "Kalakshetra Foundation",
+      "location": "Chennai",
+      "dateEstablished": "January 1936",
+      "specialization": "Classical Arts"
+    },
+    {
+      "name": "National Institute of Food Technology, Entrepreneurship and Management, Thanjavur",
+      "location": "Thanjavur",
+      "dateEstablished": "1967",
+      "specialization": "Food Technology, Entrepreneurship and Management"
+    },
+    {
+      "name": "National Institute of Technology, Tiruchirappalli",
+      "location": "Tiruchirappalli",
+      "dateEstablished": "1964",
+      "specialization": "Multidisciplinary (STEM)"
+    },
+    {
+      "name": "Rajiv Gandhi National Institute of Youth Development",
+      "location": "Sriperumbudur",
+      "dateEstablished": "1993",
+      "specialization": "Multidisciplinary"
+    }
+  ],
+  "centralUniversities": [
+    {
+      "name": "Central University of Tamil Nadu",
+      "location": "Tiruvarur",
+      "dateEstablished": "30 September 2009",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Indian Maritime University",
+      "location": "Chennai",
+      "dateEstablished": "14 November 2008",
+      "specialization": "Marine Sciences",
+      "section2f": true,
+      "section12B": true
+    }
+  ],
+  "stateUniversities": [
+    {
+      "name": "Alagappa University",
+      "location": "Karaikudi",
+      "dateEstablished": "9 May 1985",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Anna University",
+      "location": "Chennai",
+      "dateEstablished": "4 September 1978",
+      "specialization": "Engineering and Technology",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Annamalai University",
+      "location": "Annamalainagar",
+      "dateEstablished": "1 January 1929",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Bharathiar University",
+      "location": "Coimbatore",
+      "dateEstablished": "February 1982",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Bharathidasan University",
+      "location": "Tiruchirappalli",
+      "dateEstablished": "February 1982",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Madurai Kamaraj University",
+      "location": "Madurai",
+      "dateEstablished": "1966",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Manonmaniam Sundaranar University",
+      "location": "Tirunelveli",
+      "dateEstablished": "7 September 1990",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Mother Teresa Women's University",
+      "location": "Kodaikanal",
+      "dateEstablished": "1984",
+      "specialization": "Women's University",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Periyar University",
+      "location": "Salem",
+      "dateEstablished": "17 September 1997",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Tamil Nadu Agricultural University",
+      "location": "Coimbatore",
+      "dateEstablished": "1971",
+      "specialization": "Agriculture",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Tamil Nadu Dr. J. Jayalalithaa Fisheries University",
+      "location": "Nagapattinam",
+      "dateEstablished": "2012",
+      "specialization": "Aquaculture, and Fisheries",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Tamil Nadu National Law University",
+      "location": "Tiruchirappalli",
+      "dateEstablished": "2012",
+      "specialization": "Legal",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Tamil Nadu Open University",
+      "location": "Chennai",
+      "dateEstablished": "2002",
+      "specialization": "Distance Education",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Tamil Nadu Physical Education and Sports University",
+      "location": "Chennai",
+      "dateEstablished": "15 September 2005",
+      "specialization": "Physical Education, and Sports",
+      "section2f": true,
+      "section12B": false
+    },
+    {
+      "name": "Tamil Nadu Teachers Education University",
+      "location": "Chennai",
+      "dateEstablished": "1 July 2008",
+      "specialization": "Teachers Education",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Tamil Nadu Veterinary and Animal Sciences University",
+      "location": "Chennai",
+      "dateEstablished": "20 September 1989",
+      "specialization": "Veterinary, and Animal Sciences",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Tamil University",
+      "location": "Thanjavur",
+      "dateEstablished": "15 September 1981",
+      "specialization": "Tamil",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "The Tamil Nadu Dr. Ambedkar Law University",
+      "location": "Chennai",
+      "dateEstablished": "20 September 1997",
+      "specialization": "Legal",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "The Tamil Nadu Dr. J. Jayalalithaa Music and Fine Arts University",
+      "location": "Chennai",
+      "dateEstablished": "14 November 2013",
+      "specialization": "Music, and Fine Arts",
+      "section2f": true,
+      "section12B": false
+    },
+    {
+      "name": "The Tamil Nadu Dr. M.G.R. Medical University",
+      "location": "Chennai",
+      "dateEstablished": "1989",
+      "specialization": "Medical",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "Thiruvalluvar University",
+      "location": "Vellore",
+      "dateEstablished": "October 2002",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": true
+    },
+    {
+      "name": "University of Madras",
+      "location": "Chennai",
+      "dateEstablished": "5 September 1857",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": true
+    }
+  ],
+  "deemedUniversities": [
+    {
+      "name": "AMET University",
+      "location": "Kanathur",
+      "dateEstablished": "21 August 2007",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Amrita Vishwa Vidyapeetham",
+      "location": "Coimbatore",
+      "dateEstablished": "13 January 2003",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Avinashilingam Institute for Home Science and Higher Education for Women",
+      "location": "Coimbatore",
+      "dateEstablished": "8 June 1988",
+      "specialization": "Women only",
+      "sectionIII": true,
+      "section12B": true
+    },
+    {
+      "name": "B.S. Abdur Rahman Crescent Institute of Science and Technology",
+      "location": "Chennai",
+      "dateEstablished": "16 December 2008",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Bharath Institute of Higher Education and Research",
+      "location": "Chennai",
+      "dateEstablished": "4 July 2002",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Chennai Mathematical Institute",
+      "location": "Kelambakkam",
+      "dateEstablished": "15 December 2006",
+      "specialization": "Mathematics",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Chettinad Academy of Research and Education",
+      "location": "Kelambakkam",
+      "dateEstablished": "4 August 2008",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": true
+    },
+    {
+      "name": "Dr. M.G.R. Educational and Research Institute",
+      "location": "Chennai",
+      "dateEstablished": "21 January 2003",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Hindustan Institute of Technology and Science",
+      "location": "Chennai",
+      "dateEstablished": "5 May 2008",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Kalasalingam Academy of Research and Education",
+      "location": "Krishnankoil",
+      "dateEstablished": "20 October 2006",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Karpagam Academy of Higher Education",
+      "location": "Coimbatore",
+      "dateEstablished": "25 August 2008",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Karunya Institute of Technology and Sciences",
+      "location": "Coimbatore",
+      "dateEstablished": "23 June 2004",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Meenakshi Academy of Higher Education and Research",
+      "location": "Chennai",
+      "dateEstablished": "31 March 2004",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Noorul Islam Centre for Higher Education",
+      "location": "Kumaracoil",
+      "dateEstablished": "8 December 2008",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Periyar Maniammai Institute of Science & Technology",
+      "location": "Thanjavur",
+      "dateEstablished": "17 August 2007",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Ponnaiyah Ramajayam Institute of Science and Technology (PRIST)",
+      "location": "Thanjavur",
+      "dateEstablished": "4 January 2008",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Sathyabama Institute of Science and Technology",
+      "location": "Chennai",
+      "dateEstablished": "16 July 2001",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": true
+    },
+    {
+      "name": "Saveetha Institute of Medical And Technical Sciences (SIMATS)",
+      "location": "Chennai",
+      "dateEstablished": "18 March 2005",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": true
+    },
+    {
+      "name": "Shanmugha Arts, Science, Technology and Research Academy (SASTRA)",
+      "location": "Thanjavur",
+      "dateEstablished": "26 April 2001",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": true
+    },
+    {
+      "name": "Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya (SCSVMV)",
+      "location": "Kancheepuram",
+      "dateEstablished": "26 May 1993",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Sri Ramachandra Institute of Higher Education and Research",
+      "location": "Chennai",
+      "dateEstablished": "29 September 1994",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": true
+    },
+    {
+      "name": "SRM Institute of Science and Technology",
+      "location": "Kattankulathur",
+      "dateEstablished": "2 August 2002",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": true
+    },
+    {
+      "name": "St. Peter's Institute of Higher Education and Research",
+      "location": "Chennai",
+      "dateEstablished": "26 May 2008",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "The Gandhigram Rural Institute",
+      "location": "Dindigul",
+      "dateEstablished": "3 August 1976",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": true
+    },
+    {
+      "name": "Vel Tech Rangarajan Dr. Sagunthala R&D Institute of Science and Technology",
+      "location": "Chennai",
+      "dateEstablished": "15 October 2008",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Vellore Institute of Technology (VIT)",
+      "location": "Vellore",
+      "dateEstablished": "19 June 2001",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Vels Institute of Science, Technology & Advanced Studies (VISTAS)",
+      "location": "Chennai",
+      "dateEstablished": "4 June 2008",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    },
+    {
+      "name": "Vinayaka Mission's Research Foundation",
+      "location": "Salem",
+      "dateEstablished": "1 March 2001",
+      "specialization": "Multidisciplinary",
+      "sectionIII": true,
+      "section12B": false
+    }
+  ],
+  "statePrivateUniversities": [
+    {
+      "name": "Dhanalakshmi Srinivasan University",
+      "location": "Tiruchirappalli",
+      "dateEstablished": "20 January 2021",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": false
+    },
+    {
+      "name": "Shiv Nadar University",
+      "location": "Kalavakkam",
+      "dateEstablished": "8 February 2021",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": false
+    },
+    {
+      "name": "St. Joseph University",
+      "location": "Tindivanam",
+      "dateEstablished": "26 February 2021",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": false
+    },
+    {
+      "name": "Sri Venkateswaraa University",
+      "location": "Thoothukudi",
+      "dateEstablished": "26 February 2021",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": false
+    },
+    {
+      "name": "NMV University",
+      "location": "Aruppukottai",
+      "dateEstablished": "26 February 2021",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": false
+    },
+    {
+      "name": "Jeppiaar University",
+      "location": "Chennai",
+      "dateEstablished": "26 February 2021",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": false
+    },
+    {
+      "name": "Sai University",
+      "location": "Chennai",
+      "dateEstablished": "28 April 2021",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": false
+    },
+    {
+      "name": "Takshashila University, Tamilnadu",
+      "location": "Tindivanam",
+      "dateEstablished": "27 May 2022",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": false
+    },
+    {
+      "name": "Joy University, Tamilnadu",
+      "location": "Tirunelveli",
+      "dateEstablished": "26 July 2022",
+      "specialization": "Multidisciplinary",
+      "section2f": true,
+      "section12B": false
+    }
+  ],
+  "constituentColleges": [
+    {
+      "name": "Agricultural College And Research Institute, Chettinad",
+      "category": "Agriculture",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Sivaganga"
+    },
+    {
+      "name": "Agricultural College And Research Institute, Coimbatore",
+      "category": "Agriculture",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Coimbatore"
+    },
+    {
+      "name": "Agricultural College And Research Institute, Karur",
+      "category": "Agriculture",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Karur"
+    },
+    {
+      "name": "Agricultural College And Research Institute, Keezhvelur",
+      "category": "Agriculture",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Nagapattinam"
+    },
+    {
+      "name": "Agricultural College And Research Institute, Kudumiyanmalai",
+      "category": "Agriculture",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Pudukottai"
+    },
+    {
+      "name": "Agricultural College And Research Institute, Madurai",
+      "category": "Agriculture",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Madurai"
+    },
+    {
+      "name": "Agricultural College And Research Institute, Vazhavachanur",
+      "category": "Agriculture",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Tiruvannamalai"
+    },
+    {
+      "name": "Agricultural Engineering College And Research Institute, Coimbatore",
+      "category": "Agriculture engineering",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Coimbatore"
+    },
+    {
+      "name": "Agricultural Engineering College And Research Institute, Kumulur",
+      "category": "Agriculture engineering",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Tiruchirapalli"
+    },
+    {
+      "name": "Anbil Dharmalingam Agricultural College and Research Institute",
+      "category": "Agriculture",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Tiruchirapalli"
+    },
+    {
+      "name": "College of Engineering, Guindy",
+      "category": "Engineering",
+      "administeringUniversity": "Anna University",
+      "location": "Guindy, Chennai"
+    },
+    {
+      "name": "Community Science College And Research Institute, Madurai",
+      "category": "Agriculture(food science)",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Madurai"
+    },
+    {
+      "name": "Dr. M S Swaminathan Agricultural College And Research Institute, Eachangottai",
+      "category": "Agriculture",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Thanjavur"
+    },
+    {
+      "name": "Forestry College And Research Institute, Mettupalayam",
+      "category": "Forestry",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Coimbatore"
+    },
+    {
+      "name": "Government College of Engineering, Tirunelveli",
+      "category": "Engineering",
+      "administeringUniversity": "Anna University",
+      "location": "Tirunelveli"
+    },
+    {
+      "name": "Government College of Engineering(IRTT), Erode",
+      "category": "Engineering",
+      "administeringUniversity": "Anna University",
+      "location": "Erode"
+    },
+    {
+      "name": "Horticultural College And Research Institute, Coimbatore",
+      "category": "Agriculture",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Coimbatore"
+    },
+    {
+      "name": "Horticultural College And Research Institute, Paiyur",
+      "category": "Horticulture",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Krishnagiri"
+    },
+    {
+      "name": "Horticultural College And Research Institute, Periyakulam",
+      "category": "Horticulture",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Theni"
+    },
+    {
+      "name": "Horticultural College And Research Institute for Women, Navalur kuttapattu",
+      "category": "Horticulture",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Tiruchirapalli"
+    },
+    {
+      "name": "Madras Institute of Technology",
+      "category": "Engineering",
+      "administeringUniversity": "Anna University",
+      "location": "Chromepet, Chennai"
+    },
+    {
+      "name": "School of Post Graduate Studies, Coimbatore",
+      "category": "Post graduate studies",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Coimbatore"
+    },
+    {
+      "name": "University college of engineering Kanchipuram",
+      "category": "Engineering",
+      "administeringUniversity": "Anna University",
+      "location": "Kanchipuram"
+    },
+    {
+      "name": "V.O Chidambaram Agricultural College And Research Institute, Killikulam",
+      "category": "Agriculture",
+      "administeringUniversity": "Tamil Nadu Agricultural University",
+      "location": "Tirunelveli"
+    },
+    {
+      "name": "Madras Medical College and Rajiv Gandhi General Hospital, Broadway",
+      "category": "Allopathic medicine",
+      "administeringUniversity": "Dr. M.G.R Medical University",
+      "location": "Chennai"
+    },
+    {
+      "name": "Stanley Medical College and Hospital, Washermanpet",
+      "category": "Allopathic medicine",
+      "administeringUniversity": "Dr. M.G.R Medical University",
+      "location": "Chennai"
+    },
+    {
+      "name": "Kilpauk Medical College and Hospital",
+      "category": "Kilpauk",
+      "administeringUniversity": "Chennai",
+      "location": "1960"
+    },
+    {
+      "name": "04",
+      "category": "Government Medical College (Omandurar Government Estate) and Tamil Nadu Government Multi Super Speciality Hospital",
+      "administeringUniversity": "Triplicane",
+      "location": "Chennai"
+    },
+    {
+      "name": "05",
+      "category": "Government Chengalpattu Medical College and Hospital",
+      "administeringUniversity": "Chengalpattu",
+      "location": "Kanchipuram"
+    },
+    {
+      "name": "06",
+      "category": "Government Dharmapuri Medical College and Hospital",
+      "administeringUniversity": "Dharmapuri",
+      "location": "Dharmapuri"
+    },
+    {
+      "name": "07",
+      "category": "Government Madurai Medical College and Rajaji Hospital",
+      "administeringUniversity": "Madurai",
+      "location": "Madurai"
+    },
+    {
+      "name": "08",
+      "category": "K.A.P.Viswanatham Government Medical College and Hospital",
+      "administeringUniversity": "Trichy",
+      "location": "Trichy"
+    },
+    {
+      "name": "09",
+      "category": "Government Thanjavur Medical College and Hospital",
+      "administeringUniversity": "Thanjavur",
+      "location": "Thanjavur"
+    },
+    {
+      "name": "10",
+      "category": "Government Mohan Kumaramangalam Medical College and Hospital",
+      "administeringUniversity": "Salem",
+      "location": "Salem"
+    },
+    {
+      "name": "11",
+      "category": "Government Thoothukudi Medical College and Hospital",
+      "administeringUniversity": "Thoothukudi",
+      "location": "Thoothukudi"
+    },
+    {
+      "name": "12",
+      "category": "Kanyakumari Government Medical College and Hospital",
+      "administeringUniversity": "Nagercoil",
+      "location": "Kanyakumari"
+    },
+    {
+      "name": "13",
+      "category": "Government Vellore Medical College and Hospital",
+      "administeringUniversity": "Adukkamparai",
+      "location": "Vellore"
+    },
+    {
+      "name": "14",
+      "category": "Government Tiruvannamalai Medical College and Hospital",
+      "administeringUniversity": "Thiruvannamalai",
+      "location": "Thiruvannamalai"
+    },
+    {
+      "name": "15",
+      "category": "Government Karur Medical College and Hospital",
+      "administeringUniversity": "Karur",
+      "location": "Karur"
+    },
+    {
+      "name": "16",
+      "category": "Government Theni Medical College and Hospital",
+      "administeringUniversity": "Theni",
+      "location": "Theni"
+    },
+    {
+      "name": "17",
+      "category": "Government Coimbatore Medical College and Hospital",
+      "administeringUniversity": "Peelamedu",
+      "location": "Coimbatore"
+    },
+    {
+      "name": "18",
+      "category": "Government Tirunelveli Medical College and Hospital",
+      "administeringUniversity": "Palayamkottai",
+      "location": "Tirunelveli"
+    },
+    {
+      "name": "19",
+      "category": "Government Sivagangai Medical College and Hospital",
+      "administeringUniversity": "Melavaniyankudi",
+      "location": "Sivagangai"
+    },
+    {
+      "name": "20",
+      "category": "Government Thiruvarur Medical College and Hospital",
+      "administeringUniversity": "Thiruvarur",
+      "location": "Thiruvarur"
+    },
+    {
+      "name": "21",
+      "category": "Government Villupuram Medical College and Hospital",
+      "administeringUniversity": "Mundiyampakkam",
+      "location": "Villupuram"
+    },
+    {
+      "name": "22",
+      "category": "Government Pudukkottai Medical College and Hospital",
+      "administeringUniversity": "Pudukottai",
+      "location": "Pudukottai"
+    },
+    {
+      "name": "23",
+      "category": "Government Dindigul Medical College and Hospital",
+      "administeringUniversity": "Dindigul",
+      "location": "Dindigul"
+    },
+    {
+      "name": "24",
+      "category": "Government Namkkal Medical College and Hospital",
+      "administeringUniversity": "Namakkal",
+      "location": "Namakkal"
+    },
+    {
+      "name": "25",
+      "category": "Government Ramanathapuram Medical College and Hospital",
+      "administeringUniversity": "Ramanathapuram",
+      "location": "Ramanathapuram"
+    },
+    {
+      "name": "26",
+      "category": "Government Virudhunagar Medical College and Hospital",
+      "administeringUniversity": "Virudhunagar",
+      "location": "Virudhunagar"
+    },
+    {
+      "name": "27",
+      "category": "Government Ooty Medical College and Hospital",
+      "administeringUniversity": "Ooty",
+      "location": "Nilgiris"
+    },
+    {
+      "name": "28",
+      "category": "Government Tiruppur Medical College and Hospital",
+      "administeringUniversity": "Tiruppur",
+      "location": "Tiruppur"
+    },
+    {
+      "name": "29",
+      "category": "Government Krishnagiri Medical College and Hospital",
+      "administeringUniversity": "Krishnagiri",
+      "location": "Krishnagiri"
+    },
+    {
+      "name": "30",
+      "category": "Government Nagapattinam Medical College and Hospital",
+      "administeringUniversity": "Nagapattinam",
+      "location": "Nagapattinam"
+    },
+    {
+      "name": "31",
+      "category": "Government Thiruvallur Medical College and Hospital",
+      "administeringUniversity": "Thiruvallur",
+      "location": "Thiruvallur"
+    },
+    {
+      "name": "32",
+      "category": "Government Ariyalur Medical College and Hospital",
+      "administeringUniversity": "Ariyalur",
+      "location": "Ariyalur"
+    },
+    {
+      "name": "33",
+      "category": "Government Kallakurichi Medical College and Hospital",
+      "administeringUniversity": "Kallakurichi",
+      "location": "Kallakurichi"
+    },
+    {
+      "name": "34",
+      "category": "Government Erode Medical and Hospital",
+      "administeringUniversity": "Perundurai",
+      "location": "Erode"
+    },
+    {
+      "name": "35",
+      "category": "Government Cuddalore Medical and Hospital",
+      "administeringUniversity": "Chidambaram",
+      "location": "Cuddalore"
+    }
+  ],
+  "autonomousInstitutes": [
+    {
+      "name": "Bharathidasan Institute of Management",
+      "location": "Tiruchirappalli",
+      "district": "Tiruchirappalli",
+      "support": "Bharathidasan University",
+      "specialization": "Management",
+      "established": "1984"
+    },
+    {
+      "name": "Central Electrochemical Research Institute",
+      "location": "Karaikudi",
+      "district": "Sivaganga",
+      "support": "Center",
+      "specialization": "Electrochemistry",
+      "established": "1948"
+    },
+    {
+      "name": "Central Institute of Brackish Water Aquaculture",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "Center",
+      "specialization": "Aquaculture",
+      "established": "1987"
+    },
+    {
+      "name": "Central Leather Research Institute",
+      "location": "Adyar",
+      "district": "Chennai",
+      "support": "Center",
+      "specialization": "Leather research",
+      "established": "1948"
+    },
+    {
+      "name": "Central University of Tamil Nadu",
+      "location": "Tiruvarur",
+      "district": "Tiruvarur",
+      "support": "Center",
+      "specialization": "Humanities, sciences",
+      "established": "2009"
+    },
+    {
+      "name": "Indian Institute of Food Processing Technology",
+      "location": "Thanjavur",
+      "district": "Thanjavur",
+      "support": "Center",
+      "specialization": "Crop research",
+      "established": "1967"
+    },
+    {
+      "name": "Indian Institute of Handloom Technology",
+      "location": "Salem",
+      "district": "Salem",
+      "support": "Center",
+      "specialization": "Handloom technology",
+      "established": "1960"
+    },
+    {
+      "name": "Indian Institute of Information Technology Tiruchirappalli",
+      "location": "Tiruchirappalli",
+      "district": "Tiruchirappalli",
+      "support": "Center",
+      "specialization": "Engineering",
+      "established": "2013"
+    },
+    {
+      "name": "Indian Institute of Information Technology Design & Manufacturing Kancheepuram",
+      "location": "Kancheepuram",
+      "district": "Kancheepuram",
+      "support": "Center",
+      "specialization": "Engineering",
+      "established": "2005"
+    },
+    {
+      "name": "Indian Institute of Management Tiruchirappalli",
+      "location": "Tiruchirappalli",
+      "district": "Tiruchirappalli",
+      "support": "Center",
+      "specialization": "Management",
+      "established": "2011"
+    },
+    {
+      "name": "Indian Institute of Technology Madras",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "Center",
+      "specialization": "Engineering",
+      "established": "1959"
+    },
+    {
+      "name": "National Institute of Technology Tiruchirappalli",
+      "location": "Tiruchirappalli",
+      "district": "Tiruchirappalli",
+      "support": "Center",
+      "specialization": "Engineering",
+      "established": "1964"
+    },
+    {
+      "name": "National Institute of Fashion Technology",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "Center",
+      "specialization": "Fashion design",
+      "established": "1995"
+    },
+    {
+      "name": "Sardar Vallabhbhai Patel International School of Textiles & Management",
+      "location": "Coimbatore",
+      "district": "Coimbatore",
+      "support": "Center",
+      "specialization": "Textile processing",
+      "established": "2002"
+    },
+    {
+      "name": "Tamil Nadu National Law School",
+      "location": "Tiruchirappalli",
+      "district": "Tiruchirappalli",
+      "support": "Center",
+      "specialization": "Legal",
+      "established": "2014"
+    },
+    {
+      "name": "Indian Institute of Industry Interaction Education & Research (IIIER Chennai)",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "Center",
+      "specialization": "Engineering & Management",
+      "established": "2014"
+    }
+  ],
+  "jointSupportInstitutes": [],
+  "affiliatedColleges": [
+    {
+      "name": "ICAT Design & Media College",
+      "category": "Design & Media",
+      "universityAffiliation": "",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "",
+      "established": "2004"
+    },
+    {
+      "name": "Adithya Institute of Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Autonomous under Anna University",
+      "location": "Coimbatore",
+      "district": "Coimbatore district",
+      "support": "Private",
+      "established": "2008"
+    },
+    {
+      "name": "Alagappa Chettiar College of Engineering and Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Karaikudi",
+      "district": "Sivagangai",
+      "support": "Government",
+      "established": "1952"
+    },
+    {
+      "name": "Kumaraguru College of Liberal Arts and Science",
+      "category": "Liberal Arts and Science",
+      "universityAffiliation": "Bharathiar University",
+      "location": "Coimbatore",
+      "district": "Coimbatore",
+      "support": "Self-financing",
+      "established": "2018"
+    },
+    {
+      "name": "Alagappa College of Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "Government",
+      "established": "1944"
+    },
+    {
+      "name": "Annai Teresa College of Education,",
+      "category": "Arts and science",
+      "universityAffiliation": "Anna University",
+      "location": "Ariyakudi",
+      "district": "Sivagangai",
+      "support": "Charitable Trust",
+      "established": ""
+    },
+    {
+      "name": "Arunachala College of Engineering for Women",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Nagercoil",
+      "district": "Kanyakumari",
+      "support": "Self-financing",
+      "established": "2009"
+    },
+    {
+      "name": "Ayya Nadar Janaki Ammal College, Sivakasi",
+      "category": "Arts and science",
+      "universityAffiliation": "",
+      "location": "Sivakasi",
+      "district": "Virudhunagar",
+      "support": "Aided",
+      "established": ""
+    },
+    {
+      "name": "Bannari Amman Institute of Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Autonomous under Anna University",
+      "location": "Sathiyamangalam",
+      "district": "Erode",
+      "support": "Self-financing",
+      "established": "1996"
+    },
+    {
+      "name": "Bhajarang Engineering College",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Thiruvallur",
+      "district": "Thiruvallur",
+      "support": "Self-financing",
+      "established": "2001"
+    },
+    {
+      "name": "Coimbatore Institute of Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Autonomous under Anna University",
+      "location": "Coimbatore",
+      "district": "Coimbatore",
+      "support": "Aided",
+      "established": "1956"
+    },
+    {
+      "name": "College of Agricultural Technology",
+      "category": "Agriculture",
+      "universityAffiliation": "Tamil Nadu Agricultural University",
+      "location": "Kullapuram",
+      "district": "Theni",
+      "support": "Self-financing",
+      "established": "2010"
+    },
+    {
+      "name": "Dr.MGR Janaki College of Arts and Science for Women",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Dr. Sivanthi Aditanar College of Engineering",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Tiruchendur",
+      "district": "Thoothukudi",
+      "support": "Private",
+      "established": "1995"
+    },
+    {
+      "name": "Easwari Engineering College",
+      "category": "Engineering",
+      "universityAffiliation": "Autonomous under Anna University",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "Self-financing",
+      "established": "1996"
+    },
+    {
+      "name": "Ethiraj College for Women",
+      "category": "Arts and Sciences",
+      "universityAffiliation": "Autonomous under University of Madras",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "Aided",
+      "established": "1948"
+    },
+    {
+      "name": "HIMT College (Hindustan Institute of Maritime Training)",
+      "category": "Chennai",
+      "universityAffiliation": "Indian Maritime University",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "Private",
+      "established": "1998"
+    },
+    {
+      "name": "AGURCHAND MANMULL JAIN COLLEGE (Am Jain College)",
+      "category": "Arts and Sciences",
+      "universityAffiliation": "University of Madras",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "Aided",
+      "established": "1952"
+    },
+    {
+      "name": "Film and Television Institute of Tamil Nadu (FTIT)",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Government Arts College, Karur",
+      "category": "Arts and science",
+      "universityAffiliation": "Bharathidasan University",
+      "location": "Karur",
+      "district": "Karur",
+      "support": "Government",
+      "established": ""
+    },
+    {
+      "name": "Government College of Technology, Coimbatore",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Government College of Engineering, Salem",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Hindustan Institute of Technology and Science",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Indian Institute of Information Technology Design & Manufacturing Kancheepuram",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Indra Ganesan College of Engineering",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Institute of Road and Transport Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Erode",
+      "district": "Erode",
+      "support": "Government",
+      "established": "1984"
+    },
+    {
+      "name": "Jeppiaar Engineering College, Chennai",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Rajiv Gandhi Salai",
+      "district": "Chennai",
+      "support": "Self- Financing",
+      "established": "2001"
+    },
+    {
+      "name": "Jerusalem College of Engineering, Chennai, Chennai",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Jaya Group of Colleges,",
+      "category": "",
+      "universityAffiliation": "University of Madras",
+      "location": "Chennai",
+      "district": "",
+      "support": "Private",
+      "established": "1977"
+    },
+    {
+      "name": "J.K.K.Nattraja College of Arts & Science",
+      "category": "Arts and Science",
+      "universityAffiliation": "Periyar University",
+      "location": "Komarapalayam",
+      "district": "Namakkal",
+      "support": "Aided, Self Financing",
+      "established": "1974"
+    },
+    {
+      "name": "J.K.K.Nattraja College of Engineering and Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Komarapalayam",
+      "district": "Namakkal",
+      "support": "Private",
+      "established": "2008"
+    },
+    {
+      "name": "J.K.K.Nattraja College of Education",
+      "category": "Teacher Training",
+      "universityAffiliation": "Tamil Nadu Teachers Education University",
+      "location": "Chennai",
+      "district": "Namakkal",
+      "support": "Private",
+      "established": "2016"
+    },
+    {
+      "name": "J.K.K.Nattraja College of Nursing and Research",
+      "category": "Nursing",
+      "universityAffiliation": "Tamil Nadu Dr. M.G.R. Medical University",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "Private",
+      "established": "2006"
+    },
+    {
+      "name": "J.K.K.Nattraja College of Pharmacy",
+      "category": "Pharmacy",
+      "universityAffiliation": "Pharmacy Council of India",
+      "location": "New Delhi",
+      "district": "New Delhi",
+      "support": "Government",
+      "established": "1985"
+    },
+    {
+      "name": "J.K.K.Nattraja Dental College and Hospital",
+      "category": "Medical",
+      "universityAffiliation": "Tamil Nadu Dr. M.G.R. Medical University",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "Private",
+      "established": "1987"
+    },
+    {
+      "name": "K L N College of Engineering, Madurai",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Madurai",
+      "district": "Madurai",
+      "support": "",
+      "established": "1994"
+    },
+    {
+      "name": "KLN College of Information Technology, Madurai",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Madurai",
+      "district": "Madurai",
+      "support": "",
+      "established": "2001"
+    },
+    {
+      "name": "Karpagam College of Engineering",
+      "category": "Engineering",
+      "universityAffiliation": "Autonomous under Anna University",
+      "location": "Coimbatore",
+      "district": "Coimbatore",
+      "support": "Self-financing",
+      "established": "2000"
+    },
+    {
+      "name": "Kongu Engineering College",
+      "category": "Engineering",
+      "universityAffiliation": "Autonomous under Anna University",
+      "location": "Erode",
+      "district": "Erode",
+      "support": "Self-financing",
+      "established": "1984"
+    },
+    {
+      "name": "KPR Institute of Engineering and Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Autonomous under Anna University",
+      "location": "Coimbatore",
+      "district": "Coimbatore",
+      "support": "Self-financing",
+      "established": "2009"
+    },
+    {
+      "name": "Kumaraguru College of Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Autonomous under Anna University",
+      "location": "Coimbatore",
+      "district": "Coimbatore",
+      "support": "Self-financing",
+      "established": "1984"
+    },
+    {
+      "name": "KV Institute of Management and Information Studies",
+      "category": "Management",
+      "universityAffiliation": "Anna University",
+      "location": "Coimbatore",
+      "district": "Coimbatore",
+      "support": "Self-financing",
+      "established": "2008"
+    },
+    {
+      "name": "Loyola College",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Loyola Institute of Business Administration",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "M.Kumarasamy College of Engineering",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Karur",
+      "district": "Karur",
+      "support": "Un-aided",
+      "established": ""
+    },
+    {
+      "name": "Madras Christian College",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Madras School of Economics",
+      "category": "Economics",
+      "universityAffiliation": "Central University of Tamil Nadu, University of Madras",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "",
+      "established": "1995"
+    },
+    {
+      "name": "Mahendra Engineering College (Autonomous)",
+      "category": "Engineering",
+      "universityAffiliation": "Affiliated to Anna University",
+      "location": "Mallasamudram",
+      "district": "Namakkal",
+      "support": "Private",
+      "established": "1995"
+    },
+    {
+      "name": "Mailam Engineering College",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Tindivanam",
+      "district": "Villupuram",
+      "support": "Self-financing",
+      "established": "1998"
+    },
+    {
+      "name": "MAM College of Engineering and Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Trichy",
+      "district": "",
+      "support": "Self-financing",
+      "established": "1998"
+    },
+    {
+      "name": "Marthandam College of Engineering and Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Marthandam",
+      "district": "Kanyakumari",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Mepco Schlenk Engineering College",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Sivakasi",
+      "district": "Virudhunagar",
+      "support": "private",
+      "established": "1985"
+    },
+    {
+      "name": "Mount Zion College of Engineering and Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Pudukkottai",
+      "district": "Pudukkottai",
+      "support": "Self-financing",
+      "established": "2001"
+    },
+    {
+      "name": "National Institute of Siddha",
+      "category": "Medical",
+      "universityAffiliation": "Tamil Nadu Dr. M.G.R. Medical University",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "Aided",
+      "established": ""
+    },
+    {
+      "name": "Paavai Engineering College",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Paavai College of Engineering",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Parisutham Institute of Technology & Science",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "TANJORE",
+      "district": "Tanjore",
+      "support": "Private",
+      "established": "2008"
+    },
+    {
+      "name": "Presidency College",
+      "category": "Arts and Science",
+      "universityAffiliation": "Autonomous under University of Madras",
+      "location": "Chennai",
+      "district": "Chennai",
+      "support": "Government",
+      "established": "1840"
+    },
+    {
+      "name": "PSG College of Arts and Science",
+      "category": "Arts and Science",
+      "universityAffiliation": "Autonomous under Bharathiar University",
+      "location": "Coimbatore",
+      "district": "Coimbatore",
+      "support": "Aided",
+      "established": "1947"
+    },
+    {
+      "name": "PSG College of Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Autonomous under Anna University",
+      "location": "Coimbatore",
+      "district": "Coimbatore",
+      "support": "Aided",
+      "established": "1951"
+    },
+    {
+      "name": "Rajalakshmi Engineering College, Chennai",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Thandalam",
+      "district": "Chennai",
+      "support": "Private",
+      "established": "1997"
+    },
+    {
+      "name": "Ramakrishna Mission Vidyalaya, Coimbatore",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Rathinam College of Arts and Science",
+      "category": "Arts & Science",
+      "universityAffiliation": "Autonomous under Bharathiar University",
+      "location": "Coimbatore",
+      "district": "Coimbatore",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Rathinam Technical Campus",
+      "category": "Engineering",
+      "universityAffiliation": "Autonomous under Anna University",
+      "location": "Coimbatore",
+      "district": "Coimbatore",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "RMD Engineering College",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "RMK College of Engineering and Technology",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "RMK Engineering College",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Gummidipoondi",
+      "district": "Thiruvallur",
+      "support": "Private",
+      "established": "1995"
+    },
+    {
+      "name": "Sri Krishna College of Engineering & Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Autonomous under Anna University",
+      "location": "Kuniyamuthur",
+      "district": "Coimbatore",
+      "support": "Private",
+      "established": "1998"
+    },
+    {
+      "name": "Sacred Heart College, Thirupattur",
+      "category": "Arts & Science",
+      "universityAffiliation": "Thiruvalluvar University",
+      "location": "Tirupattur",
+      "district": "Tirupattur",
+      "support": "Aides and self-financed",
+      "established": "1951"
+    },
+    {
+      "name": "S.A. Engineering College",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Shree Venkateshwara Hi-Tech Engineering College",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Sri Parasakthi College for Women",
+      "category": "Arts and Sciences",
+      "universityAffiliation": "Manonmaniam Sundaranar University",
+      "location": "Coutrallam",
+      "district": "Tirunelveli",
+      "support": "",
+      "established": "1964"
+    },
+    {
+      "name": "St. Joseph College of Education",
+      "category": "BEd (education)",
+      "universityAffiliation": "Tamil Nadu Teachers Education University",
+      "location": "Kalakad Road, Kadamboduvalvu, Nanguneri",
+      "district": "Tirunelveli",
+      "support": "Self-financing",
+      "established": "2007"
+    },
+    {
+      "name": "St. Joseph's College of Engineering",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "St. Peter's Engineering College",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "St. Thomas College, Chennai",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Sri Sai Ram Engineering College",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Sri Ramakrishna Engineering College",
+      "category": "Engineering",
+      "universityAffiliation": "Autonomous under Anna University",
+      "location": "Coimbatore",
+      "district": "Coimbatore",
+      "support": "Self-financing",
+      "established": "1984"
+    },
+    {
+      "name": "Sri Venkateswara College of Engineering",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "SSN College of Engineering",
+      "category": "Engineering",
+      "universityAffiliation": "Autonomous under Anna University",
+      "location": "Kelambakkam",
+      "district": "Chengalpattu",
+      "support": "Private",
+      "established": "1996"
+    },
+    {
+      "name": "Sona College of Technology, Salem",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "The New College",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Thiagarajar College of Engineering",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Thiagarajar School of Management",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Thiruthangal Nadar College",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Valliammai Engineering College",
+      "category": "Engineering",
+      "universityAffiliation": "Anna University",
+      "location": "Potheri",
+      "district": "Kanchipuram",
+      "support": "Self Financing",
+      "established": "1999"
+    },
+    {
+      "name": "Vidhyaa Giri College of Arts and Science,",
+      "category": "Arts and science",
+      "universityAffiliation": "Anna University",
+      "location": "Karaikudi",
+      "district": "Sivagangai",
+      "support": "Aided",
+      "established": ""
+    },
+    {
+      "name": "Vickram College of Engineering",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Velammal College of Engineering and Technology",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Velalar College of Engineering and Technology",
+      "category": "Engineering",
+      "universityAffiliation": "Autonomous under Anna University",
+      "location": "Erode",
+      "district": "Erode",
+      "support": "Self Financing",
+      "established": "2001"
+    },
+    {
+      "name": "Velammal Engineering College",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    },
+    {
+      "name": "Women's Christian College, Chennai",
+      "category": "",
+      "universityAffiliation": "",
+      "location": "",
+      "district": "",
+      "support": "",
+      "established": ""
+    }
+  ]
+}

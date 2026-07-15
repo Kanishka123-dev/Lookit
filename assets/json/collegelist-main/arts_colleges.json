@@ -1,0 +1,972 @@
+{
+  "metadata": {
+    "generatedAt": "2026-02-17T10:15:20.018Z",
+    "totalColleges": 148,
+    "source": "Government Arts and Science Colleges, Tamil Nadu"
+  },
+  "statistics": {
+    "totalColleges": 148,
+    "collegesWithYear": 97,
+    "collegesWithoutYear": 51,
+    "oldestCollege": {
+      "year": 1840,
+      "colleges": [
+        {
+          "name": "Presidency College",
+          "place": "Chennai",
+          "district": "Chennai",
+          "established": 1840
+        }
+      ]
+    },
+    "newestCollege": {
+      "year": 2023,
+      "colleges": [
+        {
+          "name": "Government Arts and Science College",
+          "place": "Vadalur",
+          "district": "Cuddalore",
+          "established": 2023
+        }
+      ]
+    },
+    "districtWiseCount": {
+      "N/A": 27,
+      "Chennai": 9,
+      "Namakkal": 6,
+      "Coimbatore": 6,
+      "Thanjavur": 6,
+      "Ramanathapuram": 6,
+      "Pudukkottai": 5,
+      "Dharmapuri": 5,
+      "Virudhunagar": 4,
+      "Salem": 4,
+      "Dindigul": 4,
+      "Tiruppur": 4,
+      "Sivagangai": 4,
+      "Karur": 4,
+      "Cuddalore": 3,
+      "Thiruvarur": 3,
+      "Perambalur": 3,
+      "Villupuram": 3,
+      "Tenkasi": 2,
+      "Ariyalur": 2,
+      "Ranipettai": 2,
+      "Theni": 2,
+      "Chengalpattu": 2,
+      "Tuticorin": 2,
+      "Krishnagiri": 2,
+      "Thiruchirapalli": 2,
+      "Mayiladuthurai": 2,
+      "Madurai": 2,
+      "Thiruvaru": 2,
+      "Erode": 2,
+      "Tiruchirapalli": 2,
+      "Vellore": 2,
+      "Cudalore": 1,
+      "Kallakurichi": 1,
+      "Thiruchirapallai": 1,
+      "Kanyakumari": 1,
+      "Thoothukudi": 1,
+      "Nagappattinam": 1,
+      "Thanjavu": 1,
+      "Thiruchirappalli": 1,
+      "Thirupathur": 1,
+      "Thiruvannamalai": 1,
+      "Tiruvallur": 1,
+      "Tirunelveli": 1,
+      "Udhagamandalam": 1,
+      "Nagapattinam": 1
+    }
+  },
+  "colleges": [
+    {
+      "name": "Alagappa Government Arts College",
+      "place": "Karaikudi",
+      "district": "Sivagangai",
+      "established": 1985
+    },
+    {
+      "name": "Arignar Anna Government Arts College",
+      "place": "Villupuram",
+      "district": "Villupuram",
+      "established": 1968
+    },
+    {
+      "name": "Arignar Anna Government. Arts College",
+      "place": "Attur",
+      "district": "Salem",
+      "established": 1972
+    },
+    {
+      "name": "Arignar Anna Government. Arts College",
+      "place": "Cheyyar",
+      "district": "N/A",
+      "established": 1967
+    },
+    {
+      "name": "Arignar Anna Government. Arts College For Men",
+      "place": "Namakkal",
+      "district": "Namakkal",
+      "established": 1968
+    },
+    {
+      "name": "Arignar Anna Government. Arts College For Women",
+      "place": "Walajapet",
+      "district": "N/A",
+      "established": 1968
+    },
+    {
+      "name": "Arignar Annal Government. Arts College",
+      "place": "Musiri",
+      "district": "Thiruchirapallai",
+      "established": 1969
+    },
+    {
+      "name": "Bharat Ratna Dr. A.P.J. Abdul Kalam Government Arts and Science College",
+      "place": "Rameshwaram",
+      "district": "Ramanathapuram",
+      "established": 2019
+    },
+    {
+      "name": "Bharat Ratna Puratchi Thalaivar Dr. M.G.R Government Arts and Science College",
+      "place": "Palacode",
+      "district": "Dharmapuri",
+      "established": 2017
+    },
+    {
+      "name": "Bharathi Women’s College",
+      "place": "Chennai",
+      "district": "Chennai",
+      "established": 1964
+    },
+    {
+      "name": "Chikkana Government Arts College",
+      "place": "Tiruppur",
+      "district": "Tiruppur",
+      "established": 1966
+    },
+    {
+      "name": "Dharmapuram Gnanambigai Government. Arts College for Women",
+      "place": "Mayiladuthurai",
+      "district": "Mayiladuthurai",
+      "established": 1967
+    },
+    {
+      "name": "Dr. Ambedkar Government. Arts College",
+      "place": "Vysarpadi,",
+      "district": "Chennai",
+      "established": 1973
+    },
+    {
+      "name": "Dr.M.G.R. Government Arts and Science College for Women",
+      "place": "Villupuram",
+      "district": "Villupuram",
+      "established": null
+    },
+    {
+      "name": "Dr.Puratchi Thalaivar M.G.R Government Arts and Science College",
+      "place": "Kudavasal",
+      "district": "Thiruvarur",
+      "established": null
+    },
+    {
+      "name": "Government Art College For Women",
+      "place": "Ramanathapuram",
+      "district": "Ramanathapuram",
+      "established": 1994
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Aranthangi",
+      "district": "Pudukkottai",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Aundipatti",
+      "district": "Theni",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Burgur",
+      "district": "N/A",
+      "established": 2017
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Gudalur",
+      "district": "N/A",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Karambakudi",
+      "district": "Pudukkottai",
+      "established": 2013
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Karimangalam",
+      "district": "Dharmapuri",
+      "established": 2013
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Kottur",
+      "district": "N/A",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Kumulur, Lalgudi",
+      "district": "Thiruchirapalli",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Kuthalam",
+      "district": "Mayiladuthurai",
+      "established": "recent"
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Mettupalayam",
+      "district": "Coimbatore",
+      "established": 2016
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Modakkurchi",
+      "district": "Erode",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Nagarkoil",
+      "district": "Kanyakumari",
+      "established": 2016
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Nagappattinam",
+      "district": "Nagappattinam",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Palladam",
+      "district": "N/A",
+      "established": 2017
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Pennagaram",
+      "district": "Dharmapuri",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Perambalur",
+      "district": "Perambalur",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Perumbakkam",
+      "district": "N/A",
+      "established": 2016
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Puliankulam",
+      "district": "Coimbatore",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "R.K.Nagar",
+      "district": "Chennai",
+      "established": 2015
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Rishivandiyam",
+      "district": "N/A",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Sankarankovil",
+      "district": "N/A",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Sathyamangalam",
+      "district": "Erode",
+      "established": 2016
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Srirangam",
+      "district": "Thiruchirappalli",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Tharangampatti",
+      "district": "Karur",
+      "established": 2020
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Thennangur - Vandavasi",
+      "district": "N/A",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Thiruvennainallur",
+      "district": "N/A",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Valparai",
+      "district": "N/A",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Veerapandi",
+      "district": "Theni",
+      "established": 2016
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Manapparai",
+      "district": "Thiruchirapalli",
+      "established": 2022
+    },
+    {
+      "name": "Government Arts and Science College",
+      "place": "Vadalur",
+      "district": "Cuddalore",
+      "established": 2023
+    },
+    {
+      "name": "Government Arts and Science College (Co-Ed)",
+      "place": "Hosur",
+      "district": "N/A",
+      "established": 2013
+    },
+    {
+      "name": "Government Arts and Science College (Co-Ed)",
+      "place": "Kangeyam",
+      "district": "Tiruppur",
+      "established": 2013
+    },
+    {
+      "name": "Government Arts and Science College (Co-Ed)",
+      "place": "Komarapalayam",
+      "district": "Namakkal",
+      "established": 2013
+    },
+    {
+      "name": "Government Arts and Science College (Co-Ed)",
+      "place": "Manalmedu",
+      "district": "N/A",
+      "established": 2014
+    },
+    {
+      "name": "Government Arts and Science College (Co-Ed)",
+      "place": "Sivakasi",
+      "district": "Virudhunagar",
+      "established": 2013
+    },
+    {
+      "name": "Government Arts and Science College (Women)",
+      "place": "Sathankulam",
+      "district": "Tuticorin",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College for Women",
+      "place": "Kodaikanal",
+      "district": "Dindigul",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College for Women",
+      "place": "Orathanadu",
+      "district": "Thanjavur",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College For Women",
+      "place": "Bargur",
+      "district": "N/A",
+      "established": 1993
+    },
+    {
+      "name": "Government Arts and Science College for Women,",
+      "place": "Alangulam",
+      "district": "Tenkasi",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College,",
+      "place": "Avinashi",
+      "district": "N/A",
+      "established": null
+    },
+    {
+      "name": "Government Arts and Science College, (Co-Ed)",
+      "place": "Kadaladi",
+      "district": "N/A",
+      "established": 2013
+    },
+    {
+      "name": "Government Arts and Science College, Pollachi",
+      "place": "Pollachi",
+      "district": "Coimbatore",
+      "established": null
+    },
+    {
+      "name": "Government Arts College",
+      "place": "Ariyalur",
+      "district": "Ariyalur",
+      "established": 1965
+    },
+    {
+      "name": "Government Arts College",
+      "place": "Chidambaram",
+      "district": "Cudalore",
+      "established": 1982
+    },
+    {
+      "name": "Government Arts College",
+      "place": "Coimbatore",
+      "district": "Coimbatore",
+      "established": 1919
+    },
+    {
+      "name": "Government Arts College",
+      "place": "Melur",
+      "district": "Madurai",
+      "established": 1969
+    },
+    {
+      "name": "Government Arts College",
+      "place": "Salem",
+      "district": "Salem",
+      "established": 1879
+    },
+    {
+      "name": "Government Arts College",
+      "place": "Thanthonimalai",
+      "district": "Karur",
+      "established": 1966
+    },
+    {
+      "name": "Government Arts College",
+      "place": "Udhagamandalam",
+      "district": "Udhagamandalam",
+      "established": 1955
+    },
+    {
+      "name": "Government Arts College",
+      "place": "Udumalpet",
+      "district": "Tiruppur",
+      "established": 1971
+    },
+    {
+      "name": "Government Arts College (Autonomous)",
+      "place": "Kumbakonam",
+      "district": "Thanjavur",
+      "established": 1854
+    },
+    {
+      "name": "Government Arts College (Co-Ed)",
+      "place": "Kovilpatti",
+      "district": "Tuticorin",
+      "established": 2013
+    },
+    {
+      "name": "Government Arts College For Men",
+      "place": "Krishnagiri",
+      "district": "Krishnagiri",
+      "established": 1964
+    },
+    {
+      "name": "Government Arts College for Women",
+      "place": "Kumbakonam",
+      "district": "Thanjavur",
+      "established": 1963
+    },
+    {
+      "name": "Government Arts College for Women",
+      "place": "Sivagangai",
+      "district": "Sivagangai",
+      "established": 1998
+    },
+    {
+      "name": "Government Arts College For Women",
+      "place": "Krishnagiri",
+      "district": "Krishnagiri",
+      "established": 1993
+    },
+    {
+      "name": "Government Arts College For Women",
+      "place": "Nilakkottai",
+      "district": "Dindigul",
+      "established": 1998
+    },
+    {
+      "name": "Government Arts College For Women",
+      "place": "Pudukkottai",
+      "district": "Pudukkottai",
+      "established": 1969
+    },
+    {
+      "name": "Government Arts College For Women",
+      "place": "Salem",
+      "district": "Salem",
+      "established": 1979
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Arakkonam",
+      "district": "Ranipettai",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Harur",
+      "district": "Dharmapuri",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Aruppukottai",
+      "district": "Virudhunagar",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Chennamangalam",
+      "district": "Namakkal",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Edappadi",
+      "district": "Salem",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Jambukulam",
+      "district": "Ranipettai",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Jayangondam",
+      "district": "Ariyalur",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Kadayanallur",
+      "district": "Tenkasi",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Kallakurichi",
+      "district": "Kallakurichi",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Nagalapuram",
+      "district": "Thoothukudi",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Nannilam",
+      "district": "Thiruvarur",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Nemmeli",
+      "district": "Chengalpattu",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Papirettipatti",
+      "district": "Dharmapuri",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Srivilliputhur",
+      "district": "Virudhunagar",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Thondamuthur",
+      "district": "Coimbatore",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Thiruthuraipoondi",
+      "district": "Thiruvarur",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Thirupathur",
+      "district": "Thirupathur",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Tiruvottiyur",
+      "district": "Tiruvallur",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Tittakkudi",
+      "district": "Cuddalore",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Vanur",
+      "district": "Villupuram",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Vedaranyam",
+      "district": "Nagapattinam",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Veppur",
+      "district": "Perambalur",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Sattur",
+      "district": "Virudhunagar",
+      "established": null
+    },
+    {
+      "name": "Government College of Arts and Sciences",
+      "place": "Vedasandur",
+      "district": "Dindigul",
+      "established": null
+    },
+    {
+      "name": "Government College of Education",
+      "place": "Komarapalayam",
+      "district": "Namakkal",
+      "established": 1955
+    },
+    {
+      "name": "Government College of Education",
+      "place": "Vellore",
+      "district": "Vellore",
+      "established": 1955
+    },
+    {
+      "name": "Government College Of Education",
+      "place": "Pudukkottai",
+      "district": "Pudukkottai",
+      "established": 1955
+    },
+    {
+      "name": "Government College of Education for Women",
+      "place": "Coimbatore",
+      "district": "Coimbatore",
+      "established": 1956
+    },
+    {
+      "name": "Government Thirumagal Mills College",
+      "place": "Gudiyatham",
+      "district": "N/A",
+      "established": 1964
+    },
+    {
+      "name": "Government. Arts and Science College",
+      "place": "Thittamalai",
+      "district": "Karur",
+      "established": 2017
+    },
+    {
+      "name": "Government. Arts College",
+      "place": "Kulithalai",
+      "district": "Karur",
+      "established": 2007
+    },
+    {
+      "name": "Government. Arts College",
+      "place": "Paramakudi",
+      "district": "Ramanathapuram",
+      "established": 1995
+    },
+    {
+      "name": "Government. Arts College",
+      "place": "Thiruvannamalai",
+      "district": "Thiruvannamalai",
+      "established": 1966
+    },
+    {
+      "name": "Government. Arts College",
+      "place": "Thiruverumbur",
+      "district": "Tiruchirapalli",
+      "established": 1973
+    },
+    {
+      "name": "Government. Arts College (Men)",
+      "place": "Nandanam",
+      "district": "Chennai",
+      "established": 1969
+    },
+    {
+      "name": "Government. College Of Education",
+      "place": "Orathanadu",
+      "district": "Thanjavu",
+      "established": 1957
+    },
+    {
+      "name": "Govt. Arts and Science College (Co-Ed)",
+      "place": "Peravurani",
+      "district": "Thanjavur",
+      "established": 2013
+    },
+    {
+      "name": "Govt. Arts and Science College (Co-Ed)",
+      "place": "Veppanthattai",
+      "district": "Perambalur",
+      "established": 2014
+    },
+    {
+      "name": "Govt. Arts and Science College, (Co-Ed)",
+      "place": "Mudukulathur",
+      "district": "Ramanathapuram",
+      "established": 2013
+    },
+    {
+      "name": "Govt. Arts and Science College, (Co-Ed)",
+      "place": "Thiruvadanai",
+      "district": "Ramanathapuram",
+      "established": 2013
+    },
+    {
+      "name": "H.H. The Rajah’s College",
+      "place": "Pudukkottai",
+      "district": "Pudukkottai",
+      "established": 1880
+    },
+    {
+      "name": "Institute of Advanced Studies in Education",
+      "place": "Saidapet",
+      "district": "Chennai",
+      "established": 1887
+    },
+    {
+      "name": "Kamarajar Govt Arts College",
+      "place": "Surandai",
+      "district": "N/A",
+      "established": null
+    },
+    {
+      "name": "Kunthavai Nachiar Government Arts College for Women",
+      "place": "Thanjavur",
+      "district": "Thanjavur",
+      "established": 1966
+    },
+    {
+      "name": "Lady Wellington Institute of Advanced Study In Education",
+      "place": "Saidapet",
+      "district": "Chennai",
+      "established": 1922
+    },
+    {
+      "name": "Loganatha Narayanaswamy Government Arts College",
+      "place": "Ponneri",
+      "district": "N/A",
+      "established": 1965
+    },
+    {
+      "name": "LRG Government Arts College For Women",
+      "place": "Tiruppur",
+      "district": "Tiruppur",
+      "established": 1971
+    },
+    {
+      "name": "M. V. Muthiah Government Arts College for Women",
+      "place": "Dindigul",
+      "district": "Dindigul",
+      "established": 1966
+    },
+    {
+      "name": "Manani Raja Gopala Swamy Government Arts College",
+      "place": "Mannargudi",
+      "district": "Thiruvaru",
+      "established": 1971
+    },
+    {
+      "name": "Manbumigu Dr. Puratchi Thalaivar M.G.R Government Arts and Science College",
+      "place": "Kattumannar Koil",
+      "district": "N/A",
+      "established": null
+    },
+    {
+      "name": "Muthurangam Government. Arts College",
+      "place": "Vellore",
+      "district": "Vellore",
+      "established": 1965
+    },
+    {
+      "name": "Namakkal Kavignar Ramalingam Government Arts College for Women",
+      "place": "Namakkal",
+      "district": "Namakkal",
+      "established": 1969
+    },
+    {
+      "name": "Periyar Arts College",
+      "place": "Cuddalore",
+      "district": "Cuddalore",
+      "established": 1964
+    },
+    {
+      "name": "Periyar EVR College",
+      "place": "Tiruchirapalli",
+      "district": "Tiruchirapalli",
+      "established": 1965
+    },
+    {
+      "name": "Ponmana Semmal Puratchi Thalaivar M.G.R Government Arts and Science College",
+      "place": "Seerkazhi",
+      "district": "N/A",
+      "established": 2017
+    },
+    {
+      "name": "Presidency College",
+      "place": "Chennai",
+      "district": "Chennai",
+      "established": 1840
+    },
+    {
+      "name": "Puratchi Thalaivar Dr. M.G.R Government Arts and Science College",
+      "place": "Madhanur",
+      "district": "N/A",
+      "established": 2017
+    },
+    {
+      "name": "Puratchi Thalaivar Dr. M.G.R Government Arts and Science College",
+      "place": "Uthiramerur",
+      "district": "N/A",
+      "established": 2013
+    },
+    {
+      "name": "Quaid-E-Millath Government College For Women",
+      "place": "Anna Salai",
+      "district": "Chennai",
+      "established": 1974
+    },
+    {
+      "name": "Queen Mary’s College",
+      "place": "Mylapore",
+      "district": "Chennai",
+      "established": 1914
+    },
+    {
+      "name": "Raja Doraisingam Government Arts College",
+      "place": "Sivagangai",
+      "district": "Sivagangai",
+      "established": 1947
+    },
+    {
+      "name": "Rajah Serfoji Government College",
+      "place": "Thanjavur",
+      "district": "Thanjavur",
+      "established": 1965
+    },
+    {
+      "name": "Rajeswari Vedachalam Government Arts College",
+      "place": "Chengalpattu",
+      "district": "Chengalpattu",
+      "established": 1970
+    },
+    {
+      "name": "Rani Anna Government College for Women",
+      "place": "Tirunelveli",
+      "district": "Tirunelveli",
+      "established": 1970
+    },
+    {
+      "name": "Sethupathy Government Arts College",
+      "place": "Ramanathapuram",
+      "district": "Ramanathapuram",
+      "established": 1965
+    },
+    {
+      "name": "Sri Meenakshi Government Arts College For Women",
+      "place": "Madurai",
+      "district": "Madurai",
+      "established": 1965
+    },
+    {
+      "name": "Sri Subramaniaswami Government Arts College",
+      "place": "Tiruttani",
+      "district": "N/A",
+      "established": 1970
+    },
+    {
+      "name": "Thiru A.Govindaswami Government Arts College",
+      "place": "Tindivanam",
+      "district": "N/A",
+      "established": 1969
+    },
+    {
+      "name": "Thiru. Kolanjiappar Government Arts College",
+      "place": "Virudhachalam",
+      "district": "N/A",
+      "established": 1966
+    },
+    {
+      "name": "Thiru. Vi-Ka Government. Arts College",
+      "place": "Thiruvarur",
+      "district": "Thiruvaru",
+      "established": 1970
+    },
+    {
+      "name": "Thiruvalluvar Government Arts College",
+      "place": "Rasipuram",
+      "district": "Namakkal",
+      "established": 1968
+    },
+    {
+      "name": "VS Sivalingam Government Arts College",
+      "place": "Pulankurichi",
+      "district": "Sivagangai",
+      "established": 1972
+    }
+  ]
+}

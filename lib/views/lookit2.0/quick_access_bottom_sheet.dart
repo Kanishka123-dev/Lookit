@@ -7,6 +7,7 @@ import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/utils/AppNavigator.dart';
 import 'package:makkalcalendar/core/utils/theme_store.dart';
+import 'package:makkalcalendar/views/College/Collegetypes.dart';
 import 'package:makkalcalendar/views/lookit/Calender/CalenderHome.dart';
 import 'package:makkalcalendar/views/lookit/Dailyessential/Agecalculator.dart';
 import 'package:makkalcalendar/views/lookit/Dailyessential/Bmicalculator.dart';
@@ -223,7 +224,7 @@ class QuickAccessBottomSheet extends StatelessWidget {
                               } else if (item.object == "vegetables") {
                                 navigatePush(context, VegetablepriceScreen());
                               } else if (item.object == "college") {
-                                null;
+                                navigatePush(context, InstitutionsScreen());
                               } else if (item.object == "rto") {
                                 navigatePush(context, RTOListPage());
                               } else if (item.object == "gold") {

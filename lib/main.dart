@@ -5,6 +5,7 @@ import 'package:makkalcalendar/Providers/Authprovider.dart';
 import 'package:makkalcalendar/Providers/Channelprovider.dart';
 import 'package:makkalcalendar/Providers/Followprovider.dart';
 import 'package:makkalcalendar/Providers/calendar_provider.dart';
+import 'package:makkalcalendar/Providers/Collegeprovider.dart';
 import 'package:makkalcalendar/Providers/home_provider.dart';
 import 'package:makkalcalendar/core/utils/theme_store.dart';
 import 'package:makkalcalendar/hive/Hiveservices.dart';
@@ -222,6 +223,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => FollowStore()),
         ChangeNotifierProvider(create: (_) => Channelstore()),
         ChangeNotifierProvider(create: (_) => fetchAuthprovider()),
+        ChangeNotifierProvider(create: (_) => Collegeprovider()),
         ChangeNotifierProvider(
             create: (context) => BaseProvider(context, "", "")),
       ],

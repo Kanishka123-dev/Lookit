@@ -1,0 +1,47 @@
+[
+  {
+    "code": "TNDCH",
+    "college": "Tamil Nadu Government Dental College\n        and Hospital",
+    "location": "Broadway",
+    "district": "Chennai",
+    "year": "1953",
+    "seats": "100",
+    "stream": "Dental"
+  },
+  {
+    "code": "GCDCH",
+    "college": "Government Cuddalore Dental College\n        and Hospital",
+    "location": "Chidambaram",
+    "district": "Cuddalore",
+    "year": "1980",
+    "seats": "100",
+    "stream": "Dental"
+  },
+  {
+    "code": "GDCP",
+    "college": "Government Dental College, Pudukkottai\n        and Hospital",
+    "location": "Pudukkottai",
+    "district": "Pudukkottai",
+    "year": "2023",
+    "seats": "100",
+    "stream": "Dental"
+  },
+  {
+    "code": "GCPT",
+    "college": "Government College of Physiotherapy, Trichy",
+    "location": "Tiruchchirappalli",
+    "district": "Tiruchchirappalli",
+    "year": "1988",
+    "seats": "25",
+    "stream": "Physiotherapy"
+  },
+  {
+    "code": "GIRM",
+    "college": "Government Institute of Rehabilitation Medicine, Chennai",
+    "location": "Chennai",
+    "district": "Chennai",
+    "year": "1979",
+    "seats": "",
+    "stream": "Physiotherapy, Orthopedic, Prosthetic"
+  }
+]

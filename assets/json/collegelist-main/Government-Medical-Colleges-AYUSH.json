@@ -1,0 +1,65 @@
+[
+  {
+    "code": "GYNMCH",
+    "college": "Government Yoga and Naturopathy Medical College and Hospital",
+    "location": "Arumbakkam",
+    "district": "Chennai",
+    "year": "2000",
+    "seats": "60",
+    "stream": "Yoga and Naturopathy"
+  },
+  {
+    "code": "IIYNMS",
+    "college": "International Institute of Yoga and Naturopathy Medical Sciences",
+    "location": "Chengalpet",
+    "district": "Chengalpet",
+    "year": "2020",
+    "seats": "100",
+    "stream": "Yoga and Naturopathy"
+  },
+  {
+    "code": "GUMCH",
+    "college": "Government Unani Medical College and Hospital",
+    "location": "Arumbakkam",
+    "district": "Chennai",
+    "year": "1979",
+    "seats": "60",
+    "stream": "Unani"
+  },
+  {
+    "code": "GSMCH",
+    "college": "Government Siddha Medical College and Hospital",
+    "location": "Arumbakkam",
+    "district": "Chennai",
+    "year": "1985",
+    "seats": "60",
+    "stream": "Siddha"
+  },
+  {
+    "code": "GSMCH",
+    "college": "Government Siddha Medical College and Hospital",
+    "location": "Palayamkottai",
+    "district": "Tirunelveli",
+    "year": "1964",
+    "seats": "100",
+    "stream": "Siddha"
+  },
+  {
+    "code": "GAMCH",
+    "college": "Government Ayurveda Medical College and Hospital",
+    "location": "Nagercoil",
+    "district": "Kanyakumari",
+    "year": "2009",
+    "seats": "60",
+    "stream": "Ayurveda"
+  },
+  {
+    "code": "GHMCH",
+    "college": "Government Homoeopathic Medical College and Hospital",
+    "location": "Thirumangalam",
+    "district": "Madurai",
+    "year": "1975",
+    "seats": "50",
+    "stream": "Homoeopathy"
+  }
+]

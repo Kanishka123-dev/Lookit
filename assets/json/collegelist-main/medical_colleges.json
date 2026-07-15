@@ -1,0 +1,230 @@
+[
+  {
+    "id": 1,
+    "name": "AIIMS Madurai",
+    "estd": 2021,
+    "intake": 50
+  },
+  {
+    "id": 2,
+    "name": "Chengalpattu Medical College, Chengalpattu",
+    "estd": 1965,
+    "intake": 100
+  },
+  {
+    "id": 3,
+    "name": "Coimbatore Medical College, Coimbatore",
+    "estd": 1966,
+    "intake": 200
+  },
+  {
+    "id": 4,
+    "name": "E.S.I.C. Medical College & Hospital, K.K. Nagar, Chennai",
+    "estd": 2013,
+    "intake": 150
+  },
+  {
+    "id": 5,
+    "name": "Government Medical College, Ariyalur",
+    "estd": 2021,
+    "intake": 150
+  },
+  {
+    "id": 6,
+    "name": "Government Dharmapuri Medical College, Dharmapuri",
+    "estd": 2008,
+    "intake": 100
+  },
+  {
+    "id": 7,
+    "name": "Government Erode Medical College & Hospital, Perundurai",
+    "estd": 1992,
+    "intake": 100
+  },
+  {
+    "id": 8,
+    "name": "Government Medical College & ESIC Hospital, Coimbatore",
+    "estd": 2016,
+    "intake": 100
+  },
+  {
+    "id": 9,
+    "name": "Government Medical College, Dindigul",
+    "estd": 2021,
+    "intake": 150
+  },
+  {
+    "id": 10,
+    "name": "Government Medical College, Kallakurichi",
+    "estd": 2021,
+    "intake": 150
+  },
+  {
+    "id": 11,
+    "name": "Government Medical College, Karur",
+    "estd": 2019,
+    "intake": 150
+  },
+  {
+    "id": 12,
+    "name": "Government Medical College, Krishnagiri",
+    "estd": 2021,
+    "intake": 150
+  },
+  {
+    "id": 13,
+    "name": "Government Medical College, Nagapattinam",
+    "estd": 2021,
+    "intake": 150
+  },
+  {
+    "id": 14,
+    "name": "Government Medical College, Namakkal",
+    "estd": 2021,
+    "intake": 100
+  },
+  {
+    "id": 15,
+    "name": "Government Medical College, Omandurar",
+    "estd": 2015,
+    "intake": 100
+  },
+  {
+    "id": 16,
+    "name": "Government Medical College, Pudukottai",
+    "estd": 2017,
+    "intake": 150
+  },
+  {
+    "id": 17,
+    "name": "Government Medical College, Ramanathapuram",
+    "estd": 2021,
+    "intake": 100
+  },
+  {
+    "id": 18,
+    "name": "Government Sivaganga Medical College, Sivaganga",
+    "estd": 2012,
+    "intake": 100
+  },
+  {
+    "id": 19,
+    "name": "Government Medical College, Tiruppur",
+    "estd": 2021,
+    "intake": 100
+  },
+  {
+    "id": 20,
+    "name": "Government Medical College, The Nilgiris",
+    "estd": 2021,
+    "intake": 150
+  },
+  {
+    "id": 21,
+    "name": "Government Medical College, Thiruvallur",
+    "estd": 2021,
+    "intake": 100
+  },
+  {
+    "id": 22,
+    "name": "Govt. Mohan Kumaramangalam Medical College, Salem",
+    "estd": 1986,
+    "intake": 100
+  },
+  {
+    "id": 23,
+    "name": "Government Thiruvannamalai Medical College, Thiruvannamalai",
+    "estd": 2013,
+    "intake": 100
+  },
+  {
+    "id": 24,
+    "name": "Government Vellore Medical College, Vellore",
+    "estd": 2005,
+    "intake": 100
+  },
+  {
+    "id": 25,
+    "name": "Government Villupuram Medical College, Villupuram",
+    "estd": 2010,
+    "intake": 100
+  },
+  {
+    "id": 26,
+    "name": "Government Medical College, Virudhunagar",
+    "estd": 2021,
+    "intake": 150
+  },
+  {
+    "id": 27,
+    "name": "KanyaKumari Government College, Asaripallam",
+    "estd": 2003,
+    "intake": 150
+  },
+  {
+    "id": 28,
+    "name": "KAP Vishwanathan Government Medical College, Tirichy",
+    "estd": 1998,
+    "intake": 150
+  },
+  {
+    "id": 29,
+    "name": "Kilpauk Medical College, Chennai",
+    "estd": 1960,
+    "intake": 150
+  },
+  {
+    "id": 30,
+    "name": "Madras Medical College, Chennai",
+    "estd": 1835,
+    "intake": 250
+  },
+  {
+    "id": 31,
+    "name": "Madurai Medical College, Madurai",
+    "estd": 1954,
+    "intake": 250
+  },
+  {
+    "id": 32,
+    "name": "Rajah Muthiah Medical College, Annamalainagar",
+    "estd": 1985,
+    "intake": 150
+  },
+  {
+    "id": 33,
+    "name": "Stanley Medical College, Chennai",
+    "estd": 1838,
+    "intake": 250
+  },
+  {
+    "id": 34,
+    "name": "Thanjavur Medical College, Thanjavur",
+    "estd": 1959,
+    "intake": 150
+  },
+  {
+    "id": 35,
+    "name": "Theni Government Medical College, Theni",
+    "estd": 2006,
+    "intake": 100
+  },
+  {
+    "id": 36,
+    "name": "Thiruvarur Government Medical College, Thiruvarur",
+    "estd": 2010,
+    "intake": 100
+  },
+  {
+    "id": 37,
+    "name": "Thoothukudi Medical College, Thoothukudi",
+    "estd": 2000,
+    "intake": 150
+  },
+  {
+    "id": 38,
+    "name": "Tirunelveli Medical College, Tirunelveli",
+    "estd": 1965,
+    "intake": 250
+  }
+]
