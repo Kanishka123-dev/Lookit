@@ -7,6 +7,7 @@ import 'package:makkalcalendar/core/utils/Constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lottie/lottie.dart';
+import 'package:makkalcalendar/core/utils/theme_store.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../core/res/AppColor.dart';
@@ -868,4 +869,81 @@ Widget fullScreenpageLoader() {
           width: 80, height: 80, repeat: true),
     ),
   );
+}
+
+class CommonAppBar extends StatelessWidget {
+  final String title;
+  final VoidCallback? onBack;
+  final List<Widget>? actions;
+  final bool showBackButton;
+
+  const CommonAppBar({
+    super.key,
+    required this.title,
+    this.onBack,
+    this.actions,
+    this.showBackButton = true,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = ThemeStore.isDark;
+
+    final boxColor = isDark ? const Color(0XFF131316) : const Color(0xFFF6F6F6);
+
+    final borderColor =
+        isDark ? const Color(0XFF1E1E24) : const Color(0xFFEAEAEA);
+
+    final textColor =
+        isDark ? const Color(0XFFDDDDDD) : const Color(0xFF1B1B1B);
+
+    return Container(
+      // padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: boxColor,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: borderColor,
+          width: 0.7,
+        ),
+      ),
+      child: Row(
+        children: [
+          if (showBackButton)
+            GestureDetector(
+              onTap: onBack ?? () => Navigator.pop(context),
+              child: Container(
+                width: 35,
+                height: 35,
+                decoration: BoxDecoration(
+                  color: boxColor,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: borderColor,
+                    width: 0.8,
+                  ),
+                ),
+                child: Icon(
+                  Icons.chevron_left,
+                  color: textColor,
+                  size: 24,
+                ),
+              ),
+            ),
+          if (showBackButton) const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              title,
+              style: GoogleFonts.dmSans(
+                color: textColor,
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          if (actions != null) ...actions!,
+        ],
+      ),
+    );
+  }
 }

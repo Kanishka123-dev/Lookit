@@ -49,6 +49,7 @@ class AppImage {
   static const icfeedcircle = 'assets/images/svg/worldsvg.svg';
   static const icfeedlikes = 'assets/images/svg/likesfeed.svg';
   static const icfeedsave = 'assets/images/svg/Savefeed.svg';
+  static const icfeedsavefill = 'assets/images/svg/Savefeedfill.svg';
   static const icfeedclock = 'assets/images/svg/clockfeed.svg';
   static const icfeedfollower = 'assets/images/svg/follower.svg';
   static const icfeedsettings = 'assets/images/svg/Setting.svg';
@@ -161,7 +162,7 @@ class AppImage {
   static const lookitwticon = "assets/images/categoryicon/whatsapp.png";
   static const lookitgoogleicon = "assets/images/categoryicon/google.png";
   static const lookitexcesmarkicon = "assets/images/categoryicon/excesmark.png";
- 
+
   //Summary screen
   static const img_short_news_category1 =
       'assets/images/png/img_short_news_category1.webp';

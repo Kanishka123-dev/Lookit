@@ -1,4 +1,5 @@
 import 'package:google_fonts/google_fonts.dart';
+import 'package:lottie/lottie.dart';
 import 'package:makkalcalendar/Core/res/AppStyle.dart';
 import 'package:makkalcalendar/api_services/APIServices.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
@@ -129,6 +130,9 @@ class _NotificationlistscreenState extends State<Notificationlistscreen> {
 
   @override
   Widget build(BuildContext context) {
+    final screenheight = MediaQuery.of(context).size.height;
+    final screenwidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
       backgroundColor: AppColor.colorWhite,
       appBar: AppBar(
@@ -149,89 +153,131 @@ class _NotificationlistscreenState extends State<Notificationlistscreen> {
       ),
       body: isAPILoading
           ? fullScreenLoader()
-          : Column(
-              children: [
-                Expanded(
+          : listNotification.isEmpty
+              ? Center(
                   child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 10.0),
-                      child: ListView.separated(
-                        itemCount: listNotification.length,
-                        separatorBuilder: (context, index) {
-                          return SizedBox(
-                            height: 10,
-                          );
-                        },
-                        itemBuilder: (context, index) {
-                          final notification = listNotification[index];
-                          return GestureDetector(
-                              onTap: () {
-                                showBottomPopup(
-                                  context,
-                                  title:
-                                      notification.notificationTitle.toString(),
-                                  description: notification.notificationContent
-                                      .toString(),
-                                );
-                              },
-                              child: formatcontainer(context, notification));
-
-                          // Container(
-                          //     margin: EdgeInsets.only(
-                          //         left: 10, right: 10, top: 3, bottom: 3),
-                          //     decoration: AppStyle.cardDecoration,
-                          //     child: Row(
-                          //       children: [
-                          //         Expanded(
-                          //           child: Column(
-                          //             crossAxisAlignment: CrossAxisAlignment.start,
-                          //             children: [
-                          //               Padding(
-                          //                 padding: const EdgeInsets.all(10.0),
-                          //                 child: appText(
-                          //                     text: notification.notificationTitle
-                          //                         .toString(),
-                          //                     maxLines: 10,
-                          //                     style: AppStyle.textStyleMedium.copyWith(
-                          //                         fontSize: 14,
-                          //                         color: AppColor.colorPrimary)),
-                          //               ),
-                          //               Padding(
-                          //                 padding: const EdgeInsets.all(10.0),
-                          //                 child: appText(
-                          //                     text: notification.notificationContent
-                          //                         .toString(),
-                          //                     maxLines: 10,
-                          //                     style: AppStyle.textStyleMedium.copyWith(
-                          //                         fontSize: 12,
-                          //                         color: AppColor.colorBlack)),
-                          //               ),
-                          //
-                          //               ),
-                          //             ],
-                          //           ),
-                          //         ),
-                          //         SizedBox(
-                          //           height: 5,
-                          //         )
-                          // Padding(
-                          //   padding: const EdgeInsets.all(8.0),
-                          //   child: Icon(
-                          //     Icons.arrow_forward_ios_outlined,
-                          //     color: AppColor.colorGray,
-                          //   ),
-                          // )
-                          // ],
-                          //       )
-                          //       ),
-                          // );
-                        },
-                      )),
-                ),
-                SizedBox(
-                  height: 20,
+                    // color: AppColor.calenderprimay,
+                    height: screenwidth * 0.60,
+                    width: screenwidth * 0.80,
+                    child: Stack(
+                      children: [
+                        Align(
+                          alignment: Alignment.center,
+                          child: Container(
+                              height: 150,
+                              width: 150,
+                              child: Center(
+                                  child: Lottie.asset(
+                                      "assets/lottie/Astrologyold.json",
+                                      width: MediaQuery.of(context).size.width *
+                                          0.50,
+                                      height:
+                                          MediaQuery.of(context).size.width *
+                                              0.50,
+                                      repeat: false))),
+                        ),
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Text(
+                            "🌟 தகவல் இல்லை 🌟",
+                            textAlign: TextAlign.center,
+                            style: GoogleFonts.anekTamil(
+                              fontSize: 12,
+                              height: 1.3,
+                              color: AppColor.colorBlack,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
                 )
-              ],
-            ),
+              : Column(
+                  children: [
+                    Expanded(
+                      child: Container(
+                          padding: EdgeInsets.symmetric(horizontal: 10.0),
+                          child: ListView.separated(
+                            itemCount: listNotification.length,
+                            separatorBuilder: (context, index) {
+                              return SizedBox(
+                                height: 10,
+                              );
+                            },
+                            itemBuilder: (context, index) {
+                              final notification = listNotification[index];
+                              return GestureDetector(
+                                  onTap: () {
+                                    showBottomPopup(
+                                      context,
+                                      title: notification.notificationTitle
+                                          .toString(),
+                                      description: notification
+                                          .notificationContent
+                                          .toString(),
+                                    );
+                                  },
+                                  child:
+                                      formatcontainer(context, notification));
+
+                              // Container(
+                              //     margin: EdgeInsets.only(
+                              //         left: 10, right: 10, top: 3, bottom: 3),
+                              //     decoration: AppStyle.cardDecoration,
+                              //     child: Row(
+                              //       children: [
+                              //         Expanded(
+                              //           child: Column(
+                              //             crossAxisAlignment: CrossAxisAlignment.start,
+                              //             children: [
+                              //               Padding(
+                              //                 padding: const EdgeInsets.all(10.0),
+                              //                 child: appText(
+                              //                     text: notification.notificationTitle
+                              //                         .toString(),
+                              //                     maxLines: 10,
+                              //                     style: AppStyle.textStyleMedium.copyWith(
+                              //                         fontSize: 14,
+                              //                         color: AppColor.colorPrimary)),
+                              //               ),
+                              //               Padding(
+                              //                 padding: const EdgeInsets.all(10.0),
+                              //                 child: appText(
+                              //                     text: notification.notificationContent
+                              //                         .toString(),
+                              //                     maxLines: 10,
+                              //                     style: AppStyle.textStyleMedium.copyWith(
+                              //                         fontSize: 12,
+                              //                         color: AppColor.colorBlack)),
+                              //               ),
+                              //
+                              //               ),
+                              //             ],
+                              //           ),
+                              //         ),
+                              //         SizedBox(
+                              //           height: 5,
+                              //         )
+                              // Padding(
+                              //   padding: const EdgeInsets.all(8.0),
+                              //   child: Icon(
+                              //     Icons.arrow_forward_ios_outlined,
+                              //     color: AppColor.colorGray,
+                              //   ),
+                              // )
+                              // ],
+                              //       )
+                              //       ),
+                              // );
+                            },
+                          )),
+                    ),
+                    SizedBox(
+                      height: 20,
+                    )
+                  ],
+                ),
     );
   }
 }

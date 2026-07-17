@@ -25,6 +25,7 @@ import 'package:makkalcalendar/core/utils/AppNavigator.dart';
 import 'package:makkalcalendar/core/utils/Constants.dart';
 import 'package:makkalcalendar/core/utils/PreferencesManager.dart';
 import 'package:makkalcalendar/core/utils/Support.dart';
+import 'package:makkalcalendar/core/utils/Widgetcustomlayout.dart';
 import 'package:makkalcalendar/core/utils/theme_store.dart';
 import 'package:makkalcalendar/core/widgets/WidgetPopup.dart';
 import 'package:makkalcalendar/core/widgets/WidgetSupport.dart';
@@ -429,15 +430,16 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
   Future<void> fetchCommentlegth() async {
     final articledid = widget.postId;
     final response = await http.get(Uri.parse(
-        "https://${APIConfig.appURL}/api/comment-length?post_id=${articledid}"));
+        "${APIConfig.appURL}comment-length-post?post_id=${articledid}"));
     try {
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        final count = data["comment_count"];
+        print(data["comment_count"]);
+        final commentcount = data["comment_count"];
 
         context
             .read<HomeProvider>()
-            .updateCommentCount(articledid, count.toString());
+            .updateCommentCount(articledid, commentcount.toString());
       } else {
         throw Exception("Failed to load comments");
       }
@@ -448,11 +450,8 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
 
   Future<void> _copy(BuildContext context, Sufflenews post) async {
     try {
-      // Use the passed `post` (not some other field)
       final String title = (post.title ?? 'No title').trim();
       final String desc = (post.description ?? '').trim();
-
-      // Build trimmed description
       String trimdesc = desc;
       if (trimdesc.length > 50) {
         trimdesc = trimdesc.substring(0, 50) +
@@ -464,7 +463,6 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
       seo = seo.trim().replaceAll(RegExp(r'^\/+'), '');
       String slug = blogUrl.isNotEmpty ? '$blogUrl/${seo}' : seo;
 
-      // Ensure scheme and www where appropriate
       if (slug.startsWith('http://') || slug.startsWith('https://')) {
         if (!slug.contains('www.')) {
           slug = slug.replaceFirst('https://', 'https://www.');
@@ -488,11 +486,7 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
           ),
         );
       }
-
-      // Optional debug print
-      // print('Copied text: $clipboardText');
     } catch (e, st) {
-      // If copy fails, show error to user and log
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -501,7 +495,33 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
           ),
         );
       }
-      // print('Copy error: $e\n$st');
+    }
+  }
+
+  Future<void> _copylink(BuildContext context, Sufflenews post) async {
+    try {
+      final String clipboardText = post.blogUrl ?? "";
+
+      await Clipboard.setData(ClipboardData(text: clipboardText));
+
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Copied Link Successfully'),
+            behavior: SnackBarBehavior.floating,
+            duration: Duration(milliseconds: 1400),
+          ),
+        );
+      }
+    } catch (e, st) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Copy failed: ${e.toString()}'),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
     }
   }
 
@@ -539,14 +559,9 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final Uint8List bytes = Uint8List.fromList(response.data!);
-
-        // Use image_gallery_saver_plus to save bytes to gallery
-        // You can set a filename (without extension) or let the plugin pick one
         final String fileName = 'post_${DateTime.now().millisecondsSinceEpoch}';
         final result =
             await ImageGallerySaverPlus.saveImage(bytes, name: fileName);
-
-        // result may be a bool or a map depending on platform/version; handle both
         final bool saved = (result == true) ||
             (result is Map &&
                 (result['isSuccess'] == true || result['success'] == true));
@@ -590,117 +605,68 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Social Share Icons Row
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _socialItem(
-                      "assets/images/gallery/whatsapp.png",
-                      "WhatsApp",
+              const SizedBox(height: 10),
+              ValueListenableBuilder(
+                valueListenable:
+                    Hive.box(SaveposterHiveService.boxName).listenable(),
+                builder: (context, Box box, _) {
+                  final isSaved = box.containsKey(widget.article!.id);
+
+                  return ListTile(
+                    dense: true,
+                    leading: SvgPicture.asset(
+                      isSaved ? AppImage.icfeedsavefill : AppImage.icfeedsave,
+                      color: const Color.fromARGB(255, 0, 0, 0),
+                      height: 30,
+                      width: 30,
                     ),
-                    _socialItem("assets/images/gallery/sms.png", "SMS"),
-                    _socialItem(
-                        "assets/images/gallery/facebook.png", "Facebook"),
-                    _socialItem(
-                        "assets/images/gallery/instagram.png", "Instagram"),
-                    _socialItem(
-                        "assets/images/gallery/telegram.png", "Snapchat"),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 5),
-
-              Divider(thickness: 1, color: Colors.grey.shade300),
-              const SizedBox(height: 5),
-
-              // Option List Items
-              _optionItem(Icons.notifications_none, "Post Notification", () {}),
-              _optionItem(Icons.bookmark_border, "Save", () {
-                customAlertPopupcolorful(context, "Success", "Article",
-                    "Save article Successfully", "Save", (context) {
-                  SaveposterHiveService.savesuffleposter(post, "article");
-                });
-              }),
-              _optionItem(Icons.flag_outlined, "Report", () {
-                showDialog(
-                  context: context,
-                  builder: (context) {
-                    TextEditingController nameCtrl = TextEditingController();
-                    TextEditingController msgCtrl = TextEditingController();
-                    final formKey = GlobalKey<FormState>();
-
-                    return Dialog(
-                      backgroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16)),
-                      child: Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: Form(
-                          key: formKey,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Text(
-                                "Report Content",
-                                style: TextStyle(
-                                    fontSize: 18, fontWeight: FontWeight.w700),
-                              ),
-                              const SizedBox(height: 15),
-                              TextFormField(
-                                controller: nameCtrl,
-                                decoration: InputDecoration(
-                                  labelText: "Name",
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                                validator: (v) => v == null || v.trim().isEmpty
-                                    ? "Enter your name"
-                                    : null,
-                              ),
-                              const SizedBox(height: 12),
-                              TextFormField(
-                                controller: msgCtrl,
-                                maxLines: 3,
-                                decoration: InputDecoration(
-                                  labelText: "Message",
-                                  alignLabelWithHint: true,
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                                validator: (v) => v == null || v.trim().isEmpty
-                                    ? "Enter your message"
-                                    : null,
-                              ),
-                              const SizedBox(height: 20),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  TextButton(
-                                    child: const Text("Cancel"),
-                                    onPressed: () => Navigator.pop(context),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  ElevatedButton(
-                                    child: const Text("Submit"),
-                                    onPressed: () {
-                                      if (formKey.currentState!.validate()) {
-                                        print("Name: ${nameCtrl.text}");
-                                        print("Message: ${msgCtrl.text}");
-                                      }
-                                    },
-                                  ),
-                                ],
-                              )
-                            ],
-                          ),
-                        ),
+                    title: Text(
+                      isSaved ? "Saved" : "Save",
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: Colors.black87,
+                        fontWeight: FontWeight.w500,
                       ),
-                    );
-                  },
+                    ),
+                    onTap: () async {
+                      if (isSaved) {
+                        await SaveposterHiveService.removeSavedPoster(
+                          widget.article!.id!,
+                        );
+
+                        customAlertPopupcolorful(
+                          context,
+                          "Success",
+                          "Article",
+                          "Article unsaved successfully",
+                          "OK",
+                          (_) {},
+                        );
+                      } else {
+                        await SaveposterHiveService.savesuffleposter(
+                          widget.article!,
+                          "article",
+                        );
+
+                        customAlertPopupcolorful(
+                          context,
+                          "Success",
+                          "Article",
+                          "Article saved successfully",
+                          "OK",
+                          (_) {},
+                        );
+                      }
+                    },
+                  );
+                },
+              ),
+
+              _optionItem(Icons.flag_outlined, "Report", () {
+                CommonReportDialog.show(
+                  context: context,
+                  id: post.id!,
+                  type: "article",
                 );
               }),
               _optionItem(
@@ -711,13 +677,13 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
                 },
               ),
 
-              _optionItem(Icons.download_outlined, "Download", () {
-                _downloadWithGallerySaverPlus(context, post);
-              }),
+              // _optionItem(Icons.download_outlined, "Download", () {
+              //   _downloadWithGallerySaverPlus(context, post);
+              // }),
               _optionItem(Icons.link, "Copy Link", () {
-                // _copylink(context, post.blogUrl!);
+                _copylink(context, post!);
               }),
-              _optionItem(Icons.phone_iphone, "Share Via Mobile", () {}),
+              // _optionItem(Icons.phone_iphone, "Share Via Mobile", () {}),
 
               const SizedBox(height: 30),
             ],
@@ -854,93 +820,6 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
     // remove any leading "~" and any leading whitespace
     return formatted.replaceFirst(RegExp(r'^[~\s]+'), '');
   }
-
-  // Future<void> handleReaction({
-  //   required Box box,
-  //   required String postId,
-  //   required String newReaction, // "like" or "dislike"
-  //   required BuildContext context,
-  // }) async {
-  //   final currentReaction = box.get(postId);
-  //   print(Constants.isLoggedIn);
-
-  //   if (currentReaction == null) {
-  //     // First time reaction
-  //     await box.put(postId, newReaction);
-
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, "");
-  //     }
-  //   } else if (currentReaction == newReaction) {
-  //     // Remove same reaction
-  //     await box.delete(postId);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, "", newReaction);
-  //     }
-  //   } else if (currentReaction != "like") {
-  //     // Switching reaction
-  //     await box.put(postId, newReaction);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     }
-  //   } else if (currentReaction != "dislike") {
-  //     // Switching reaction
-  //     await box.put(postId, newReaction);
-  //     print(APIConfig.authToken);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     }
-  //   }
-  // }
-
-  // apiLikeloginlike(BuildContext buildContext, postid, action) async {
-  //   PreferenceManager.getUserInfo();
-  //   var request = {
-  //     'user_id': Constants.strUserId,
-  //     'post_id': postid,
-  //     'action': action,
-  //   };
-
-  //   try {
-  //     final response = await APIServices().postArticleLike(request);
-  //     if (!mounted) return; //
-  //     if (response.success == true && context.mounted) {
-  //       setState(() {
-  //         userLike = response.like == true ? true : false;
-  //         userdislike = response.dislike == true ? true : false;
-  //         likecount = response!.likesCount!;
-  //         dislikecount = response!.dislikeCount!;
-  //       });
-  //     }
-  //   } catch (e) {
-  //     print("Like check failed: $e");
-  //   }
-  // }
-
-  // apiLikeNewsnew(BuildContext buildContext, postid, String increase,
-  //     String decrease) async {
-  //   var request = {'id': postid, 'increment': increase, 'decrement': decrease};
-
-  //   try {
-  //     final response = await APIServices().putarticlelike(request);
-  //     if (response.success == true && context.mounted) {
-  //       setState(() {
-  //         likecount = response!.likesCount!;
-  //         dislikecount = response!.dislikeCount!;
-  //       });
-  //     }
-  //   } catch (e) {
-  //     print("Like check failed: $e");
-  //   }
-  // }
 
   Future<void> handlelikReaction({
     required Box box,
@@ -1199,24 +1078,43 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
                                         children: [
                                           Row(
                                             children: [
-                                              Container(
-                                                height: 40,
-                                                width: 40,
-                                                decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.only(
-                                                            topLeft:
-                                                                Radius.circular(
-                                                                    10),
-                                                            topRight:
-                                                                Radius.circular(
-                                                                    10),
-                                                            bottomLeft:
-                                                                Radius.circular(
-                                                                    10)),
-                                                    image: DecorationImage(
-                                                        image: AssetImage(
-                                                            "assets/images/categoryicon/followprofile.png"))),
+                                              ClipRRect(
+                                                borderRadius:
+                                                    const BorderRadius.only(
+                                                  topLeft: Radius.circular(10),
+                                                  topRight: Radius.circular(10),
+                                                  bottomLeft:
+                                                      Radius.circular(10),
+                                                ),
+                                                child: Image.network(
+                                                  _postDetails!.profile_image!,
+                                                  width: 40,
+                                                  height: 40,
+                                                  fit: BoxFit.cover,
+                                                  errorBuilder: (context, error,
+                                                      stackTrace) {
+                                                    return Image.asset(
+                                                      "assets/images/categoryicon/followprofile.png",
+                                                      width: 40,
+                                                      height: 40,
+                                                      fit: BoxFit.cover,
+                                                    );
+                                                  },
+                                                  loadingBuilder: (context,
+                                                      child, loadingProgress) {
+                                                    if (loadingProgress == null)
+                                                      return child;
+                                                    return const SizedBox(
+                                                      width: 40,
+                                                      height: 40,
+                                                      child: Center(
+                                                        child:
+                                                            CircularProgressIndicator(
+                                                                strokeWidth: 2),
+                                                      ),
+                                                    );
+                                                  },
+                                                ),
                                               ),
                                               SizedBox(width: 5),
                                               Column(
@@ -1502,9 +1400,73 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
                                             Expanded(
                                               flex: 2,
                                               child: InkWell(
-                                                onTap: () {
-                                                  showShareBottomSheet(
-                                                      context, _postDetails!);
+                                                onTap: () async {
+                                                  String slug =
+                                                      "${_postDetails!.blogUrl}" ??
+                                                          '';
+                                                  String title =
+                                                      _postDetails!.title ??
+                                                          'No title';
+                                                  String id =
+                                                      _postDetails!.id ?? "";
+                                                  String desc = _postDetails!
+                                                      .description!;
+                                                  String? imageUrl =
+                                                      _postDetails!
+                                                          .webThumbnail;
+                                                  // <-- make sure you have image
+
+                                                  // if (!slug.contains("https://www")) {
+                                                  //   slug = slug.replaceAll(
+                                                  //       "https://", "https://www.");
+                                                  // }
+                                                  String trimdesc = desc.trim();
+                                                  if (trimdesc.length > 50) {
+                                                    trimdesc = trimdesc
+                                                            .substring(0, 50) +
+                                                        "... " +
+                                                        "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
+                                                  }
+                                                  apisharecountadd(
+                                                      _postDetails!.id!);
+
+                                                  if (imageUrl != null &&
+                                                      imageUrl.isNotEmpty) {
+                                                    try {
+                                                      // download image and save locally
+                                                      final response =
+                                                          await http.get(
+                                                              Uri.parse(
+                                                                  imageUrl));
+                                                      final bytes =
+                                                          response.bodyBytes;
+
+                                                      final tempDir =
+                                                          await getTemporaryDirectory();
+                                                      final file = File(
+                                                          '${tempDir.path}/shared_image.jpg');
+                                                      await file
+                                                          .writeAsBytes(bytes);
+
+                                                      // Share text + image
+                                                      await Share.shareXFiles(
+                                                        [XFile(file.path)],
+                                                        text:
+                                                            "*📱$title*\n\n👉$trimdesc📰 \n  \n 🌏$slug\n\n",
+                                                      );
+                                                    } catch (e) {
+                                                      debugPrint(
+                                                          "❌ Error sharing with image: $e");
+
+                                                      // fallback: share only text if image fails
+                                                      await Share.share(
+                                                          "$title\n\n$slug\n\n");
+                                                    }
+                                                  } else {
+                                                    // if no image available, just share text
+                                                    await Share.share(
+                                                        "$title\n\n$slug\n\n");
+                                                  }
                                                 },
                                                 child: Column(
                                                   mainAxisAlignment:
@@ -1628,47 +1590,89 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
                                             ),
 
                                             _divider(),
-                                            Expanded(
-                                              flex: 2,
-                                              child: GestureDetector(
-                                                onTap: () {
-                                                  customAlertPopupcolorful(
-                                                      context,
-                                                      "Success",
-                                                      "Update",
-                                                      "Save article Successfully",
-                                                      "Save", (context) {
-                                                    SaveposterHiveService
-                                                        .savesuffleposter(
-                                                            widget.article!,
-                                                            "article");
-                                                  });
-                                                },
-                                                child: Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: [
-                                                    SvgPicture.asset(
-                                                      AppImage.icfeedsave,
-                                                      color: Color(0XFFA519BD),
+                                            ValueListenableBuilder(
+                                              valueListenable: Hive.box(
+                                                      SaveposterHiveService
+                                                          .boxName)
+                                                  .listenable(),
+                                              builder: (context, Box box, _) {
+                                                final isSaved = box.containsKey(
+                                                    widget.article!.id);
+
+                                                return Expanded(
+                                                  flex: 2,
+                                                  child: GestureDetector(
+                                                    onTap: () async {
+                                                      if (isSaved) {
+                                                        await SaveposterHiveService
+                                                            .removeSavedPoster(
+                                                          widget.article!.id!,
+                                                        );
+
+                                                        customAlertPopupcolorful(
+                                                          context,
+                                                          "Success",
+                                                          "Article",
+                                                          "Article unsaved  successfully",
+                                                          "OK",
+                                                          (_) {},
+                                                        );
+                                                      } else {
+                                                        await SaveposterHiveService
+                                                            .savesuffleposter(
+                                                          widget.article!,
+                                                          "article",
+                                                        );
+
+                                                        customAlertPopupcolorful(
+                                                          context,
+                                                          "Success",
+                                                          "Article",
+                                                          "Article saved successfully",
+                                                          "OK",
+                                                          (_) {},
+                                                        );
+                                                      }
+                                                    },
+                                                    child: Column(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .center,
+                                                      children: [
+                                                        SvgPicture.asset(
+                                                          isSaved
+                                                              ? AppImage
+                                                                  .icfeedsavefill
+                                                              : AppImage
+                                                                  .icfeedsave,
+                                                          color: const Color(
+                                                              0XFFA519BD),
+                                                          height: 20,
+                                                          width: 20,
+                                                        ),
+                                                        const SizedBox(
+                                                            height: 7),
+                                                        Text(
+                                                          isSaved
+                                                              ? "Saved"
+                                                              : "Save",
+                                                          style: GoogleFonts
+                                                              .poppins(
+                                                            color: ThemeStore
+                                                                    .isDark
+                                                                ? const Color(
+                                                                    0XFFBCBCBC)
+                                                                : const Color(
+                                                                    0xFF7E7E7E),
+                                                            fontSize: 10,
+                                                          ),
+                                                        ),
+                                                      ],
                                                     ),
-                                                    SizedBox(
-                                                      height: 7,
-                                                    ),
-                                                    Text(
-                                                      "Save",
-                                                      style:
-                                                          GoogleFonts.poppins(
-                                                        color: ThemeStore.isDark
-                                                            ? Color(0XFFBCBCBC)
-                                                            : Color(0xFF7E7E7E),
-                                                        fontSize: 10,
-                                                      ),
-                                                    )
-                                                  ],
-                                                ),
-                                              ),
-                                            )
+                                                  ),
+                                                );
+                                              },
+                                            ),
                                           ],
                                         ),
                                       ),
@@ -1919,7 +1923,7 @@ class _FoldpostpreviewpageState extends State<Foldpostpreviewpage>
             Navigator.pop(context, true); // ✅ send true on back press
             return false; // prevent default pop (since we already did it)
           },
-          child: CommentsSheet(id: postid),
+          child: Commentspost(id: postid),
         );
       },
     );
@@ -1934,8 +1938,9 @@ class _FoldpostpreviewpageState extends State<Foldpostpreviewpage>
 
   Future<void> fetchCommentlegth() async {
     final articledid = widget.postId;
-    final response = await http.get(Uri.parse(
-        "https://tnreaders.in/api/comment-length?post_id=${articledid}"));
+    final apiurl = "${APIConfig.appURL}comment-length?post_id=${articledid}";
+    final response = await http.get(Uri.parse(apiurl));
+    print(apiurl);
     try {
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -2103,117 +2108,68 @@ class _FoldpostpreviewpageState extends State<Foldpostpreviewpage>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Social Share Icons Row
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _socialItem(
-                      "assets/images/gallery/whatsapp.png",
-                      "WhatsApp",
+              const SizedBox(height: 5),
+              ValueListenableBuilder(
+                valueListenable:
+                    Hive.box(SaveposterHiveService.boxName).listenable(),
+                builder: (context, Box box, _) {
+                  final isSaved = box.containsKey(widget.article!.id);
+
+                  return ListTile(
+                    dense: true,
+                    leading: SvgPicture.asset(
+                      isSaved ? AppImage.icfeedsavefill : AppImage.icfeedsave,
+                      color: const Color.fromARGB(255, 0, 0, 0),
+                      height: 30,
+                      width: 30,
                     ),
-                    _socialItem("assets/images/gallery/sms.png", "SMS"),
-                    _socialItem(
-                        "assets/images/gallery/facebook.png", "Facebook"),
-                    _socialItem(
-                        "assets/images/gallery/instagram.png", "Instagram"),
-                    _socialItem(
-                        "assets/images/gallery/telegram.png", "Snapchat"),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 5),
-
-              Divider(thickness: 1, color: Colors.grey.shade300),
-              const SizedBox(height: 5),
-
-              // Option List Items
-              _optionItem(Icons.notifications_none, "Post Notification", () {}),
-              _optionItem(Icons.bookmark_border, "Save", () {
-                customAlertPopupcolorful(context, "Success", "Article",
-                    "Save article Successfully", "Save", (context) {
-                  SaveposterHiveService.savesuffleposter(post, "update");
-                });
-              }),
-              _optionItem(Icons.flag_outlined, "Report", () {
-                showDialog(
-                  context: context,
-                  builder: (context) {
-                    TextEditingController nameCtrl = TextEditingController();
-                    TextEditingController msgCtrl = TextEditingController();
-                    final formKey = GlobalKey<FormState>();
-
-                    return Dialog(
-                      backgroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16)),
-                      child: Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: Form(
-                          key: formKey,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Text(
-                                "Report Content",
-                                style: TextStyle(
-                                    fontSize: 18, fontWeight: FontWeight.w700),
-                              ),
-                              const SizedBox(height: 15),
-                              TextFormField(
-                                controller: nameCtrl,
-                                decoration: InputDecoration(
-                                  labelText: "Name",
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                                validator: (v) => v == null || v.trim().isEmpty
-                                    ? "Enter your name"
-                                    : null,
-                              ),
-                              const SizedBox(height: 12),
-                              TextFormField(
-                                controller: msgCtrl,
-                                maxLines: 3,
-                                decoration: InputDecoration(
-                                  labelText: "Message",
-                                  alignLabelWithHint: true,
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                                validator: (v) => v == null || v.trim().isEmpty
-                                    ? "Enter your message"
-                                    : null,
-                              ),
-                              const SizedBox(height: 20),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  TextButton(
-                                    child: const Text("Cancel"),
-                                    onPressed: () => Navigator.pop(context),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  ElevatedButton(
-                                    child: const Text("Submit"),
-                                    onPressed: () {
-                                      if (formKey.currentState!.validate()) {
-                                        print("Name: ${nameCtrl.text}");
-                                        print("Message: ${msgCtrl.text}");
-                                      }
-                                    },
-                                  ),
-                                ],
-                              )
-                            ],
-                          ),
-                        ),
+                    title: Text(
+                      isSaved ? "Saved" : "Save",
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: Colors.black87,
+                        fontWeight: FontWeight.w500,
                       ),
-                    );
-                  },
+                    ),
+                    onTap: () async {
+                      if (isSaved) {
+                        await SaveposterHiveService.removeSavedPoster(
+                          widget.article!.id!,
+                        );
+
+                        customAlertPopupcolorful(
+                          context,
+                          "Success",
+                          "Update",
+                          "Update unsaved successfully",
+                          "OK",
+                          (_) {},
+                        );
+                      } else {
+                        customAlertPopupcolorful(
+                          context,
+                          "Success",
+                          "Update",
+                          "Update saved successfully",
+                          "Save",
+                          (_) async {
+                            await SaveposterHiveService.savesuffleposter(
+                              widget.article!,
+                              "update",
+                            );
+                          },
+                        );
+                      }
+                    },
+                  );
+                },
+              ),
+
+              _optionItem(Icons.flag_outlined, "Report", () {
+                CommonReportDialog.show(
+                  context: context,
+                  id: post.id!,
+                  type: "update",
                 );
               }),
               _optionItem(
@@ -2223,15 +2179,12 @@ class _FoldpostpreviewpageState extends State<Foldpostpreviewpage>
                   await _copy(context, post);
                 },
               ),
-
-              _optionItem(Icons.download_outlined, "Download", () {
-                _downloadWithGallerySaverPlus(context, post);
-              }),
+              // _optionItem(Icons.download_outlined, "Download", () {
+              //   _downloadWithGallerySaverPlus(context, post);
+              // }),
               _optionItem(Icons.link, "Copy Link", () {
-                // _copylink(context, post.blogUrl!);
+                _copylink(context, post.blogUrl!);
               }),
-              _optionItem(Icons.phone_iphone, "Share Via Mobile", () {}),
-
               const SizedBox(height: 30),
             ],
           ),
@@ -2364,7 +2317,7 @@ class _FoldpostpreviewpageState extends State<Foldpostpreviewpage>
     if (await canLaunchUrl(uri)) {
       await launchUrl(
         uri,
-        mode: LaunchMode.inAppWebView, // Opens inside app
+        mode: LaunchMode.inAppWebView,
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -2376,114 +2329,19 @@ class _FoldpostpreviewpageState extends State<Foldpostpreviewpage>
   String shortTimeAgoNoTilde(String date) {
     final Date = DateTime.tryParse(date);
     final formatted = timeago.format(Date!, locale: 'en_short');
-
-    // remove any leading "~" and any leading whitespace
     return formatted.replaceFirst(RegExp(r'^[~\s]+'), '');
   }
-
-  // Future<void> handleReaction({
-  //   required Box box,
-  //   required String postId,
-  //   required String newReaction, // "like" or "dislike"
-  //   required BuildContext context,
-  // }) async {
-  //   final currentReaction = box.get(postId);
-  //   print(Constants.isLoggedIn);
-
-  //   if (currentReaction == null) {
-  //     // First time reaction
-  //     await box.put(postId, newReaction);
-
-  //     if (Constants.isLoggedIn) {
-  //       // apiLikeloginlike(context, postId, newReaction);
-  //       apiLikeNewsnew(context, postId, newReaction, "");
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, "");
-  //     }
-  //   } else if (currentReaction == newReaction) {
-  //     // Remove same reaction
-  //     await box.delete(postId);
-  //     if (Constants.isLoggedIn) {
-  //       // apiLikeloginlike(context, postId, newReaction);
-  //       apiLikeNewsnew(context, postId, "", newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, "", newReaction);
-  //     }
-  //   } else if (currentReaction != "like") {
-  //     // Switching reaction
-  //     await box.put(postId, newReaction);
-  //     if (Constants.isLoggedIn) {
-  //       // apiLikeloginlike(context, postId, newReaction);
-  //       apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     }
-  //   } else if (currentReaction != "dislike") {
-  //     // Switching reaction
-  //     await box.put(postId, newReaction);
-  //     print(APIConfig.authToken);
-  //     if (Constants.isLoggedIn) {
-  //       // apiLikeloginlike(context, postId, newReaction);
-  //       apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     }
-  //   }
-  // }
-
-  // Future<void> apiLikeNewsnew(
-  //   BuildContext buildContext,
-  //   String postid,
-  //   String increase,
-  //   String decrease,
-  // ) async {
-  //   var request = {
-  //     'id': postid,
-  //     'increment': increase,
-  //     'decrement': decrease,
-  //   };
-
-  //   try {
-  //     final response = await APIServices().putupdatelike(request);
-
-  //     if (response.success == true && mounted) {
-  //       setState(() {
-  //         likecount = response.likesCount ?? 0;
-  //         dislikecount = response.dislikeCount ?? 0;
-  //       });
-  //     }
-  //   } catch (e) {
-  //     print("Like update failed: $e");
-  //   }
-  // }
-
-  // apiLikeloginlike(BuildContext buildContext, postid, action) async {
-  //   var request = {'post_id': postid, 'type': action};
-
-  //   try {
-  //     final response = await APIServices().putupdateloginlike(request);
-  //     if (response.success == true && context.mounted) {
-  //       setState(() {
-  //         likecount = response!.likesCount!;
-  //         dislikecount = response!.dislikeCount!;
-  //       });
-  //     }
-  //   } catch (e) {
-  //     print("Like check failed: $e");
-  //   }
-  // }
 
   Future<void> handlelikReaction({
     required Box box,
     required String postId,
-    required String newReaction, // "like" or "dislike"
+    required String newReaction,
     required BuildContext context,
   }) async {
     final currentReaction = box.get(postId);
     print(Constants.isLoggedIn);
     print('vnnfv1');
     if (currentReaction == null) {
-      // First time reaction
       await box.put(postId, newReaction);
 
       if (Constants.isLoggedIn) {
@@ -2494,7 +2352,6 @@ class _FoldpostpreviewpageState extends State<Foldpostpreviewpage>
         apiLikeNewsnew(context, postId, newReaction, "");
       }
     } else if (currentReaction == newReaction) {
-      // Remove same reaction
       await box.delete(postId);
       if (Constants.isLoggedIn) {
         print("login deletelike");
@@ -2679,24 +2536,43 @@ class _FoldpostpreviewpageState extends State<Foldpostpreviewpage>
                                         children: [
                                           Row(
                                             children: [
-                                              Container(
-                                                height: 40,
-                                                width: 40,
-                                                decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.only(
-                                                            topLeft:
-                                                                Radius.circular(
-                                                                    10),
-                                                            topRight:
-                                                                Radius.circular(
-                                                                    10),
-                                                            bottomLeft:
-                                                                Radius.circular(
-                                                                    10)),
-                                                    image: DecorationImage(
-                                                        image: AssetImage(
-                                                            "assets/images/categoryicon/followprofile.png"))),
+                                              ClipRRect(
+                                                borderRadius:
+                                                    const BorderRadius.only(
+                                                  topLeft: Radius.circular(10),
+                                                  topRight: Radius.circular(10),
+                                                  bottomLeft:
+                                                      Radius.circular(10),
+                                                ),
+                                                child: Image.network(
+                                                  _postDetails!.profile_image!,
+                                                  width: 40,
+                                                  height: 40,
+                                                  fit: BoxFit.cover,
+                                                  errorBuilder: (context, error,
+                                                      stackTrace) {
+                                                    return Image.asset(
+                                                      "assets/images/categoryicon/followprofile.png",
+                                                      width: 40,
+                                                      height: 40,
+                                                      fit: BoxFit.cover,
+                                                    );
+                                                  },
+                                                  loadingBuilder: (context,
+                                                      child, loadingProgress) {
+                                                    if (loadingProgress == null)
+                                                      return child;
+                                                    return const SizedBox(
+                                                      width: 40,
+                                                      height: 40,
+                                                      child: Center(
+                                                        child:
+                                                            CircularProgressIndicator(
+                                                                strokeWidth: 2),
+                                                      ),
+                                                    );
+                                                  },
+                                                ),
                                               ),
                                               SizedBox(width: 5),
                                               Column(
@@ -2800,6 +2676,8 @@ class _FoldpostpreviewpageState extends State<Foldpostpreviewpage>
                                             .copyWith(textScaleFactor: 1.0),
                                         child: Text(
                                           _postDetails!.title!,
+                                          overflow: TextOverflow.ellipsis,
+                                          maxLines: 3,
                                           textAlign: TextAlign.start,
                                           style: GoogleFonts.notoSans(
                                             fontSize: 17,
@@ -3182,43 +3060,87 @@ class _FoldpostpreviewpageState extends State<Foldpostpreviewpage>
                                             _divider(),
                                             Expanded(
                                               flex: 2,
-                                              child: InkWell(
-                                                onTap: () {
-                                                  customAlertPopupcolorful(
-                                                      context,
-                                                      "Success",
-                                                      "Article",
-                                                      "Save article Successfully",
-                                                      "Save", (context) {
-                                                    SaveposterHiveService
-                                                        .savesuffleposter(
-                                                            widget.article!,
-                                                            "update");
-                                                  });
+                                              child:
+                                                  ValueListenableBuilder<Box>(
+                                                valueListenable: Hive.box(
+                                                        SaveposterHiveService
+                                                            .boxName)
+                                                    .listenable(),
+                                                builder: (context, box, child) {
+                                                  final id =
+                                                      widget.article?.id ?? "";
+                                                  final isSaved =
+                                                      box.containsKey(id);
+
+                                                  return InkWell(
+                                                    onTap: () async {
+                                                      if (isSaved) {
+                                                        await SaveposterHiveService
+                                                            .removeSavedPoster(
+                                                                id);
+
+                                                        customAlertPopupcolorful(
+                                                          context,
+                                                          "Success",
+                                                          "Update",
+                                                          "Update unsaved successfully",
+                                                          "OK",
+                                                          (_) {},
+                                                        );
+                                                      } else {
+                                                        customAlertPopupcolorful(
+                                                          context,
+                                                          "Success",
+                                                          "Update",
+                                                          "Update saved successfully",
+                                                          "Save",
+                                                          (_) async {
+                                                            await SaveposterHiveService
+                                                                .savesuffleposter(
+                                                              widget.article!,
+                                                              "update",
+                                                            );
+                                                          },
+                                                        );
+                                                      }
+                                                    },
+                                                    child: Column(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .center,
+                                                      children: [
+                                                        SvgPicture.asset(
+                                                          height: 20,
+                                                          width: 20,
+                                                          isSaved
+                                                              ? AppImage
+                                                                  .icfeedsavefill
+                                                              : AppImage
+                                                                  .icfeedsave,
+                                                          color: const Color(
+                                                              0XFFA519BD),
+                                                        ),
+                                                        const SizedBox(
+                                                            height: 7),
+                                                        Text(
+                                                          isSaved
+                                                              ? "Saved"
+                                                              : "Save",
+                                                          style: GoogleFonts
+                                                              .poppins(
+                                                            color: ThemeStore
+                                                                    .isDark
+                                                                ? const Color(
+                                                                    0XFFBCBCBC)
+                                                                : const Color(
+                                                                    0xFF7E7E7E),
+                                                            fontSize: 10,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  );
                                                 },
-                                                child: Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: [
-                                                    SvgPicture.asset(
-                                                      AppImage.icfeedsave,
-                                                      color: Color(0XFFA519BD),
-                                                    ),
-                                                    SizedBox(
-                                                      height: 7,
-                                                    ),
-                                                    Text(
-                                                      "Save",
-                                                      style:
-                                                          GoogleFonts.poppins(
-                                                        color: ThemeStore.isDark
-                                                            ? Color(0XFFBCBCBC)
-                                                            : Color(0xFF7E7E7E),
-                                                        fontSize: 10,
-                                                      ),
-                                                    )
-                                                  ],
-                                                ),
                                               ),
                                             )
                                           ],

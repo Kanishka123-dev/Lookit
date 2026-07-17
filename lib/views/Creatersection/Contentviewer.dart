@@ -268,6 +268,7 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
     required String desc,
     required String slug,
   }) async {
+    // apisharecountadd(_postDetails!.id!);
     String trimDesc = desc.trim();
     if (trimDesc.length > 50) {
       trimDesc = trimDesc.substring(0, 50) +
@@ -278,7 +279,6 @@ class _FoldpreviewpageState extends State<Foldpreviewpage>
     final message = "*📱$title*\n\n👉$trimDesc📰 \n\n🌏$slug\n\n";
     final encoded = Uri.encodeComponent(message);
     final url = "whatsapp://send?text=$encoded";
-    apisharecountadd(_postDetails!.id!);
 
     if (await canLaunchUrl(Uri.parse(url))) {
       await launchUrl(Uri.parse(url));

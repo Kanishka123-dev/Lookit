@@ -2,11 +2,13 @@ import 'dart:convert';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
+import 'package:makkalcalendar/core/APIConfig.dart';
 import 'package:makkalcalendar/core/utils/Constants.dart';
 import 'package:makkalcalendar/core/utils/PreferencesManager.dart';
 import 'package:makkalcalendar/core/utils/Support.dart';
 import 'package:makkalcalendar/hive/Hivekeys.dart';
 import 'package:makkalcalendar/hive/Pollvotehiveservice.dart';
+import 'package:makkalcalendar/hive/Readinghistory.dart';
 import 'package:makkalcalendar/hive/Userhiveservice.dart';
 import 'package:makkalcalendar/hive/user_profile_model.dart';
 import 'package:makkalcalendar/models/home/Feeditemmodal.dart';
@@ -274,7 +276,6 @@ class HomeProvider extends ChangeNotifier {
       updated = true;
     }
 
-    // Update list model
     final index = posterList.indexWhere((a) => a.id == articleId);
 
     if (index != -1) {
@@ -291,12 +292,41 @@ class HomeProvider extends ChangeNotifier {
   }
 
   void updateCommentCount(String articleId, String commentCount) {
+    bool updated = false;
+    print(commentCount);
+    print(articleId);
+
+    if (articlebyid != null && articlebyid!.id == articleId) {
+      print("Articlecommentcount");
+      articlebyid = articlebyid!.copyWith(commentCount: commentCount);
+      updated = true;
+    }
+
+    if (Updatesbyid != null && Updatesbyid!.id == articleId) {
+      print("updatecommentcount");
+      Updatesbyid = Updatesbyid!.copyWith(commentCount: commentCount);
+      updated = true;
+    }
+
     print(articleId);
     final index = trendingNewsList.indexWhere((a) => a.id == articleId);
     if (index != -1) {
       trendingNewsList[index] = trendingNewsList[index].copyWith(
         commentCount: commentCount,
       );
+      updated = true;
+    }
+
+    final updateindex = posterList.indexWhere((a) => a.id == articleId);
+
+    if (updateindex != -1) {
+      posterList[updateindex] = posterList[updateindex].copyWith(
+        commentCount: commentCount,
+      );
+      updated = true;
+    }
+
+    if (updated) {
       notifyListeners();
     }
   }
@@ -376,6 +406,11 @@ class HomeProvider extends ChangeNotifier {
     String likeCount,
     String dislikeCount,
   ) {
+    if (articlebyid != null && articlebyid!.id == articleId) {
+      print("feedlikecount");
+      articlebyid = articlebyid!.copyWith(likesCount: likeCount);
+    }
+
     void updateList(List<Sufflenews> list) {
       final index = list.indexWhere((a) => a.id == articleId);
 
@@ -408,6 +443,11 @@ class HomeProvider extends ChangeNotifier {
           commentCount: commentcount,
         );
       }
+    }
+
+    if (articlebyid != null && articlebyid!.id == articleId) {
+      print("feedlikecount");
+      articlebyid = articlebyid!.copyWith(commentCount: commentcount);
     }
 
     updateList(trendingArticleList);
@@ -481,6 +521,19 @@ class HomeProvider extends ChangeNotifier {
     isPosterLoadMore = false;
 
     notifyListeners();
+  }
+
+  void update2CommentCount(String articleId, String commentCount) {
+    bool updated = false;
+
+    print(articleId);
+    final index = trendingNewsList.indexWhere((a) => a.id == articleId);
+    if (index != -1) {
+      trendingNewsList[index] = trendingNewsList[index].copyWith(
+        commentCount: commentCount,
+      );
+      notifyListeners();
+    }
   }
 
   Future<void> refreshPoster() async {
@@ -615,6 +668,7 @@ class HomeProvider extends ChangeNotifier {
     if (isrelatedarticlesLoading) return;
 
     isrelatedarticlesLoading = true;
+    relatedarticles.clear();
     notifyListeners();
 
     try {
@@ -631,11 +685,20 @@ class HomeProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> updatearticleid(String categoryid) async {
-    if (relatedarticleid == categoryid) return;
-    relatedarticleid = categoryid;
-    relatedarticles.clear();
+  Future<void> updatearticleid(String articleid) async {
+    print("knfjf");
+    print(articleid);
     print(relatedarticleid);
+    if (relatedarticleid == articleid) return;
+    print("knfjf");
+    relatedarticleid = articleid;
+    print(relatedarticleid);
+    await fetcharticlebyid(articleid);
+
+    //  Future.delayed(const Duration(seconds: 2), () {
+
+    // });
+
     notifyListeners();
     await fetchrelatedarticles();
   }
@@ -1044,13 +1107,13 @@ class HomeProvider extends ChangeNotifier {
 
       articlebyslug = response;
 
-      if (articlebyslug != null) {
-        trendingNewsList.removeWhere(
-          (item) => item.id == articlebyslug!.id,
-        );
+      // if (articlebyslug != null) {
+      //   trendingNewsList.removeWhere(
+      //     (item) => item.id == articlebyslug!.id,
+      //   );
 
-        trendingNewsList.insert(0, articlebyslug!);
-      }
+      //   trendingNewsList.insert(0, articlebyslug!);
+      // }
 
       debugPrint("ARTICLE TITLE: ${articlebyslug?.title}");
     } catch (e) {
@@ -1139,7 +1202,7 @@ class HomeProvider extends ChangeNotifier {
 
   Future<void> fetcharticlebyid(String getarticleid) async {
     if (articlebyidLoading) return;
-
+    print("knfjf");
     articlebyidLoading = true;
     notifyListeners();
 
@@ -1157,6 +1220,9 @@ class HomeProvider extends ChangeNotifier {
 
         trendingArticleList.insert(0, articlebyid!);
       }
+
+      ReadingHistoryHiveService.saveHistory(articlebyid!, "article");
+      APIServices().updateviewsarticeviews(articlebyid!.id!);
 
       debugPrint("ARTICLE TITLE: ${articlebyid?.title}");
     } catch (e) {

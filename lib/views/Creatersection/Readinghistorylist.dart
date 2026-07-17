@@ -38,6 +38,7 @@ class _ReadinghistorylistState extends State<Readinghistorylist> {
   void initState() {
     super.initState();
     loadHistory();
+    ReadingHistoryHiveService.refreshStorageSize();
   }
 
   Future<void> loadHistory() async {
@@ -305,32 +306,38 @@ Widget followcard(BuildContext context, Map<String, dynamic> data) {
                       ),
                     ],
                     if (data['type'] == "update") ...[
-                      Container(
-                        padding: EdgeInsetsGeometry.symmetric(
-                            horizontal: 10.0, vertical: 10.0),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: borderColor),
-                        ),
-                        margin:
-                            EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: CachedNetworkImage(
-                            imageUrl: data['image'] ?? "",
-                            fit: BoxFit.contain,
-                            placeholder: (context, url) => Shimmer.fromColors(
-                              highlightColor: Colors.white,
-                              baseColor: Colors.grey.shade400,
-                              child: Container(
-                                height: 200,
-                                width: double.maxFinite,
-                                color: Colors.grey,
-                              ),
-                            ),
-                            errorWidget: (context, url, error) => Image.asset(
-                              'assets/images/lookithome/emptywebthumbnail.webp',
+                      GestureDetector(
+                        onDoubleTap: () {},
+                        child: Container(
+                          height: MediaQuery.of(context).size.width * 0.80,
+                          width: MediaQuery.of(context).size.width * 0.80,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                                color: ThemeStore.isDark
+                                    ? AppColor.colordarkborder
+                                    : AppColor.colorlightborder),
+                          ),
+                          margin: EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 10),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: CachedNetworkImage(
+                              imageUrl: data['image'] ?? "",
                               fit: BoxFit.contain,
+                              placeholder: (context, url) => Shimmer.fromColors(
+                                highlightColor: Colors.white,
+                                baseColor: Colors.grey.shade400,
+                                child: Container(
+                                  height: 200,
+                                  width: double.maxFinite,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                              errorWidget: (context, url, error) => Image.asset(
+                                'assets/images/lookithome/emptywebthumbnail.webp',
+                                fit: BoxFit.contain,
+                              ),
                             ),
                           ),
                         ),

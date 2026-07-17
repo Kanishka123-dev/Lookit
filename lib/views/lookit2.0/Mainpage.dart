@@ -252,6 +252,14 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
         _showContentPopup(image: image, content: content);
 
       case 'ARTICLE':
+        navigatePush(
+          context,
+          Feeddesgin(
+            feeddataid: id,
+          ),
+        );
+        break;
+
       case 'DEEPLINK-ARTICLE':
         final provider = context.read<HomeProvider>();
         if (id.isEmpty) return;
@@ -265,12 +273,7 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
         navigatePush(
           context,
           Feeddesgin(
-            feeddata: article!,
-            index: 0,
-            listdata: [
-              article,
-              ...provider.trendingArticleList,
-            ],
+            feeddataid: article.id!,
           ),
         );
         break;
@@ -283,7 +286,7 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
               initialIndex: 0,
             ));
 
-      case 'POSTERS':
+      case 'POSTER':
       case 'DEEPLINK-POST':
         navigatePush(
             context,
@@ -733,13 +736,21 @@ class CustomBottomNavBar extends StatelessWidget {
     final double bottomPadding = MediaQuery.of(context).padding.bottom;
     final double screenWidth = MediaQuery.of(context).size.width;
 
+    final double screenheight = MediaQuery.of(context).size.height;
+
+    double clipHeight = screenheight * 0.11;
+
+    if (screenheight < 125) {
+      clipHeight = screenheight * 0.10;
+    }
+
     final _centerButtonSize = screenWidth * 0.15;
 
     return SizedBox(
       height: _barHeight + bottomPadding + _centerButtonSize / 2,
       child: Stack(
         clipBehavior: Clip.none,
-        alignment: Alignment.bottomCenter,                                                    
+        alignment: Alignment.bottomCenter,
         children: [
           /// SAFE AREA COLOR ONLY
           Positioned(
@@ -758,11 +769,11 @@ class CustomBottomNavBar extends StatelessWidget {
             right: 0,
             child: ClipPath(
               clipper: RPSCustomClipper(
-                screenWidth: MediaQuery.of(context).size.width,
-              ),
+                  // screenWidth: MediaQuery.of(context).size.width,
+                  ),
               child: Container(
                 width: screenWidth,
-                height: _barHeight + bottomPadding,
+                height: clipHeight + bottomPadding,
                 color: _barColor,
                 child: Padding(
                   padding: EdgeInsets.only(bottom: bottomPadding),
@@ -830,7 +841,7 @@ class CustomBottomNavBar extends StatelessWidget {
           //   ),
           // ),
           Positioned(
-            bottom: _barHeight - (_centerButtonSize * 0.90) + bottomPadding,
+            bottom: clipHeight - (_centerButtonSize * 0.90) + bottomPadding,
             child: GestureDetector(
               onTap: () => onItemTapped(2),
               child: Container(
@@ -954,40 +965,117 @@ class CustomBottomNavBar extends StatelessWidget {
 //   bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 // }
 
-class RPSCustomClipper extends CustomClipper<Path> {
-  final double screenWidth;
+// class RPSCustomClipper extends CustomClipper<Path> {
+//   final double screenWidth;
 
-  const RPSCustomClipper({
-    required this.screenWidth,
-  });
+//   const RPSCustomClipper({
+//     required this.screenWidth,
+//   });
+
+//   @override
+//   Path getClip(Size size) {
+//     final w = size.width;
+//     final h = size.height;
+
+//     double notchFactor;
+
+//     print("width ${w}");
+//     print("HEIGHT ${h}");
+//     print("HEIGHT ${h * 0.15 }");
+
+//     if (screenWidth < 330) {
+//       notchFactor = 0.44;
+//     } else if (screenWidth < 340) {
+//       notchFactor = 0.42;
+//     } else if (screenWidth < 360) {
+//       notchFactor = 0.48;
+//     } else if (screenWidth < 365) {
+//       notchFactor = 0.48;
+//     } else if (screenWidth < 375) {
+//       notchFactor = 0.62;
+//     } else if (screenWidth < 380) {
+//       notchFactor = 0.58;
+//     } else if (screenWidth < 385) {
+//       notchFactor = 0.46;
+//     } else if (screenWidth < 390) {
+//       notchFactor = 0.46;
+//     } else if (screenWidth < 395) {
+//       notchFactor = 0.50;
+//     } else if (screenWidth < 400) {
+//       notchFactor = 0.50;
+//     } else if (screenWidth < 405) {
+//       notchFactor = 0.50;
+//     } else if (screenWidth < 410) {
+//       notchFactor = 0.50;
+//     } else if (screenWidth < 425) {
+//       notchFactor = 0.72;
+//     } else {
+//       notchFactor = 0.40;
+//     }
+
+//     final notchCenter = w / 2;
+//     final notchWidth = w * 0.29;
+
+//     final notchStart = notchCenter - notchWidth / 2;
+//     final notchEnd = notchCenter + notchWidth / 2;
+
+//     final topSideHeight = h * 0.16;
+//     final notchDepth = h * notchFactor;
+
+//     return Path()
+//       ..moveTo(10, 0)
+//       ..lineTo(notchStart, topSideHeight)
+//       ..cubicTo(
+//         notchStart + notchWidth * 0.18,
+//         topSideHeight,
+//         notchStart + notchWidth * 0.28,
+//         notchDepth,
+//         notchCenter,
+//         notchDepth,
+//       )
+//       ..cubicTo(
+//         notchStart + notchWidth * 0.72,
+//         notchDepth,
+//         notchEnd - notchWidth * 0.18,
+//         topSideHeight,
+//         notchEnd,
+//         topSideHeight,
+//       )
+//       ..lineTo(w - 10, 0)
+//       ..quadraticBezierTo(w, 0, w, 10)
+//       ..lineTo(w, h - 8)
+//       ..quadraticBezierTo(w, h, w - 8, h)
+//       ..lineTo(8, h)
+//       ..quadraticBezierTo(0, h, 0, h - 8)
+//       ..lineTo(0, 10)
+//       ..quadraticBezierTo(0, 0, 10, 0)
+//       ..close();
+//   }
+
+//   @override
+//   bool shouldReclip(covariant RPSCustomClipper oldClipper) {
+//     return oldClipper.screenWidth != screenWidth;
+//   }
+// }
+
+class RPSCustomClipper extends CustomClipper<Path> {
+  const RPSCustomClipper();
 
   @override
   Path getClip(Size size) {
-    final w = size.width;
-    final h = size.height;
+    final double w = size.width;
+    final double h = size.height;
 
-    double notchFactor;
-
-    if (screenWidth < 360) {
-      notchFactor = 0.63;
-    } else if (screenWidth < 390) {
-      notchFactor = 0.62;
-    } else if (screenWidth < 420) {
-      notchFactor = 0.60;
-    } else if (screenWidth < 450) {
-      notchFactor = 0.59;
-    } else {
-      notchFactor = 0.58;
-    }
-
-    final notchCenter = w / 2;
-    final notchWidth = w * 0.29;
-
-    final notchStart = notchCenter - notchWidth / 2;
-    final notchEnd = notchCenter + notchWidth / 2;
-
-    final topSideHeight = h * 0.16;
-    final notchDepth = h * notchFactor;
+    print("test ${w}, test ${h}");
+    final double notchCenter = w / 2;
+    final double notchWidth = (w * 0.29).clamp(90.0, 125.0);
+    final double notchStart = notchCenter - (notchWidth / 2);
+    final double notchEnd = notchCenter + (notchWidth / 2);
+    final double topSideHeight = (h * 0.16).clamp(8.0, 18.0);
+    final double notchDepth = (topSideHeight + notchWidth * 0.40).clamp(
+      h * 0.42,
+      h * 0.75,
+    );
 
     return Path()
       ..moveTo(10, 0)
@@ -1021,7 +1109,7 @@ class RPSCustomClipper extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(covariant RPSCustomClipper oldClipper) {
-    return oldClipper.screenWidth != screenWidth;
+    return false;
   }
 }
 

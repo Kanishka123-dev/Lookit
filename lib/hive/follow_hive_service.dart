@@ -8,8 +8,7 @@ import 'package:makkalcalendar/views/Followsection/follow_api_service.dart';
 class FollowHiveService {
   static Box<FollowedChannel>? _box;
 
-  /// Call once in main() after Hive.initFlutter()
-  /// e.g.: await FollowHiveService.init();
+ 
   static Future<void> init() async {
     if (!Hive.isAdapterRegistered(5)) {
       Hive.registerAdapter(FollowedChannelAdapter());
@@ -26,7 +25,7 @@ class FollowHiveService {
 
   // ─── Read ──────────────────────────────────────────────────────────────────
 
-  /// Returns true if the user currently follows [channelId]
+ 
   static bool isFollowing(String channelId) {
     return box.containsKey(channelId);
   }

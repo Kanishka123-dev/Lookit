@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:makkalcalendar/api_services/APIServices.dart';
 import 'package:makkalcalendar/models/CategoryModelList.dart';
 import 'package:makkalcalendar/models/Createrdashmodel.dart';
+import 'package:makkalcalendar/models/game/Pollquestionresponse.dart';
 import 'package:makkalcalendar/models/home/Trendingnews.dart';
 
 enum ContentType { news, article, poster, polls, video }
@@ -205,6 +206,33 @@ class Channelstore extends ChangeNotifier {
       debugPrint(e.toString());
     } finally {
       loadingnewsCategories = false;
+      notifyListeners();
+    }
+  }
+
+  //  ================================================================
+  //  ==========  form categories ====================================
+  //  ================================================================
+
+  List<PollModel> listchannelpolls = [];
+  bool loadinglistchannelpolls = false;
+
+  Future<void> fetchlistchannelpolls() async {
+    if (loadinglistchannelpolls) {
+      return;
+    }
+
+    loadinglistchannelpolls = true;
+    notifyListeners();
+
+    try {
+      final response = await APIServices().getchannelpollslist();
+      listchannelpolls = response.data!;
+      print(listchannelpolls.length);
+    } catch (e) {
+      debugPrint(e.toString());
+    } finally {
+      loadinglistchannelpolls = false;
       notifyListeners();
     }
   }

@@ -1,0 +1,256 @@
+[
+  {
+    "rank": "#1",
+    "college": "Annamalai University - [AU], Chidambaram",
+    "district": "Chidambaram, Tamil Nadu",
+    "fees": "₹ 1,66,020",
+    "stream": "Pharm.D",
+    "rating": "3.7 / 5",
+    "ranking": "#32th/139 in India for Pharmacy 2025"
+  },
+  {
+    "rank": "#2",
+    "college": "University of Madras, Chennai",
+    "district": "Chennai, Tamil Nadu",
+    "fees": "₹ 24,500",
+    "stream": "Ph.D Pharmacology",
+    "rating": "3.9 / 5",
+    "ranking": "#54th/139 in India for Pharmacy 2025"
+  },
+  {
+    "rank": "#3",
+    "college": "Kalasalingam Academy of Research and Education,\n                            Krishnankovil",
+    "district": "Krishnankovil, Tamil Nadu",
+    "fees": "₹ 2,10,000",
+    "stream": "Ph.D Pharmaceutical Biotechnology",
+    "rating": "3.5 / 5",
+    "ranking": "#57th/139 in India for Pharmacy 2025"
+  },
+  {
+    "rank": "#4",
+    "college": "Sathyabama Institute of Science and Technology,\n                            Chennai",
+    "district": "Chennai, Tamil Nadu",
+    "fees": "₹ 5,76,000",
+    "stream": "B Pharma",
+    "rating": "3.9 / 5",
+    "ranking": "#59th/139 in India for Pharmacy 2025"
+  },
+  {
+    "rank": "#5",
+    "college": "PSG College of Pharmacy - [PSGCP], Coimbatore",
+    "district": "Coimbatore, Tamil Nadu",
+    "fees": "₹ 1,97,000",
+    "stream": "B Pharma",
+    "rating": "4.3 / 5",
+    "ranking": "#67th/139 in India for Pharmacy 2025"
+  },
+  {
+    "rank": "#6",
+    "college": "Vels Institute of Science, Technology & Advanced\n                            Studies, Chennai",
+    "district": "Chennai, Tamil Nadu",
+    "fees": "₹ 26,16,000",
+    "stream": "Pharm.D",
+    "rating": "3.9 / 5",
+    "ranking": "#73th/139 in India for Pharmacy 2025"
+  },
+  {
+    "rank": "#7",
+    "college": "Nandha College of Pharmacy - [NCP], Erode",
+    "district": "Erode, Tamil Nadu",
+    "fees": "₹ 1,12,000",
+    "stream": "B Pharma",
+    "rating": "4.2 / 5",
+    "ranking": "#77th/139 in India for Pharmacy 2025"
+  },
+  {
+    "rank": "#8",
+    "college": "Madras Medical College - [MMC], Chennai",
+    "district": "Chennai, Tamil Nadu",
+    "fees": "₹ 64,640",
+    "stream": "B Pharma",
+    "rating": "3.7 / 5",
+    "ranking": "#89th/139 in India for Pharmacy 2025"
+  },
+  {
+    "rank": "#9",
+    "college": "Arulmigu Kalasalingam College Of Pharmacy - [AKCP],\n                            Krishnankovil",
+    "district": "Krishnankovil, Tamil Nadu",
+    "fees": "₹ 1,12,000",
+    "stream": "B Pharma",
+    "rating": "4.4 / 5",
+    "ranking": "#93th/139 in India for Pharmacy 2025"
+  },
+  {
+    "rank": "#10",
+    "college": "B.S. Abdur Rahman Crescent Institute of Science\n                            & Technology - [BSAU], Chennai",
+    "district": "Chennai, Tamil Nadu",
+    "fees": "₹ 8,40,000",
+    "stream": "B Pharma",
+    "rating": "4.1 / 5",
+    "ranking": "#95th/139 in India for Pharmacy 2025"
+  },
+  {
+    "rank": "#11",
+    "college": "KMCH College of Pharmacy, Coimbatore",
+    "district": "Coimbatore, Tamil Nadu",
+    "fees": "₹ 1,12,000",
+    "stream": "B Pharma",
+    "rating": "3.9 / 5",
+    "ranking": "#130th/139 in India for Pharmacy 2025"
+  },
+  {
+    "rank": "#12",
+    "college": "Dr. M.G.R. Educational and Research Institute,\n                            Chennai",
+    "district": "Chennai, Tamil Nadu",
+    "fees": "₹ 8,00,000",
+    "stream": "B Pharma",
+    "rating": "3.9 / 5"
+  },
+  {
+    "rank": "#13",
+    "college": "Excel Group of Institutions, Namakkal",
+    "district": "Namakkal, Tamil Nadu",
+    "fees": "₹ 4,40,000",
+    "stream": "B Pharma",
+    "rating": "3.6 / 5"
+  },
+  {
+    "rank": "#14",
+    "college": "Bharath University - Bharath Institute of Higher\n                            Education and Research - [BIHER], Chennai",
+    "district": "Chennai, Tamil Nadu",
+    "fees": "₹ 10,06,000",
+    "stream": "B Pharma",
+    "rating": "3.7 / 5",
+    "ranking": "#30th/76 in India for Pharmacy 2023"
+  },
+  {
+    "rank": "#15",
+    "college": "Sri Chandrasekharendra Saraswathi Viswa\n                            Mahavidyalaya - [SCSVMV University], Kanchipuram",
+    "district": "Kanchipuram, Tamil Nadu",
+    "fees": "₹ 2,06,000",
+    "stream": "Ph.D Ayurvedic Pharmacy",
+    "rating": "3.7 / 5"
+  },
+  {
+    "rank": "#16",
+    "college": "Vinayaka Missions University - [VMU], Salem",
+    "district": "Salem, Tamil Nadu",
+    "fees": "₹ 5,61,000",
+    "stream": "B Pharma",
+    "rating": "3.9 / 5"
+  },
+  {
+    "rank": "#17",
+    "college": "Manonmaniam Sundaranar University, Tirunelveli",
+    "district": "Tirunelveli, Tamil Nadu",
+    "fees": "₹ 50,000",
+    "stream": "D.Pharm Allopathic",
+    "rating": "3.9 / 5"
+  },
+  {
+    "rank": "#18",
+    "college": "SSM College of Pharmacy, Erode",
+    "district": "Erode, Tamil Nadu",
+    "fees": "₹ 1,20,000",
+    "stream": "B Pharma",
+    "rating": "4.4 / 5"
+  },
+  {
+    "rank": "#19",
+    "college": "Saveetha Institute of Medical And Technical Sciences\n                            - [SIMATS], Chennai",
+    "district": "Chennai, Tamil Nadu",
+    "fees": "₹ 9,20,000",
+    "stream": "B Pharma",
+    "rating": "4.2 / 5"
+  },
+  {
+    "rank": "#20",
+    "college": "The Tamil Nadu Dr. M.G.R. Medical University,\n                            Chennai",
+    "district": "Chennai, Tamil Nadu",
+    "fees": "₹ 6,000",
+    "stream": "B Pharma",
+    "rating": "4 / 5"
+  },
+  {
+    "rank": "#21",
+    "college": "Madurai Kamaraj University, Directorate of Distance\n                            Education - [MKUDDE], Madurai",
+    "district": "Madurai, Tamil Nadu",
+    "fees": "₹ 12,000",
+    "stream": "PG Diploma Pharmaceutical Chemistry",
+    "rating": "4 / 5"
+  },
+  {
+    "rank": "#22",
+    "college": "Christian Medical College - [CMC], Vellore",
+    "district": "Vellore, Tamil Nadu",
+    "fees": "--",
+    "stream": "Ph.D Pharmacology",
+    "rating": "4.4 / 5"
+  },
+  {
+    "rank": "#23",
+    "college": "PSG Institute of Medical Sciences and Research -\n                            [PSGIMSR], Coimbatore",
+    "district": "Coimbatore, Tamil Nadu",
+    "fees": "--",
+    "stream": "B Pharma",
+    "rating": "3.8 / 5"
+  },
+  {
+    "rank": "#24",
+    "college": "Dhanalakshmi Srinivasan University - [DSU],\n                            Tiruchirappalli",
+    "district": "Tiruchirappalli, Tamil Nadu",
+    "fees": "₹ 7,15,000",
+    "stream": "B Pharma",
+    "rating": "4.1 / 5"
+  },
+  {
+    "rank": "#25",
+    "college": "CL Baid Metha College of Pharmacy, Chennai",
+    "district": "Chennai, Tamil Nadu",
+    "fees": "₹ 1,40,000",
+    "stream": "B Pharma",
+    "rating": "3.9 / 5"
+  },
+  {
+    "rank": "#26",
+    "college": "University VOC College of Engineering, Anna\n                            University - [UVOCCET], Thoothukudi",
+    "district": "Thoothukudi, Tamil Nadu",
+    "fees": "--",
+    "stream": "Ph.D Pharmaceutical Technology",
+    "rating": "3.7 / 5"
+  },
+  {
+    "rank": "#27",
+    "college": "Sri Ramachandra Institute of Higher Education and\n                            Research, Chennai",
+    "district": "Chennai, Tamil Nadu",
+    "fees": "₹ 7,50,000",
+    "stream": "Pharm.D",
+    "rating": "3.9 / 5",
+    "ranking": "#36th/125 in India for Pharmacy 2025"
+  },
+  {
+    "rank": "#28",
+    "college": "Sankaralingam Bhuvaneswari College Of Pharmacy -\n                            [SBCP], Sivakasi",
+    "district": "Sivakasi, Tamil Nadu",
+    "fees": "₹ 3,05,500",
+    "stream": "B Pharma",
+    "rating": "3.9 / 5"
+  },
+  {
+    "rank": "#29",
+    "college": "Ultra College of Pharmacy, Madurai",
+    "district": "Madurai, Tamil Nadu",
+    "fees": "₹ 2,24,000",
+    "stream": "B Pharma",
+    "rating": "3.5 / 5"
+  },
+  {
+    "rank": "#30",
+    "college": "Sri Ramakrishna Institute of Paramedical Science,\n                            Coimbatore",
+    "district": "Coimbatore, Tamil Nadu",
+    "fees": "₹ 1,72,000",
+    "stream": "B Pharma",
+    "rating": "3.8 / 5",
+    "ranking": "#66th/101 in India for Pharmacy 2020"
+  }
+]

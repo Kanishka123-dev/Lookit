@@ -70,13 +70,18 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         _doSendOtp();
       } else if (_otpSent && !_otpVerified) {
         if (_otpController.text.length < 6) {
-          failedSnackBar(
-              context: context, strMessage: "Please enter the 6-digit OTP.");
+          setState(() {
+            iserror = true;
+            errormsg = "Please enter a 6-digit OTP";
+          });
+          return;
         }
+
+        _verifyOtp(_otpController.text);
       } else if (_otpSent && _otpVerified) {
         setState(() => _step++);
+        return;
       }
-      return;
     }
 
     if (_step == 2) {
@@ -202,22 +207,41 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       icon: "assets/images/svg/Dangerangle.svg",
       iconBg: Color(0xFF7B1A1A),
       iconColor: kWhite,
-      checked: false,
+      checked: true,
     ),
   ];
 
   final TextEditingController _otpController = TextEditingController();
 
   void _prev() {
+    print(_step);
+
+    if (_step == 0) {
+      navigatePop(context);
+      return;
+    }
+
+    if (_step == 1) {
+      _otpSent = false;
+      _otpVerified = false;
+      otpsendloading = false;
+      _otpController.clear();
+      _step--;
+      return;
+    }
+
     if (_step == 2) {
       _otpSent = false;
       _otpVerified = false;
       otpsendloading = false;
       _otpController.clear();
-      setState(() => _step--);
-    } else if (_step > 0) {
-      setState(() => _step--);
+      _step--;
+      return;
     }
+
+    // setState(() {
+
+    // });
   }
 
   void _startTimer() {
@@ -288,9 +312,10 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         .lookitemailverifySendOTP(
             Constants.strEmailAddress, _otpController.text)
         .then((value) => {
-              if (value.code == 200)
+              if (value == true)
                 {
                   setState(() {
+                    iserror = false;
                     _otpVerified = true;
                     otpisverifyloading = false;
                   }),
@@ -299,42 +324,42 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                 }
               else
                 {
-                  if (mounted)
-                    {
-                      failedSnackBar(
-                        context: context,
-                        strMessage: _isMobileSelected
-                            ? "Invalid mobile OTP."
-                            : "Invalid email OTP.",
-                      )
-                    }
+                  setState(() {
+                    iserror = true;
+                    errormsg = "OTP mismatch or expired, please try again";
+                  })
                 }
             });
   }
 
+  bool iserror = false;
+  String errormsg = "";
+  bool _otpVerifyloading = false;
+
   verifymobileotp() async {
+    setState(() {
+      _otpVerifyloading = true;
+    });
     APIServices()
         .lookitemailverifySendOTP(
-            Constants.strEmailAddress, _otpController.text)
+            Constants.strMobileNumber, _otpController.text)
         .then((value) => {
-              if (value.code == 200)
+              if (value == true)
                 {
-                  setState(() => _otpVerified = true),
-                  Future.delayed(const Duration(
-                      milliseconds: 600)), // brief "Verified ✓" flash
+                  setState(() {
+                    _otpVerifyloading = false;
+                    iserror = false;
+                    _otpVerified = true;
+                  }),
+                  Future.delayed(const Duration(milliseconds: 600)),
                   _next()
                 }
               else
                 {
-                  if (mounted)
-                    {
-                      failedSnackBar(
-                        context: context,
-                        strMessage: _isMobileSelected
-                            ? "Invalid mobile OTP."
-                            : "Invalid email OTP.",
-                      )
-                    }
+                  setState(() {
+                    iserror = true;
+                    errormsg = "OTP mismatch or expired, please try again";
+                  })
                 }
             });
   }
@@ -561,6 +586,8 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           isDark: isDark,
           mobileVerified: _isMobileSelected,
           emailVerified: !_isMobileSelected,
+          iserror: iserror,
+          error: errormsg,
           onToggleMobile: () {
             if (!_isMobileSelected) {
               setState(() {
@@ -692,37 +719,46 @@ class _TopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        GestureDetector(
-          onTap: canGoBack ? onBack : null,
-          child: Container(
-            width: 35,
-            height: 35,
-            decoration: BoxDecoration(
-                border: Border.all(
-                    width: 2,
-                    color: isdarK ? Color(0xFF232330) : Color(0xFFEAEAEA)),
-                color: isdarK ? Color(0xFF0B0B0F) : Color(0xFFF6F6F6),
-                borderRadius: BorderRadius.circular(12)),
-            child: Icon(Icons.chevron_left,
-                color: canGoBack ? kTextDark : kTextMuted, size: 24),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title,
-              style: GoogleFonts.dmSans(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: isdarK ? Color(0XFFFFFFFF) : const Color(0xFF1B1B1B))),
-          Text(subtitle,
-              style: GoogleFonts.dmSans(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w400,
-                  color: isdarK ? Color(0XFF7E7E8F) : const Color(0xFF555555))),
-        ]),
-        SunMoonToggle(isDark: ThemeStore.isDark, onToggle: ThemeStore.toggle),
-      ]),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+            GestureDetector(
+              onTap: onBack,
+              child: Container(
+                width: 35,
+                height: 35,
+                decoration: BoxDecoration(
+                    border: Border.all(
+                        width: 2,
+                        color: isdarK ? Color(0xFF232330) : Color(0xFFEAEAEA)),
+                    color: isdarK ? Color(0xFF0B0B0F) : Color(0xFFF6F6F6),
+                    borderRadius: BorderRadius.circular(12)),
+                child: Icon(Icons.chevron_left,
+                    color: canGoBack ? kTextDark : kTextMuted, size: 24),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title,
+                  style: GoogleFonts.dmSans(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: isdarK
+                          ? Color(0XFFFFFFFF)
+                          : const Color(0xFF1B1B1B))),
+              Text(subtitle,
+                  style: GoogleFonts.dmSans(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w400,
+                      color: isdarK
+                          ? Color(0XFF7E7E8F)
+                          : const Color(0xFF555555))),
+            ]),
+          ]),
+          SunMoonToggle(isDark: ThemeStore.isDark, onToggle: ThemeStore.toggle),
+        ],
+      ),
     );
   }
 }
@@ -980,77 +1016,66 @@ class _Step1BasicDetailsState extends State<Step1BasicDetails> {
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (_) => ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(24)),
-              color: widget.isDark
-                  ? Colors.white.withOpacity(0.07)
-                  : Colors.white.withOpacity(0.45),
-              border: Border(
-                top: BorderSide(
+      builder: (_) => Container(
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          color: widget.isDark ? Colors.black : Colors.white,
+          border: Border(
+            top: BorderSide(
+              color: widget.isDark ? Colors.white : Colors.black,
+              width: 1,
+            ),
+          ),
+        ),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 25),
+              // Drag handle
+              Container(
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2),
                   color: widget.isDark
-                      ? Colors.white.withOpacity(0.12)
-                      : Colors.white.withOpacity(0.7),
-                  width: 1,
+                      ? Colors.white.withOpacity(0.2)
+                      : Colors.black.withOpacity(0.15),
                 ),
               ),
-            ),
-            child: SafeArea(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const SizedBox(height: 25),
-                  // Drag handle
-                  Container(
-                    width: 36,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(2),
-                      color: widget.isDark
-                          ? Colors.white.withOpacity(0.2)
-                          : Colors.black.withOpacity(0.15),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  _GlassSheetTile(
-                    icon: Icons.camera_alt_outlined,
-                    label: 'Camera',
-                    isDark: widget.isDark,
-                    onTap: () {
-                      Navigator.pop(context);
-                      // _pickFromCamera();
-                      _pickImage(ImageSource.camera);
-                    },
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Divider(
-                      height: 1,
-                      thickness: 0.5,
-                      color: widget.isDark
-                          ? Colors.white.withOpacity(0.1)
-                          : Colors.black.withOpacity(0.08),
-                    ),
-                  ),
-                  _GlassSheetTile(
-                    icon: Icons.photo_library_outlined,
-                    label: 'Gallery',
-                    isDark: widget.isDark,
-                    onTap: () {
-                      Navigator.pop(context);
-                      // _pickFromGallery();
-                      _pickImage(ImageSource.gallery);
-                    },
-                  ),
-                  const SizedBox(height: 25),
-                ],
+              const SizedBox(height: 20),
+              _GlassSheetTile(
+                icon: Icons.camera_alt_outlined,
+                label: 'Camera',
+                isDark: widget.isDark,
+                onTap: () {
+                  Navigator.pop(context);
+                  // _pickFromCamera();
+                  _pickImage(ImageSource.camera);
+                },
               ),
-            ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Divider(
+                  height: 1,
+                  thickness: 0.5,
+                  color: widget.isDark
+                      ? Colors.white.withOpacity(0.1)
+                      : Colors.black.withOpacity(0.08),
+                ),
+              ),
+              _GlassSheetTile(
+                icon: Icons.photo_library_outlined,
+                label: 'Gallery',
+                isDark: widget.isDark,
+                onTap: () {
+                  Navigator.pop(context);
+                  // _pickFromGallery();
+                  _pickImage(ImageSource.gallery);
+                },
+              ),
+              const SizedBox(height: 25),
+            ],
           ),
         ),
       ),
@@ -1179,7 +1204,7 @@ class _Step1BasicDetailsState extends State<Step1BasicDetails> {
                   ),
                 ),
 
-                // SizedBox(height: 5),
+                SizedBox(height: 5),
                 _FieldLabel('Bio', widget.isDark),
                 const SizedBox(height: 6),
                 TextFormField(
@@ -1214,7 +1239,7 @@ class _Step1BasicDetailsState extends State<Step1BasicDetails> {
                     hintText: 'Write a short bio...',
                     isDark: widget.isDark,
                     prefixIcon: Icon(
-                      Icons.edit,
+                      Icons.edit_document,
                       color: widget.isDark ? Colors.white70 : Colors.black54,
                     ),
                   ),
@@ -1336,6 +1361,8 @@ class _Step1BasicDetailsState extends State<Step1BasicDetails> {
 class Step2Verify extends StatefulWidget {
   final bool mobileVerified;
   final bool emailVerified;
+  final String error;
+  final bool iserror;
   final bool isDark;
   final VoidCallback onToggleMobile;
   final VoidCallback onToggleEmail;
@@ -1349,6 +1376,8 @@ class Step2Verify extends StatefulWidget {
     super.key,
     required this.mobileVerified,
     required this.emailVerified,
+    required this.error,
+    required this.iserror,
     required this.onToggleMobile,
     required this.onToggleEmail,
     required this.resendSeconds,
@@ -1364,6 +1393,8 @@ class Step2Verify extends StatefulWidget {
 }
 
 class _Step2VerifyState extends State<Step2Verify> with CodeAutoFill {
+
+  String mobilenumber = formatMobileNumber(Constants.strMobileNumber);
   @override
   void initState() {
     super.initState();
@@ -1406,7 +1437,8 @@ class _Step2VerifyState extends State<Step2Verify> with CodeAutoFill {
           _VerifyMethodTile(
             icon: Icons.phone_outlined,
             title: 'Mobile OTP',
-            subtitle: 'Verify via ${Constants.strMobileNumber}',
+            subtitle:
+                'Verify via ${mobilenumber}',
             isdark: widget.isDark,
             selected: widget.mobileVerified,
             onTap: widget.onToggleMobile,
@@ -1479,6 +1511,18 @@ class _Step2VerifyState extends State<Step2Verify> with CodeAutoFill {
               ),
             ),
           ),
+          widget.iserror
+              ? Align(
+                  alignment: Alignment.center,
+                  child: Text(
+                    widget.error,
+                    style: GoogleFonts.poppins(
+                      fontSize: 12,
+                      color: Colors.red,
+                    ),
+                  ),
+                )
+              : SizedBox.shrink(),
           const SizedBox(height: 22),
           if (widget.otpSent) ...[
             Row(

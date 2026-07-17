@@ -11,6 +11,7 @@ import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/ui/swipebutton.dart';
 import 'package:makkalcalendar/core/utils/AppNavigator.dart';
 import 'package:makkalcalendar/core/utils/Constants.dart';
+import 'package:makkalcalendar/core/utils/Support.dart';
 import 'package:makkalcalendar/core/utils/Widgetcustomlayout.dart';
 import 'package:makkalcalendar/core/widgets/WidgetPopup.dart';
 import 'package:makkalcalendar/onboard/lookitlogin.dart/Lookitnewslogin.dart';
@@ -52,20 +53,37 @@ class _LookitnewregisterState extends State<Lookitnewregister> {
     print(strMobileNumber);
 
     APIServices()
-        .postMobilelookit2login("+91" + strMobileNumber, name, email)
+        .postMobilelookitchecklogin("+91" + strMobileNumber, name, email)
         .then((value) async {
-      if (value.code == 200) {
-        setState(() {
-          isloading = false;
-        });
-        print(value.message);
-        successSnackBar(context: context, strMessage: value.message);
-        navigatePushReplacement(
-            context,
-            OtpVerificationScreen(
-              mobilenumber: "${_selectedCountryCode}${_mobileController.text}",
-              
-            ));
+      if (value.status == true) {
+        if (value.register == true) {
+          setState(() {
+            isloading = false;
+          });
+          successtoast(value.message);
+          showSingleContinuePopup(
+            context: context,
+            onContinue: () {
+              navigatePush(
+                  context,
+                  OtpVerificationScreen(
+                    mobilenumber:
+                        "${_selectedCountryCode}${_mobileController.text}",
+                  ));
+            },
+          );
+        } else {
+          setState(() {
+            isloading = false;
+          });
+          successtoast(value.message);
+          navigatePush(
+              context,
+              OtpVerificationScreen(
+                mobilenumber:
+                    "${_selectedCountryCode}${_mobileController.text}",
+              ));
+        }
       } else {
         setState(() {
           isloading = false;
@@ -156,6 +174,7 @@ class _LookitnewregisterState extends State<Lookitnewregister> {
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
+                            navigatePop(context);
                             _verifyotp(
                               buildContext: context,
                               strMobileNumber: _mobileController.text.trim(),
@@ -187,6 +206,95 @@ class _LookitnewregisterState extends State<Lookitnewregister> {
                       ),
                     ],
                   )
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void showSingleContinuePopup({
+    required BuildContext context,
+    required VoidCallback onContinue,
+  }) {
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierLabel: "single_btn",
+      barrierColor: Colors.black.withOpacity(0.4),
+      transitionDuration: const Duration(milliseconds: 100),
+      pageBuilder: (context, anim1, anim2) {
+        return Center(
+          child: Material(
+            color: Colors.transparent,
+            child: Container(
+              width: MediaQuery.of(context).size.width * 0.85,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    height: 50,
+                    width: 50,
+                    decoration: BoxDecoration(
+                      color: AppColor.colorwhite,
+                      border: Border.all(
+                        width: 1,
+                        color: AppColor.colorbordercolor,
+                      ),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Image.asset(
+                      AppImage.lookitexcesmarkicon,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    "An account is already registered with this mobile number.\n\nTap Continue to verify your OTP and sign in.",
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.colorBlack,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  SizedBox(
+                    width: double.infinity,
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context);
+                        onContinue();
+                      },
+                      child: Container(
+                        height: 45,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [
+                              Color(0xFF820093),
+                              Color(0xFFD414F5),
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          "Continue",
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -365,7 +473,7 @@ class _LookitnewregisterState extends State<Lookitnewregister> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 8),
                     // Container(
                     //   child: Row(
                     //     children: [
@@ -551,7 +659,7 @@ class _LookitnewregisterState extends State<Lookitnewregister> {
                         return null;
                       },
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 8),
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
@@ -562,7 +670,7 @@ class _LookitnewregisterState extends State<Lookitnewregister> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 8),
                     TextFormField(
                       controller: _nameController,
                       validator: (value) {
@@ -612,7 +720,7 @@ class _LookitnewregisterState extends State<Lookitnewregister> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 8),
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
@@ -623,7 +731,7 @@ class _LookitnewregisterState extends State<Lookitnewregister> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 8),
                     TextFormField(
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
@@ -671,69 +779,79 @@ class _LookitnewregisterState extends State<Lookitnewregister> {
                           )),
                     ),
                     const SizedBox(height: 26),
-                    commonButton(
-                      context: context,
-                      text: "Create Account",
-                      onTap: () {
-                        final email = _EmailController.text.trim();
-                        final mobile = _mobileController.text.trim();
-                        final name = _nameController.text.trim();
+                    isloading
+                        ? LoadingButton(context)
+                        : commonButton(
+                            context: context,
+                            text: "Create Account",
+                            onTap: () {
+                              final email = _EmailController.text.trim();
+                              final mobile = _mobileController.text.trim();
+                              final name = _nameController.text.trim();
 
-                        if (_loginFormKey.currentState!.validate()) {
-                          showDoubleButtonPopup(context, name, mobile, email);
-                        }
+                              if (_loginFormKey.currentState!.validate()) {
+                                _verifyotp(
+                                  buildContext: context,
+                                  strMobileNumber:
+                                      _mobileController.text.trim(),
+                                  name: _nameController.text.trim(),
+                                  email: _EmailController.text.trim(),
+                                );
+                                // showDoubleButtonPopup(
+                                //     context, name, mobile, email);
+                              }
 
-                        // if (mobile.isEmpty) {
-                        //   showsingleButtonPopup(
-                        //     context,
-                        //     "Please enter a valid mobile number to continue.",
-                        //   );
-                        //   return;
-                        // }
+                              // if (mobile.isEmpty) {
+                              //   showsingleButtonPopup(
+                              //     context,
+                              //     "Please enter a valid mobile number to continue.",
+                              //   );
+                              //   return;
+                              // }
 
-                        // if (!RegExp(r'^\d{10}$').hasMatch(mobile)) {
-                        //   showsingleButtonPopup(
-                        //     context,
-                        //     "Please enter a valid 10-digit mobile number.",
-                        //   );
-                        //   return;
-                        // }
+                              // if (!RegExp(r'^\d{10}$').hasMatch(mobile)) {
+                              //   showsingleButtonPopup(
+                              //     context,
+                              //     "Please enter a valid 10-digit mobile number.",
+                              //   );
+                              //   return;
+                              // }
 
-                        // if (name.isEmpty) {
-                        //   showsingleButtonPopup(
-                        //     context,
-                        //     "Please enter your name.",
-                        //   );
-                        //   return;
-                        // }
+                              // if (name.isEmpty) {
+                              //   showsingleButtonPopup(
+                              //     context,
+                              //     "Please enter your name.",
+                              //   );
+                              //   return;
+                              // }
 
-                        // if (name.length < 3) {
-                        //   showsingleButtonPopup(
-                        //     context,
-                        //     "Name should be at least 3 characters long.",
-                        //   );
-                        //   return;
-                        // }
+                              // if (name.length < 3) {
+                              //   showsingleButtonPopup(
+                              //     context,
+                              //     "Name should be at least 3 characters long.",
+                              //   );
+                              //   return;
+                              // }
 
-                        // if (!RegExp(r'^[a-zA-Z]+$').hasMatch(name)) {
-                        //   showsingleButtonPopup(
-                        //     context,
-                        //     "Name should contain only alphabet letters.",
-                        //   );
-                        //   return;
-                        // }
+                              // if (!RegExp(r'^[a-zA-Z]+$').hasMatch(name)) {
+                              //   showsingleButtonPopup(
+                              //     context,
+                              //     "Name should contain only alphabet letters.",
+                              //   );
+                              //   return;
+                              // }
 
-                        // if (email.isNotEmpty &&
-                        //     !RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
-                        //         .hasMatch(email)) {
-                        //   showsingleButtonPopup(
-                        //     context,
-                        //     "Please enter a valid email address.",
-                        //   );
-                        //   return;
-                        // }
-                      },
-                    ),
+                              // if (email.isNotEmpty &&
+                              //     !RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+                              //         .hasMatch(email)) {
+                              //   showsingleButtonPopup(
+                              //     context,
+                              //     "Please enter a valid email address.",
+                              //   );
+                              //   return;
+                              // }
+                            },
+                          ),
                     const SizedBox(height: 15),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,

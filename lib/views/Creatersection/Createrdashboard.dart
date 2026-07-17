@@ -19,9 +19,12 @@ import 'package:makkalcalendar/services/notification_list_page.dart';
 import 'package:makkalcalendar/views/Creatersection/Contentstatus.dart';
 import 'package:makkalcalendar/views/Creatersection/Contentviewer.dart';
 import 'package:makkalcalendar/views/Creatersection/creator_form_screen.dart';
+import 'package:makkalcalendar/views/Creatersection/poll_list_screen.dart';
 import 'package:makkalcalendar/views/lookit/Lookithome.dart';
 import 'package:makkalcalendar/views/lookit2.0/Feeddesgin.dart';
 import 'package:makkalcalendar/views/lookit2.0/Paperfoldview.dart';
+import 'package:makkalcalendar/views/more/Contentarticleview.dart';
+import 'package:makkalcalendar/views/more/Contentupdateview.dart';
 import 'package:provider/provider.dart';
 
 class Createrdashboard extends StatefulWidget {
@@ -73,12 +76,12 @@ class _CreaterdashboardState extends State<Createrdashboard> {
                 ),
                 actions: [
                   // GestureDetector(onTap: () async {}, child: Icon(Icons.face)),
-                  InkWell(
-                    onTap: () {
-                      navigatePush(context, const NotificationListPage());
-                    },
-                    child: NotificationIcon(),
-                  ),
+                  // InkWell(
+                  //   onTap: () {
+                  //     navigatePush(context, const NotificationListPage());
+                  //   },
+                  //   child: NotificationIcon(),
+                  // ),
                   SunMoonToggle(isDark: isDark, onToggle: ThemeStore.toggle),
                   const SizedBox(width: 10),
                 ],
@@ -125,6 +128,9 @@ class _CreaterdashboardState extends State<Createrdashboard> {
                     roundcolor: const Color(0xFFFFF5E1),
                   )
                 ];
+
+                bool pollvisible =
+                    channelprovider.visibleTabs.contains(ContentType.polls);
 
                 return RefreshIndicator(
                   onRefresh: () async {
@@ -241,7 +247,7 @@ class _CreaterdashboardState extends State<Createrdashboard> {
                                                     width: 3,
                                                   ),
                                                   Text(
-                                                    "Creater",
+                                                    "Creator",
                                                     style: GoogleFonts.dmSans(
                                                         fontSize: 10,
                                                         color:
@@ -406,12 +412,27 @@ class _CreaterdashboardState extends State<Createrdashboard> {
                                 onTap: () {
                                   navigatePush(context, Contentstatus());
                                 },
-                                child: _ContentStatus())),
+                                child: _ContentStatus(
+                                  "CONTENT STATUS",
+                                  "Just Click and see your content status",
+                                ))),
+                        const SizedBox(height: 10),
+                        if (pollvisible)
+                          Container(
+                              padding: EdgeInsets.symmetric(horizontal: 10),
+                              child: GestureDetector(
+                                  onTap: () {
+                                    navigatePush(context, PollListScreen());
+                                  },
+                                  child: _ContentStatus(
+                                    "POLL STATUS",
+                                    "Just Click and see your poll list",
+                                  ))),
                         const SizedBox(height: 10),
                         Container(
                             padding: EdgeInsets.symmetric(horizontal: 10),
                             child: _AcheivementHeader(
-                                "ACHIVEMENTS", primaryText, () {})),
+                                "ACHIVEMENTS", primaryText, () {}, false)),
                         const SizedBox(height: 10),
                         Padding(
                           padding: const EdgeInsets.all(10),
@@ -459,7 +480,7 @@ class _CreaterdashboardState extends State<Createrdashboard> {
                             child: _AcheivementHeader(
                                 "TRENDING POSTS", primaryText, () {
                               navigatePush(context, Contentstatus());
-                            })),
+                            }, true)),
                         SizedBox(height: 10),
                         ...(data.latestPosts ?? [])
                             .asMap()
@@ -470,13 +491,14 @@ class _CreaterdashboardState extends State<Createrdashboard> {
 
                           return GestureDetector(
                             onTap: () {
-                              navigatePush(
-                                context,
-                                Postcontentviewer(
-                                  articles: data.latestPosts!,
-                                  initialIndex: index,
-                                ),
-                              );
+                              print(item.type);
+                              if (item.type == "post") {
+                                navigatePush(context,
+                                    Savedpreviewnews(postId: item.id!));
+                              } else if (item.type == "updates") {
+                                navigatePush(context,
+                                    Savedpreviewpost(postId: item.id!));
+                              }
                             },
                             child: _TrendingPostsList(
                                 img: item.image!,
@@ -842,7 +864,7 @@ class _GlassShimmerState extends State<GlassShimmer>
   }
 }
 
-Widget _ContentStatus() {
+Widget _ContentStatus(String title, String desc) {
   return Container(
     height: 60,
     decoration: BoxDecoration(
@@ -863,7 +885,7 @@ Widget _ContentStatus() {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "CONTENT STATUS",
+              title,
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 16,
@@ -872,7 +894,7 @@ Widget _ContentStatus() {
             ),
             SizedBox(height: 5),
             Text(
-              "Just Click and see your content status",
+              desc,
               style: TextStyle(color: Colors.white70, fontSize: 12),
             ),
           ],
@@ -887,7 +909,8 @@ Widget _ContentStatus() {
   );
 }
 
-Widget _AcheivementHeader(String title, Color isdark, VoidCallback ontap) {
+Widget _AcheivementHeader(
+    String title, Color isdark, VoidCallback ontap, bool seeall) {
   return Container(
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -900,22 +923,29 @@ Widget _AcheivementHeader(String title, Color isdark, VoidCallback ontap) {
             color: Color(0xFF7B2CBF),
           ),
         ),
-        GestureDetector(
-          onTap: ontap,
-          child: Row(
-            children: [
-              Text(
-                "see all",
-                style: GoogleFonts.dmSans(
-                    fontWeight: FontWeight.w300, fontSize: 11, color: isdark),
-              ),
-              SizedBox(
-                width: 5,
-              ),
-              Icon(Icons.arrow_forward_ios, size: 10, color: isdark)
-            ],
-          ),
-        ),
+        seeall
+            ? GestureDetector(
+                onTap: ontap,
+                child: Row(
+                  children: [
+                    Text(
+                      "See all",
+                      style: GoogleFonts.dmSans(
+                        fontWeight: FontWeight.w300,
+                        fontSize: 11,
+                        color: isdark,
+                      ),
+                    ),
+                    const SizedBox(width: 5),
+                    Icon(
+                      Icons.arrow_forward_ios,
+                      size: 10,
+                      color: isdark,
+                    ),
+                  ],
+                ),
+              )
+            : const SizedBox.shrink(),
       ],
     ),
   );

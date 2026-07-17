@@ -407,63 +407,63 @@ class _CalenderHomeState extends State<CalenderHome>
           ],
         ),
         actions: [
-          InkWell(
-            onTap: () {
-              showComingSoonPopup(context);
-              // navigatePush(context, const AlarmListPage());
-              // navigatePush(context, AlarmListdetails());
-            },
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              child: Image.asset(AppImage.lookitclock,
-                  fit: BoxFit.contain, width: 30, height: 30),
-            ),
-          ),
-          InkWell(
-              onTap: () {
-                // Handle notification tap
-                navigatePush(context, const NotificationListPage());
-              },
-              child: NotificationIcon()),
-          GestureDetector(
-            onTap: () {
-              if (!Constants.isLoggedIn) {
-                showLoginBottomSheet();
-              } else {
-                navigatePush(context, Accountscreen());
-              }
-            },
-            child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 5),
-                child: ClipOval(
-                  child: CachedNetworkImage(
-                    imageUrl: Constants.strprofileicon,
-                    width: 30,
-                    height: 30,
-                    fit: BoxFit.cover,
-                    fadeInDuration: const Duration(milliseconds: 500),
-                    placeholder: (context, url) => Container(
-                      width: 30,
-                      height: 30,
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.grey,
-                      ),
-                      child: const Center(
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    ),
+          // InkWell(
+          //   onTap: () {
+          //     showComingSoonPopup(context);
+          //     // navigatePush(context, const AlarmListPage());
+          //     // navigatePush(context, AlarmListdetails());
+          //   },
+          //   child: Padding(
+          //     padding: const EdgeInsets.symmetric(horizontal: 5),
+          //     child: Image.asset(AppImage.lookitclock,
+          //         fit: BoxFit.contain, width: 30, height: 30),
+          //   ),
+          // ),
+          // InkWell(
+          //     onTap: () {
+          //       // Handle notification tap
+          //       navigatePush(context, const NotificationListPage());
+          //     },
+          //     child: NotificationIcon()),
+          // GestureDetector(
+          //   onTap: () {
+          //     if (!Constants.isLoggedIn) {
+          //       showLoginBottomSheet();
+          //     } else {
+          //       navigatePush(context, Accountscreen());
+          //     }
+          //   },
+          //   child: Padding(
+          //       padding: const EdgeInsets.symmetric(horizontal: 5),
+          //       child: ClipOval(
+          //         child: CachedNetworkImage(
+          //           imageUrl: Constants.strprofileicon,
+          //           width: 30,
+          //           height: 30,
+          //           fit: BoxFit.cover,
+          //           fadeInDuration: const Duration(milliseconds: 500),
+          //           placeholder: (context, url) => Container(
+          //             width: 30,
+          //             height: 30,
+          //             decoration: const BoxDecoration(
+          //               shape: BoxShape.circle,
+          //               color: Colors.grey,
+          //             ),
+          //             child: const Center(
+          //               child: CircularProgressIndicator(strokeWidth: 2),
+          //             ),
+          //           ),
 
-                    // ❌ Error fallback
-                    errorWidget: (context, url, error) => Image.asset(
-                      width: 30,
-                      height: 30,
-                      AppImage.lookitprofile,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                )),
-          )
+          //           // ❌ Error fallback
+          //           errorWidget: (context, url, error) => Image.asset(
+          //             width: 30,
+          //             height: 30,
+          //             AppImage.lookitprofile,
+          //             fit: BoxFit.cover,
+          //           ),
+          //         ),
+          //       )),
+          // )
         ],
       ),
       body: SingleChildScrollView(
@@ -1167,7 +1167,7 @@ loadsivacontainer(
                             },
                             color: Color(0xFFEB6776)),
                         buildBox(
-                            text: "ஜோதிடம்",
+                            text: "இன்றைய சிறப்பு",
                             imgpath:
                                 "assets/images/calenderimage/astrlogyicon.png",
                             callback: () {

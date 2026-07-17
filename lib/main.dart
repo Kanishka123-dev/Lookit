@@ -5,6 +5,7 @@ import 'package:makkalcalendar/Providers/Authprovider.dart';
 import 'package:makkalcalendar/Providers/Channelprovider.dart';
 import 'package:makkalcalendar/Providers/Followprovider.dart';
 import 'package:makkalcalendar/Providers/calendar_provider.dart';
+import 'package:makkalcalendar/Providers/Collegeprovider.dart';
 import 'package:makkalcalendar/Providers/home_provider.dart';
 import 'package:makkalcalendar/core/utils/theme_store.dart';
 import 'package:makkalcalendar/hive/Hiveservices.dart';
@@ -42,21 +43,38 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {}
 FlutterLocalNotificationsPlugin? flutterLocalNotificationsPlugin;
 late FirebaseMessaging messaging;
 
+// Future<void> notificationTapBackground(
+//     NotificationResponse notificationResponse) async {
+//   if (notificationResponse.actionId == 'view_action') {
+//     Map<String, dynamic> notificationData =
+//         jsonDecode(notificationResponse.payload.toString());
+//     Constants.notificationType = notificationData["notification_type"];
+//     Constants.notificationId = notificationData["notification_type_id"];
+//     Constants.notificationImage = notificationData["image"];
+//     Constants.notificationContent = notificationData["content"];
+//   }
+
+//   if (notificationResponse.actionId == 'dismiss_action') {}
+// }
+
 Future<void> notificationTapBackground(
     NotificationResponse notificationResponse) async {
-  if (notificationResponse.actionId == 'view_action') {
-    // 👉 Open detail page
-    Map<String, dynamic> notificationData =
-        jsonDecode(notificationResponse.payload.toString());
-    Constants.notificationType = notificationData["notification_type"];
-    Constants.notificationId = notificationData["notification_type_id"];
-    Constants.notificationImage = notificationData["image"];
-    Constants.notificationContent = notificationData["content"];
-  }
+  if (notificationResponse.payload == null) return;
 
-  if (notificationResponse.actionId == 'dismiss_action') {
-    // 👉 Notification dismissed automatically
-  }
+  final Map<String, dynamic> notificationData =
+      jsonDecode(notificationResponse.payload!);
+
+  Constants.notificationType = notificationData["notification_type"];
+
+  Constants.notificationId = notificationData["notification_type_id"];
+
+  Constants.notificationImage = notificationData["image"];
+
+  Constants.notificationContent = notificationData["content"];
+
+  print("Notification Clicked");
+
+  Get.offAll(() => const NewSplashscreen());
 }
 
 initializePushNotification() async {
@@ -102,7 +120,7 @@ initializePushNotification() async {
     print(Constants.notificationType);
     print(Constants.notificationId);
     print(Constants.notificationContent);
-    Get.to(SplashScreen());
+    Get.offAll(() => const NewSplashscreen());
   });
 
   messaging.setForegroundNotificationPresentationOptions(
@@ -132,9 +150,17 @@ initializePushNotification() async {
   flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
   await flutterLocalNotificationsPlugin!.initialize(
-      settings: initSettings,
-      onDidReceiveNotificationResponse: notificationTapBackground,
-      onDidReceiveBackgroundNotificationResponse: notificationTapBackground);
+    settings: initSettings,
+    onDidReceiveNotificationResponse: notificationTapBackground,
+    onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
+  );
+
+  final NotificationAppLaunchDetails? details =
+      await flutterLocalNotificationsPlugin!.getNotificationAppLaunchDetails();
+
+  if (details?.didNotificationLaunchApp ?? false) {
+    notificationTapBackground(details!.notificationResponse!);
+  }
 
   await messaging.setForegroundNotificationPresentationOptions(
     alert: true,
@@ -197,6 +223,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => FollowStore()),
         ChangeNotifierProvider(create: (_) => Channelstore()),
         ChangeNotifierProvider(create: (_) => fetchAuthprovider()),
+        ChangeNotifierProvider(create: (_) => Collegeprovider()),
         ChangeNotifierProvider(
             create: (context) => BaseProvider(context, "", "")),
       ],

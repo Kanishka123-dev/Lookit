@@ -11,7 +11,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:vibration/vibration.dart';
-
+import 'package:html/parser.dart' as html_parser;
 import '../../core/res/AppImage.dart';
 import '../../models/DeviceAndAppInfo.dart';
 import '../../models/MenuList.dart';
@@ -99,7 +99,7 @@ failedtoast(message) {
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
       timeInSecForIosWeb: 1,
-      backgroundColor: AppColor.colorGreen,
+      backgroundColor: AppColor.colorRed,
       textColor: AppColor.colorwhite,
       fontSize: 16.0);
 }
@@ -292,6 +292,10 @@ Container showSquareImageNonFit(
               imageErrorBuilder: (context, error, stackTrace) {
                 return Image.asset(placeholder);
               }));
+}
+
+String stripHtml(String htmlText) {
+  return html_parser.parse(htmlText).documentElement?.text ?? "";
 }
 
 format2025Menu1() {
@@ -950,4 +954,11 @@ String formatCount(int value) {
     double result = value / 1000000000;
     return "${result % 1 == 0 ? result.toInt() : result.toStringAsFixed(1)}B";
   }
+}
+
+String formatMobileNumber(String mobile) {
+  if (mobile.startsWith("+91")) {
+    return "+91 ${mobile.substring(3)}";
+  }
+  return mobile;
 }

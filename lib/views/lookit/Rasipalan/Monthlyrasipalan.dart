@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lottie/lottie.dart';
 import 'package:get/get_utils/get_utils.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -66,29 +67,52 @@ class _MonthlyrasipalanState extends State<Monthlyrasipalan> {
     )..load();
   }
 
-  getAccessvideos(
-    String rasid,
-    String date,
-  ) async {
+  Future<void> getAccessvideos(String rasid, String date) async {
     setState(() {
       isLoading = true;
     });
-    print("function triggered ${widget.rasiid} $date");
 
-    final response =
-        await APIServices().getAccessrasipalanmonthlyapi(rasid, date);
-    if (!mounted) return;
+    print("function triggered $rasid $date");
 
-    setState(() {
-      Englishmonthdata = response.data!.english;
-      tamilmonthdata = response.data!.tamil;
-      isLoading = false;
-      print(widget.rasiid);
-    });
+    try {
+      final value =
+          await APIServices().getAccessrasipalanmonthlyapi(rasid, date);
+
+      print("bbb");
+
+      if (!mounted) return;
+
+      if (value != null && value.success == true && value.data != null) {
+        setState(() {
+          Englishmonthdata = value.data?.english;
+          tamilmonthdata = value.data?.tamil;
+          isLoading = false;
+        });
+      } else {
+        setState(() {
+          Englishmonthdata = null;
+          tamilmonthdata = null;
+          isLoading = false;
+        });
+      }
+    } catch (e) {
+      print("getAccessvideos error: $e");
+
+      if (!mounted) return;
+
+      setState(() {
+        Englishmonthdata = null;
+        tamilmonthdata = null;
+        isLoading = false;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final screenheight = MediaQuery.of(context).size.height;
+    final screenwidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
       backgroundColor: AppColor.colorwhite,
       appBar: AppBar(
@@ -162,151 +186,292 @@ class _MonthlyrasipalanState extends State<Monthlyrasipalan> {
         ],
       ),
       body: isLoading
-          ? Column(
-              children: [fullScreenLoader()],
+          ? Center(
+              child: Container(
+                  height: 250,
+                  width: 250,
+                  child: Center(
+                      child: Lottie.asset("assets/lottie/rasipalanloading.json",
+                          width: MediaQuery.of(context).size.width * 0.50,
+                          height: MediaQuery.of(context).size.width * 0.50,
+                          repeat: false))),
             )
-          : Column(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(3),
-                  decoration: BoxDecoration(
-                    color: AppColor.colorGraydarkscale,
-                    borderRadius: BorderRadius.circular(5),
-                  ),
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              status = true;
-                            });
-                          },
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 300),
-                            decoration: BoxDecoration(
-                              color: status
-                                  ? AppColor.colorPrimary
-                                  : AppColor.colorGraydarkscale,
-                              borderRadius: BorderRadius.circular(5),
-                            ),
-                            padding: const EdgeInsets.all(3),
-                            child: Center(
-                              child: Text(
-                                "தமிழ் மாதம்",
-                                style: GoogleFonts.anekTamil(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w500,
-                                    color: status
-                                        ? AppColor.colorwhite
-                                        : AppColor.colorBlack),
-                              ),
-                            ),
-                          ),
+          : (Englishmonthdata == null || tamilmonthdata == null)
+              ? Center(
+                  child: Container(
+                    // color: AppColor.calenderprimay,
+                    height: screenwidth * 0.60,
+                    width: screenwidth * 0.80,
+                    child: Stack(
+                      children: [
+                        Align(
+                          alignment: Alignment.center,
+                          child: Container(
+                              height: 150,
+                              width: 150,
+                              child: Center(
+                                  child: Lottie.asset(
+                                      "assets/lottie/Astrologyold.json",
+                                      width: MediaQuery.of(context).size.width *
+                                          0.50,
+                                      height:
+                                          MediaQuery.of(context).size.width *
+                                              0.50,
+                                      repeat: false))),
                         ),
-                      ),
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              status = false;
-                            });
-                          },
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 300),
-                            decoration: BoxDecoration(
-                              color: !status
-                                  ? AppColor.colorPrimary
-                                  : AppColor.colorGraydarkscale,
-                              borderRadius: BorderRadius.circular(5),
-                            ),
-                            padding: const EdgeInsets.all(3),
-                            child: Center(
-                              child: Text(
-                                "ஆங்கில மாதம்",
-                                style: GoogleFonts.anekTamil(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w500,
-                                    color: !status
-                                        ? AppColor.colorwhite
-                                        : AppColor.colorBlack),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                isLoading
-                    ? fullScreenLoader()
-                    : Expanded(
-                        child: SingleChildScrollView(
-                          child: AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 300),
-                            switchInCurve: Curves.easeOut,
-                            switchOutCurve: Curves.easeIn,
-                            transitionBuilder: (child, animation) {
-                              final beginOffset = status
-                                  ? const Offset(1.0, 0.0)
-                                  : const Offset(-1.0, 0.0);
-                              final offsetAnimation = Tween<Offset>(
-                                begin: beginOffset,
-                                end: Offset.zero,
-                              )
-                                  .chain(CurveTween(curve: Curves.easeOut))
-                                  .animate(animation);
-
-                              return SlideTransition(
-                                position: offsetAnimation,
-                                child: FadeTransition(
-                                    opacity: animation, child: child),
-                              );
-                            },
-                            // Use different keys so AnimatedSwitcher can detect real changes
-                            child: status
-                                ? KeyedSubtree(
-                                    key: const ValueKey('rasi'),
-                                    child: tamilmonthdata.isBlank!
-                                        ? Column(
-                                            children: [Text("No data")],
-                                          )
-                                        : _buildrasiSection(tamilmonthdata!),
-                                  )
-                                : KeyedSubtree(
-                                    key: const ValueKey('star'),
-                                    child: Englishmonthdata.isBlank!
-                                        ? Column(
-                                            children: [Text("No data")],
-                                          )
-                                        : _buildStarSection(Englishmonthdata!),
-                                  ),
-                          ),
-                        ),
-                      ),
-                _isBannerAdReady && _bannerAd != null
-                    ? Container(
-                        alignment: Alignment.center,
-                        width: _bannerAd!.size.width.toDouble(),
-                        height: _bannerAd!.size.height.toDouble(),
-                        child: AdWidget(ad: _bannerAd!),
-                      )
-                    : SizedBox(
-                        height: 50,
-                        child: Center(
+                        Align(
+                          alignment: Alignment.bottomCenter,
                           child: Text(
-                            "advertisement",
-                            style: GoogleFonts.poppins(
-                                color: AppColor.colorbordercolor,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w500),
+                            "🌟 ${widget.title} தகவல் இல்லை 🌟",
+                            textAlign: TextAlign.center,
+                            style: GoogleFonts.anekTamil(
+                              fontSize: 12,
+                              height: 1.3,
+                              color: AppColor.colorBlack,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                        ),
+                        )
+                      ],
+                    ),
+                  ),
+                )
+              : Column(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(3),
+                      decoration: BoxDecoration(
+                        color: AppColor.colorGraydarkscale,
+                        borderRadius: BorderRadius.circular(5),
                       ),
-              ],
-            ),
+                      margin: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 10),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  status = true;
+                                });
+                              },
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 300),
+                                decoration: BoxDecoration(
+                                  color: status
+                                      ? AppColor.colorPrimary
+                                      : AppColor.colorGraydarkscale,
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
+                                padding: const EdgeInsets.all(3),
+                                child: Center(
+                                  child: Text(
+                                    "தமிழ் மாதம்",
+                                    style: GoogleFonts.anekTamil(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w500,
+                                        color: status
+                                            ? AppColor.colorwhite
+                                            : AppColor.colorBlack),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  status = false;
+                                });
+                              },
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 300),
+                                decoration: BoxDecoration(
+                                  color: !status
+                                      ? AppColor.colorPrimary
+                                      : AppColor.colorGraydarkscale,
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
+                                padding: const EdgeInsets.all(3),
+                                child: Center(
+                                  child: Text(
+                                    "ஆங்கில மாதம்",
+                                    style: GoogleFonts.anekTamil(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w500,
+                                        color: !status
+                                            ? AppColor.colorwhite
+                                            : AppColor.colorBlack),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    isLoading
+                        ? fullScreenLoader()
+                        : Expanded(
+                            child: SingleChildScrollView(
+                              child: AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 300),
+                                switchInCurve: Curves.easeOut,
+                                switchOutCurve: Curves.easeIn,
+                                transitionBuilder: (child, animation) {
+                                  final beginOffset = status
+                                      ? const Offset(1.0, 0.0)
+                                      : const Offset(-1.0, 0.0);
+                                  final offsetAnimation = Tween<Offset>(
+                                    begin: beginOffset,
+                                    end: Offset.zero,
+                                  )
+                                      .chain(CurveTween(curve: Curves.easeOut))
+                                      .animate(animation);
+
+                                  return SlideTransition(
+                                    position: offsetAnimation,
+                                    child: FadeTransition(
+                                        opacity: animation, child: child),
+                                  );
+                                },
+                                // Use different keys so AnimatedSwitcher can detect real changes
+                                child: status
+                                    ? KeyedSubtree(
+                                        key: const ValueKey('rasi'),
+                                        child: tamilmonthdata != null
+                                            ? Center(
+                                                child: Container(
+                                                  // color: AppColor.calenderprimay,
+                                                  height: screenwidth * 0.60,
+                                                  width: screenwidth * 0.80,
+                                                  child: Stack(
+                                                    children: [
+                                                      Align(
+                                                        alignment:
+                                                            Alignment.center,
+                                                        child: Container(
+                                                            height: 150,
+                                                            width: 150,
+                                                            child: Center(
+                                                                child: Lottie.asset(
+                                                                    "assets/lottie/Astrologyold.json",
+                                                                    width: MediaQuery.of(context)
+                                                                            .size
+                                                                            .width *
+                                                                        0.50,
+                                                                    height: MediaQuery.of(context)
+                                                                            .size
+                                                                            .width *
+                                                                        0.50,
+                                                                    repeat:
+                                                                        false))),
+                                                      ),
+                                                      Align(
+                                                        alignment: Alignment
+                                                            .bottomCenter,
+                                                        child: Text(
+                                                          "🌟 ${widget.title} தகவல் இல்லை 🌟",
+                                                          textAlign:
+                                                              TextAlign.center,
+                                                          style: GoogleFonts
+                                                              .anekTamil(
+                                                            fontSize: 12,
+                                                            height: 1.3,
+                                                            color: AppColor
+                                                                .colorBlack,
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                          ),
+                                                        ),
+                                                      )
+                                                    ],
+                                                  ),
+                                                ),
+                                              )
+                                            : _buildrasiSection(
+                                                tamilmonthdata!),
+                                      )
+                                    : KeyedSubtree(
+                                        key: const ValueKey('star'),
+                                        child: Englishmonthdata != null
+                                            ? Center(
+                                                child: Container(
+                                                  // color: AppColor.calenderprimay,
+                                                  height: screenwidth * 0.60,
+                                                  width: screenwidth * 0.80,
+                                                  child: Stack(
+                                                    children: [
+                                                      Align(
+                                                        alignment:
+                                                            Alignment.center,
+                                                        child: Container(
+                                                            height: 150,
+                                                            width: 150,
+                                                            child: Center(
+                                                                child: Lottie.asset(
+                                                                    "assets/lottie/Astrologyold.json",
+                                                                    width: MediaQuery.of(context)
+                                                                            .size
+                                                                            .width *
+                                                                        0.50,
+                                                                    height: MediaQuery.of(context)
+                                                                            .size
+                                                                            .width *
+                                                                        0.50,
+                                                                    repeat:
+                                                                        false))),
+                                                      ),
+                                                      Align(
+                                                        alignment: Alignment
+                                                            .bottomCenter,
+                                                        child: Text(
+                                                          "🌟 ${widget.title} தகவல் இல்லை 🌟",
+                                                          textAlign:
+                                                              TextAlign.center,
+                                                          style: GoogleFonts
+                                                              .anekTamil(
+                                                            fontSize: 12,
+                                                            height: 1.3,
+                                                            color: AppColor
+                                                                .colorBlack,
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                          ),
+                                                        ),
+                                                      )
+                                                    ],
+                                                  ),
+                                                ),
+                                              )
+                                            : _buildStarSection(
+                                                Englishmonthdata!),
+                                      ),
+                              ),
+                            ),
+                          ),
+                    _isBannerAdReady && _bannerAd != null
+                        ? Container(
+                            alignment: Alignment.center,
+                            width: _bannerAd!.size.width.toDouble(),
+                            height: _bannerAd!.size.height.toDouble(),
+                            child: AdWidget(ad: _bannerAd!),
+                          )
+                        : SizedBox(
+                            height: 50,
+                            child: Center(
+                              child: Text(
+                                "advertisement",
+                                style: GoogleFonts.poppins(
+                                    color: AppColor.colorbordercolor,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w500),
+                              ),
+                            ),
+                          ),
+                  ],
+                ),
     );
   }
 }

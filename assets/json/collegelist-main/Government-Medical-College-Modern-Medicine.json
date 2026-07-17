@@ -1,0 +1,335 @@
+[
+  {
+    "code": "MMC",
+    "college": "Madras Medical College",
+    "location": "Park Town",
+    "district": "Chennai",
+    "year": "1835",
+    "seats": "250",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "SMC",
+    "college": "Stanley Medical College\n        and Hospital",
+    "location": "Washermanpet",
+    "district": "Chennai",
+    "year": "1838",
+    "seats": "250",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "MDUMC",
+    "college": "Government\n        Madurai Medical College\n        and Rajaji Hospital",
+    "location": "Madurai",
+    "district": "Madurai",
+    "year": "1954",
+    "seats": "250",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GCMCH",
+    "college": "Government\n        Coimbatore Medical College\n        and Hospital",
+    "location": "Peelamedu",
+    "district": "Coimbatore",
+    "year": "1966",
+    "seats": "200",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "TMC",
+    "college": "Government\n        Thanjavur Medical College\n        and Hospital",
+    "location": "Thanjavur",
+    "district": "Thanjavur",
+    "year": "1958",
+    "seats": "150",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GKMC",
+    "college": "Kilpauk Medical College\n        and Hospital",
+    "location": "Kilpauk",
+    "district": "Chennai",
+    "year": "1960",
+    "seats": "150",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GCMCH",
+    "college": "Government\n        Chengalpattu Medical College\n        and Hospital",
+    "location": "Chengalpattu",
+    "district": "Chengalpattu",
+    "year": "1965",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "TVMC",
+    "college": "Government\n        Tirunelveli Medical College\n        and Hospital",
+    "location": "Palayamkottai",
+    "district": "Tirunelveli",
+    "year": "1965",
+    "seats": "250",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GCMCH",
+    "college": "Government\n        Cuddalore Medical College\n        and Hospital",
+    "location": "Chidambaram",
+    "district": "Cuddalore",
+    "year": "1985",
+    "seats": "150",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GEMCH",
+    "college": "Government Erode Medical College\n        and Hospital",
+    "location": "Perundurai",
+    "district": "Erode",
+    "year": "1992",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "KAPVGMCH",
+    "college": "K.A.P. Viswanatham Government Medical College\n        and Hospital",
+    "location": "Tiruchirappalli",
+    "district": "Tiruchirappalli",
+    "year": "1997",
+    "seats": "150",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GMKMCH",
+    "college": "Government Mohan Kumaramangalam Medical College\n        and Hospital",
+    "location": "Salem",
+    "district": "Salem",
+    "year": "1986",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "TKMC",
+    "college": "Government Thoothukudi Medical College and Hospital",
+    "location": "Thoothukudi",
+    "district": "Thoothukudi",
+    "year": "2000",
+    "seats": "150",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "KGMC",
+    "college": "Kanyakumari Government Medical College\n        and Hospital",
+    "location": "Nagercoil",
+    "district": "Kanyakumari",
+    "year": "2001",
+    "seats": "150",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GTMC",
+    "college": "Government\n        Theni Medical College\n        and Hospital",
+    "location": "Theni",
+    "district": "Theni",
+    "year": "2004",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GVMC",
+    "college": "Government Vellore Medical College\n        and Hospital",
+    "location": "Vellore",
+    "district": "Vellore",
+    "year": "2005",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GDMCH",
+    "college": "Government Dharmapuri Medical College\n        and Hospital",
+    "location": "Dharmapuri",
+    "district": "Dharmapuri",
+    "year": "2008",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GTMCH",
+    "college": "Government Thiruvarur Medical College and Hospital",
+    "location": "Thiruvarur",
+    "district": "Thiruvarur",
+    "year": "2010",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GVMCH",
+    "college": "Government Villupuram Medical College\n        and Hospital",
+    "location": "Mundiyampakkam",
+    "district": "Villupuram",
+    "year": "2010",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GSMC",
+    "college": "Government Sivagangai Medical College and Hospital",
+    "location": "Sivagangai",
+    "district": "Sivaganga",
+    "year": "2012",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GTVMMC",
+    "college": "Government Tiruvannamalai Medical College and Hospital",
+    "location": "Thiruvannamalai",
+    "district": "Thiruvannamalai",
+    "year": "2013",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "",
+    "college": "Government ESIC Medical College & PGIMSR",
+    "location": "Chennai",
+    "district": "Chennai",
+    "year": "2013",
+    "seats": "250",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "",
+    "college": "Government Medical College (Omandurar Government Estate) and\n        Tamil Nadu Government Multi Super Speciality Hospital",
+    "location": "Triplicane",
+    "district": "Chennai",
+    "year": "2015",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "",
+    "college": "Government Medical College & ESI Hospital",
+    "location": "Singanallur",
+    "district": "Coimbatore",
+    "year": "2016",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GPMCH",
+    "college": "Government Pudukkottai Medical College and Hospital",
+    "location": "Pudukottai",
+    "district": "Pudukottai",
+    "year": "2017",
+    "seats": "150",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GKMCH",
+    "college": "Government Karur Medical College and Hospital",
+    "location": "Karur",
+    "district": "Karur",
+    "year": "2019",
+    "seats": "150",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GNMCH",
+    "college": "Government Namakkal Medical College and Hospital[2]",
+    "location": "Namakkal",
+    "district": "Namakkal",
+    "year": "2021",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GTMCH",
+    "college": "Government Tiruppur Medical College and Hospital",
+    "location": "Tiruppur",
+    "district": "Tiruppur",
+    "year": "2021",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GTMCH",
+    "college": "Government Tiruvallur Medical College and Hospital",
+    "location": "Tiruvallur",
+    "district": "Tiruvallur",
+    "year": "2021",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GRMCH",
+    "college": "Government Ramanathapuram Medical College and Hospital",
+    "location": "Ramanathapuram",
+    "district": "Ramanathapuram",
+    "year": "2021",
+    "seats": "100",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GAMCH",
+    "college": "Government Ariyalur Medical College and Hospital",
+    "location": "Ariyalur",
+    "district": "Ariyalur",
+    "year": "2021",
+    "seats": "150",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GNMCH",
+    "college": "Government Nagapattinam Medical College and Hospital",
+    "location": "Nagapattinam",
+    "district": "Nagapattinam",
+    "year": "2021",
+    "seats": "150",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GDMCH",
+    "college": "Government Dindigul Medical College and Hospital",
+    "location": "Dindigul",
+    "district": "Dindigul",
+    "year": "2021",
+    "seats": "150",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GKMCH",
+    "college": "Government Kallakurichi Medical College and Hospital",
+    "location": "Kallakurichi",
+    "district": "Kallakurichi",
+    "year": "2021",
+    "seats": "150",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GVMCH",
+    "college": "Government Virudhunagar Medical College and Hospital",
+    "location": "Virudhunagar",
+    "district": "Virudhunagar",
+    "year": "2021",
+    "seats": "150",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GKMCH",
+    "college": "Government Krishnagiri Medical College and Hospital",
+    "location": "Krishnagiri",
+    "district": "Krishnagiri",
+    "year": "2021",
+    "seats": "150",
+    "stream": "Modern medicine"
+  },
+  {
+    "code": "GNMCH",
+    "college": "Government The Nilgiris Medical College and Hospital",
+    "location": "Udhagamandalam",
+    "district": "Nilgiris",
+    "year": "2021",
+    "seats": "150",
+    "stream": "Modern medicine"
+  }
+]

@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
-
+import 'package:lottie/lottie.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -70,21 +70,28 @@ class _WeeklyrasipalanState extends State<Weeklyrasipalan> {
     });
     print("function triggered ${widget.rasiid} $date");
 
-    final response =
-        await APIServices().getAccessrasipalanweeklyapi(rasid, date);
-    if (!mounted) return;
+    await APIServices().getAccessrasipalanweeklyapi(rasid, date).then(((value) {
+      if (value.success == true && value.data.isNotEmpty) {
+        setState(() {
+          rasidatamain = value.data[0].rasi[0];
 
-    setState(() {
-      rasidatamain = response.data[0].rasi[0];
-
-      // rasidatamain = rasidata[intinitailindex];
-      isLoading = false;
-      print(widget.rasiid);
-    });
+          // rasidatamain = rasidata[intinitailindex];
+          isLoading = false;
+          print(widget.rasiid);
+        });
+      } else {
+        setState(() {
+          isLoading = false;
+        });
+      }
+    }));
   }
 
   @override
   Widget build(BuildContext context) {
+    final screenheight = MediaQuery.of(context).size.height;
+    final screenwidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
       backgroundColor: AppColor.colorwhite,
       appBar: AppBar(
@@ -107,136 +114,186 @@ class _WeeklyrasipalanState extends State<Weeklyrasipalan> {
           },
         ),
         actions: [
-          InkWell(
-            onTap: () async {
-              String id = widget.rasiid;
-              String date = widget.date;
-              String rasiname = "${rasidatamain!.name!} ராசி அன்பர்களே..!";
-              String monthname =
-                  "${widget.date.split("==")[0]} முதல்${widget.date.split("==")[1]} வரை";
+          rasidatamain == null
+              ? SizedBox.shrink()
+              : InkWell(
+                  onTap: () async {
+                    String id = widget.rasiid;
+                    String date = widget.date;
+                    String rasiname =
+                        "${rasidatamain!.name!} ராசி அன்பர்களே..!";
+                    String monthname =
+                        "${widget.date.split("==")[0]} முதல்${widget.date.split("==")[1]} வரை";
 
-              String slug = "https://readersmenu.com/rasi-details-weekly";
-              String imagePath = "assets/images/rasipalan/weekshare.webp";
+                    String slug = "https://readersmenu.com/rasi-details-weekly";
+                    String imagePath = "assets/images/rasipalan/weekshare.webp";
 
-              if (!slug.contains("https://www")) {
-                slug = slug.replaceAll("https://", "https://www.");
-              }
+                    if (!slug.contains("https://www")) {
+                      slug = slug.replaceAll("https://", "https://www.");
+                    }
 
-              // try {
-              // 🔹 Load image from assets
-              final ByteData data = await rootBundle.load(imagePath);
-              final Uint8List bytes = data.buffer.asUint8List();
+                    // try {
+                    // 🔹 Load image from assets
+                    final ByteData data = await rootBundle.load(imagePath);
+                    final Uint8List bytes = data.buffer.asUint8List();
 
-              // 🔹 Save to temp directory
-              final tempDir = await getTemporaryDirectory();
-              final file = File('${tempDir.path}/weeklyshare.png');
-              await file.writeAsBytes(bytes);
+                    // 🔹 Save to temp directory
+                    final tempDir = await getTemporaryDirectory();
+                    final file = File('${tempDir.path}/weeklyshare.png');
+                    await file.writeAsBytes(bytes);
 
-              // 🔹 Share image + text
-              await Share.shareXFiles(
-                [XFile(file.path)],
-                text: "🔮 **$rasiname\n\n"
-                    "✨ $monthname ராசிபலன்கள் பார்க்க 👇\n\n"
-                    "🌐 $slug/$date/$id",
-              );
-            },
-            child: Row(
-              children: [
-                SvgPicture.asset(
-                  AppImage.ic_share_post,
-                  color: AppColor.colorGrayDark,
-                  height: 20,
+                    // 🔹 Share image + text
+                    await Share.shareXFiles(
+                      [XFile(file.path)],
+                      text: "🔮 **$rasiname\n\n"
+                          "✨ $monthname ராசிபலன்கள் பார்க்க 👇\n\n"
+                          "🌐 $slug/$date/$id",
+                    );
+                  },
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(
+                        AppImage.ic_share_post,
+                        color: AppColor.colorGrayDark,
+                        height: 20,
+                      ),
+                    ],
+                  ),
                 ),
-              ],
-            ),
-          ),
         ],
       ),
       body: isLoading
-          ? Column(
-              children: [fullScreenLoader()],
+          ? Center(
+              child: Container(
+                  height: 250,
+                  width: 250,
+                  child: Center(
+                      child: Lottie.asset("assets/lottie/rasipalanloading.json",
+                          width: MediaQuery.of(context).size.width * 0.50,
+                          height: MediaQuery.of(context).size.width * 0.50,
+                          repeat: false))),
             )
-          : Column(
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
+          : rasidatamain == null
+              ? Center(
+                  child: Container(
+                    // color: AppColor.calenderprimay,
+                    height: screenwidth * 0.60,
+                    width: screenwidth * 0.80,
+                    child: Stack(
                       children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(vertical: 5.0),
+                        Align(
                           alignment: Alignment.center,
-                          width: double.infinity,
+                          child: Container(
+                              height: 150,
+                              width: 150,
+                              child: Center(
+                                  child: Lottie.asset(
+                                      "assets/lottie/Astrologyold.json",
+                                      width: MediaQuery.of(context).size.width *
+                                          0.50,
+                                      height:
+                                          MediaQuery.of(context).size.width *
+                                              0.50,
+                                      repeat: false))),
+                        ),
+                        Align(
+                          alignment: Alignment.bottomCenter,
                           child: Text(
-                            "${rasidatamain!.name!} ராசி அன்பர்களே..!",
+                            "🌟 ${widget.title} தகவல் இல்லை 🌟",
+                            textAlign: TextAlign.center,
                             style: GoogleFonts.anekTamil(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w500,
-                                color: AppColor.colorBlack),
+                              fontSize: 12,
+                              height: 1.3,
+                              color: AppColor.colorBlack,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                        ),
-                        Container(
-                          padding: EdgeInsets.symmetric(vertical: 5.0),
-                          width: double.infinity,
-                          alignment: Alignment.center,
-                          child: Text(
-                            "${widget.date.split("==")[0]} முதல்${widget.date.split("==")[1]} வரை",
-                            style: GoogleFonts.anekTamil(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFFD40000)),
-                          ),
-                        ),
-                        shimmerImageCard(rasidatamain!.imageUrl ?? ""),
-                        SizedBox(
-                          height: 5,
-                        ),
-                        rasidatamain!.kiraganam!.isNotEmpty
-                            ? formatTable(
-                                "கிரக அமைப்புகள்", rasidatamain!.kiraganam!)
-                            : SizedBox(),
-                        SizedBox(
-                          height: 5,
-                        ),
-                        rasidatamain!.weeklyKiraganam!.isNotEmpty
-                            ? formatTable("இந்த வார கிரக மாற்றம்",
-                                rasidatamain!.weeklyKiraganam!)
-                            : SizedBox(),
-                        SizedBox(
-                          height: 5,
-                        ),
-                        formatTable("பலன்கள்", rasidatamain!.advantages!),
-                        SizedBox(
-                          height: 5,
-                        ),
-                        formatTable("வழிபாடு", rasidatamain!.prayers!),
-                        SizedBox(
-                          height: 50,
                         )
                       ],
                     ),
                   ),
-                ),
-                _isBannerAdReady && _bannerAd != null
-                    ? Container(
-                        alignment: Alignment.center,
-                        width: _bannerAd!.size.width.toDouble(),
-                        height: _bannerAd!.size.height.toDouble(),
-                        child: AdWidget(ad: _bannerAd!),
-                      )
-                    : SizedBox(
-                        height: 50,
-                        child: Center(
-                          child: Text(
-                            "advertisement",
-                            style: GoogleFonts.poppins(
-                                color: AppColor.colorbordercolor,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w500),
-                          ),
+                )
+              : Column(
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            Container(
+                              padding: EdgeInsets.symmetric(vertical: 5.0),
+                              alignment: Alignment.center,
+                              width: double.infinity,
+                              child: Text(
+                                "${rasidatamain!.name!} ராசி அன்பர்களே..!",
+                                style: GoogleFonts.anekTamil(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColor.colorBlack),
+                              ),
+                            ),
+                            Container(
+                              padding: EdgeInsets.symmetric(vertical: 5.0),
+                              width: double.infinity,
+                              alignment: Alignment.center,
+                              child: Text(
+                                "${widget.date.split("==")[0]} முதல்${widget.date.split("==")[1]} வரை",
+                                style: GoogleFonts.anekTamil(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w500,
+                                    color: Color(0xFFD40000)),
+                              ),
+                            ),
+                            shimmerImageCard(rasidatamain!.imageUrl ?? ""),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            rasidatamain!.kiraganam!.isNotEmpty
+                                ? formatTable(
+                                    "கிரக அமைப்புகள்", rasidatamain!.kiraganam!)
+                                : SizedBox(),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            rasidatamain!.weeklyKiraganam!.isNotEmpty
+                                ? formatTable("இந்த வார கிரக மாற்றம்",
+                                    rasidatamain!.weeklyKiraganam!)
+                                : SizedBox(),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            formatTable("பலன்கள்", rasidatamain!.advantages!),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            formatTable("வழிபாடு", rasidatamain!.prayers!),
+                            SizedBox(
+                              height: 50,
+                            )
+                          ],
                         ),
                       ),
-              ],
-            ),
+                    ),
+                    _isBannerAdReady && _bannerAd != null
+                        ? Container(
+                            alignment: Alignment.center,
+                            width: _bannerAd!.size.width.toDouble(),
+                            height: _bannerAd!.size.height.toDouble(),
+                            child: AdWidget(ad: _bannerAd!),
+                          )
+                        : SizedBox(
+                            height: 50,
+                            child: Center(
+                              child: Text(
+                                "advertisement",
+                                style: GoogleFonts.poppins(
+                                    color: AppColor.colorbordercolor,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w500),
+                              ),
+                            ),
+                          ),
+                  ],
+                ),
     );
   }
 }

@@ -109,6 +109,12 @@ class _NewsPageState extends State<NewsPage>
         image: "assets/images/categorysvg/Health.svg"),
   ];
 
+  final ScrollController _categoryScrollController = ScrollController();
+
+  final Map<String, GlobalKey> _categoryKeys = {};
+
+  String? _previousSelectedCategory;
+
   @override
   void initState() {
     super.initState();
@@ -123,21 +129,61 @@ class _NewsPageState extends State<NewsPage>
   @override
   void dispose() {
     super.dispose();
+    _categoryScrollController.dispose();
   }
 
   Future<void> handleView(String postId) async {
     APIServices().updateviewsarticeviews(postId);
   }
 
+  // void _onCategoryTap(String categoryValue) {
+  //   final p = context.read<HomeProvider>();
+  //   if (p.trendingNewsCategory == categoryValue) return;
+  //   p.changeTrendingnewsCategory(categoryValue);
+  //   final sc = PrimaryScrollController.of(context);
+  //   if (sc.hasClients) {
+  //     sc.animateTo(0,
+  //         duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+  //   }
+  // }
+
   void _onCategoryTap(String categoryValue) {
-    final p = context.read<HomeProvider>();
-    if (p.trendingNewsCategory == categoryValue) return;
-    p.changeTrendingnewsCategory(categoryValue);
-    final sc = PrimaryScrollController.of(context);
-    if (sc.hasClients) {
-      sc.animateTo(0,
-          duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+    final provider = context.read<HomeProvider>();
+
+    if (provider.trendingNewsCategory.toString() == categoryValue) {
+      return;
     }
+
+    provider.changeTrendingnewsCategory(categoryValue);
+    final primaryController = PrimaryScrollController.maybeOf(context);
+
+    if (primaryController != null && primaryController.hasClients) {
+      primaryController.animateTo(
+        primaryController.position.minScrollExtent,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    }
+    _scrollToSelectedCategory(categoryValue);
+  }
+
+  void _scrollToSelectedCategory(String categoryId) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      final selectedKey = _categoryKeys[categoryId];
+      final selectedContext = selectedKey?.currentContext;
+
+      if (selectedContext == null) return;
+
+      Scrollable.ensureVisible(
+        selectedContext,
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeInOut,
+        alignment: 0.0,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.explicit,
+      );
+    });
   }
 
   void _onInnerScroll(ScrollNotification scrollInfo) {
@@ -240,6 +286,135 @@ class _NewsPageState extends State<NewsPage>
               },
               child: _buildArticleList(),
             ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildCategoryBar() {
+    return Consumer<HomeProvider>(
+      builder: (_, provider, __) {
+        final selectedCategory = provider.trendingNewsCategory?.toString();
+
+        if (_previousSelectedCategory != selectedCategory) {
+          _previousSelectedCategory = selectedCategory;
+
+          if (selectedCategory != null && selectedCategory.isNotEmpty) {
+            _scrollToSelectedCategory(selectedCategory);
+          }
+        }
+
+        return SizedBox(
+          height: _kCategoryBarHeight,
+          child: ListView.separated(
+            controller: _categoryScrollController,
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 5),
+            physics: const BouncingScrollPhysics(),
+            itemCount: alltabs.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 8),
+            itemBuilder: (_, index) {
+              final cat = alltabs[index];
+              final categoryId = cat.id.toString();
+
+              _categoryKeys.putIfAbsent(
+                categoryId,
+                GlobalKey.new,
+              );
+
+              final isSelected = selectedCategory == categoryId;
+              final isDark = ThemeStore.isDark;
+
+              return Container(
+                key: _categoryKeys[categoryId],
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _onCategoryTap(categoryId),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    curve: Curves.easeOut,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        width: 1,
+                        color: isSelected
+                            ? Colors.transparent
+                            : isDark
+                                ? AppColor.colordarkborder
+                                : AppColor.colorlightborder,
+                      ),
+                      color: isSelected
+                          ? null
+                          : isDark
+                              ? const Color(0xFF12121A)
+                              : const Color(0xFFF6F6F6),
+                      gradient: isSelected
+                          ? const LinearGradient(
+                              begin: Alignment.centerLeft,
+                              end: Alignment.centerRight,
+                              colors: [
+                                Color(0xFF720A84),
+                                Color(0xFFCA11EA),
+                              ],
+                            )
+                          : null,
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SvgPicture.asset(
+                          cat.image,
+                          height: 26,
+                          width: 26,
+                          colorFilter: ColorFilter.mode(
+                            isSelected
+                                ? Colors.white
+                                : isDark
+                                    ? const Color(0xFFB8B8C7)
+                                    : const Color(0xFF595151),
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          Constants.Applanguage == "English"
+                              ? cat.title ?? ""
+                              : cat.tamiltitle ?? "",
+                          style: Constants.Applanguage == "English"
+                              ? GoogleFonts.poppins(
+                                  fontSize: 13,
+                                  fontWeight: isSelected
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                  color: isSelected
+                                      ? AppColor.colorWhite
+                                      : isDark
+                                          ? const Color(0xFFB8B8C7)
+                                          : const Color(0xFF595151),
+                                )
+                              : GoogleFonts.anekTamil(
+                                  fontSize: 13,
+                                  fontWeight: isSelected
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                  color: isSelected
+                                      ? AppColor.colorWhite
+                                      : isDark
+                                          ? const Color(0xFFB8B8C7)
+                                          : const Color(0xFF595151),
+                                ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
         );
       },
@@ -533,96 +708,96 @@ class _NewsPageState extends State<NewsPage>
   }
 
   // ── Category bar ───────────────────────────────────────────────
-  Widget _buildCategoryBar() {
-    return Consumer<HomeProvider>(
-      builder: (_, p, __) => SizedBox(
-        height: _kCategoryBarHeight, // 40
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 5),
-          physics: const BouncingScrollPhysics(),
-          itemCount: alltabs.length,
-          separatorBuilder: (_, __) => const SizedBox(width: 8),
-          itemBuilder: (_, i) {
-            final cat = alltabs[i];
-            final isSelected = p.trendingNewsCategory == cat.id;
-            final isDark = ThemeStore.isDark;
-            return GestureDetector(
-              onTap: () => _onCategoryTap(cat.id!),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeOut,
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    width: 1,
-                    color: ThemeStore.isDark
-                        ? AppColor.colordarkborder
-                        : AppColor.colorlightborder,
-                  ),
-                  color: isSelected
-                      ? null
-                      : isDark
-                          ? const Color(0xFF12121A)
-                          : Color(0xFFF6F6F6),
-                  gradient: isSelected
-                      ? const LinearGradient(
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                          colors: [Color(0xFF720A84), Color(0xFFCA11EA)],
-                        )
-                      : null,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Row(
-                  children: [
-                    SvgPicture.asset(
-                      cat.image,
-                      height: 26,
-                      width: 26,
-                      color: isSelected
-                          ? Colors.white
-                          : isDark
-                              ? const Color(0xFFB8B8C7)
-                              : const Color(0xFF595151),
-                    ),
-                    Text(
-                      Constants.Applanguage == "English"
-                          ? cat.title!
-                          : cat.tamiltitle!,
-                      style: Constants.Applanguage == "English"
-                          ? GoogleFonts.poppins(
-                              fontSize: 13,
-                              fontWeight: isSelected
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                              color: isSelected
-                                  ? AppColor.colorWhite
-                                  : isDark
-                                      ? const Color(0xFFB8B8C7)
-                                      : const Color(0xFF595151),
-                            )
-                          : GoogleFonts.anekTamil(
-                              fontSize: 13,
-                              fontWeight: isSelected
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                              color: isSelected
-                                  ? AppColor.colorWhite
-                                  : isDark
-                                      ? const Color(0xFFB8B8C7)
-                                      : const Color(0xFF595151),
-                            ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        ),
-      ),
-    );
-  }
+  // Widget _buildCategoryBar() {
+  //   return Consumer<HomeProvider>(
+  //     builder: (_, p, __) => SizedBox(
+  //       height: _kCategoryBarHeight, // 40
+  //       child: ListView.separated(
+  //         scrollDirection: Axis.horizontal,
+  //         padding: const EdgeInsets.symmetric(horizontal: 5),
+  //         physics: const BouncingScrollPhysics(),
+  //         itemCount: alltabs.length,
+  //         separatorBuilder: (_, __) => const SizedBox(width: 8),
+  //         itemBuilder: (_, i) {
+  //           final cat = alltabs[i];
+  //           final isSelected = p.trendingNewsCategory == cat.id;
+  //           final isDark = ThemeStore.isDark;
+  //           return GestureDetector(
+  //             onTap: () => _onCategoryTap(cat.id!),
+  //             child: AnimatedContainer(
+  //               duration: const Duration(milliseconds: 200),
+  //               curve: Curves.easeOut,
+  //               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+  //               decoration: BoxDecoration(
+  //                 border: Border.all(
+  //                   width: 1,
+  //                   color: ThemeStore.isDark
+  //                       ? AppColor.colordarkborder
+  //                       : AppColor.colorlightborder,
+  //                 ),
+  //                 color: isSelected
+  //                     ? null
+  //                     : isDark
+  //                         ? const Color(0xFF12121A)
+  //                         : Color(0xFFF6F6F6),
+  //                 gradient: isSelected
+  //                     ? const LinearGradient(
+  //                         begin: Alignment.centerLeft,
+  //                         end: Alignment.centerRight,
+  //                         colors: [Color(0xFF720A84), Color(0xFFCA11EA)],
+  //                       )
+  //                     : null,
+  //                 borderRadius: BorderRadius.circular(24),
+  //               ),
+  //               child: Row(
+  //                 children: [
+  //                   SvgPicture.asset(
+  //                     cat.image,
+  //                     height: 26,
+  //                     width: 26,
+  //                     color: isSelected
+  //                         ? Colors.white
+  //                         : isDark
+  //                             ? const Color(0xFFB8B8C7)
+  //                             : const Color(0xFF595151),
+  //                   ),
+  //                   Text(
+  //                     Constants.Applanguage == "English"
+  //                         ? cat.title!
+  //                         : cat.tamiltitle!,
+  //                     style: Constants.Applanguage == "English"
+  //                         ? GoogleFonts.poppins(
+  //                             fontSize: 13,
+  //                             fontWeight: isSelected
+  //                                 ? FontWeight.w700
+  //                                 : FontWeight.w500,
+  //                             color: isSelected
+  //                                 ? AppColor.colorWhite
+  //                                 : isDark
+  //                                     ? const Color(0xFFB8B8C7)
+  //                                     : const Color(0xFF595151),
+  //                           )
+  //                         : GoogleFonts.anekTamil(
+  //                             fontSize: 13,
+  //                             fontWeight: isSelected
+  //                                 ? FontWeight.w700
+  //                                 : FontWeight.w500,
+  //                             color: isSelected
+  //                                 ? AppColor.colorWhite
+  //                                 : isDark
+  //                                     ? const Color(0xFFB8B8C7)
+  //                                     : const Color(0xFF595151),
+  //                           ),
+  //                   ),
+  //                 ],
+  //               ),
+  //             ),
+  //           );
+  //         },
+  //       ),
+  //     ),
+  //   );
+  // }
 }
 
 class _EmptyState extends StatelessWidget {
@@ -704,6 +879,7 @@ class _NewsfeedcardState extends State<Newsfeedcard> {
     required String postChannelId,
   }) async {
     APIServices().fetcharticeliewStatus(postId);
+    
     // final box = Hive.box('updateviews');
     // final myChannelId = "";
     // if (postChannelId.toString() == Constants.strUserId.toString()) {
@@ -898,7 +1074,7 @@ class _NewsfeedcardState extends State<Newsfeedcard> {
   Future<void> fetchCommentlegth() async {
     final articledid = widget.postId;
     final response = await http.get(Uri.parse(
-        "https://${APIConfig.appURL}/api/comment-length-post?post_id=${articledid}"));
+        "${APIConfig.appURL}comment-length-post?post_id=${articledid}"));
     try {
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -1286,22 +1462,22 @@ class _NewsfeedcardState extends State<Newsfeedcard> {
                                         ),
                                       ),
 
-                                      _divider(),
+                                      // _divider(),
 
-                                      /// MORE
-                                      Expanded(
-                                        flex: 2,
-                                        child: InkWell(
-                                          onTap: () {},
-                                          child: Icon(
-                                            Icons.more_vert,
-                                            color: ThemeStore.isDark
-                                                ? Color(0XFFBCBCBC)
-                                                : Color(0xFF7E7E7E),
-                                            size: 20,
-                                          ),
-                                        ),
-                                      ),
+                                      // /// MORE
+                                      // Expanded(
+                                      //   flex: 2,
+                                      //   child: InkWell(
+                                      //     onTap: () {},
+                                      //     child: Icon(
+                                      //       Icons.more_vert,
+                                      //       color: ThemeStore.isDark
+                                      //           ? Color(0XFFBCBCBC)
+                                      //           : Color(0xFF7E7E7E),
+                                      //       size: 20,
+                                      //     ),
+                                      //   ),
+                                      // ),
                                     ],
                                   ),
                                 ),
@@ -1360,56 +1536,6 @@ class _UpdatepostfeedviewState extends State<Updatepostfeedview> {
     // viewscount = int.tryParse(widget.articles.viewCount ?? "0") ?? 0;
     setState(() => isLoading = false);
   }
-
-  // Future<void> handleReaction({
-  //   required Box box,
-  //   required String postId,
-  //   required String newReaction, // "like" or "dislike"
-  //   required BuildContext context,
-  // }) async {
-  //   final currentReaction = box.get(postId);
-  //   print(Constants.isLoggedIn);
-
-  //   if (currentReaction == null) {
-  //     // First time reaction
-  //     await box.put(postId, newReaction);
-
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //       // apiLikeNewsnew(context, postId, newReaction, "");
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, "");
-  //     }
-  //   } else if (currentReaction == newReaction) {
-  //     // Remove same reaction
-  //     await box.delete(postId);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //       // apiLikeNewsnew(context, postId, "", newReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, "", newReaction);
-  //     }
-  //   } else if (currentReaction != "like") {
-  //     // Switching reaction
-  //     await box.put(postId, newReaction);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //       // apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     }
-  //   } else if (currentReaction != "dislike") {
-  //     // Switching reaction
-  //     await box.put(postId, newReaction);
-  //     print(APIConfig.authToken);
-  //     if (Constants.isLoggedIn) {
-  //       apiLikeloginlike(context, postId, newReaction);
-  //       // apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     } else {
-  //       apiLikeNewsnew(context, postId, newReaction, currentReaction);
-  //     }
-  //   }
-  // }
 
   Future<void> handlelikReaction({
     required Box box,
@@ -1530,13 +1656,14 @@ class _UpdatepostfeedviewState extends State<Updatepostfeedview> {
 
   Future<void> fetchCommentlegth() async {
     final articledid = widget.postId;
-    final response = await http.get(Uri.parse(
-        "https://${APIConfig.appURL}/api/comment-length?post_id=${articledid}"));
+    final api = "${APIConfig.appURL}comment-length?post_id=${articledid}";
+    print(api);
+    final response = await http.get(Uri.parse(api));
     try {
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
         final count = data["comment_count"];
-
+        print(count);
         context
             .read<HomeProvider>()
             .updateCommentCount(articledid, count.toString());
@@ -1917,22 +2044,22 @@ class _UpdatepostfeedviewState extends State<Updatepostfeedview> {
                                   ),
                                 ),
 
-                                _divider(),
+                                // _divider(),
 
-                                /// MORE
-                                Expanded(
-                                  flex: 2,
-                                  child: InkWell(
-                                    onTap: () {},
-                                    child: Icon(
-                                      Icons.more_vert,
-                                      color: ThemeStore.isDark
-                                          ? Color(0XFFBCBCBC)
-                                          : Color(0xFF7E7E7E),
-                                      size: 20,
-                                    ),
-                                  ),
-                                ),
+                                // /// MORE
+                                // Expanded(
+                                //   flex: 2,
+                                //   child: InkWell(
+                                //     onTap: () {},
+                                //     child: Icon(
+                                //       Icons.more_vert,
+                                //       color: ThemeStore.isDark
+                                //           ? Color(0XFFBCBCBC)
+                                //           : Color(0xFF7E7E7E),
+                                //       size: 20,
+                                //     ),
+                                //   ),
+                                // ),
                               ],
                             ),
                           ),

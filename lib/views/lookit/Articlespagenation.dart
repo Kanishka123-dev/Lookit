@@ -528,7 +528,7 @@ class _NewarticleState extends State<Newarticle> {
   }
 
   Future<void> fetchLikeStatus(int postId) async {
-    final url = Uri.parse('https://${APIConfig.appURL}/api/post-likecheck');
+    final url = Uri.parse('${APIConfig.appURL}/api/post-likecheck');
     print(url);
     APIConfig.authToken = await PreferenceManager.getPrefAccessToken();
     print(APIConfig.authToken);
@@ -583,7 +583,7 @@ class _NewarticleState extends State<Newarticle> {
 
   Future<void> _getCommendDetails(int postId) async {
     final response = await http.get(Uri.parse(
-        'https://${APIConfig.appURL}/api/get-post-comment-count/$postId'));
+        '${APIConfig.appURL}/api/get-post-comment-count/$postId'));
     // if (!mounted) return;
     if (response.statusCode == 200) {
       setState(() {

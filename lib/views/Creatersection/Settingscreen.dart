@@ -1,6 +1,7 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hive/hive.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:makkalcalendar/Providers/Authprovider.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
@@ -28,7 +29,7 @@ class SettingsScreenpage extends StatefulWidget {
 }
 
 class _SettingsScreenpageState extends State<SettingsScreenpage> {
-  int _selectedTab = 0;
+  int? _selectedTab;
   final List<String> _tabs = ['Dark Mode', 'Light Mode'];
 
   bool notificationsEnabled = true;
@@ -39,6 +40,7 @@ class _SettingsScreenpageState extends State<SettingsScreenpage> {
   String followedCreatorCount = "0";
 
   Future<void> loadData() async {
+    ReadingHistoryHiveService.refreshStorageSize();
     final historystorage =
         await ReadingHistoryHiveService.getHistoryStorageSize();
     bool playvideos = AppSettingsHiveService.getAutoPlay();
@@ -61,6 +63,7 @@ class _SettingsScreenpageState extends State<SettingsScreenpage> {
   void initState() {
     super.initState();
     loadData();
+    (_selectedTab = ThemeStore.isDarkNotifier.value ? 0 : 1);
   }
 
   final List<_SettingcontItem> menuItems2 = [
@@ -269,29 +272,61 @@ class _SettingsScreenpageState extends State<SettingsScreenpage> {
                                 setState(() => autoplayVideos = val);
                               }),
                         ),
-                        _settingRow(
-                          context,
-                          title: "Clear Cache",
-                          subtitle: "Free up $Stroage",
-                          svgname: "assets/images/svg/clearcache.svg",
-                          backcolor: Color(0xFF1A1500),
-                          trailing: GestureDetector(
-                            onTap: () {
-                              customDoubleButtonPopup(
-                                  context: context,
-                                  strTitle: "Clear Cache",
-                                  strMessage: "Clear all history details",
-                                  yesButtonName: "Clear",
-                                  noButtonName: "Cancel",
-                                  yesCallBack: (context) {
-                                    ReadingHistoryHiveService.clearHistory();
-                                  },
-                                  noCallBack: (context) => null);
-                            },
-                            child: Icon(Icons.arrow_forward_ios,
-                                color: highlihtColor),
-                          ),
-                        ),
+                        ValueListenableBuilder<String>(
+                          valueListenable:
+                              ReadingHistoryHiveService.storageNotifier,
+                          builder: (context, storage, child) {
+                            return _settingRow(
+                              context,
+                              title: "Clear Cache",
+                              subtitle: "Free up $storage",
+                              svgname: "assets/images/svg/clearcache.svg",
+                              backcolor: const Color(0xFF1A1500),
+                              trailing: GestureDetector(
+                                onTap: () {
+                                  customDoubleButtonPopup(
+                                    context: context,
+                                    strTitle: "Clear Cache",
+                                    strMessage: "Clear all history details",
+                                    yesButtonName: "Clear",
+                                    noButtonName: "Cancel",
+                                    yesCallBack: (context) {
+                                      ReadingHistoryHiveService.clearHistory();
+                                    },
+                                    noCallBack: (context) => null,
+                                  );
+                                },
+                                child: Icon(
+                                  Icons.arrow_forward_ios,
+                                  color: highlihtColor,
+                                ),
+                              ),
+                            );
+                          },
+                        )
+                        // _settingRow(
+                        //   context,
+                        //   title: "Clear Cache",
+                        //   subtitle: "Free up $Stroage",
+                        //   svgname: "assets/images/svg/clearcache.svg",
+                        //   backcolor: Color(0xFF1A1500),
+                        //   trailing: GestureDetector(
+                        //     onTap: () {
+                        //       customDoubleButtonPopup(
+                        //           context: context,
+                        //           strTitle: "Clear Cache",
+                        //           strMessage: "Clear all history details",
+                        //           yesButtonName: "Clear",
+                        //           noButtonName: "Cancel",
+                        //           yesCallBack: (context) {
+                        //             ReadingHistoryHiveService.clearHistory();
+                        //           },
+                        //           noCallBack: (context) => null);
+                        //     },
+                        //     child: Icon(Icons.arrow_forward_ios,
+                        //         color: highlihtColor),
+                        //   ),
+                        // ),
                       ],
                     ),
                   ),
@@ -375,8 +410,8 @@ class _SettingsScreenpageState extends State<SettingsScreenpage> {
             child: GestureDetector(
               onTap: () {
                 setState(() => _selectedTab = index);
-                // Sync with ThemeStore: 0 = Dark, 1 = Light
-                ThemeStore.isDarkNotifier.value = index == 0;
+
+                ThemeStore.setDark(index == 0);
               },
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 4),

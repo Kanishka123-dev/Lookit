@@ -1493,11 +1493,14 @@ class _UpdateprofileState extends State<Updateprofile> {
   String selectedmrg = "";
 
   labeltext(String value, Color textcolor) {
-    return Text(
-      value,
-      textAlign: TextAlign.left,
-      style: GoogleFonts.poppins(
-          color: textcolor, fontSize: 14, fontWeight: FontWeight.w500),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5.0),
+      child: Text(
+        value,
+        textAlign: TextAlign.left,
+        style: GoogleFonts.poppins(
+            color: textcolor, fontSize: 14, fontWeight: FontWeight.w500),
+      ),
     );
   }
 

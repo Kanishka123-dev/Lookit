@@ -128,74 +128,61 @@ class _NatchathiraviewState extends State<Natchathiraview> {
       child: Scaffold(
         backgroundColor: AppColor.colorWhite,
         appBar: AppBar(
-          title: Text("மக்கள் நாட்காட்டி",
-              style: AppStyle.textStyleBold.copyWith(
-                color: AppColor.colorPrimary,
-                fontSize: 18,
-              )),
           backgroundColor: Colors.white,
-          // centerTitle: true,
+          title: Text(
+            "மக்கள் நாட்காட்டி",
+            style: GoogleFonts.anekTamil(
+                fontSize: 15,
+                color: AppColor.colorBlack,
+                fontWeight: FontWeight.w700),
+          ),
           leading: IconButton(
-              onPressed: () {
-                AdMobHelper.showInterstitialastrosection();
-                navigatePop(context);
-              },
-              icon: Image.asset(
-                AppImage.lookitnavback,
-                height: 24,
-                width: 24,
-              )),
+            icon: Image.asset(
+              AppImage.lookitnavback,
+              height: 24,
+              width: 24,
+            ),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          ),
           actions: [
-            TextButton(
-              onPressed: _increaseFontSize,
-              child: const Text(
-                'A+',
-                style: TextStyle(color: AppColor.colorPrimary, fontSize: 18),
-              ),
-            ),
-            TextButton(
-              onPressed: _decreaseFontSize,
-              child: const Text(
-                'A-',
-                style: TextStyle(color: AppColor.colorPrimary, fontSize: 18),
-              ),
-            ),
+            // TextButton(
+            //   onPressed: _increaseFontSize,
+            //   child: const Text(
+            //     'A+',
+            //     style: TextStyle(color: AppColor.colorPrimary, fontSize: 18),
+            //   ),
+            // ),
+            // TextButton(
+            //   onPressed: _decreaseFontSize,
+            //   child: const Text(
+            //     'A-',
+            //     style: TextStyle(color: AppColor.colorPrimary, fontSize: 18),
+            //   ),
+            // ),
+            // IconButton(
+            //     onPressed: () async {
+            //       String formatShareURL =
+            //           "https://www.readersmenu.com/rasi-common?id=${widget.id}";
+
+            //       final imgpath = "assets/images/rasipalan/rasicommon.webp";
+
+            //       ByteData bytes = await rootBundle.load(imgpath);
+            //       Uint8List list = bytes.buffer.asUint8List();
+            //       final tempDir = await getTemporaryDirectory();
+            //       final file = await File('${tempDir.path}/sample.png').create();
+            //       await file.writeAsBytes(list);
+            //       Share.shareXFiles([XFile(file.path, mimeType: 'image/png')],
+            //           subject: "மக்கள் நாட்காட்டி",
+            //           text: Uri.encodeFull(formatShareURL));
+            //     },
+            //     icon: Icon(
+            //       Icons.share,
+            //       color: AppColor.colorPrimary,
+            //     ))
           ],
         ),
-        // appBar: AppBar(
-        //   backgroundColor: AppColor.colorWhite,
-        //   shape: const Border(bottom: BorderSide(color: Color(0xFFA6A6A6))),
-        //   surfaceTintColor: AppColor.colorWhite,
-        //   elevation: 3,
-        //   leading: IconButton(
-        //     icon: const Icon(Icons.arrow_back, color: AppColor.colorPrimary),
-        //     onPressed: () {
-        //       AdMobHelper.showInterstitialastrosection();
-        //       navigatePop(context);
-        //     },
-        //   ),
-        //   title: Text(
-        //     "மக்கள் நாட்காட்டி",
-        //     style: AppStyle.txtTitle
-        //         .copyWith(fontSize: 20, color: AppColor.colorPrimary),
-        //   ),
-        //   actions: [
-        //     TextButton(
-        //       onPressed: _increaseFontSize,
-        //       child: const Text(
-        //         'A+',
-        //         style: TextStyle(color: AppColor.colorPrimary, fontSize: 18),
-        //       ),
-        //     ),
-        //     TextButton(
-        //       onPressed: _decreaseFontSize,
-        //       child: const Text(
-        //         'A-',
-        //         style: TextStyle(color: AppColor.colorPrimary, fontSize: 18),
-        //       ),
-        //     ),
-        //   ],
-        // ),
         body: isLoading
             ? Column(
                 mainAxisAlignment: MainAxisAlignment.center,
