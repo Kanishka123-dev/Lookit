@@ -247,7 +247,7 @@ class _CreaterdashboardState extends State<Createrdashboard> {
                                                     width: 3,
                                                   ),
                                                   Text(
-                                                    "Creater",
+                                                    "Creator",
                                                     style: GoogleFonts.dmSans(
                                                         fontSize: 10,
                                                         color:

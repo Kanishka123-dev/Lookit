@@ -166,7 +166,7 @@ Widget followcard(FollowedChannel data, BuildContext context) {
                         width: 3,
                       ),
                       Text(
-                        "Creater",
+                        "Creator",
                         style: GoogleFonts.dmSans(
                             fontSize: 8, color: Color(0xffC084FC)),
                       ),

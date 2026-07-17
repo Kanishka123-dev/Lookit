@@ -5,7 +5,8 @@ class APIConfig {
   static const String baseURL = "https://tnreaders.in/mobile/";
   static const String baseURL2 = "https://tnreaders.in/api/";
   // static const String appURL = "https://${APIConfig.appURL}/api/";
-  static const String appURL = "https://stage.mpdatahub.com/api/";
+  // static const String appURL = "https://stage.mpdatahub.com/api/";
+  static const String appURL = "https://users.mpdatahub.com/api/";
   static const String subURL = "https://tnreaders.in/api/";
   static const String mediaURL = "https://media.mpdatahub.com/";
   static const String appTerms = "https://mpeoples.in/termsandconditions/";

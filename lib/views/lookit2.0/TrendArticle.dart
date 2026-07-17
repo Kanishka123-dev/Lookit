@@ -1494,13 +1494,17 @@ class _ArticleRowCard extends StatelessWidget {
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: CachedNetworkImage(
-                  imageUrl: post.webThumbnail ?? "",
-                  fit: BoxFit.cover,
-                  placeholder: (context, url) => const Center(
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  ),
-                  errorWidget: (context, url, error) => const Icon(Icons.error),
-                ),
+                    imageUrl: post.webThumbnail ?? "",
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) => const Center(
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                    errorWidget: (context, url, error) {
+                      return Image.asset(
+                        "assets/images/lookithome/withoutarticle3.png",
+                        fit: BoxFit.cover,
+                      );
+                    }),
               )
             ],
           );

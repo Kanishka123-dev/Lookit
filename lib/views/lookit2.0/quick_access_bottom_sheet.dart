@@ -43,10 +43,10 @@ class QuickAccessBottomSheet extends StatelessWidget {
         label: "Petrol Price",
         image: "assets/images/lookithome/petrol.png",
         object: "petrol"),
-    _TileData(
-        label: 'Gold Rate',
-        image: "assets/images/lookithome/Gold.png",
-        object: "gold"),
+    // _TileData(
+    //     label: 'Gold Rate',
+    //     image: "assets/images/lookithome/Gold.png",
+    //     object: "gold"),
     _TileData(
         label: 'RTO Details',
         image: "assets/images/lookithome/rto.png",

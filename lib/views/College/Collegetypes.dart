@@ -6,7 +6,12 @@ import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/utils/Constants.dart';
 import 'package:makkalcalendar/core/utils/theme_store.dart';
 import 'package:makkalcalendar/core/widgets/WidgetSupport.dart';
+import 'package:makkalcalendar/models/home/Collegelistmodal.dart';
 import 'package:makkalcalendar/views/College/Pharmacycollege.dart';
+import 'package:makkalcalendar/views/College/DentalCollegeListPage.dart';
+import 'package:makkalcalendar/views/College/Mbbscollegelist.dart';
+import 'package:makkalcalendar/views/College/Enggcollegelist.dart';
+import 'package:makkalcalendar/views/College/Artscollegelists.dart';
 import 'package:provider/provider.dart';
 import 'package:lottie/lottie.dart';
 
@@ -18,15 +23,66 @@ class InstitutionsScreen extends StatefulWidget {
 }
 
 class _InstitutionsScreenState extends State<InstitutionsScreen> {
+  // List<CategoryTab> kCategories = [
+  //   CategoryTab('Modern Medicine', "", Icons.local_hospital, "modern_medicine"),
+  //   CategoryTab('Dental', "", Icons.medical_services, "dental_physio"),
+  //   CategoryTab('AYUSH', "", Icons.eco, "ayush"),
+  //   CategoryTab('MBBS', "", Icons.menu_book, "mbbs"),
+  //   CategoryTab('Nursing', "", Icons.medication_liquid, "nursing"),
+  //   CategoryTab('Pharmacy', "", Icons.local_pharmacy, "pharmacy"),
+  //   CategoryTab('Arts', "", Icons.palette, "arts"),
+  //   CategoryTab('Engineering', "", Icons.build, "engineering"),
+  // ];
+
   List<CategoryTab> kCategories = [
-    CategoryTab('Modern Medicine', "", Icons.local_hospital, "modern_medicine"),
-    CategoryTab('Dental', "", Icons.medical_services, "dental_physio"),
-    CategoryTab('AYUSH', "", Icons.eco, "ayush"),
-    CategoryTab('MBBS', "", Icons.menu_book, "mbbs"),
-    CategoryTab('Nursing', "", Icons.medication_liquid, "nursing"),
-    CategoryTab('Pharmacy', "", Icons.local_pharmacy, "pharmacy"),
-    CategoryTab('Arts', "", Icons.palette, "arts"),
-    CategoryTab('Engineering', "", Icons.build, "engineering"),
+    CategoryTab(
+      'Modern Medicine',
+      'நவீன மருத்துவம்',
+      Icons.local_hospital,
+      'modern_medicine',
+    ),
+    CategoryTab(
+      'Dental',
+      'பல் மருத்துவம்',
+      Icons.medical_services,
+      'dental_physio',
+    ),
+    CategoryTab(
+      'AYUSH',
+      'ஆயுஷ் மருத்துவம்',
+      Icons.eco,
+      'ayush',
+    ),
+    CategoryTab(
+      'MBBS',
+      'எம்.பி.பி.எஸ்',
+      Icons.menu_book,
+      'mbbs',
+    ),
+    CategoryTab(
+      'Nursing',
+      'செவிலியர் படிப்பு',
+      Icons.medication_liquid,
+      'nursing',
+    ),
+    CategoryTab(
+      'Pharmacy',
+      'மருந்தியல்',
+      Icons.local_pharmacy,
+      'pharmacy',
+    ),
+    CategoryTab(
+      'Arts',
+      'கலை மற்றும் அறிவியல்',
+      Icons.palette,
+      'arts',
+    ),
+    CategoryTab(
+      'Engineering',
+      'பொறியியல்',
+      Icons.build,
+      'engineering',
+    ),
   ];
 
   @override
@@ -290,43 +346,48 @@ Widget _buildList() {
 
       switch (value.trendingNewsCategory) {
         case "modern_medicine":
-          return PharmacyCollegeListPage(
-            filteredCollegeList: collegeData!.pharmacy ?? [],
+          return DentalCollegeListPage(
+            key: const ValueKey("modern_medicine"),
+            collegeList: collegeData?.modern_medicine ?? [],
           );
 
         case "dental_physio":
-          return const Center(
-            child: Text("Dental & Physiotherapy"),
+          return DentalCollegeListPage(
+            key: const ValueKey("dental_physio"),
+            collegeList: collegeData?.dentalcollege ?? [],
           );
 
         case "ayush":
-          return const Center(
-            child: Text("AYUSH"),
+          return DentalCollegeListPage(
+            key: const ValueKey("ayush"),
+            collegeList: collegeData?.ayush ?? [],
           );
 
         case "mbbs":
-          return const Center(
-            child: Text("MBBS"),
+          return MbbsCollegeListPage(
+            collegeList: collegeData?.mbbs ?? [],
           );
 
         case "nursing":
-          return const Center(
-            child: Text("Nursing"),
+          return DentalCollegeListPage(
+            key: const ValueKey("nursing"),
+            collegeList: collegeData?.nursing ?? [],
           );
 
         case "pharmacy":
           return PharmacyCollegeListPage(
-            filteredCollegeList: collegeData!.pharmacy ?? [],
+            key: const ValueKey("pharmacy"),
+            filteredCollegeList: collegeData?.pharmacy ?? [],
           );
 
         case "arts":
-          return const Center(
-            child: Text("Arts & Science"),
+          return ArtsCollegeListPage(
+            collegeList: collegeData?.arts ?? [],
           );
 
         case "engineering":
-          return const Center(
-            child: Text("Engineering"),
+          return EngineeringCollegeListPage(
+            collegeList: collegeData?.engineering ?? [],
           );
 
         default:
@@ -341,7 +402,6 @@ Widget _buildList() {
 class CategoryTab {
   final String label;
   final String tamillabel;
-
   final IconData icon;
   final String category;
   const CategoryTab(this.label, this.tamillabel, this.icon, this.category);

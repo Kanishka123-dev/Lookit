@@ -1,14 +1,14 @@
 import 'package:makkalcalendar/core/utils/Support.dart';
 
 class CollegeResponse {
-  final List<GovtCollegeModernMedicine> modern_medicine;
+  final List<DentalCollege> modern_medicine;
   final List<PharmacyCollege> pharmacy;
   // final List<GovCollegeDentalPhysio> dental_physio;
   final List<MbbsCollege> mbbs;
-  final List<NursingCollege> nursing;
-  final List<GovtCollegeAyush> ayush;
+  final List<DentalCollege> nursing;
+  final List<DentalCollege> ayush;
   final List<ArtscollegeCollege> arts;
-  final List<TnseaCollegeElement> engineering;
+  final List<EngineeringCollege> engineering;
   final List<DentalCollege> dentalcollege;
 
   CollegeResponse({
@@ -26,7 +26,7 @@ class CollegeResponse {
   factory CollegeResponse.fromJson(Map<String, dynamic> json) {
     return CollegeResponse(
       modern_medicine: (json['Modernmedicinecollege'] as List? ?? [])
-          .map((e) => GovtCollegeModernMedicine.fromJson(e))
+          .map((e) => DentalCollege.fromJson(e))
           .toList(),
       pharmacy: (json['pharmacycollege'] as List)
           .map((e) => PharmacyCollege.fromJson(e))
@@ -38,16 +38,16 @@ class CollegeResponse {
           .map((e) => MbbsCollege.fromJson(e))
           .toList(),
       nursing: (json['nursingcollege'] as List? ?? [])
-          .map((e) => NursingCollege.fromJson(e))
+          .map((e) => DentalCollege.fromJson(e))
           .toList(),
       ayush: (json['ayushcollege'] as List? ?? [])
-          .map((e) => GovtCollegeAyush.fromJson(e))
+          .map((e) => DentalCollege.fromJson(e))
           .toList(),
       arts: (json['artscolleges'] as List? ?? [])
           .map((e) => ArtscollegeCollege.fromJson(e))
           .toList(),
       engineering: (json['tnengg-colleges'] as List? ?? [])
-          .map((e) => TnseaCollegeElement.fromJson(e))
+          .map((e) => EngineeringCollege.fromJson(e))
           .toList(),
       dentalcollege: (json['Dentalcolleges'] as List? ?? [])
           .map((e) => DentalCollege.fromJson(e))

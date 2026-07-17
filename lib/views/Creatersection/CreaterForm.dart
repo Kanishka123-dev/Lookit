@@ -1204,7 +1204,7 @@ class _Step1BasicDetailsState extends State<Step1BasicDetails> {
                   ),
                 ),
 
-                // SizedBox(height: 5),
+                SizedBox(height: 5),
                 _FieldLabel('Bio', widget.isDark),
                 const SizedBox(height: 6),
                 TextFormField(
@@ -1239,7 +1239,7 @@ class _Step1BasicDetailsState extends State<Step1BasicDetails> {
                     hintText: 'Write a short bio...',
                     isDark: widget.isDark,
                     prefixIcon: Icon(
-                      Icons.edit,
+                      Icons.edit_document,
                       color: widget.isDark ? Colors.white70 : Colors.black54,
                     ),
                   ),
@@ -1393,6 +1393,8 @@ class Step2Verify extends StatefulWidget {
 }
 
 class _Step2VerifyState extends State<Step2Verify> with CodeAutoFill {
+
+  String mobilenumber = formatMobileNumber(Constants.strMobileNumber);
   @override
   void initState() {
     super.initState();
@@ -1435,7 +1437,8 @@ class _Step2VerifyState extends State<Step2Verify> with CodeAutoFill {
           _VerifyMethodTile(
             icon: Icons.phone_outlined,
             title: 'Mobile OTP',
-            subtitle: 'Verify via ${Constants.strMobileNumber}',
+            subtitle:
+                'Verify via ${mobilenumber}',
             isdark: widget.isDark,
             selected: widget.mobileVerified,
             onTap: widget.onToggleMobile,

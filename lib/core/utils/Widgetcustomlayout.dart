@@ -603,7 +603,7 @@ class CommonReportDialog {
                 if (response.code == 200) {
                   Navigator.pop(dialogContext);
 
-                  successtoast("Report successfully");
+                  successtoast("Report submitted successfully");
 
                   onSuccess?.call();
                 } else {

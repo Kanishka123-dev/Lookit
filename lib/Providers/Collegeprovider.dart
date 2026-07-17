@@ -59,6 +59,7 @@ class Collegeprovider extends ChangeNotifier {
   Future<void> changeTrendingnewsCategory(
     String categoryValue,
   ) async {
+    print(categoryValue);
     if (trendingNewsCategory == categoryValue) return;
 
     trendingNewsCategory = categoryValue;
@@ -92,6 +93,15 @@ class Collegeprovider extends ChangeNotifier {
       }
 
       collegedata = CollegeResponse.fromJson(jsonData);
+
+      print(collegedata!.arts.length);
+      print(collegedata!.ayush.length);
+      print(collegedata!.dentalcollege.length);
+      print(collegedata!.engineering.length);
+      print(collegedata!.mbbs.length);
+      print(collegedata!.modern_medicine.length);
+      print(collegedata!.nursing.length);
+      print(collegedata!.pharmacy.length);
 
       debugPrint('College data loaded successfully');
     } on FlutterError catch (e, stackTrace) {

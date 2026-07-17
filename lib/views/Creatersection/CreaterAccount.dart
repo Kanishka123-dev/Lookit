@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:makkalcalendar/Providers/Authprovider.dart';
 import 'package:vibration/vibration.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -164,7 +165,8 @@ class _CreaterAccountState extends State<CreaterAccount> {
       ),
     ];
 
-    return Consumer(builder: (context, value, child) {
+    return Consumer<fetchAuthprovider>(
+        builder: (context, providervalue, child) {
       return ValueListenableBuilder(
           valueListenable: ThemeStore.isDarkNotifier,
           builder: (context, value, child) {
@@ -218,514 +220,537 @@ class _CreaterAccountState extends State<CreaterAccount> {
                       ],
                     ),
                     body: Consumer<HomeProvider>(builder: (_, p, __) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: RefreshIndicator(
-                          onRefresh: () async {
-                            fetchProfile();
-                          },
+                      return RefreshIndicator(
+                        onRefresh: () async {
+                          providervalue.fetchProfile();
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
                           child: SingleChildScrollView(
-                            child: Column(
-                              children: [
-                                GestureDetector(
-                                  onTap: () {
-                                    // Handle tap, e.g., navigate to creator account details
-                                    print(
-                                        "Creator Account tapped! Navigating to details...");
-                                    print(
-                                        "Creator Account tapped! Navigating to details...");
-                                    if (!loggedin) {
-                                      showLoginBottomSheet();
-                                    } else {
-                                      navigatePush(context, Profileview());
-                                    }
+                            child: RefreshIndicator(
+                              onRefresh: () async {
+                                providervalue.fetchProfile();
+                              },
+                              child: Column(
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {
+                                      // Handle tap, e.g., navigate to creator account details
+                                      print(
+                                          "Creator Account tapped! Navigating to details...");
+                                      print(
+                                          "Creator Account tapped! Navigating to details...");
+                                      if (!loggedin) {
+                                        showLoginBottomSheet();
+                                      } else {
+                                        navigatePush(context, Profileview());
+                                      }
 
-                                    // navigatePush(context, Accountscreen());
-                                  },
-                                  child: Container(
-                                    height: 100,
-                                    margin: const EdgeInsets.symmetric(
-                                        horizontal: 10, vertical: 5),
-                                    width: double.infinity,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(12),
-                                      image: DecorationImage(
-                                          image: AssetImage(
-                                              AppImage.createraccount),
-                                          fit: BoxFit.cover),
-                                      border: Border.all(
-                                          color: bannerborderColor, width: 1),
-                                    ),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Stack(
-                                          children: [
-                                            Container(
-                                              height: 60,
-                                              width: 60,
-                                              margin:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 10),
-                                              decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                                color: const Color(0xFF2A1A4A),
-                                                border: Border.all(
+                                      // navigatePush(context, Accountscreen());
+                                    },
+                                    child: Container(
+                                      height: 100,
+                                      margin: const EdgeInsets.symmetric(
+                                          horizontal: 10, vertical: 5),
+                                      width: double.infinity,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                        image: DecorationImage(
+                                            image: AssetImage(
+                                                AppImage.createraccount),
+                                            fit: BoxFit.cover),
+                                        border: Border.all(
+                                            color: bannerborderColor, width: 1),
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Stack(
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                margin:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 10),
+                                                decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
                                                   color:
-                                                      const Color(0xFF7C3AED),
-                                                  width: 1,
+                                                      const Color(0xFF2A1A4A),
+                                                  border: Border.all(
+                                                    color:
+                                                        const Color(0xFF7C3AED),
+                                                    width: 1,
+                                                  ),
+                                                  image: (Constants
+                                                              .strprofileicon
+                                                              .isNotEmpty &&
+                                                          Constants
+                                                                  .strprofileicon !=
+                                                              "null")
+                                                      ? DecorationImage(
+                                                          image: NetworkImage(
+                                                              Constants
+                                                                  .strprofileicon),
+                                                          fit: BoxFit.cover,
+                                                        )
+                                                      : null,
                                                 ),
-                                                image: (Constants.strprofileicon
-                                                            .isNotEmpty &&
+                                                child: (Constants.strprofileicon
+                                                            .isEmpty ||
                                                         Constants
-                                                                .strprofileicon !=
+                                                                .strprofileicon ==
                                                             "null")
-                                                    ? DecorationImage(
-                                                        image: NetworkImage(
-                                                            Constants
-                                                                .strprofileicon),
-                                                        fit: BoxFit.cover,
+                                                    ? const Icon(
+                                                        Icons.person,
+                                                        color: Colors.white,
+                                                        size: 40,
                                                       )
                                                     : null,
                                               ),
-                                              child: (Constants.strprofileicon
-                                                          .isEmpty ||
-                                                      Constants
-                                                              .strprofileicon ==
-                                                          "null")
-                                                  ? const Icon(
-                                                      Icons.person,
-                                                      color: Colors.white,
-                                                      size: 40,
-                                                    )
-                                                  : null,
-                                            ),
-                                            Positioned(
-                                              bottom: 7,
-                                              right: 7,
-                                              child: Container(
-                                                height: 15,
-                                                width: 15,
-                                                decoration: BoxDecoration(
-                                                    border: Border.all(
-                                                        width: 0.5,
-                                                        color: Colors.white),
-                                                    color: Colors.green,
-                                                    shape: BoxShape.circle),
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                        Expanded(
-                                            flex: 4,
-                                            child: Stack(
-                                              children: [
-                                                Container(
-                                                    alignment:
-                                                        Alignment.centerLeft,
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            left: 16),
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: [
-                                                        Text(
-                                                          Constants.strUserName ==
-                                                                  ""
-                                                              ? "User"
-                                                              : Constants
-                                                                  .strUserName,
-                                                          style: GoogleFonts
-                                                              .poppins(
-                                                            fontSize: 17,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            color:
-                                                                Color.fromARGB(
-                                                                    255,
-                                                                    255,
-                                                                    255,
-                                                                    255),
+                                              Positioned(
+                                                bottom: 7,
+                                                right: 7,
+                                                child: Container(
+                                                  height: 15,
+                                                  width: 15,
+                                                  decoration: BoxDecoration(
+                                                      border: Border.all(
+                                                          width: 0.5,
+                                                          color: Colors.white),
+                                                      color: Colors.green,
+                                                      shape: BoxShape.circle),
+                                                ),
+                                              )
+                                            ],
+                                          ),
+                                          Expanded(
+                                              flex: 4,
+                                              child: Stack(
+                                                children: [
+                                                  Container(
+                                                      alignment:
+                                                          Alignment.centerLeft,
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              left: 16),
+                                                      child: Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .center,
+                                                        children: [
+                                                          Text(
+                                                            Constants.strUserName ==
+                                                                    ""
+                                                                ? "User"
+                                                                : Constants
+                                                                    .strUserName,
+                                                            style: GoogleFonts
+                                                                .poppins(
+                                                              fontSize: 17,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                              color: Color
+                                                                  .fromARGB(
+                                                                      255,
+                                                                      255,
+                                                                      255,
+                                                                      255),
+                                                            ),
                                                           ),
-                                                        ),
-                                                        SizedBox(
-                                                          height: 4,
-                                                        ),
-                                                        Text(
-                                                          Constants.strcity ==
-                                                                  ""
-                                                              ? ""
-                                                              : Constants
-                                                                  .strcity,
-                                                          style: GoogleFonts
-                                                              .poppins(
-                                                            fontSize: 13,
-                                                            fontWeight:
-                                                                FontWeight.w400,
-                                                            color: Color(
-                                                                0xFFA1A1A1),
+                                                          SizedBox(
+                                                            height: 4,
                                                           ),
-                                                        ),
-                                                      ],
-                                                    )),
-                                                Align(
-                                                    alignment:
-                                                        Alignment.topRight,
-                                                    child: Container(
-                                                        height: 30,
-                                                        width: 30,
-                                                        margin: const EdgeInsets
-                                                            .only(
-                                                            right: 5, top: 5),
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color:
-                                                              Color(0xFF2A1A4A),
-                                                          shape:
-                                                              BoxShape.circle,
-                                                          border: Border.all(
+                                                          Text(
+                                                            Constants.strcity ==
+                                                                    ""
+                                                                ? ""
+                                                                : Constants
+                                                                    .strcity,
+                                                            style: GoogleFonts
+                                                                .poppins(
+                                                              fontSize: 13,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w400,
                                                               color: Color(
-                                                                  0xFF7C3AED),
-                                                              width: 2),
-                                                        ),
-                                                        child: GestureDetector(
-                                                            onTap: () {
-                                                              if (!loggedin) {
-                                                                showLoginBottomSheet();
-                                                              } else {
-                                                                navigatePush(
-                                                                    context,
-                                                                    Updateprofile());
-                                                              }
-                                                            },
-                                                            child: Align(
-                                                              alignment:
-                                                                  Alignment
-                                                                      .topRight,
-                                                              child: Center(
-                                                                child: SvgPicture.asset(
-                                                                    height: 20,
-                                                                    width: 20,
-                                                                    AppImage
-                                                                        .ic_edit,
-                                                                    color: Color(
-                                                                        0xFFC084FC)),
-                                                              ),
-                                                            ))))
-                                              ],
-                                            )),
-                                      ],
+                                                                  0xFFA1A1A1),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      )),
+                                                  Align(
+                                                      alignment:
+                                                          Alignment.topRight,
+                                                      child: Container(
+                                                          height: 30,
+                                                          width: 30,
+                                                          margin:
+                                                              const EdgeInsets
+                                                                  .only(
+                                                                  right: 5,
+                                                                  top: 5),
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: Color(
+                                                                0xFF2A1A4A),
+                                                            shape:
+                                                                BoxShape.circle,
+                                                            border: Border.all(
+                                                                color: Color(
+                                                                    0xFF7C3AED),
+                                                                width: 2),
+                                                          ),
+                                                          child:
+                                                              GestureDetector(
+                                                                  onTap: () {
+                                                                    if (!loggedin) {
+                                                                      showLoginBottomSheet();
+                                                                    } else {
+                                                                      navigatePush(
+                                                                          context,
+                                                                          Updateprofile());
+                                                                    }
+                                                                  },
+                                                                  child: Align(
+                                                                    alignment:
+                                                                        Alignment
+                                                                            .topRight,
+                                                                    child:
+                                                                        Center(
+                                                                      child: SvgPicture.asset(
+                                                                          height:
+                                                                              20,
+                                                                          width:
+                                                                              20,
+                                                                          AppImage
+                                                                              .ic_edit,
+                                                                          color:
+                                                                              Color(0xFFC084FC)),
+                                                                    ),
+                                                                  ))))
+                                                ],
+                                              )),
+                                        ],
+                                      ),
                                     ),
                                   ),
-                                ),
-                                const SizedBox(height: 10),
-                                Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(horizontal: 8),
-                                  child: Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: Text(
-                                        "MY ACCOUNT",
-                                        style: GoogleFonts.poppins(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w600,
-                                          color: Color(0xFF7B2CBF),
-                                        ),
-                                      )),
-                                ),
-                                const SizedBox(height: 10),
-                                Container(
-                                  child: Column(
-                                    children: [
-                                      ValueListenableBuilder(
-                                          valueListenable: Hive.box(
-                                                  SaveposterHiveService.boxName)
-                                              .listenable(),
-                                          builder: (context, value, child) {
-                                            final savedpostcount = value.length;
+                                  const SizedBox(height: 10),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 8),
+                                    child: Align(
+                                        alignment: Alignment.centerLeft,
+                                        child: Text(
+                                          "MY ACCOUNT",
+                                          style: GoogleFonts.poppins(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w600,
+                                            color: Color(0xFF7B2CBF),
+                                          ),
+                                        )),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  Container(
+                                    child: Column(
+                                      children: [
+                                        ValueListenableBuilder(
+                                            valueListenable: Hive.box(
+                                                    SaveposterHiveService
+                                                        .boxName)
+                                                .listenable(),
+                                            builder: (context, value, child) {
+                                              final savedpostcount =
+                                                  value.length;
 
-                                            return naviagtecontainer(
-                                                context: context,
-                                                borderColor: borderColor,
-                                                boxcolor: boxColor,
-                                                TextColor: TextColor,
-                                                highlihtColor: highlihtColor,
-                                                item: accountOptions[0],
-                                                ontap: () {
-                                                  navigatePush(context,
-                                                      Savedposterslist());
-                                                },
-                                                countdetails:
-                                                    '$savedpostcount contents saved');
-                                          }),
-                                      naviagtecontainer(
-                                          context: context,
-                                          borderColor: borderColor,
-                                          boxcolor: boxColor,
-                                          TextColor: TextColor,
-                                          highlihtColor: highlihtColor,
-                                          item: accountOptions[1],
-                                          ontap: () {
-                                            navigatePush(
-                                                context, Readinghistorylist());
-                                          },
-                                          countdetails: accountOptions[1].desc),
-                                      ValueListenableBuilder<
-                                          Box<FollowedChannel>>(
-                                        valueListenable:
-                                            FollowHiveService.box.listenable(),
-                                        builder: (context, box, child) {
-                                          return naviagtecontainer(
+                                              return naviagtecontainer(
+                                                  context: context,
+                                                  borderColor: borderColor,
+                                                  boxcolor: boxColor,
+                                                  TextColor: TextColor,
+                                                  highlihtColor: highlihtColor,
+                                                  item: accountOptions[0],
+                                                  ontap: () {
+                                                    navigatePush(context,
+                                                        Savedposterslist());
+                                                  },
+                                                  countdetails:
+                                                      '$savedpostcount contents saved');
+                                            }),
+                                        naviagtecontainer(
                                             context: context,
                                             borderColor: borderColor,
                                             boxcolor: boxColor,
                                             TextColor: TextColor,
                                             highlihtColor: highlihtColor,
-                                            item: accountOptions[2],
+                                            item: accountOptions[1],
                                             ontap: () {
-                                              if (!loggedin) {
-                                                showLoginBottomSheet();
-                                              } else {
-                                                navigatePush(
-                                                    context, Followerslist());
-                                              }
+                                              navigatePush(context,
+                                                  Readinghistorylist());
                                             },
                                             countdetails:
-                                                "${box.length} creators followed",
-                                          );
-                                        },
-                                      ),
-                                      naviagtecontainer(
-                                          context: context,
-                                          borderColor: borderColor,
-                                          boxcolor: boxColor,
-                                          TextColor: TextColor,
-                                          highlihtColor: highlihtColor,
-                                          item: accountOptions[3],
-                                          ontap: () {
-                                            navigatePush(
-                                                context, SettingsScreenpage());
-                                          },
-                                          countdetails: accountOptions[3].desc)
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  child: ValueListenableBuilder(
-                                    valueListenable: Hive.box<UserProfileModel>(
-                                            HiveBoxes.userBox)
-                                        .listenable(),
-                                    builder: (context,
-                                        Box<UserProfileModel> box, _) {
-                                      final user = UserHiveService.getUser();
-                                      final String isCreator =
-                                          user?.isCreater?.toString() ?? "";
-
-                                      if (isCreator == "suspended") {
-                                        return _ContactSupportButton(
-                                          onTap: () {
-                                            Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (_) =>
-                                                    const AccountSuspendedPage(),
-                                              ),
+                                                accountOptions[1].desc),
+                                        ValueListenableBuilder<
+                                            Box<FollowedChannel>>(
+                                          valueListenable: FollowHiveService.box
+                                              .listenable(),
+                                          builder: (context, box, child) {
+                                            return naviagtecontainer(
+                                              context: context,
+                                              borderColor: borderColor,
+                                              boxcolor: boxColor,
+                                              TextColor: TextColor,
+                                              highlihtColor: highlihtColor,
+                                              item: accountOptions[2],
+                                              ontap: () {
+                                                if (!loggedin) {
+                                                  showLoginBottomSheet();
+                                                } else {
+                                                  navigatePush(
+                                                      context, Followerslist());
+                                                }
+                                              },
+                                              countdetails:
+                                                  "${box.length} creators followed",
                                             );
                                           },
-                                        );
-                                      }
+                                        ),
+                                        naviagtecontainer(
+                                            context: context,
+                                            borderColor: borderColor,
+                                            boxcolor: boxColor,
+                                            TextColor: TextColor,
+                                            highlihtColor: highlihtColor,
+                                            item: accountOptions[3],
+                                            ontap: () {
+                                              navigatePush(context,
+                                                  SettingsScreenpage());
+                                            },
+                                            countdetails:
+                                                accountOptions[3].desc)
+                                      ],
+                                    ),
+                                  ),
+                                  Container(
+                                    child: ValueListenableBuilder(
+                                      valueListenable:
+                                          Hive.box<UserProfileModel>(
+                                                  HiveBoxes.userBox)
+                                              .listenable(),
+                                      builder: (context,
+                                          Box<UserProfileModel> box, _) {
+                                        final user = UserHiveService.getUser();
+                                        final String isCreator =
+                                            user?.isCreater?.toString() ?? "";
 
-                                      if (isCreator == "pending") {
-                                        return _VerificationPendingButton(
-                                          onTap: () {
-                                            navigatePush(context,
-                                                ChannelPendingApprovalPage());
-                                          },
-                                        );
-                                      }
+                                        if (isCreator == "suspended") {
+                                          return _ContactSupportButton(
+                                            onTap: () {
+                                              Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (_) =>
+                                                      const AccountSuspendedPage(),
+                                                ),
+                                              );
+                                            },
+                                          );
+                                        }
 
-                                      if (isCreator == "approved") {
-                                        return GestureDetector(
-                                          onTap: () {
-                                            navigatePush(
-                                                context, Createrdashboard());
-                                          },
-                                          child: Container(
-                                            height: 60,
-                                            width: double.maxFinite,
-                                            margin: EdgeInsets.symmetric(
-                                                horizontal: 12, vertical: 5),
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 5, vertical: 2),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                              gradient: const LinearGradient(
-                                                begin: Alignment.centerLeft,
-                                                end: Alignment.centerRight,
-                                                colors: [
-                                                  Color(0xFF720A84),
-                                                  Color(0xFFCA11EA),
-                                                ],
+                                        if (isCreator == "pending") {
+                                          return _VerificationPendingButton(
+                                            onTap: () {
+                                              navigatePush(context,
+                                                  ChannelPendingApprovalPage());
+                                            },
+                                          );
+                                        }
+
+                                        if (isCreator == "approved") {
+                                          return GestureDetector(
+                                            onTap: () {
+                                              navigatePush(
+                                                  context, Createrdashboard());
+                                            },
+                                            child: Container(
+                                              height: 60,
+                                              width: double.maxFinite,
+                                              margin: EdgeInsets.symmetric(
+                                                  horizontal: 12, vertical: 5),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 5,
+                                                      vertical: 2),
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                gradient: const LinearGradient(
+                                                  begin: Alignment.centerLeft,
+                                                  end: Alignment.centerRight,
+                                                  colors: [
+                                                    Color(0xFF720A84),
+                                                    Color(0xFFCA11EA),
+                                                  ],
+                                                ),
                                               ),
-                                            ),
-                                            child: Center(
-                                              child: Text(
-                                                "Become a Creator Dashboard",
-                                                style: GoogleFonts.dmSans(
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w700,
-                                                  color:
-                                                      const Color(0xFFFFFFFF),
+                                              child: Center(
+                                                child: Text(
+                                                  "Become a Creator Dashboard",
+                                                  style: GoogleFonts.dmSans(
+                                                    fontSize: 16,
+                                                    fontWeight: FontWeight.w700,
+                                                    color:
+                                                        const Color(0xFFFFFFFF),
+                                                  ),
                                                 ),
                                               ),
                                             ),
-                                          ),
-                                        );
-                                      }
+                                          );
+                                        }
 
-                                      return GestureDetector(
-                                        onTap: () {
-                                          if (!loggedin) {
-                                            showLoginBottomSheet();
-                                            return;
-                                          } else if (isCreator == "" ||
-                                              isCreator == "null") {
-                                            navigatePush(
-                                                context, OnboardingFlow());
-                                          }
-                                        },
-                                        child: Container(
-                                          height: 175,
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 10, vertical: 10),
-                                          margin: const EdgeInsets.symmetric(
-                                              horizontal: 10, vertical: 5),
-                                          width: double.infinity,
-                                          decoration: BoxDecoration(
-                                            image: const DecorationImage(
-                                              image: AssetImage(
-                                                  AppImage.createrchannel),
-                                              fit: BoxFit.fitWidth,
+                                        return GestureDetector(
+                                          onTap: () {
+                                            if (!loggedin) {
+                                              showLoginBottomSheet();
+                                              return;
+                                            } else if (isCreator == "" ||
+                                                isCreator == "null") {
+                                              navigatePush(
+                                                  context, OnboardingFlow());
+                                            }
+                                          },
+                                          child: Container(
+                                            height: 175,
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 10, vertical: 10),
+                                            margin: const EdgeInsets.symmetric(
+                                                horizontal: 10, vertical: 5),
+                                            width: double.infinity,
+                                            decoration: BoxDecoration(
+                                              image: const DecorationImage(
+                                                image: AssetImage(
+                                                    AppImage.createrchannel),
+                                                fit: BoxFit.fitWidth,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(15),
+                                              border: Border.all(
+                                                  color: bannerborderColor,
+                                                  width: 2),
                                             ),
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            border: Border.all(
-                                                color: bannerborderColor,
-                                                width: 2),
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    "FOR YOU",
-                                                    style: GoogleFonts.dmSans(
-                                                      fontSize: 12,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      color: const Color(
-                                                          0xFFC084FC),
-                                                    ),
-                                                  ),
-                                                  Container(
-                                                    padding: const EdgeInsets
-                                                        .symmetric(
-                                                        horizontal: 5,
-                                                        vertical: 2),
-                                                    decoration: BoxDecoration(
-                                                      color: const Color(
-                                                          0xFF2A1050),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              4),
-                                                      border: Border.all(
-                                                        color: const Color(
-                                                            0xFF4A2080),
-                                                        width: 2,
-                                                      ),
-                                                    ),
-                                                    child: Text(
-                                                      "New",
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    Text(
+                                                      "FOR YOU",
                                                       style: GoogleFonts.dmSans(
-                                                        fontSize: 14,
+                                                        fontSize: 12,
                                                         fontWeight:
                                                             FontWeight.w500,
                                                         color: const Color(
                                                             0xFFC084FC),
                                                       ),
                                                     ),
-                                                  ),
-                                                ],
-                                              ),
-                                              const SizedBox(height: 5),
-                                              Text(
-                                                "Become a Creator",
-                                                style:
-                                                    GoogleFonts.playfairDisplay(
-                                                  fontSize: 20,
-                                                  fontWeight: FontWeight.w400,
-                                                  color:
-                                                      const Color(0xFFF0EEFF),
+                                                    Container(
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                          horizontal: 5,
+                                                          vertical: 2),
+                                                      decoration: BoxDecoration(
+                                                        color: const Color(
+                                                            0xFF2A1050),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(4),
+                                                        border: Border.all(
+                                                          color: const Color(
+                                                              0xFF4A2080),
+                                                          width: 2,
+                                                        ),
+                                                      ),
+                                                      child: Text(
+                                                        "New",
+                                                        style:
+                                                            GoogleFonts.dmSans(
+                                                          fontSize: 14,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          color: const Color(
+                                                              0xFFC084FC),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
                                                 ),
-                                              ),
-                                              const SizedBox(height: 5),
-                                              Text(
-                                                "Share your voice. Build your audience. Earn from your stories.",
-                                                style: GoogleFonts.dmSans(
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w400,
-                                                  color:
-                                                      const Color(0xFF7A6A9A),
-                                                ),
-                                              ),
-                                              const SizedBox(height: 5),
-                                              if (isCreator == "" ||
-                                                  isCreator == "null")
-                                                Container(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                      horizontal: 10,
-                                                      vertical: 8),
-                                                  decoration: BoxDecoration(
+                                                const SizedBox(height: 5),
+                                                Text(
+                                                  "Become a Creator",
+                                                  style: GoogleFonts
+                                                      .playfairDisplay(
+                                                    fontSize: 20,
+                                                    fontWeight: FontWeight.w400,
                                                     color:
-                                                        const Color(0xFF7C3AED),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            12),
+                                                        const Color(0xFFF0EEFF),
                                                   ),
-                                                  child: Text(
-                                                    "Start Creating Now",
-                                                    style: GoogleFonts.dmSans(
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      color: Colors.white,
+                                                ),
+                                                const SizedBox(height: 5),
+                                                Text(
+                                                  "Share your voice. Build your audience. Earn from your stories.",
+                                                  style: GoogleFonts.dmSans(
+                                                    fontSize: 12,
+                                                    fontWeight: FontWeight.w400,
+                                                    color:
+                                                        const Color(0xFF7A6A9A),
+                                                  ),
+                                                ),
+                                                const SizedBox(height: 5),
+                                                if (isCreator == "" ||
+                                                    isCreator == "null")
+                                                  Container(
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                        horizontal: 10,
+                                                        vertical: 8),
+                                                    decoration: BoxDecoration(
+                                                      color: const Color(
+                                                          0xFF7C3AED),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              12),
+                                                    ),
+                                                    child: Text(
+                                                      "Start Creating Now",
+                                                      style: GoogleFonts.dmSans(
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        color: Colors.white,
+                                                      ),
                                                     ),
                                                   ),
-                                                ),
-                                            ],
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                      );
-                                    },
+                                        );
+                                      },
+                                    ),
                                   ),
-                                ),
-                                SizedBox(
-                                  height: 100,
-                                )
-                              ],
+                                  SizedBox(
+                                    height: 100,
+                                  )
+                                ],
+                              ),
                             ),
                           ),
                         ),
