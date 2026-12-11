@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/api_services/APIServices.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
@@ -55,10 +57,40 @@ class _BirthtempleviewState extends State<Birthtempleview> {
     });
   }
 
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
+
   @override
   void initState() {
     super.initState();
     loadfunctions();
+    _loadBannerAd();
   }
 
   Future<void> loadfunctions() async {
@@ -102,67 +134,70 @@ class _BirthtempleviewState extends State<Birthtempleview> {
     return Container(
       decoration: getgredientDecoration(),
       child: (Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: AppBar(
-            backgroundColor: AppColor.colorwhite,
-            title: Text(
-              "மக்கள் நாட்காட்டி",
-              style: GoogleFonts.anekTamil(
-                  fontSize: 15,
-                  color: AppColor.colorBlack,
-                  fontWeight: FontWeight.w700),
-            ),
-            leading: IconButton(
-              icon: Image.asset(
-                AppImage.lookitnavback,
-                height: 24,
-                width: 24,
-              ),
-              onPressed: () {
-                Navigator.pop(context);
-              },
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          backgroundColor: AppColor.colorwhite,
+          title: Text(
+            "மக்கள் நாட்காட்டி",
+            style: GoogleFonts.anekTamil(
+              fontSize: 15,
+              color: AppColor.colorBlack,
+              fontWeight: FontWeight.w700,
             ),
           ),
-          body: isloading
-              ? Column(
-                  children: [
-                    Expanded(child: fullScreenLoader()),
-                  ],
-                )
-              : SingleChildScrollView(
-                  child: Column(
+          leading: IconButton(
+            icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          ),
+        ),
+        body: isloading
+            ? Column(children: [Expanded(child: fullScreenLoader())])
+            : SingleChildScrollView(
+                child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     formatdescription(context, godbytemple!, screenwidth),
                     const SizedBox(height: 10),
                   ],
-                )))),
+                ),
+              ),
+      )),
     );
   }
 
   formatdescription(
-      BuildContext context, Luckyrasitemplemodel Templedetails, double? width) {
+    BuildContext context,
+    Luckyrasitemplemodel Templedetails,
+    double? width,
+  ) {
     return Column(
       children: [
         Container(
-            width: double.infinity,
-            margin: EdgeInsets.symmetric(horizontal: 15),
-            padding: EdgeInsets.symmetric(vertical: 5),
-            decoration: BoxDecoration(
-                color: Color(0xFFEEDBFF),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                    color: AppColor.colorPrimary.withOpacity(0.5), width: 1)),
-            child: Center(
-              child: Text(
-                Templedetails.topTemples!,
-                textAlign: TextAlign.center,
-                style: GoogleFonts.anekTamil(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16,
-                    color: AppColor.colorPrimary),
+          width: double.infinity,
+          margin: EdgeInsets.symmetric(horizontal: 15),
+          padding: EdgeInsets.symmetric(vertical: 5),
+          decoration: BoxDecoration(
+            color: Color(0xFFEEDBFF),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: AppColor.colorPrimary.withOpacity(0.5),
+              width: 1,
+            ),
+          ),
+          child: Center(
+            child: Text(
+              Templedetails.topTemples!,
+              textAlign: TextAlign.center,
+              style: GoogleFonts.anekTamil(
+                fontWeight: FontWeight.w600,
+                fontSize: 16,
+                color: AppColor.colorPrimary,
               ),
-            )),
+            ),
+          ),
+        ),
         // Container(
         //     height: 40,
         //     // margin: const EdgeInsets.symmetric(horizontal: 10),
@@ -187,75 +222,89 @@ class _BirthtempleviewState extends State<Birthtempleview> {
         // //     borderRadius: BorderRadius.circular(10),
         // //   ),
         // // ),
-        SizedBox(
-          height: 10,
+        SizedBox(height: 10),
+        Container(
+          // height: 60,
+          width: double.maxFinite,
+          margin: const EdgeInsets.symmetric(horizontal: 15),
+          padding: EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(10),
+              topRight: Radius.circular(10),
+            ),
+            border: Border.all(color: AppColor.colorbordercolor, width: 1.0),
+            color: AppColor.calenderprimay,
+          ),
+          child: Text(
+            Templedetails.reasons!,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.anekTamil(
+              fontWeight: FontWeight.w500,
+              fontSize: 15,
+              color: AppColor.colorwhite,
+            ),
+          ),
         ),
         Container(
-            // height: 60,
-            width: double.maxFinite,
-            margin: const EdgeInsets.symmetric(horizontal: 15),
-            padding: EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(10), topRight: Radius.circular(10)),
-              border: Border.all(color: AppColor.colorbordercolor, width: 1.0),
-              color: AppColor.calenderprimay,
+          // height: MediaQuery.of(context).size.height * 0.95,
+          // height: 200,
+          // width: double.maxFinite,
+          margin: const EdgeInsets.symmetric(horizontal: 15),
+          // padding: EdgeInsets.all(5),
+          decoration: BoxDecoration(
+            border: Border.all(color: AppColor.colorbordercolor, width: 1.0),
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(5),
+              bottomRight: Radius.circular(5),
             ),
-            child: Text(
-              Templedetails.reasons!,
-              textAlign: TextAlign.center,
-              style: GoogleFonts.anekTamil(
-                  fontWeight: FontWeight.w500,
-                  fontSize: 15,
-                  color: AppColor.colorwhite),
-            )),
-        Container(
-            // height: MediaQuery.of(context).size.height * 0.95,
-            // height: 200,
-            // width: double.maxFinite,
-            margin: const EdgeInsets.symmetric(horizontal: 15),
-            // padding: EdgeInsets.all(5),
-            decoration: BoxDecoration(
-              border: Border.all(color: AppColor.colorbordercolor, width: 1.0),
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(5),
-                bottomRight: Radius.circular(5),
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children:
-                  Templedetails.descriptionSentences.map<Widget>((timing) {
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4.0),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(
-                        Icons.star,
-                        color: AppColor.Sliderbrown,
-                        size: 20,
-                      ),
-                      SizedBox(
-                        width: 10,
-                      ),
-                      Expanded(
-                        child: Text(
-                          timing,
-                          style: GoogleFonts.anekTamil(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 15,
-                              color: AppColor.colortextcolor),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: Templedetails.descriptionSentences.map<Widget>((timing) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4.0),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.star, color: AppColor.Sliderbrown, size: 20),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        timing,
+                        style: GoogleFonts.anekTamil(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 15,
+                          color: AppColor.colortextcolor,
                         ),
                       ),
-                    ],
-                  ),
-                );
-              }).toList(),
-            )),
-        SizedBox(
-          height: 50,
-        )
+                    ),
+                  ],
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+        SizedBox(height: 15),
+        if (_isBannerAdReady && _bannerAd != null)
+          Container(
+            width: double.infinity,
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(vertical: 5),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              border: Border(
+                top: BorderSide(color: AppColor.colorbordercolor, width: 0.5),
+              ),
+            ),
+            child: SizedBox(
+              width: _bannerAd!.size.width.toDouble(),
+              height: _bannerAd!.size.height.toDouble(),
+              child: AdWidget(ad: _bannerAd!),
+            ),
+          ),
+
+        SizedBox(height: 30),
       ],
     );
   }
@@ -265,8 +314,8 @@ class _BirthtempleviewState extends State<Birthtempleview> {
       width: double.maxFinite,
       margin: const EdgeInsets.only(left: 10, right: 10),
       decoration: BoxDecoration(
-          // color: AppColor.brownyellow
-          ),
+        // color: AppColor.brownyellow
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Column(
@@ -274,8 +323,10 @@ class _BirthtempleviewState extends State<Birthtempleview> {
             Text(
               textAlign: TextAlign.start,
               points,
-              style: AppStyle.textStyleSemiBold
-                  .copyWith(color: AppColor.colorBlack, fontSize: _fontSize),
+              style: AppStyle.textStyleSemiBold.copyWith(
+                color: AppColor.colorBlack,
+                fontSize: _fontSize,
+              ),
             ),
           ],
         ),

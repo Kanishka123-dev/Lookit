@@ -6,7 +6,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:makkalcalendar/admob/AdmobHelper.dart';
+import 'package:makkalcalendar/admob/AdmobHelper.dart';
 import 'package:intl/intl.dart';
+import 'package:makkalcalendar/admob/AdmobHelper.dart' as admob;
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/services/notification_list_page.dart';
 import 'package:makkalcalendar/views/lookit/Alarm/alarm_list_page.dart';
 import 'package:makkalcalendar/api_services/APIServices.dart';
@@ -88,6 +93,7 @@ class _CalenderHomeState extends State<CalenderHome>
   void initState() {
     super.initState();
     loadMonth();
+    _loadBannerAd();
   }
 
   // @override
@@ -99,6 +105,9 @@ class _CalenderHomeState extends State<CalenderHome>
   //     }
   //   });
   // }
+
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
 
   Future<void> loadMonth() async {
     // Load the JSON file from assets
@@ -121,8 +130,9 @@ class _CalenderHomeState extends State<CalenderHome>
   }
 
   Future<void> loadResiDatum() async {
-    final String jsonString = await rootBundle
-        .loadString('assets/json/2025YearJson/RasiHoroscope48.json');
+    final String jsonString = await rootBundle.loadString(
+      'assets/json/2025YearJson/RasiHoroscope48.json',
+    );
 
     final jsonData = json.decode(jsonString);
     RasiTableModel data = RasiTableModel.fromJson(jsonData);
@@ -134,8 +144,9 @@ class _CalenderHomeState extends State<CalenderHome>
       _isDateLoading = true;
     });
 
-    final String response = await rootBundle
-        .loadString('assets/json/homeScreenJson/$date-Home.json');
+    final String response = await rootBundle.loadString(
+      'assets/json/homeScreenJson/$date-Home.json',
+    );
     final Map<String, dynamic> data = jsonDecode(response);
 
     final List<dynamic> rasidailyJson = data['rasiDaily'];
@@ -145,38 +156,70 @@ class _CalenderHomeState extends State<CalenderHome>
     setState(() {
       dailyInfo = DailyInfo.fromJson(data['dailyInfo']);
       offlineSunmoon = SunmoonData.fromJson(data['sunmoon']);
-      offlinePanchangamInfo =
-          PanchangamInfoData.fromJson(data['panchangamInfo']);
+      offlinePanchangamInfo = PanchangamInfoData.fromJson(
+        data['panchangamInfo'],
+      );
       offlineHomedates = HomedateDate.fromJson(data['homedates']);
       offlineCustomData = CustomDataData.fromJson(data['customData']);
       inaspiciousDay = InaspiciousDay.fromJson(data['inaspiciousDay']);
       offlinePanchangam = PanchangamData.fromJson(data['panchangam']);
       if (data['chandrastamamRasi'].toString() != "[]") {
-        offlienChandrastamamRasi =
-            ChandrastamamRasiData.fromJson(data['chandrastamamRasi']);
+        offlienChandrastamamRasi = ChandrastamamRasiData.fromJson(
+          data['chandrastamamRasi'],
+        );
       }
       offlineChandrastamamList = chandrastamamJson
           .map((json) => ChandrastamamData.fromJson(json))
           .toList();
-      offlineRasiDailyList =
-          rasidailyJson.map((json) => RasiDailyData.fromJson(json)).toList();
+      offlineRasiDailyList = rasidailyJson
+          .map((json) => RasiDailyData.fromJson(json))
+          .toList();
       _isDateLoading = false;
     });
+  }
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
   }
 
   @override
   void dispose() {
     super.dispose();
+    _bannerAd?.dispose();
   }
 
-  GetBennerListController getBannerListController =
-      Get.put(GetBennerListController());
+  GetBennerListController getBannerListController = Get.put(
+    GetBennerListController(),
+  );
   var _currentIndex = 0;
 
   int selectedMonthId =
       convertToInteger(DateFormat('MM').format(DateTime.now())) - 1;
-  int selectedYear =
-      convertToInteger(DateFormat('yyyy').format(DateTime.now()));
+  int selectedYear = convertToInteger(
+    DateFormat('yyyy').format(DateTime.now()),
+  );
 
   List<CategoryjsonModel> alltabs = [
     CategoryjsonModel(
@@ -393,9 +436,7 @@ class _CalenderHomeState extends State<CalenderHome>
               // width: ,
               height: 30,
             ),
-            SizedBox(
-              width: 5,
-            ),
+            SizedBox(width: 5),
             Text(
               "மக்கள் நாட்காட்டி",
               style: GoogleFonts.anekTamil(
@@ -403,7 +444,7 @@ class _CalenderHomeState extends State<CalenderHome>
                 fontWeight: FontWeight.w600,
                 color: AppColor.colorBlack,
               ),
-            )
+            ),
           ],
         ),
         actions: [
@@ -472,156 +513,166 @@ class _CalenderHomeState extends State<CalenderHome>
             InkWell(
               onTap: () {
                 navigatePush(
-                    context,
-                    DayCalendarHome(
-                      mainDate: AppDateUtils.getCurrentTime(
-                          AppDateUtils.DatePattern10),
-                    ));
+                  context,
+                  DayCalendarHome(
+                    mainDate: AppDateUtils.getCurrentTime(
+                      AppDateUtils.DatePattern10,
+                    ),
+                  ),
+                );
               },
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 10),
                 padding: const EdgeInsets.symmetric(vertical: 5),
                 decoration: BoxDecoration(
-                    // boxShadow: [
-                    //   BoxShadow(
-                    //       spreadRadius: 0,
-                    //       blurRadius: 5,
-                    //       offset: Offset(0, 2),
-                    //       color: AppColor.colorAppHint)
-                    // ],
-                    color: AppColor.calenderprimay,
-                    borderRadius: const BorderRadius.all(Radius.circular(10))),
+                  // boxShadow: [
+                  //   BoxShadow(
+                  //       spreadRadius: 0,
+                  //       blurRadius: 5,
+                  //       offset: Offset(0, 2),
+                  //       color: AppColor.colorAppHint)
+                  // ],
+                  color: AppColor.calenderprimay,
+                  borderRadius: const BorderRadius.all(Radius.circular(10)),
+                ),
                 width: double.maxFinite,
                 child: Row(
                   children: [
                     const SizedBox(width: 10),
                     Expanded(
-                        child: (offlineHomedates == null)
-                            ? Container()
-                            : Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  if (!_isDateLoading) ...[
-                                    Container(
-                                      // color: Colors.blue,
-                                      width: double.maxFinite,
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Row(
-                                            children: [
-                                              Text(
-                                                '${offlineHomedates?.engMonth} - ${offlineHomedates?.tamilWeekDay}',
-                                                textAlign: TextAlign.center,
-                                                style: GoogleFonts.anekTamil(
-                                                    color: AppColor.colorwhite,
-                                                    fontSize: 13,
-                                                    fontWeight:
-                                                        FontWeight.w500),
-                                              ),
-                                              // SizedBox(width: 5),
-                                            ],
-                                          ),
-                                          Container(
-                                            width: 2,
-                                            height: 10,
-                                            color: Color(0XFF219EBC),
-                                            margin:
-                                                EdgeInsetsDirectional.symmetric(
-                                                    horizontal: 5),
-                                          ),
-                                          Row(
-                                            children: [
-                                              Text(
-                                                '${offlinePanchangamInfo!.tyear}, ${offlinePanchangamInfo!.tdate}, ${offlinePanchangamInfo!.tmonth}',
-                                                // textAlign: TextAlign.center,
-                                                style: GoogleFonts.anekTamil(
-                                                    color: AppColor.colorwhite,
-                                                    fontSize: 13,
-                                                    fontWeight:
-                                                        FontWeight.w500),
-                                              ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
+                      child: (offlineHomedates == null)
+                          ? Container()
+                          : Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                if (!_isDateLoading) ...[
                                   Container(
+                                    // color: Colors.blue,
+                                    width: double.maxFinite,
                                     child: Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
+                                          MainAxisAlignment.center,
                                       children: [
-                                        InkWell(
-                                          onTap: () {
-                                            setState(() {
-                                              selectedDate =
-                                                  AppDateUtils.getSub1Date(
-                                                      selectedDate);
-                                              loadOfflineDateWiseHomeInfo(
-                                                  date: selectedDate);
-                                            });
-                                          },
-                                          child: Container(
-                                            child: Center(
-                                              child: Image.asset(
-                                                'assets/images/calenderimage/leftsidearrow.png',
-                                                height: 30,
-                                                width: 30,
-                                                // color: AppColor.colorwhite,
+                                        Row(
+                                          children: [
+                                            Text(
+                                              '${offlineHomedates?.engMonth} - ${offlineHomedates?.tamilWeekDay}',
+                                              textAlign: TextAlign.center,
+                                              style: GoogleFonts.anekTamil(
+                                                color: AppColor.colorwhite,
+                                                fontSize: 13,
+                                                fontWeight: FontWeight.w500,
                                               ),
                                             ),
-                                          ),
+                                            // SizedBox(width: 5),
+                                          ],
                                         ),
-                                        Text(
-                                          AppDateUtils.formatDateFromString(
-                                              selectedDate,
-                                              AppDateUtils.DatePattern9),
-                                          style: GoogleFonts.poppins(
-                                            color:
-                                                AppColor.colorsecondarytexttext,
-                                            fontSize: 35,
-                                            fontWeight: FontWeight.w700,
-                                          ),
+                                        Container(
+                                          width: 2,
+                                          height: 10,
+                                          color: Color(0XFF219EBC),
+                                          margin:
+                                              EdgeInsetsDirectional.symmetric(
+                                                horizontal: 5,
+                                              ),
                                         ),
-                                        InkWell(
-                                          onTap: () {
-                                            setState(() {
-                                              selectedDate =
-                                                  AppDateUtils.getAdd1Date(
-                                                      selectedDate);
-                                              loadOfflineDateWiseHomeInfo(
-                                                  date: selectedDate);
-                                            });
-                                          },
-                                          child: Container(
-                                            child: Center(
-                                              child: Image.asset(
-                                                'assets/images/calenderimage/rightsidearrow.png',
-                                                height: 30,
-                                                width: 30,
-                                                // color: AppColor.colorwhite,
+                                        Row(
+                                          children: [
+                                            Text(
+                                              '${offlinePanchangamInfo!.tyear}, ${offlinePanchangamInfo!.tdate}, ${offlinePanchangamInfo!.tmonth}',
+                                              // textAlign: TextAlign.center,
+                                              style: GoogleFonts.anekTamil(
+                                                color: AppColor.colorwhite,
+                                                fontSize: 13,
+                                                fontWeight: FontWeight.w500,
                                               ),
                                             ),
-                                          ),
+                                          ],
                                         ),
                                       ],
                                     ),
                                   ),
-                                  if (!_isDateLoading) ...[
-                                    appText(
-                                      text: '${dailyInfo!.dayDetails}',
-                                      textAlign: TextAlign.center,
-                                      style: GoogleFonts.anekTamil(
-                                        color: AppColor.colorwhite,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    )
-                                  ],
                                 ],
-                              )),
+                                Container(
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: [
+                                      InkWell(
+                                        onTap: () {
+                                          setState(() {
+                                            selectedDate =
+                                                AppDateUtils.getSub1Date(
+                                                  selectedDate,
+                                                );
+                                            loadOfflineDateWiseHomeInfo(
+                                              date: selectedDate,
+                                            );
+                                          });
+                                        },
+                                        child: Container(
+                                          child: Center(
+                                            child: Image.asset(
+                                              'assets/images/calenderimage/leftsidearrow.png',
+                                              height: 30,
+                                              width: 30,
+                                              // color: AppColor.colorwhite,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      Text(
+                                        AppDateUtils.formatDateFromString(
+                                          selectedDate,
+                                          AppDateUtils.DatePattern9,
+                                        ),
+                                        style: GoogleFonts.poppins(
+                                          color:
+                                              AppColor.colorsecondarytexttext,
+                                          fontSize: 35,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      InkWell(
+                                        onTap: () {
+                                          setState(() {
+                                            selectedDate =
+                                                AppDateUtils.getAdd1Date(
+                                                  selectedDate,
+                                                );
+                                            loadOfflineDateWiseHomeInfo(
+                                              date: selectedDate,
+                                            );
+                                          });
+                                        },
+                                        child: Container(
+                                          child: Center(
+                                            child: Image.asset(
+                                              'assets/images/calenderimage/rightsidearrow.png',
+                                              height: 30,
+                                              width: 30,
+                                              // color: AppColor.colorwhite,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                if (!_isDateLoading) ...[
+                                  appText(
+                                    text: '${dailyInfo!.dayDetails}',
+                                    textAlign: TextAlign.center,
+                                    style: GoogleFonts.anekTamil(
+                                      color: AppColor.colorwhite,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                    ),
                     SizedBox(width: 10),
                   ],
                 ),
@@ -631,28 +682,69 @@ class _CalenderHomeState extends State<CalenderHome>
             labeltitle("நட்சத்திர நாட்கள்", 14),
             // loadpartialboxlayout(context, alltabs),
             loadpartialboxlaynewout(context, alltabs, selectedDate),
-
+            admob.NativeAdExample(),
             labeltitle("சிறப்பு நாட்கள்", 14),
             loadsixcategorybox(
-                context, alltabs[5], alltabs[6], alltabs[7], null),
+              context,
+              alltabs[5],
+              alltabs[6],
+              alltabs[7],
+              null,
+            ),
 
             SizedBox(height: 5),
             labeltitle("திருநாள் தொகுப்பு", 14),
-            loadfivecategorybox(context, alltabs[8], alltabs[9], alltabs[10],
-                alltabs[11], alltabs[12]),
+            loadfivecategorybox(
+              context,
+              alltabs[8],
+              alltabs[9],
+              alltabs[10],
+              alltabs[11],
+              alltabs[12],
+            ),
+            admob.NativeAdExample(),
             SizedBox(height: 5),
             loadsivacontainer(context),
             // labeltitle("ஜோதிட தகவல் உலகம்", 14),
             // loadsixcategorybox(
             //     context, alltabs[13], alltabs[14], alltabs[15], alltabs[16]),
             SizedBox(height: 5),
+            admob.NativeAdExample(),
             labeltitle("பரிகாரம் கோவில் ● வழிகாட்டி", 14),
-            loadfivecategorybox(context, alltabs[17], alltabs[18], alltabs[19],
-                alltabs[20], alltabs[21]),
+            loadfivecategorybox(
+              context,
+              alltabs[17],
+              alltabs[18],
+              alltabs[19],
+              alltabs[20],
+              alltabs[21],
+            ),
+
             SizedBox(height: 5),
             labeltitle("அறிந்து கொள்ளுங்கள்", 14),
             loadsixcategorybox(
-                context, alltabs[22], alltabs[23], alltabs[24], alltabs[25]),
+              context,
+              alltabs[22],
+              alltabs[23],
+              alltabs[24],
+              alltabs[25],
+            ),
+            const SizedBox(height: 10),
+
+            if (_isBannerAdReady && _bannerAd != null)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                child: Center(
+                  child: SizedBox(
+                    width: _bannerAd!.size.width.toDouble(),
+                    height: _bannerAd!.size.height.toDouble(),
+                    child: AdWidget(ad: _bannerAd!),
+                  ),
+                ),
+              ),
+            // // Google AdMob Native Ad
+            // YourExistingBannerAdWidget(),
+
             // Expanded(
             //   child: SingleChildScrollView(
             //     child: Container(
@@ -667,9 +759,7 @@ class _CalenderHomeState extends State<CalenderHome>
             //     ),
             //   ),
             // ),
-            SizedBox(
-              height: 40,
-            )
+            SizedBox(height: 40),
           ],
         ),
       ),
@@ -677,77 +767,87 @@ class _CalenderHomeState extends State<CalenderHome>
   }
 
   loadpartialboxlayout(
-      BuildContext context, List<CategoryjsonModel> offlinejsoncateegoryList) {
+    BuildContext context,
+    List<CategoryjsonModel> offlinejsoncateegoryList,
+  ) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 2),
-      child: Column(children: [
-        // FIRST ROW
-
-        Row(
-          children: [
-            Expanded(
+      child: Column(
+        children: [
+          // FIRST ROW
+          Row(
+            children: [
+              Expanded(
                 child: box(
-                    context,
-                    offlinejsoncateegoryList[0],
-                    offlinejsoncateegoryList[0].title,
-                    14,
-                    offlinejsoncateegoryList[0].subtitle,
-                    offlinejsoncateegoryList[0].image,
-                    70)),
-            const SizedBox(width: 10),
-            Expanded(
+                  context,
+                  offlinejsoncateegoryList[0],
+                  offlinejsoncateegoryList[0].title,
+                  14,
+                  offlinejsoncateegoryList[0].subtitle,
+                  offlinejsoncateegoryList[0].image,
+                  70,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
                 child: box(
-                    context,
-                    offlinejsoncateegoryList[1],
-                    offlinejsoncateegoryList[1].title,
-                    14,
-                    offlinejsoncateegoryList[1].subtitle,
-                    monthimage(selectedDate),
-                    70)),
-          ],
-        ),
-        const SizedBox(height: 10),
+                  context,
+                  offlinejsoncateegoryList[1],
+                  offlinejsoncateegoryList[1].title,
+                  14,
+                  offlinejsoncateegoryList[1].subtitle,
+                  monthimage(selectedDate),
+                  70,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
 
-        // SECOND ROW — wrap the left column in a fixed-height Container
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                children: [
-                  box(
+          // SECOND ROW — wrap the left column in a fixed-height Container
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  children: [
+                    box(
                       context,
                       offlinejsoncateegoryList[2],
                       offlinejsoncateegoryList[2].title,
                       14,
                       offlinejsoncateegoryList[2].subtitle,
                       offlinejsoncateegoryList[2].image,
-                      70),
-                  const SizedBox(height: 10),
-                  box(
+                      70,
+                    ),
+                    const SizedBox(height: 10),
+                    box(
                       context,
                       offlinejsoncateegoryList[4],
                       offlinejsoncateegoryList[4].title,
                       13,
                       offlinejsoncateegoryList[4].subtitle,
                       offlinejsoncateegoryList[4].image,
-                      70),
-                ],
+                      70,
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: box2(
+              const SizedBox(width: 12),
+              Expanded(
+                child: box2(
                   context,
                   offlinejsoncateegoryList[3],
                   offlinejsoncateegoryList[3].title,
                   offlinejsoncateegoryList[3].subtitle,
                   offlinejsoncateegoryList[3].image,
-                  150),
-            ),
-          ],
-        ),
-      ]),
+                  150,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -976,20 +1076,22 @@ Widget categoryBox({
     onTap: () {
       if (item.title == "நாட்காட்டி") {
         navigatePush(
-            context,
-            DayCalendarHome(
-              mainDate: AppDateUtils.getCurrentTime(AppDateUtils.DatePattern10),
-            ));
+          context,
+          DayCalendarHome(
+            mainDate: AppDateUtils.getCurrentTime(AppDateUtils.DatePattern10),
+          ),
+        );
       } else if (item.title == "மாத காட்டி") {
         navigatePush(context, MonthCalendarPage());
       } else if (item.title == "ராசிபலன்") {
         navigatePush(context, Rasipalanmain());
       } else if (item.title == "பஞ்சாங்கம்") {
         navigatePush(
-            context,
-            PanjangamPage(
-              mainDate: AppDateUtils.getCurrentTime(AppDateUtils.DatePattern10),
-            ));
+          context,
+          PanjangamPage(
+            mainDate: AppDateUtils.getCurrentTime(AppDateUtils.DatePattern10),
+          ),
+        );
       } else if (item.title == "சந்திராஷ்டமம்") {
         navigatePush(context, Chandrastamamlayout());
       }
@@ -1057,7 +1159,7 @@ Widget categoryBox({
                       child: Image.asset(imgpath),
                     ),
                   ),
-                )
+                ),
               ],
             ),
     ),
@@ -1065,17 +1167,17 @@ Widget categoryBox({
 }
 
 loadfivecategorybox(
-    BuildContext context,
-    CategoryjsonModel item1,
-    CategoryjsonModel item2,
-    CategoryjsonModel item3,
-    CategoryjsonModel item4,
-    CategoryjsonModel item5) {
+  BuildContext context,
+  CategoryjsonModel item1,
+  CategoryjsonModel item2,
+  CategoryjsonModel item3,
+  CategoryjsonModel item4,
+  CategoryjsonModel item5,
+) {
   return Container(
     child: Column(
       children: [
         // FIRST ROW
-
         Row(
           children: [
             Expanded(child: formatcategorysquare(context, item1)),
@@ -1090,12 +1192,8 @@ loadfivecategorybox(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                  child: formatcategorylargebox(
-                context,
-                item4,
-              )),
-              Expanded(child: formatcategorylargebox(context, item5))
+              Expanded(child: formatcategorylargebox(context, item4)),
+              Expanded(child: formatcategorylargebox(context, item5)),
             ],
           ),
         ),
@@ -1104,9 +1202,7 @@ loadfivecategorybox(
   );
 }
 
-loadsivacontainer(
-  BuildContext context,
-) {
+loadsivacontainer(BuildContext context) {
   return Container(
     color: Color(0xFF061129),
     child: Column(
@@ -1117,10 +1213,11 @@ loadsivacontainer(
           height: 180,
           width: double.maxFinite,
           decoration: BoxDecoration(
-              image: DecorationImage(
-            image: AssetImage(AppImage.lookitsivacontainer),
-            fit: BoxFit.cover,
-          )),
+            image: DecorationImage(
+              image: AssetImage(AppImage.lookitsivacontainer),
+              fit: BoxFit.cover,
+            ),
+          ),
         ),
         // ),
         Padding(
@@ -1131,23 +1228,28 @@ loadsivacontainer(
               Row(
                 children: [
                   Expanded(
-                      child: buildBox(
-                          text: "ஜோதிட தகவல்கள்",
-                          imgpath:
-                              "assets/images/calenderimage/astroimafo.webp",
-                          callback: () {
-                            navigatePush(context, Jothidamcategory());
-                          },
-                          color: Color(0xFFA370D2))),
+                    child: buildBox(
+                      text: "ஜோதிட தகவல்கள்",
+                      imgpath: "assets/images/calenderimage/astroimafo.webp",
+                      callback: () {
+                        navigatePush(context, Jothidamcategory());
+                      },
+                      color: Color(0xFFA370D2),
+                    ),
+                  ),
                   Expanded(
-                      child: buildBox(
-                          text: "பரிகாரங்கள்",
-                          imgpath: "assets/images/calenderimage/parigarams.png",
-                          callback: () {
-                            navigatePush(context,
-                                Notificationlistscreen(type: "பரிகாரங்கள்"));
-                          },
-                          color: Color(0xFFF19350))),
+                    child: buildBox(
+                      text: "பரிகாரங்கள்",
+                      imgpath: "assets/images/calenderimage/parigarams.png",
+                      callback: () {
+                        navigatePush(
+                          context,
+                          Notificationlistscreen(type: "பரிகாரங்கள்"),
+                        );
+                      },
+                      color: Color(0xFFF19350),
+                    ),
+                  ),
                 ],
               ),
               // Row 2: Item 3 & 4
@@ -1159,85 +1261,95 @@ loadsivacontainer(
                     child: Column(
                       children: [
                         buildBox(
-                            text: "பலன்கள்",
-                            imgpath: "assets/images/calenderimage/palankal.png",
-                            callback: () {
-                              navigatePush(context,
-                                  Notificationlistscreen(type: "பலன்கள்"));
-                            },
-                            color: Color(0xFFEB6776)),
+                          text: "பலன்கள்",
+                          imgpath: "assets/images/calenderimage/palankal.png",
+                          callback: () {
+                            navigatePush(
+                              context,
+                              Notificationlistscreen(type: "பலன்கள்"),
+                            );
+                          },
+                          color: Color(0xFFEB6776),
+                        ),
                         buildBox(
-                            text: "இன்றைய சிறப்பு",
-                            imgpath:
-                                "assets/images/calenderimage/astrlogyicon.png",
-                            callback: () {
-                              navigatePush(
-                                  context,
-                                  Notificationlistscreen(
-                                      type: "இன்றைய சிறப்பு"));
-                            },
-                            color: Color(0xFF8D7FDB)),
+                          text: "இன்றைய சிறப்பு",
+                          imgpath:
+                              "assets/images/calenderimage/astrlogyicon.png",
+                          callback: () {
+                            navigatePush(
+                              context,
+                              Notificationlistscreen(type: "இன்றைய சிறப்பு"),
+                            );
+                          },
+                          color: Color(0xFF8D7FDB),
+                        ),
                       ],
                     ),
                   ),
                   Expanded(
                     child: buildBox(
-                        text: "marriage",
-                        imgpath:
-                            "assets/images/calenderimage/marriagematch.png",
-                        callback: () {
-                          navigatePush(context, Marriagenatchathiram());
-                        },
-                        height: 175), // double height
+                      text: "marriage",
+                      imgpath: "assets/images/calenderimage/marriagematch.png",
+                      callback: () {
+                        navigatePush(context, Marriagenatchathiram());
+                      },
+                      height: 175,
+                    ), // double height
                   ),
                 ],
               ),
               Row(
                 children: [
                   Expanded(
-                      child: buildBox(
-                          text: "மனையடி சாஸ்திரம்",
-                          imgpath:
-                              "assets/images/calenderimage/maniyadiicon.png",
-                          callback: () {
-                            navigatePush(context, Maniyadipalan());
-                          },
-                          color: Color(0xFFBA68C8))),
+                    child: buildBox(
+                      text: "மனையடி சாஸ்திரம்",
+                      imgpath: "assets/images/calenderimage/maniyadiicon.png",
+                      callback: () {
+                        navigatePush(context, Maniyadipalan());
+                      },
+                      color: Color(0xFFBA68C8),
+                    ),
+                  ),
                   Expanded(
-                      child: buildBox(
-                          text: "பல்லி விழும் பலன்கள்",
-                          imgpath:
-                              "assets/images/calenderimage/pallivilum.webp",
-                          callback: () {
-                            navigatePush(context, Pallivilumpalan());
-                          },
-                          color: Color(0xFF3C1642))),
+                    child: buildBox(
+                      text: "பல்லி விழும் பலன்கள்",
+                      imgpath: "assets/images/calenderimage/pallivilum.webp",
+                      callback: () {
+                        navigatePush(context, Pallivilumpalan());
+                      },
+                      color: Color(0xFF3C1642),
+                    ),
+                  ),
                 ],
               ),
               Row(
                 children: [
                   Expanded(
-                      child: buildBox(
-                          text: "எண் கணிதம்",
-                          imgpath:
-                              "assets/images/calenderimage/numberastro.png",
-                          callback: () {
-                            navigatePush(context, Numerlogy());
-                          },
-                          color: Color(0xFF181642))),
+                    child: buildBox(
+                      text: "எண் கணிதம்",
+                      imgpath: "assets/images/calenderimage/numberastro.png",
+                      callback: () {
+                        navigatePush(context, Numerlogy());
+                      },
+                      color: Color(0xFF181642),
+                    ),
+                  ),
                   Expanded(
-                      child: buildBox(
-                          text: "அதிர்ஷ்ட எண் & கல்",
-                          imgpath: "assets/images/calenderimage/luckystone.png",
-                          callback: () {
-                            navigatePush(
-                                context,
-                                Pothupalantype(
-                                  object: "luckystone",
-                                  title: "அதிர்ஷ்ட எண் & கல்",
-                                ));
-                          },
-                          color: Color(0xFF965211))),
+                    child: buildBox(
+                      text: "அதிர்ஷ்ட எண் & கல்",
+                      imgpath: "assets/images/calenderimage/luckystone.png",
+                      callback: () {
+                        navigatePush(
+                          context,
+                          Pothupalantype(
+                            object: "luckystone",
+                            title: "அதிர்ஷ்ட எண் & கல்",
+                          ),
+                        );
+                      },
+                      color: Color(0xFF965211),
+                    ),
+                  ),
                 ],
               ),
             ],
@@ -1248,12 +1360,13 @@ loadsivacontainer(
   );
 }
 
-Widget buildBox(
-    {String text = "",
-    String imgpath = "",
-    double height = 85,
-    required VoidCallback callback,
-    Color? color}) {
+Widget buildBox({
+  String text = "",
+  String imgpath = "",
+  double height = 85,
+  required VoidCallback callback,
+  Color? color,
+}) {
   return GestureDetector(
     onTap: callback,
     child: Container(
@@ -1262,17 +1375,19 @@ Widget buildBox(
       margin: EdgeInsets.all(4),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        gradient:
-            LinearGradient(colors: [Color(0xFFFFF5EC), Color(0xFFDAEAFB)]),
+        gradient: LinearGradient(
+          colors: [Color(0xFFFFF5EC), Color(0xFFDAEAFB)],
+        ),
       ),
       child: Column(
         children: [
-          SizedBox(
-            height: 10,
-          ),
+          SizedBox(height: 10),
           text == "marriage"
-              ? Image.asset("assets/images/calenderimage/thirumanm.png",
-                  height: 30, fit: BoxFit.contain)
+              ? Image.asset(
+                  "assets/images/calenderimage/thirumanm.png",
+                  height: 30,
+                  fit: BoxFit.contain,
+                )
               : Stack(
                   alignment: Alignment.center,
                   children: [
@@ -1295,10 +1410,14 @@ Widget buildBox(
                 ),
           // SizedBox(height: 5),
           Container(
-            padding:
-                text == "marriage" ? null : EdgeInsets.symmetric(vertical: 4),
-            child: Image.asset(imgpath,
-                height: text == "marriage" ? 135 : 45, fit: BoxFit.contain),
+            padding: text == "marriage"
+                ? null
+                : EdgeInsets.symmetric(vertical: 4),
+            child: Image.asset(
+              imgpath,
+              height: text == "marriage" ? 135 : 45,
+              fit: BoxFit.contain,
+            ),
           ),
         ],
       ),
@@ -1317,7 +1436,6 @@ loadsixcategorybox(
     child: Column(
       children: [
         // FIRST ROW
-
         Row(
           children: [
             item1.isBlank!
@@ -1339,8 +1457,14 @@ loadsixcategorybox(
   );
 }
 
-Widget box2(BuildContext context, CategoryjsonModel item, String title,
-    String subtitle, String imgpath, double height) {
+Widget box2(
+  BuildContext context,
+  CategoryjsonModel item,
+  String title,
+  String subtitle,
+  String imgpath,
+  double height,
+) {
   return Container(
     height: height,
     decoration: BoxDecoration(
@@ -1356,8 +1480,15 @@ Widget box2(BuildContext context, CategoryjsonModel item, String title,
   );
 }
 
-Widget box(BuildContext context, CategoryjsonModel item, String title, int size,
-    String subtitle, String imgpath, double height) {
+Widget box(
+  BuildContext context,
+  CategoryjsonModel item,
+  String title,
+  int size,
+  String subtitle,
+  String imgpath,
+  double height,
+) {
   return Container(
     height: height,
     decoration: BoxDecoration(
@@ -1371,11 +1502,7 @@ Widget box(BuildContext context, CategoryjsonModel item, String title, int size,
         Expanded(
           flex: 6,
           child: Padding(
-            padding: const EdgeInsets.only(
-              top: 5.0,
-              bottom: 5.0,
-              left: 5.0,
-            ),
+            padding: const EdgeInsets.only(top: 5.0, bottom: 5.0, left: 5.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
@@ -1383,17 +1510,18 @@ Widget box(BuildContext context, CategoryjsonModel item, String title, int size,
                 Text(
                   item.title,
                   style: GoogleFonts.anekTamil(
-                      fontSize: size.toDouble(),
-                      fontWeight: FontWeight.w700,
-                      color: AppColor.colorBlack),
+                    fontSize: size.toDouble(),
+                    fontWeight: FontWeight.w700,
+                    color: AppColor.colorBlack,
+                  ),
                 ),
-                SizedBox(
-                  height: 1,
-                ),
+                SizedBox(height: 1),
                 Text(
                   item.subtitle,
                   style: GoogleFonts.poppins(
-                      fontSize: 9, color: AppColor.colorBlack.withOpacity(0.4)),
+                    fontSize: 9,
+                    color: AppColor.colorBlack.withOpacity(0.4),
+                  ),
                 ),
               ],
             ),
@@ -1402,11 +1530,7 @@ Widget box(BuildContext context, CategoryjsonModel item, String title, int size,
         Expanded(
           flex: 3,
           child: Padding(
-            padding: const EdgeInsets.only(
-              top: 5.0,
-              bottom: 5.0,
-              right: 5.0,
-            ),
+            padding: const EdgeInsets.only(top: 5.0, bottom: 5.0, right: 5.0),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(5),
               // alignment: Alignment.bottomRight,
@@ -1418,7 +1542,7 @@ Widget box(BuildContext context, CategoryjsonModel item, String title, int size,
               ),
             ),
           ),
-        )
+        ),
       ],
     ),
   );
@@ -1481,9 +1605,10 @@ Widget labeltitle(String title, double fontsize) {
           child: Text(
             title,
             style: GoogleFonts.anekTamil(
-                fontSize: fontsize,
-                fontWeight: FontWeight.w600,
-                color: AppColor.colorwhite),
+              fontSize: fontsize,
+              fontWeight: FontWeight.w600,
+              color: AppColor.colorwhite,
+            ),
           ),
         ),
         // const SizedBox(width: 5),
@@ -1534,26 +1659,38 @@ formatcategoryrounded(BuildContext context, CategoryjsonModel categoryModel) {
         navigatePush(context, Virathamsection());
       } else if (categoryModel.title == "வருட சிறப்பு நாட்கள்") {
         navigatePush(
-            context,
-            ListCategories(
-                strName: 'வருட சிறப்பு நாட்கள்',
-                strType: 'வருட சிறப்பு நாட்கள்'));
+          context,
+          ListCategories(
+            strName: 'வருட சிறப்பு நாட்கள்',
+            strType: 'வருட சிறப்பு நாட்கள்',
+          ),
+        );
       } else if (categoryModel.title == "திருக்குறள்") {
-        navigatePush(context,
-            ListCategories(strName: 'திருக்குறள்', strType: 'திருக்குறள்'));
+        navigatePush(
+          context,
+          ListCategories(strName: 'திருக்குறள்', strType: 'திருக்குறள்'),
+        );
       } else if (categoryModel.title == "இலக்கியம்") {
-        navigatePush(context,
-            ListCategories(strName: 'இலக்கியங்கள்', strType: 'இலக்கியங்கள்'));
+        navigatePush(
+          context,
+          ListCategories(strName: 'இலக்கியங்கள்', strType: 'இலக்கியங்கள்'),
+        );
       } else if (categoryModel.title == "சிவக்குறிப்பு") {
         navigatePush(
-            context,
-            ListCategories(
-                strName: 'சிவ குறிப்புகள்', strType: 'சிவ குறிப்புகள்'));
+          context,
+          ListCategories(
+            strName: 'சிவ குறிப்புகள்',
+            strType: 'சிவ குறிப்புகள்',
+          ),
+        );
       } else if (categoryModel.title == "ஆன்மீக\nபெரியோர்") {
         navigatePush(
-            context,
-            ListCategories(
-                strName: 'ஆன்மீக பெரியோர்கள்', strType: 'ஆன்மீக பெரியோர்கள்'));
+          context,
+          ListCategories(
+            strName: 'ஆன்மீக பெரியோர்கள்',
+            strType: 'ஆன்மீக பெரியோர்கள்',
+          ),
+        );
       }
     },
     child: Container(
@@ -1568,10 +1705,13 @@ formatcategoryrounded(BuildContext context, CategoryjsonModel categoryModel) {
             height: 60,
             width: 60,
             decoration: BoxDecoration(
-                color: Color(0xFFF6F6F6),
-                border: Border.all(
-                    width: 1, color: AppColor.colorBlack.withOpacity(0.1)),
-                shape: BoxShape.circle),
+              color: Color(0xFFF6F6F6),
+              border: Border.all(
+                width: 1,
+                color: AppColor.colorBlack.withOpacity(0.1),
+              ),
+              shape: BoxShape.circle,
+            ),
             padding: EdgeInsets.all(8),
             child: Center(
               child: Image.asset(
@@ -1617,16 +1757,23 @@ formatcategorysquare(BuildContext context, CategoryjsonModel categoryModel) {
       } else if (categoryModel.title == "கடவுள்\nதளங்கள்") {
         navigatePush(context, Topeightgods());
       } else if (categoryModel.title == "தமிழர் திருவிழா") {
-        navigatePush(context,
-            FestivalHoliday(object: "HinduFestivals", name: "தமிழர் திருவிழா"));
+        navigatePush(
+          context,
+          FestivalHoliday(object: "HinduFestivals", name: "தமிழர் திருவிழா"),
+        );
       } else if (categoryModel.title == "பிறந்த நாட்கள்") {
-        navigatePush(context,
-            SpecialDaysScreen(object: "birthdays", name: "பிறந்த நாட்கள்"));
+        navigatePush(
+          context,
+          SpecialDaysScreen(object: "birthdays", name: "பிறந்த நாட்கள்"),
+        );
       } else if (categoryModel.title == "வரலாற்று சிறப்பு நாட்கள்") {
         navigatePush(
-            context,
-            SpecialDaysScreen(
-                object: "specialDays", name: "வரலாற்று சிறப்பு நாட்கள்"));
+          context,
+          SpecialDaysScreen(
+            object: "specialDays",
+            name: "வரலாற்று சிறப்பு நாட்கள்",
+          ),
+        );
       }
     },
     child: Container(
@@ -1643,7 +1790,9 @@ formatcategorysquare(BuildContext context, CategoryjsonModel categoryModel) {
               image: DecorationImage(image: AssetImage(categoryModel.image)),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
-                  width: 1, color: AppColor.colorBlack.withOpacity(0.1)),
+                width: 1,
+                color: AppColor.colorBlack.withOpacity(0.1),
+              ),
             ),
           ),
           SizedBox(height: 5),
@@ -1668,8 +1817,13 @@ formatcategorysquare(BuildContext context, CategoryjsonModel categoryModel) {
   );
 }
 
-formatcategorystatic(String imgpath, String title, double fontsize,
-    double screenWidth, double len) {
+formatcategorystatic(
+  String imgpath,
+  String title,
+  double fontsize,
+  double screenWidth,
+  double len,
+) {
   return Container(
     // color: AppColor.appbartitlecolor,
     width: screenWidth / len,
@@ -1685,10 +1839,13 @@ formatcategorystatic(String imgpath, String title, double fontsize,
             height: 60,
             width: 60,
             decoration: BoxDecoration(
-                color: Color(0xFFF6F6F6),
-                border: Border.all(
-                    width: 1, color: AppColor.colorBlack.withOpacity(0.1)),
-                shape: BoxShape.circle),
+              color: Color(0xFFF6F6F6),
+              border: Border.all(
+                width: 1,
+                color: AppColor.colorBlack.withOpacity(0.1),
+              ),
+              shape: BoxShape.circle,
+            ),
             padding: EdgeInsets.all(8),
             child: Center(
               child: Image.asset(
@@ -1747,27 +1904,24 @@ formatcategorylargebox(BuildContext context, CategoryjsonModel categoryModel) {
     onTap: () {
       if (categoryModel.title == "12 ராசிகளுக்கான கோவில்") {
         navigatePush(
-            context,
-            Rasitypelist(
-              pagetitle: categoryModel.title,
-              Rasitypelist3: "rasitemple",
-            ));
+          context,
+          Rasitypelist(
+            pagetitle: categoryModel.title,
+            Rasitypelist3: "rasitemple",
+          ),
+        );
       } else if (categoryModel.title == "பிறந்த தேதிக்கான கோவில்") {
         navigatePush(context, Numberlist());
       } else if (categoryModel.title == "பண்டிகைகள்") {
         navigatePush(
-            context,
-            Religionfestivals(
-              name: categoryModel.title,
-              object: "",
-            ));
+          context,
+          Religionfestivals(name: categoryModel.title, object: ""),
+        );
       } else if (categoryModel.title == "விடுமுறை நாட்கள்") {
         navigatePush(
-            context,
-            Holidayspage(
-              name: categoryModel.title,
-              object: "",
-            ));
+          context,
+          Holidayspage(name: categoryModel.title, object: ""),
+        );
       }
     },
     child: Padding(
@@ -1782,7 +1936,9 @@ formatcategorylargebox(BuildContext context, CategoryjsonModel categoryModel) {
               borderRadius: BorderRadius.circular(10),
               color: Color(0xFFF6F6F6),
               image: DecorationImage(
-                  image: AssetImage(categoryModel.image), fit: BoxFit.cover),
+                image: AssetImage(categoryModel.image),
+                fit: BoxFit.cover,
+              ),
             ),
             padding: EdgeInsets.all(8),
           ),

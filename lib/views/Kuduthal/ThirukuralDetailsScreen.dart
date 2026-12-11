@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/res/AppStyle.dart';
@@ -34,8 +36,9 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
     isLoading = true;
     setState(() {});
 
-    final String response = await rootBundle
-        .loadString('assets/json/commonDataJson/common_data.json');
+    final String response = await rootBundle.loadString(
+      'assets/json/commonDataJson/common_data.json',
+    );
     final Map<String, dynamic> data = jsonDecode(response);
 
     final List<dynamic> thirukuralDetailsJson = data['thirukuralDetail'];
@@ -58,7 +61,7 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
     "",
     "அறத்துப்பால்",
     "பொருட்பால்",
-    "காமத்துப்பால்"
+    "காமத்துப்பால்",
   ];
 
   loadFilter() {
@@ -69,30 +72,27 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
           filterThirukuralInfoList.addAll(offlineThirukuralInfoList);
         } else {
           filterThirukuralInfoList = offlineThirukuralInfoList
-              .where((item) => (item.number
-                      .toString()
-                      .toLowerCase()
-                      .contains(strFilter.toLowerCase()) ||
-                  item.line1
-                      .toString()
-                      .toLowerCase()
-                      .contains(strFilter.toLowerCase()) ||
-                  item.line2
-                      .toString()
-                      .toLowerCase()
-                      .contains(strFilter.toLowerCase()) ||
-                  item.chapter
-                      .toString()
-                      .toLowerCase()
-                      .contains(strFilter.toLowerCase()) ||
-                  item.section
-                      .toString()
-                      .toLowerCase()
-                      .contains(strFilter.toLowerCase()) ||
-                  item.unit
-                      .toString()
-                      .toLowerCase()
-                      .contains(strFilter.toLowerCase())))
+              .where(
+                (item) =>
+                    (item.number.toString().toLowerCase().contains(
+                      strFilter.toLowerCase(),
+                    ) ||
+                    item.line1.toString().toLowerCase().contains(
+                      strFilter.toLowerCase(),
+                    ) ||
+                    item.line2.toString().toLowerCase().contains(
+                      strFilter.toLowerCase(),
+                    ) ||
+                    item.chapter.toString().toLowerCase().contains(
+                      strFilter.toLowerCase(),
+                    ) ||
+                    item.section.toString().toLowerCase().contains(
+                      strFilter.toLowerCase(),
+                    ) ||
+                    item.unit.toString().toLowerCase().contains(
+                      strFilter.toLowerCase(),
+                    )),
+              )
               .toList();
         }
       } else {
@@ -102,10 +102,11 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
           filterCategory.addAll(offlineThirukuralInfoList);
         } else {
           filterCategory = offlineThirukuralInfoList
-              .where((item) => (item.section
-                  .toString()
-                  .toLowerCase()
-                  .contains(selectedCategory.toLowerCase())))
+              .where(
+                (item) => (item.section.toString().toLowerCase().contains(
+                  selectedCategory.toLowerCase(),
+                )),
+              )
               .toList();
         }
 
@@ -114,19 +115,50 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
           filterThirukuralInfoList.addAll(filterCategory);
         } else {
           filterThirukuralInfoList = filterCategory
-              .where((item) => (item.number
-                  .toString()
-                  .toLowerCase()
-                  .contains(strFilterNo.toLowerCase())))
+              .where(
+                (item) => (item.number.toString().toLowerCase().contains(
+                  strFilterNo.toLowerCase(),
+                )),
+              )
               .toList();
         }
       }
     });
   }
 
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
+
   @override
   void initState() {
     loadOfflineCommonInfo();
+    _loadBannerAd();
     super.initState();
   }
 
@@ -139,16 +171,13 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
         title: Text(
           "மக்கள் நாட்காட்டி",
           style: GoogleFonts.anekTamil(
-              fontSize: 15,
-              color: AppColor.colorBlack,
-              fontWeight: FontWeight.w700),
+            fontSize: 15,
+            color: AppColor.colorBlack,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         leading: IconButton(
-          icon: Image.asset(
-            AppImage.lookitnavback,
-            height: 24,
-            width: 24,
-          ),
+          icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -161,24 +190,28 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.symmetric(vertical: 5),
-                    margin: const EdgeInsets.symmetric(horizontal: 10),
-                    decoration: BoxDecoration(
-                        color: Color(0xFFEEDBFF),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                            color: AppColor.colorPrimary.withOpacity(0.5),
-                            width: 1)),
-                    child: Center(
-                      child: Text(
-                        "திருக்குறள்",
-                        style: GoogleFonts.anekTamil(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 18,
-                            color: AppColor.colorPrimary),
+                  width: double.infinity,
+                  padding: EdgeInsets.symmetric(vertical: 5),
+                  margin: const EdgeInsets.symmetric(horizontal: 10),
+                  decoration: BoxDecoration(
+                    color: Color(0xFFEEDBFF),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: AppColor.colorPrimary.withOpacity(0.5),
+                      width: 1,
+                    ),
+                  ),
+                  child: Center(
+                    child: Text(
+                      "திருக்குறள்",
+                      style: GoogleFonts.anekTamil(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 18,
+                        color: AppColor.colorPrimary,
                       ),
-                    )),
+                    ),
+                  ),
+                ),
                 Container(
                   color: AppColor.colorwhite,
                   child: Column(
@@ -197,8 +230,9 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
                                 visualDensity: zeroVisualDensity(),
                                 title: appText(
                                   text: "குறள்",
-                                  style: AppStyle.txtFieldValue
-                                      .copyWith(fontSize: 14),
+                                  style: AppStyle.txtFieldValue.copyWith(
+                                    fontSize: 14,
+                                  ),
                                 ),
                                 value: "1",
                                 groupValue: filterType,
@@ -221,8 +255,9 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
                                 visualDensity: zeroVisualDensity(),
                                 title: appText(
                                   text: "முப்பால் (பிரிவு)",
-                                  style: AppStyle.txtFieldValue
-                                      .copyWith(fontSize: 14),
+                                  style: AppStyle.txtFieldValue.copyWith(
+                                    fontSize: 14,
+                                  ),
                                 ),
                                 value: "2",
                                 groupValue: filterType,
@@ -266,66 +301,73 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
                             children: [
                               Expanded(
                                 child: DropdownButtonFormField(
-                                    validator: (value) {
-                                      if (value == null) {
-                                        return "Please select the category";
-                                      } else if (value == "0" || value == "") {
-                                        return "Please select the category";
-                                      } else {
-                                        return null;
-                                      }
-                                    },
-                                    isExpanded: true,
-                                    decoration: AppStyle.dropdownDecoration
-                                        .copyWith(
-                                            hintText: "Category",
-                                            labelText: "Category"),
-                                    items: listCategories
-                                        .map<DropdownMenuItem<String>>(
-                                            (String value) {
-                                      return DropdownMenuItem<String>(
-                                        value: value,
-                                        child: appText(
+                                  validator: (value) {
+                                    if (value == null) {
+                                      return "Please select the category";
+                                    } else if (value == "0" || value == "") {
+                                      return "Please select the category";
+                                    } else {
+                                      return null;
+                                    }
+                                  },
+                                  isExpanded: true,
+                                  decoration: AppStyle.dropdownDecoration
+                                      .copyWith(
+                                        hintText: "Category",
+                                        labelText: "Category",
+                                      ),
+                                  items: listCategories
+                                      .map<DropdownMenuItem<String>>((
+                                        String value,
+                                      ) {
+                                        return DropdownMenuItem<String>(
+                                          value: value,
+                                          child: appText(
                                             text: value == ""
                                                 ? "அனைத்தும்"
                                                 : value,
-                                            style: AppStyle.txtFieldValue),
-                                      );
-                                    }).toList(),
-                                    value: selectedCategory,
-                                    onChanged: (newValue) {
-                                      selectedCategory = newValue!;
-                                      setState(() {
-                                        if (selectedCategory == "") {
-                                          searchNoHint = "Search (1-1330)";
-                                        } else if (selectedCategory ==
-                                            "அறத்துப்பால்") {
-                                          searchNoHint = "Search (1-380)";
-                                        } else if (selectedCategory ==
-                                            "பொருட்பால்") {
-                                          searchNoHint = "Search (381-1080)";
-                                        } else if (selectedCategory ==
-                                            "காமத்துப்பால்") {
-                                          searchNoHint = "Search (1081-1330)";
-                                        }
-                                      });
-                                      strFilterNo = "";
-                                      loadFilter();
-                                    }),
+                                            style: AppStyle.txtFieldValue,
+                                          ),
+                                        );
+                                      })
+                                      .toList(),
+                                  value: selectedCategory,
+                                  onChanged: (newValue) {
+                                    selectedCategory = newValue!;
+                                    setState(() {
+                                      if (selectedCategory == "") {
+                                        searchNoHint = "Search (1-1330)";
+                                      } else if (selectedCategory ==
+                                          "அறத்துப்பால்") {
+                                        searchNoHint = "Search (1-380)";
+                                      } else if (selectedCategory ==
+                                          "பொருட்பால்") {
+                                        searchNoHint = "Search (381-1080)";
+                                      } else if (selectedCategory ==
+                                          "காமத்துப்பால்") {
+                                        searchNoHint = "Search (1081-1330)";
+                                      }
+                                    });
+                                    strFilterNo = "";
+                                    loadFilter();
+                                  },
+                                ),
                               ),
                               SizedBox(width: 10),
                               Expanded(
-                                  child: TextFormField(
-                                controller: _txtIdController,
-                                decoration: AppStyle.textFieldDecoration
-                                    .copyWith(
+                                child: TextFormField(
+                                  controller: _txtIdController,
+                                  decoration: AppStyle.textFieldDecoration
+                                      .copyWith(
                                         labelText: searchNoHint,
-                                        hintText: searchNoHint),
-                                onChanged: (value) {
-                                  strFilterNo = value;
-                                  loadFilter();
-                                },
-                              ))
+                                        hintText: searchNoHint,
+                                      ),
+                                  onChanged: (value) {
+                                    strFilterNo = value;
+                                    loadFilter();
+                                  },
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -341,7 +383,9 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
                     itemBuilder: (item, index) {
                       return Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 15, vertical: 5),
+                          horizontal: 15,
+                          vertical: 5,
+                        ),
                         child: Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(5),
@@ -351,12 +395,15 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
                               Container(
                                 margin: EdgeInsets.only(bottom: 5),
                                 decoration: BoxDecoration(
-                                    color: Color(0xFFeedbff),
-                                    border: Border.all(
-                                        color: AppColor.colorPrimary),
-                                    borderRadius: BorderRadius.vertical(
-                                        bottom: Radius.circular(5),
-                                        top: Radius.circular(5))),
+                                  color: Color(0xFFeedbff),
+                                  border: Border.all(
+                                    color: AppColor.colorPrimary,
+                                  ),
+                                  borderRadius: BorderRadius.vertical(
+                                    bottom: Radius.circular(5),
+                                    top: Radius.circular(5),
+                                  ),
+                                ),
                                 child: Row(
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   mainAxisAlignment: MainAxisAlignment.center,
@@ -364,25 +411,25 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
                                     Container(
                                       child: Center(
                                         child: Text(
-                                          filterThirukuralInfoList[index]
-                                              .number
+                                          filterThirukuralInfoList[index].number
                                               .toString(),
                                           style: GoogleFonts.anekTamil(
-                                              fontWeight: FontWeight.w600,
-                                              fontSize: 18,
-                                              color: AppColor.colorPrimary),
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 18,
+                                            color: AppColor.colorPrimary,
+                                          ),
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(
-                                      width: 8,
-                                    ),
+                                    const SizedBox(width: 8),
                                     Container(
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 10),
+                                        horizontal: 10,
+                                      ),
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(
-                                            vertical: 10),
+                                          vertical: 10,
+                                        ),
                                         child: Column(
                                           children: [
                                             Text(
@@ -390,15 +437,15 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
                                                       .section
                                                       .toString() +
                                                   " - " +
-                                                  filterThirukuralInfoList[
-                                                          index]
+                                                  filterThirukuralInfoList[index]
                                                       .chapter
                                                       .toString(),
                                               textAlign: TextAlign.center,
                                               style: GoogleFonts.anekTamil(
-                                                  fontWeight: FontWeight.w600,
-                                                  fontSize: 16,
-                                                  color: AppColor.colorPrimary),
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 16,
+                                                color: AppColor.colorPrimary,
+                                              ),
                                             ),
                                             Text(
                                               filterThirukuralInfoList[index]
@@ -406,9 +453,10 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
                                                   .toString(),
                                               textAlign: TextAlign.center,
                                               style: GoogleFonts.anekTamil(
-                                                  fontWeight: FontWeight.w600,
-                                                  fontSize: 16,
-                                                  color: AppColor.colorPrimary),
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 16,
+                                                color: AppColor.colorPrimary,
+                                              ),
                                             ),
                                           ],
                                         ),
@@ -429,10 +477,12 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
                                 //   top: 16.0,
                                 // ),
                                 decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
-                                    border: Border.all(
-                                        width: 1,
-                                        color: AppColor.colorbordercolor)),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    width: 1,
+                                    color: AppColor.colorbordercolor,
+                                  ),
+                                ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -440,7 +490,8 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
                                       height: 70,
                                       width: double.maxFinite,
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 2.0),
+                                        horizontal: 2.0,
+                                      ),
                                       color: AppColor.calenderprimay,
                                       child: Column(
                                         mainAxisAlignment:
@@ -449,56 +500,53 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                              filterThirukuralInfoList[index]
-                                                  .line1
-                                                  .toString(),
-                                              style: GoogleFonts.anekTamil(
-                                                  fontWeight: FontWeight.w600,
-                                                  fontSize: 12,
-                                                  color: AppColor.colorwhite)),
+                                            filterThirukuralInfoList[index]
+                                                .line1
+                                                .toString(),
+                                            style: GoogleFonts.anekTamil(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 12,
+                                              color: AppColor.colorwhite,
+                                            ),
+                                          ),
                                           Text(
                                             filterThirukuralInfoList[index]
                                                 .line2
                                                 .toString(),
                                             style: GoogleFonts.anekTamil(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 12,
+                                              color: AppColor.colorwhite,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Container(height: 1, color: Colors.grey),
+                                    Container(
+                                      color: AppColor.colorboxcolor,
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Expanded(
+                                            child: Text(
+                                              filterThirukuralInfoList[index].mv
+                                                  .toString(),
+                                              style: GoogleFonts.anekTamil(
                                                 fontWeight: FontWeight.w600,
                                                 fontSize: 12,
-                                                color: AppColor.colorwhite),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    Container(
-                                      height: 1,
-                                      color: Colors.grey,
-                                    ),
-                                    Container(
-                                      color: AppColor.colorboxcolor,
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Expanded(
-                                            child: Text(
-                                              filterThirukuralInfoList[index]
-                                                  .mv
-                                                  .toString(),
-                                              style: GoogleFonts.anekTamil(
-                                                  fontWeight: FontWeight.w600,
-                                                  fontSize: 12,
-                                                  color: AppColor.colorBlack),
+                                                color: AppColor.colorBlack,
+                                              ),
                                             ),
                                           ),
                                         ],
                                       ),
                                     ),
-                                    Container(
-                                      height: 1,
-                                      color: Colors.grey,
-                                    ),
+                                    Container(height: 1, color: Colors.grey),
                                     Container(
                                       color: AppColor.colorboxcolor,
                                       padding: const EdgeInsets.all(8.0),
@@ -510,22 +558,19 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
                                         children: [
                                           Expanded(
                                             child: Text(
-                                              filterThirukuralInfoList[index]
-                                                  .sp
+                                              filterThirukuralInfoList[index].sp
                                                   .toString(),
                                               style: GoogleFonts.anekTamil(
-                                                  fontWeight: FontWeight.w600,
-                                                  fontSize: 12,
-                                                  color: AppColor.colorBlack),
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 12,
+                                                color: AppColor.colorBlack,
+                                              ),
                                             ),
                                           ),
                                         ],
                                       ),
                                     ),
-                                    Container(
-                                      height: 1,
-                                      color: Colors.grey,
-                                    ),
+                                    Container(height: 1, color: Colors.grey),
                                     Container(
                                       color: AppColor.colorboxcolor,
                                       padding: const EdgeInsets.all(8.0),
@@ -537,13 +582,13 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
                                         children: [
                                           Expanded(
                                             child: Text(
-                                              filterThirukuralInfoList[index]
-                                                  .mk
+                                              filterThirukuralInfoList[index].mk
                                                   .toString(),
                                               style: GoogleFonts.anekTamil(
-                                                  fontWeight: FontWeight.w600,
-                                                  fontSize: 12,
-                                                  color: AppColor.colorBlack),
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 12,
+                                                color: AppColor.colorBlack,
+                                              ),
                                             ),
                                           ),
                                         ],
@@ -560,6 +605,28 @@ class _ThirukuralDetailsScreenState extends State<ThirukuralDetailsScreen> {
                     },
                   ),
                 ),
+                SizedBox(height: 15),
+                if (_isBannerAdReady && _bannerAd != null)
+                  Container(
+                    width: double.infinity,
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      border: Border(
+                        top: BorderSide(
+                          color: AppColor.colorbordercolor,
+                          width: 0.5,
+                        ),
+                      ),
+                    ),
+                    child: SizedBox(
+                      width: _bannerAd!.size.width.toDouble(),
+                      height: _bannerAd!.size.height.toDouble(),
+                      child: AdWidget(ad: _bannerAd!),
+                    ),
+                  ),
+                SizedBox(height: 40),
               ],
             ),
     );

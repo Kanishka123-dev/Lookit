@@ -9,6 +9,7 @@ import 'package:lottie/lottie.dart';
 import 'package:makkalcalendar/Providers/Authprovider.dart';
 import 'package:makkalcalendar/Providers/Followprovider.dart';
 import 'package:makkalcalendar/Providers/calendar_provider.dart';
+import 'package:makkalcalendar/Providers/PremiumProvider.dart';
 import 'package:makkalcalendar/Providers/home_provider.dart';
 import 'package:makkalcalendar/core/APIConfig.dart';
 import 'package:makkalcalendar/core/utils/AppNavigator.dart';
@@ -64,36 +65,51 @@ class _NewSplashscreenState extends State<NewSplashscreen> {
   }
 
   Future<void> _startup() async {
+    debugPrint('SPLASH 1: Startup started');
+
     APIConfig.authToken = await PreferenceManager.getPrefAccessToken();
     Constants.isLoggedIn = AppSettingsHiveService.getLoggedIn();
     Constants.Applanguage = AppSettingsHiveService.getAppLanguage();
     Constants.isonboarding = AppSettingsHiveService.getOnboardingCompleted();
 
-    // print("testtoken ${APIConfig.authToken}");
-    // print("testlogging ${Constants.isLoggedIn}");
-    // print("testlaguage ${Constants.Applanguage}");
-    // print("onboarding ${Constants.isonboarding}");
+    debugPrint('SPLASH 2: Preferences loaded');
+    debugPrint('SPLASH 3: Logged in = ${Constants.isLoggedIn}');
+    debugPrint('SPLASH 4: Onboarding = ${Constants.isonboarding}');
 
-    final hasInternet = await isInternetAvailable();
+    final hasInternet = await isInternetAvailable().timeout(
+      const Duration(seconds: 10),
+    );
+
+    debugPrint('SPLASH 5: Internet check = $hasInternet');
 
     if (hasInternet) {
-      await checkAndUpdate();
-      await initDeepLinks();
-      await initnotification();
-      _prefetchProviders();
-    } 
-    // else {
-    //   unawaited(
-    //     context.read<CalendarProvider>().load().catchError(
-    //           (e) => debugPrint('CalendarProvider bg error: $e'),
-    //         ),
-    //   );
-    // }
+      debugPrint('SPLASH 6: Checking app update');
 
-    context.read<CalendarProvider>().load().catchError(
-              (e) => debugPrint('CalendarProvider bg error: $e'),
-            );
-    
+      await checkAndUpdate().timeout(
+        const Duration(seconds: 10),
+        onTimeout: () {
+          debugPrint('SPLASH: Update check timed out');
+        },
+      );
+
+      debugPrint('SPLASH 7: Update check completed');
+
+      await initDeepLinks();
+      debugPrint('SPLASH 8: Deep links initialized');
+
+      await initnotification();
+      debugPrint('SPLASH 9: Notifications initialized');
+
+      _prefetchProviders();
+      debugPrint('SPLASH 10: Providers started');
+    }
+
+    context.read<CalendarProvider>().load().catchError((e) {
+      debugPrint('Calendar error: $e');
+    });
+
+    debugPrint('SPLASH 11: Navigating');
+
     if (!mounted) return;
     _navigate();
   }
@@ -273,11 +289,17 @@ class _NewSplashscreenState extends State<NewSplashscreen> {
   @override
   Widget build(BuildContext context) {
     return (Container(
-        decoration: BoxDecoration(
-            image: DecorationImage(
-                image: AssetImage("assets/images/onboard/splashback.webp"),
-                fit: BoxFit.cover)),
-        child: Lottie.asset("assets/lottie/lookittwo.json",
-            fit: BoxFit.cover, repeat: false)));
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage("assets/images/onboard/splashback.webp"),
+          fit: BoxFit.cover,
+        ),
+      ),
+      child: Lottie.asset(
+        "assets/lottie/lookittwo.json",
+        fit: BoxFit.cover,
+        repeat: false,
+      ),
+    ));
   }
 }

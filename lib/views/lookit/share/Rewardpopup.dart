@@ -353,7 +353,7 @@ class RewardBox extends StatelessWidget {
           //     const SizedBox(height: 6),
           //     Icon(
           //       type == "coins"
-          //           ? Icons.monetization_on
+          //           ? Icons. tion_on
           //           : Icons.stars, // Change for boosters
           //       size: isSeventh ? 40 : 28, // 👈 bigger for 7th
           //       color: type == "coins" ? Colors.amber : Colors.blue,

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/res/AppStyle.dart';
@@ -52,50 +54,110 @@ class _TopfestivalviewState extends State<Topfestivalview> {
     });
   }
 
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
+
+  @override
+  void initState() {
+    _loadBannerAd();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     final screenwidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
         backgroundColor: Colors.white,
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          title: Text(
-            "மக்கள் நாட்காட்டி",
-            style: GoogleFonts.anekTamil(
-                fontSize: 15,
-                color: AppColor.colorBlack,
-                fontWeight: FontWeight.w700),
-          ),
-          leading: IconButton(
-            icon: Image.asset(
-              AppImage.lookitnavback,
-              height: 24,
-              width: 24,
-            ),
-            onPressed: () {
-              Navigator.pop(context);
-            },
+        title: Text(
+          "மக்கள் நாட்காட்டி",
+          style: GoogleFonts.anekTamil(
+            fontSize: 15,
+            color: AppColor.colorBlack,
+            fontWeight: FontWeight.w700,
           ),
         ),
-        body: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              formatPageHeadertitle("திருவிழாக்கள்"),
-              SizedBox(
-                height: 10,
+        leading: IconButton(
+          icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            formatPageHeadertitle("திருவிழாக்கள்"),
+            SizedBox(height: 10),
+            formatdescription(
+              context,
+              widget.godname.temples,
+              widget.godname.description,
+              screenwidth,
+            ),
+            SizedBox(height: 15),
+            if (_isBannerAdReady && _bannerAd != null)
+              Container(
+                width: double.infinity,
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  border: Border(
+                    top: BorderSide(
+                      color: AppColor.colorbordercolor,
+                      width: 0.5,
+                    ),
+                  ),
+                ),
+                child: SizedBox(
+                  width: _bannerAd!.size.width.toDouble(),
+                  height: _bannerAd!.size.height.toDouble(),
+                  child: AdWidget(ad: _bannerAd!),
+                ),
               ),
-              formatdescription(context, widget.godname.temples,
-                  widget.godname.description, screenwidth),
-              const SizedBox(height: 50),
-            ],
-          ),
-        ));
+            const SizedBox(height: 40),
+          ],
+        ),
+      ),
+    );
   }
 
   formatdescription(
-      BuildContext context, String title, List content, double? width) {
+    BuildContext context,
+    String title,
+    List content,
+    double? width,
+  ) {
     return Column(
       children: [
         Container(
@@ -105,9 +167,7 @@ class _TopfestivalviewState extends State<Topfestivalview> {
             child: Image.network(widget.godname.templeimgurl),
           ),
         ),
-        SizedBox(
-          height: 20,
-        ),
+        SizedBox(height: 20),
         // Container(
         //   height: 200,
         //   width: width,
@@ -131,60 +191,61 @@ class _TopfestivalviewState extends State<Topfestivalview> {
             color: AppColor.calenderprimay,
             border: Border.all(color: AppColor.colorbordercolor, width: 1.0),
           ),
-          padding:
-              const EdgeInsets.only(left: 16.0, right: 10, bottom: 5, top: 10),
+          padding: const EdgeInsets.only(
+            left: 16.0,
+            right: 10,
+            bottom: 5,
+            top: 10,
+          ),
           child: appText(
             textAlign: TextAlign.center,
             text: title,
             style: GoogleFonts.anekTamil(
-                color: AppColor.colorwhite,
-                fontWeight: FontWeight.w500,
-                fontSize: 15),
+              color: AppColor.colorwhite,
+              fontWeight: FontWeight.w500,
+              fontSize: 15,
+            ),
           ),
         ),
         Container(
-            // height: MediaQuery.of(context).size.height * 0.95,
-            // height: 200,
-            width: double.maxFinite,
-            margin: const EdgeInsets.symmetric(horizontal: 15),
-            // padding: EdgeInsets.all(5),
-            decoration: BoxDecoration(
-              border: Border.all(color: AppColor.colorbordercolor, width: 1.0),
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(5),
-                bottomRight: Radius.circular(5),
-              ),
+          // height: MediaQuery.of(context).size.height * 0.95,
+          // height: 200,
+          width: double.maxFinite,
+          margin: const EdgeInsets.symmetric(horizontal: 15),
+          // padding: EdgeInsets.all(5),
+          decoration: BoxDecoration(
+            border: Border.all(color: AppColor.colorbordercolor, width: 1.0),
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(5),
+              bottomRight: Radius.circular(5),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: content.map<Widget>((timing) {
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4.0),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(
-                        Icons.star,
-                        color: AppColor.Sliderbrown,
-                        size: 20,
-                      ),
-                      SizedBox(
-                        width: 10,
-                      ),
-                      Expanded(
-                        child: Text(
-                          timing,
-                          style: GoogleFonts.anekTamil(
-                              color: AppColor.colorBlack,
-                              fontWeight: FontWeight.w500,
-                              fontSize: 15),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: content.map<Widget>((timing) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4.0),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.star, color: AppColor.Sliderbrown, size: 20),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        timing,
+                        style: GoogleFonts.anekTamil(
+                          color: AppColor.colorBlack,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 15,
                         ),
                       ),
-                    ],
-                  ),
-                );
-              }).toList(),
-            )),
+                    ),
+                  ],
+                ),
+              );
+            }).toList(),
+          ),
+        ),
       ],
     );
   }
@@ -194,8 +255,8 @@ class _TopfestivalviewState extends State<Topfestivalview> {
       width: double.maxFinite,
       margin: const EdgeInsets.only(left: 10, right: 10),
       decoration: BoxDecoration(
-          // color: AppColor.brownyellow
-          ),
+        // color: AppColor.brownyellow
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Column(
@@ -203,8 +264,10 @@ class _TopfestivalviewState extends State<Topfestivalview> {
             Text(
               textAlign: TextAlign.start,
               points,
-              style: AppStyle.textStyleSemiBold
-                  .copyWith(color: AppColor.colorBlack, fontSize: _fontSize),
+              style: AppStyle.textStyleSemiBold.copyWith(
+                color: AppColor.colorBlack,
+                fontSize: _fontSize,
+              ),
             ),
           ],
         ),

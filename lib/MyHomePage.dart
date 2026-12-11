@@ -32,8 +32,12 @@ class Panjangamscreen extends StatefulWidget {
   final int? selectedTabIndex;
   final bool? showBottom;
 
-  const Panjangamscreen(
-      {super.key, required this.title, this.selectedTabIndex, this.showBottom});
+  const Panjangamscreen({
+    super.key,
+    required this.title,
+    this.selectedTabIndex,
+    this.showBottom,
+  });
 
   final String title;
 
@@ -41,7 +45,8 @@ class Panjangamscreen extends StatefulWidget {
   State<Panjangamscreen> createState() => _PanjangamscreenState();
 }
 
-class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderStateMixin {
+class _PanjangamscreenState extends State<Panjangamscreen>
+    with TickerProviderStateMixin {
   String selectedDate = AppDateUtils.getCurrentTime(AppDateUtils.DatePattern10);
   List<Map<String, dynamic>> mukurthamData = [];
   List<Map<String, dynamic>> categoryData = [];
@@ -106,11 +111,13 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
       selectedDate = date;
       _isLoading = true;
     });
-    bool isFound =
-        await assetExists('assets/json/homeScreenJson/$date-Home.json');
+    bool isFound = await assetExists(
+      'assets/json/homeScreenJson/$date-Home.json',
+    );
     if (isFound) {
-      final String response = await rootBundle
-          .loadString('assets/json/homeScreenJson/$date-Home.json');
+      final String response = await rootBundle.loadString(
+        'assets/json/homeScreenJson/$date-Home.json',
+      );
       final Map<String, dynamic> data = jsonDecode(response);
 
       final List<dynamic> rasidailyJson = data['rasiDaily'];
@@ -139,23 +146,27 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
       setState(() {
         isDataFound = true;
         offlineSunmoon = SunmoonData.fromJson(data['sunmoon']);
-        offlinePanchangamInfo =
-            PanchangamInfoData.fromJson(data['panchangamInfo']);
+        offlinePanchangamInfo = PanchangamInfoData.fromJson(
+          data['panchangamInfo'],
+        );
         dailyInfo = DailyInfo.fromJson(data['dailyInfo']);
         offlineHomedates = HomedateDate.fromJson(data['homedates']);
         offlineCustomData = CustomDataData.fromJson(data['customData']);
         inaspiciousDay = InaspiciousDay.fromJson(data['inaspiciousDay']);
         offlinePanchangam = PanchangamData.fromJson(data['panchangam']);
         if (data['chandrastamamRasi'].toString() != "[]") {
-          offlienChandrastamamRasi =
-              ChandrastamamRasiData.fromJson(data['chandrastamamRasi']);
+          offlienChandrastamamRasi = ChandrastamamRasiData.fromJson(
+            data['chandrastamamRasi'],
+          );
         }
 
-        offlineHoraNightInfo =
-            horaNightJson.map((json) => HoraInfoData.fromJson(json)).toList();
+        offlineHoraNightInfo = horaNightJson
+            .map((json) => HoraInfoData.fromJson(json))
+            .toList();
         log(offlineHoraNightInfo[0].horaName.toString());
-        offlineHoraDayInfo =
-            horaDayJson.map((json) => HoraInfoData.fromJson(json)).toList();
+        offlineHoraDayInfo = horaDayJson
+            .map((json) => HoraInfoData.fromJson(json))
+            .toList();
         offlineGpanchangamDay = offlineGpanchangamDays
             .map((json) => HoraInfoData.fromJson(json))
             .toList();
@@ -179,8 +190,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
         offlineChandrastamamList = chandrastamamJson
             .map((json) => ChandrastamamData.fromJson(json))
             .toList();
-        offlineRasiDailyList =
-            rasidailyJson.map((json) => RasiDailyData.fromJson(json)).toList();
+        offlineRasiDailyList = rasidailyJson
+            .map((json) => RasiDailyData.fromJson(json))
+            .toList();
         _isLoading = false;
       });
     } else {
@@ -205,17 +217,21 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
       _isLoading = true;
 
       bool isFound = await assetExists(
-          'assets/json/monthDataJson/month-data-${month.toLowerCase()}-${year}.json');
+        'assets/json/monthDataJson/month-data-${month.toLowerCase()}-${year}.json',
+      );
       if (isFound) {
         final String monthData = await rootBundle.loadString(
-            'assets/json/monthDataJson/month-data-${month.toLowerCase()}-${year}.json');
+          'assets/json/monthDataJson/month-data-${month.toLowerCase()}-${year}.json',
+        );
         final Map<String, dynamic> data = jsonDecode(monthData);
         final String mughurthamDayJson = data['mughurthamDays'];
 
         offlineMughurthamDaysList.clear();
         setState(() {
-          offlineMughurthamDaysList =
-              mughurthamDayJson.split(',').map((day) => day.trim()).toList();
+          offlineMughurthamDaysList = mughurthamDayJson
+              .split(',')
+              .map((day) => day.trim())
+              .toList();
 
           if (_selectedTabIndex == 2) {
             currentyear = year;
@@ -223,8 +239,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
               selectedDateIndex = 0;
               var month = (calenderMonthId + 1).toString().padLeft(2, '0');
               loadOfflineDateWiseHomeInfo(
-                  date:
-                      "${currentyear.toString()}-$month-${offlineMughurthamDaysList[0].toString().padLeft(2, '0')}");
+                date:
+                    "${currentyear.toString()}-$month-${offlineMughurthamDaysList[0].toString().padLeft(2, '0')}",
+              );
             } else {
               selectedDateIndex = -1;
             }
@@ -283,27 +300,31 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
     initializeDateFormatting();
 
     setState(() {
-      _selectedTabIndex =
-          widget.selectedTabIndex == null ? 0 : widget.selectedTabIndex!;
+      _selectedTabIndex = widget.selectedTabIndex == null
+          ? 0
+          : widget.selectedTabIndex!;
     });
   }
 
   int selectedMonthId =
       convertToInteger(DateFormat('MM').format(DateTime.now())) - 1;
-  int selectedYear =
-      convertToInteger(DateFormat('yyyy').format(DateTime.now()));
+  int selectedYear = convertToInteger(
+    DateFormat('yyyy').format(DateTime.now()),
+  );
   bool isExpanded = true;
   final ScreenshotController _screenshotController = ScreenshotController();
 
   String selectedMonth1 = DateFormat('MMMM').format(DateTime.now());
-  int selectedYear1 =
-      convertToInteger(DateFormat('yyyy').format(DateTime.now()));
+  int selectedYear1 = convertToInteger(
+    DateFormat('yyyy').format(DateTime.now()),
+  );
   bool isLoading = false;
   late TabController tabController;
   int calenderMonthId =
       convertToInteger(DateFormat('MM').format(DateTime.now())) - 1;
-  int calenderYear =
-      convertToInteger(DateFormat('yyyy').format(DateTime.now()));
+  int calenderYear = convertToInteger(
+    DateFormat('yyyy').format(DateTime.now()),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -316,8 +337,10 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
           backgroundColor: Colors.white,
           title: Text(
             "மக்கள் நாட்காட்டி",
-            style: AppStyle.txtTitle
-                .copyWith(fontSize: 20, color: AppColor.colorPrimary),
+            style: AppStyle.txtTitle.copyWith(
+              fontSize: 20,
+              color: AppColor.colorPrimary,
+            ),
           ),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back, color: AppColor.colorPrimary),
@@ -332,10 +355,12 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
             onTap: (value) {
               setState(() {
                 _selectedTabIndex = value;
-                selectedDate =
-                    AppDateUtils.getCurrentTime(AppDateUtils.DatePattern10);
-                String thisMonth =
-                    AppDateUtils.getCurrentTime(AppDateUtils.DatePattern18);
+                selectedDate = AppDateUtils.getCurrentTime(
+                  AppDateUtils.DatePattern10,
+                );
+                String thisMonth = AppDateUtils.getCurrentTime(
+                  AppDateUtils.DatePattern18,
+                );
                 for (int i = 0; i < Constants.calendarData.length; i++) {
                   if (thisMonth == Constants.calendarData[i].monthName) {
                     Constants.currentMonthIndex = i;
@@ -346,7 +371,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                 loadOfflineDateWiseHomeInfo(date: selectedDate);
               }
               loadOfflineMonthData(
-                  DateFormat('MMM').format(DateTime.now()), currentyear);
+                DateFormat('MMM').format(DateTime.now()),
+                currentyear,
+              );
             },
             tabs: [
               const Tab(
@@ -420,9 +447,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                   //Tab 2
                   //ராசி பலன்
                   formatTab2Data(),
+
                   //Tab 31
                   //சுபமுகூர்த்தம்
-
                   Container(
                     color: const Color(0xFFf6f6e8),
                     child: SingleChildScrollView(
@@ -436,23 +463,25 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                             selectedYear: calenderYear,
                             onSelectMonth:
                                 (BuildContext context, int monthId, int year) {
-                              setState(() {
-                                selectedDateIndex = 0;
-                                calenderMonthId = monthId;
-                                calenderYear = year;
-                                selectedYear1 = year;
-                                if (monthId != -1) {
-                                  selectedMonth1 = Constants
-                                      .MonthPickerData[monthId].enMonth;
-                                  loadOfflineMonthData(
-                                      Constants.enMonthName[monthId]
-                                          .toLowerCase(),
-                                      calenderYear.toString());
-                                } else {
-                                  selectedMonth1 = "All";
-                                }
-                              });
-                            },
+                                  setState(() {
+                                    selectedDateIndex = 0;
+                                    calenderMonthId = monthId;
+                                    calenderYear = year;
+                                    selectedYear1 = year;
+                                    if (monthId != -1) {
+                                      selectedMonth1 = Constants
+                                          .MonthPickerData[monthId]
+                                          .enMonth;
+                                      loadOfflineMonthData(
+                                        Constants.enMonthName[monthId]
+                                            .toLowerCase(),
+                                        calenderYear.toString(),
+                                      );
+                                    } else {
+                                      selectedMonth1 = "All";
+                                    }
+                                  });
+                                },
                             onChangeYear: (BuildContext context, int year) {
                               setState(() {
                                 setState(() {
@@ -460,9 +489,10 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                 });
                                 calenderYear = year;
                                 loadOfflineMonthData(
-                                    Constants.enMonthName[calenderMonthId]
-                                        .toLowerCase(),
-                                    calenderYear.toString());
+                                  Constants.enMonthName[calenderMonthId]
+                                      .toLowerCase(),
+                                  calenderYear.toString(),
+                                );
                               });
                             },
                             isNeedAll: false,
@@ -478,8 +508,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                       margin: const EdgeInsets.all(10.0),
                                       decoration: BoxDecoration(
                                         border: Border.all(
-                                            color: AppColor.colorBlack,
-                                            width: 1),
+                                          color: AppColor.colorBlack,
+                                          width: 1,
+                                        ),
                                         borderRadius: BorderRadius.all(
                                           Radius.circular(15),
                                         ),
@@ -491,9 +522,13 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                               color: Colors.orange[900],
                                               borderRadius:
                                                   const BorderRadius.only(
-                                                topLeft: Radius.circular(15),
-                                                topRight: Radius.circular(15),
-                                              ),
+                                                    topLeft: Radius.circular(
+                                                      15,
+                                                    ),
+                                                    topRight: Radius.circular(
+                                                      15,
+                                                    ),
+                                                  ),
                                             ),
                                             child: Row(
                                               crossAxisAlignment:
@@ -502,9 +537,10 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                   MainAxisAlignment.center,
                                               children: [
                                                 Padding(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                      horizontal: 10),
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        horizontal: 10,
+                                                      ),
                                                   child: Image.asset(
                                                     'assets/calendar.png',
                                                     width: 50,
@@ -516,8 +552,8 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                   "Dates",
                                                   style: AppStyle.txtFieldHeader
                                                       .copyWith(
-                                                    color: Colors.white,
-                                                  ),
+                                                        color: Colors.white,
+                                                      ),
                                                   textAlign: TextAlign.center,
                                                 ),
                                                 const Spacer(),
@@ -536,8 +572,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                                 true;
                                                           });
                                                           captureShare(
-                                                              screenshotController:
-                                                                  _screenshotController);
+                                                            screenshotController:
+                                                                _screenshotController,
+                                                          );
                                                         },
                                                         icon: const Icon(
                                                           Icons.share,
@@ -555,9 +592,10 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                           ),
                                           Container(
                                             padding: const EdgeInsets.only(
-                                                left: 10,
-                                                right: 10,
-                                                bottom: 10),
+                                              left: 10,
+                                              right: 10,
+                                              bottom: 10,
+                                            ),
                                             child: SizedBox(
                                               height: 50,
                                               child: ListView.builder(
@@ -578,47 +616,54 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                               .toString()
                                                               .padLeft(2, '0');
                                                       loadOfflineDateWiseHomeInfo(
-                                                          date:
-                                                              "${currentyear.toString()}-$month-${offlineMughurthamDaysList[index].toString().padLeft(2, '0')}");
+                                                        date:
+                                                            "${currentyear.toString()}-$month-${offlineMughurthamDaysList[index].toString().padLeft(2, '0')}",
+                                                      );
                                                     },
                                                     child: Container(
                                                       decoration: BoxDecoration(
-                                                          color: AppColor
-                                                              .colorWhite,
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(5),
-                                                          border: Border.all(
-                                                              width: 1,
-                                                              color: index ==
-                                                                      selectedDateIndex
-                                                                  ? AppColor
-                                                                      .colorPrimary
-                                                                  : AppColor
-                                                                      .colorGray)),
+                                                        color:
+                                                            AppColor.colorWhite,
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                              5,
+                                                            ),
+                                                        border: Border.all(
+                                                          width: 1,
+                                                          color:
+                                                              index ==
+                                                                  selectedDateIndex
+                                                              ? AppColor
+                                                                    .colorPrimary
+                                                              : AppColor
+                                                                    .colorGray,
+                                                        ),
+                                                      ),
                                                       margin:
                                                           const EdgeInsets.all(
-                                                              5),
+                                                            5,
+                                                          ),
                                                       child: Padding(
                                                         padding:
-                                                            const EdgeInsets
-                                                                .symmetric(
-                                                                horizontal: 15),
+                                                            const EdgeInsets.symmetric(
+                                                              horizontal: 15,
+                                                            ),
                                                         child: Center(
                                                           child: Text(
-                                                            offlineMughurthamDaysList[
-                                                                index],
+                                                            offlineMughurthamDaysList[index],
                                                             style: TextStyle(
-                                                                color: index ==
-                                                                        selectedDateIndex
-                                                                    ? AppColor
+                                                              color:
+                                                                  index ==
+                                                                      selectedDateIndex
+                                                                  ? AppColor
                                                                         .colorPrimary
-                                                                    : AppColor
+                                                                  : AppColor
                                                                         .colorBlack,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .bold,
-                                                                fontSize: 18),
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                              fontSize: 18,
+                                                            ),
                                                           ),
                                                         ),
                                                       ),
@@ -637,13 +682,16 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                       children: [
                                         Container(
                                           margin: const EdgeInsets.symmetric(
-                                              horizontal: 10),
+                                            horizontal: 10,
+                                          ),
                                           padding: const EdgeInsets.all(5),
                                           decoration: BoxDecoration(
-                                              color: AppColor.colorPrimary,
-                                              borderRadius:
-                                                  const BorderRadius.all(
-                                                      Radius.circular(10))),
+                                            color: AppColor.colorPrimary,
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                  Radius.circular(10),
+                                                ),
+                                          ),
                                           width: double.maxFinite,
                                           child: Column(
                                             mainAxisAlignment:
@@ -656,24 +704,25 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                 textAlign: TextAlign.center,
                                                 style: AppStyle.textAppStyle
                                                     .copyWith(
-                                                        color:
-                                                            AppColor.colorWhite,
-                                                        fontSize: 14,
-                                                        fontWeight:
-                                                            FontWeight.w700),
+                                                      color:
+                                                          AppColor.colorWhite,
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                    ),
                                               ),
                                               Text(
-                                                AppDateUtils
-                                                    .formatDateFromString(
-                                                        selectedDate,
-                                                        AppDateUtils
-                                                            .DatePattern9),
+                                                AppDateUtils.formatDateFromString(
+                                                  selectedDate,
+                                                  AppDateUtils.DatePattern9,
+                                                ),
                                                 style: AppStyle.textAppStyle
                                                     .copyWith(
-                                                  color: Colors.white,
-                                                  fontSize: 34,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
+                                                      color: Colors.white,
+                                                      fontSize: 34,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
                                               ),
                                             ],
                                           ),
@@ -687,7 +736,7 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                         //loadContainer5(),
                                         loadContainer6(),
                                       ],
-                                    )
+                                    ),
                                   ],
                                 ],
                               ),
@@ -726,8 +775,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
           margin: const EdgeInsets.symmetric(horizontal: 10),
           padding: const EdgeInsets.all(5),
           decoration: BoxDecoration(
-              color: AppColor.colorthirdPrimary,
-              borderRadius: const BorderRadius.all(Radius.circular(10))),
+            color: AppColor.colorthirdPrimary,
+            borderRadius: const BorderRadius.all(Radius.circular(10)),
+          ),
           width: double.maxFinite,
           child: Row(
             children: [
@@ -751,40 +801,44 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                 ),
               ),
               Expanded(
-                  child: (offlineHomedates == null)
-                      ? Container()
-                      : Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              '${offlineHomedates?.engMonth} - ${offlineHomedates?.tamilWeekDay}',
-                              textAlign: TextAlign.center,
-                              style: AppStyle.textAppStyle.copyWith(
-                                  color: AppColor.colorsecondPrimary,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700),
+                child: (offlineHomedates == null)
+                    ? Container()
+                    : Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            '${offlineHomedates?.engMonth} - ${offlineHomedates?.tamilWeekDay}',
+                            textAlign: TextAlign.center,
+                            style: AppStyle.textAppStyle.copyWith(
+                              color: AppColor.colorsecondPrimary,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
                             ),
-                            Text(
-                              AppDateUtils.formatDateFromString(
-                                  selectedDate, AppDateUtils.DatePattern9),
-                              style: AppStyle.textAppStyle.copyWith(
-                                color: AppColor.colorsecondPrimary,
-                                fontSize: 34,
-                                fontWeight: FontWeight.bold,
-                              ),
+                          ),
+                          Text(
+                            AppDateUtils.formatDateFromString(
+                              selectedDate,
+                              AppDateUtils.DatePattern9,
                             ),
-                            appText(
-                              text:
-                                  '${offlinePanchangamInfo!.tdate} ${offlinePanchangamInfo!.tmonth} , ${offlinePanchangamInfo!.tyear}',
-                              textAlign: TextAlign.center,
-                              style: AppStyle.textAppStyle.copyWith(
-                                color: AppColor.colorsecondPrimary,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            )
-                          ],
-                        )),
+                            style: AppStyle.textAppStyle.copyWith(
+                              color: AppColor.colorsecondPrimary,
+                              fontSize: 34,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          appText(
+                            text:
+                                '${offlinePanchangamInfo!.tdate} ${offlinePanchangamInfo!.tmonth} , ${offlinePanchangamInfo!.tyear}',
+                            textAlign: TextAlign.center,
+                            style: AppStyle.textAppStyle.copyWith(
+                              color: AppColor.colorsecondPrimary,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+              ),
               InkWell(
                 onTap: () {
                   setState(() {
@@ -826,9 +880,12 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                           Container(
                             margin: const EdgeInsets.only(left: 10, right: 10),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(
-                                    color: AppColor.colorBlack, width: 1)),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: AppColor.colorBlack,
+                                width: 1,
+                              ),
+                            ),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -845,30 +902,35 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                           color: Color(0xFFDD9E37),
                                         ),
                                         child: Center(
-                                            child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              vertical: 10),
-                                          child: Column(
-                                            children: [
-                                              Text(
-                                                "இன்றைக்கு பஞ்சாங்கம்",
-                                                style: AppStyle.txtFieldHeader,
-                                              ),
-                                            ],
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 10,
+                                            ),
+                                            child: Column(
+                                              children: [
+                                                Text(
+                                                  "இன்றைக்கு பஞ்சாங்கம்",
+                                                  style:
+                                                      AppStyle.txtFieldHeader,
+                                                ),
+                                              ],
+                                            ),
                                           ),
-                                        )),
+                                        ),
                                       ),
                                       Column(
-                                        children:
-                                            offlinePanchangamList.map((item) {
+                                        children: offlinePanchangamList.map((
+                                          item,
+                                        ) {
                                           return Column(
                                             children: [
                                               Container(
                                                 padding: const EdgeInsets.only(
-                                                    top: 5.0,
-                                                    bottom: 5,
-                                                    left: 10,
-                                                    right: 10),
+                                                  top: 5.0,
+                                                  bottom: 5,
+                                                  left: 10,
+                                                  right: 10,
+                                                ),
                                                 child: Row(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment
@@ -880,8 +942,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                         style: AppStyle
                                                             .txtFieldHeader
                                                             .copyWith(
-                                                                color: AppColor
-                                                                    .colorPrimary),
+                                                              color: AppColor
+                                                                  .colorPrimary,
+                                                            ),
                                                       ),
                                                     ),
                                                     Expanded(
@@ -895,7 +958,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                 ),
                                               ),
                                               if (offlinePanchangamList.last !=
-                                                  item) ...[Divider()]
+                                                  item) ...[
+                                                Divider(),
+                                              ],
                                             ],
                                           );
                                         }).toList(),
@@ -912,9 +977,12 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                           Container(
                             margin: const EdgeInsets.only(left: 10, right: 10),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(
-                                    color: AppColor.colorBlack, width: 1)),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: AppColor.colorBlack,
+                                width: 1,
+                              ),
+                            ),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -931,30 +999,35 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                           color: Color(0xFFDD9E37),
                                         ),
                                         child: Center(
-                                            child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              vertical: 10),
-                                          child: Column(
-                                            children: [
-                                              Text(
-                                                "மங்கள நேரம்",
-                                                style: AppStyle.txtFieldHeader,
-                                              ),
-                                            ],
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 10,
+                                            ),
+                                            child: Column(
+                                              children: [
+                                                Text(
+                                                  "மங்கள நேரம்",
+                                                  style:
+                                                      AppStyle.txtFieldHeader,
+                                                ),
+                                              ],
+                                            ),
                                           ),
-                                        )),
+                                        ),
                                       ),
                                       Column(
-                                        children:
-                                            offlineMangalaNeramList.map((item) {
+                                        children: offlineMangalaNeramList.map((
+                                          item,
+                                        ) {
                                           return Column(
                                             children: [
                                               Container(
                                                 padding: const EdgeInsets.only(
-                                                    top: 5.0,
-                                                    bottom: 5,
-                                                    left: 10,
-                                                    right: 10),
+                                                  top: 5.0,
+                                                  bottom: 5,
+                                                  left: 10,
+                                                  right: 10,
+                                                ),
                                                 child: Row(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment
@@ -966,8 +1039,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                         style: AppStyle
                                                             .txtFieldHeader
                                                             .copyWith(
-                                                                color: AppColor
-                                                                    .colorPrimary),
+                                                              color: AppColor
+                                                                  .colorPrimary,
+                                                            ),
                                                       ),
                                                     ),
                                                     Expanded(
@@ -982,7 +1056,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                               ),
                                               if (offlineMangalaNeramList
                                                       .last !=
-                                                  item) ...[Divider()]
+                                                  item) ...[
+                                                Divider(),
+                                              ],
                                             ],
                                           );
                                         }).toList(),
@@ -999,9 +1075,12 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                           Container(
                             margin: const EdgeInsets.only(left: 10, right: 10),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(
-                                    color: AppColor.colorBlack, width: 1)),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: AppColor.colorBlack,
+                                width: 1,
+                              ),
+                            ),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -1018,18 +1097,21 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                           color: Color(0xFFDD9E37),
                                         ),
                                         child: Center(
-                                            child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              vertical: 10),
-                                          child: Column(
-                                            children: [
-                                              Text(
-                                                "திஷ ஸூல",
-                                                style: AppStyle.txtFieldHeader,
-                                              ),
-                                            ],
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 10,
+                                            ),
+                                            child: Column(
+                                              children: [
+                                                Text(
+                                                  "திஷ ஸூல",
+                                                  style:
+                                                      AppStyle.txtFieldHeader,
+                                                ),
+                                              ],
+                                            ),
                                           ),
-                                        )),
+                                        ),
                                       ),
                                       Column(
                                         children: offlineDishaiList.map((item) {
@@ -1037,10 +1119,11 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                             children: [
                                               Container(
                                                 padding: const EdgeInsets.only(
-                                                    top: 5.0,
-                                                    bottom: 5,
-                                                    left: 10,
-                                                    right: 10),
+                                                  top: 5.0,
+                                                  bottom: 5,
+                                                  left: 10,
+                                                  right: 10,
+                                                ),
                                                 child: Row(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment
@@ -1052,8 +1135,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                         style: AppStyle
                                                             .txtFieldHeader
                                                             .copyWith(
-                                                                color: AppColor
-                                                                    .colorPrimary),
+                                                              color: AppColor
+                                                                  .colorPrimary,
+                                                            ),
                                                       ),
                                                     ),
                                                     Expanded(
@@ -1067,7 +1151,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                 ),
                                               ),
                                               if (offlineDishaiList.last !=
-                                                  item) ...[Divider()]
+                                                  item) ...[
+                                                Divider(),
+                                              ],
                                             ],
                                           );
                                         }).toList(),
@@ -1084,9 +1170,12 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                           Container(
                             margin: const EdgeInsets.only(left: 10, right: 10),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(
-                                    color: AppColor.colorBlack, width: 1)),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: AppColor.colorBlack,
+                                width: 1,
+                              ),
+                            ),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -1103,18 +1192,21 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                           color: Color(0xFFDD9E37),
                                         ),
                                         child: Center(
-                                            child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              vertical: 10),
-                                          child: Column(
-                                            children: [
-                                              Text(
-                                                "சந்திரபலம் மற்றும் தரபலம்",
-                                                style: AppStyle.txtFieldHeader,
-                                              ),
-                                            ],
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 10,
+                                            ),
+                                            child: Column(
+                                              children: [
+                                                Text(
+                                                  "சந்திரபலம் மற்றும் தரபலம்",
+                                                  style:
+                                                      AppStyle.txtFieldHeader,
+                                                ),
+                                              ],
+                                            ),
                                           ),
-                                        )),
+                                        ),
                                       ),
                                       Column(
                                         children: offlineMoonList.map((item) {
@@ -1122,10 +1214,11 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                             children: [
                                               Container(
                                                 padding: const EdgeInsets.only(
-                                                    top: 5.0,
-                                                    bottom: 5,
-                                                    left: 10,
-                                                    right: 10),
+                                                  top: 5.0,
+                                                  bottom: 5,
+                                                  left: 10,
+                                                  right: 10,
+                                                ),
                                                 child: Row(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment
@@ -1137,8 +1230,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                         style: AppStyle
                                                             .txtFieldHeader
                                                             .copyWith(
-                                                                color: AppColor
-                                                                    .colorPrimary),
+                                                              color: AppColor
+                                                                  .colorPrimary,
+                                                            ),
                                                       ),
                                                     ),
                                                     Expanded(
@@ -1152,7 +1246,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                 ),
                                               ),
                                               if (offlineMoonList.last !=
-                                                  item) ...[Divider()]
+                                                  item) ...[
+                                                Divider(),
+                                              ],
                                             ],
                                           );
                                         }).toList(),
@@ -1182,12 +1278,14 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                   ),
                                   child: Center(
                                     child: Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(vertical: 8.0),
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 8.0,
+                                      ),
                                       child: appText(
                                         text: 'கௌரி பஞ்சாங்கம்',
                                         style: AppStyle.txtFieldHeader.copyWith(
-                                            color: AppColor.colorWhite),
+                                          color: AppColor.colorWhite,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -1203,7 +1301,8 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                             color: Color(0xFFFFEC9E),
                                             border: Border(
                                               left: BorderSide(
-                                                  color: Colors.grey),
+                                                color: Colors.grey,
+                                              ),
                                               right: BorderSide(
                                                 color: Colors.grey,
                                                 width: 0.5,
@@ -1214,13 +1313,15 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                           child: Center(
                                             child: Padding(
                                               padding: EdgeInsets.symmetric(
-                                                  vertical: 8.0),
+                                                vertical: 8.0,
+                                              ),
                                               child: appText(
                                                 text: 'காலை',
                                                 style: AppStyle.txtFieldHeader
                                                     .copyWith(
-                                                        color: AppColor
-                                                            .colorSecondary),
+                                                      color: AppColor
+                                                          .colorSecondary,
+                                                    ),
                                               ),
                                             ),
                                           ),
@@ -1231,23 +1332,28 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                         child: Container(
                                           decoration: const BoxDecoration(
                                             border: Border(
-                                                right: BorderSide(
-                                                    color: Colors.grey),
-                                                left: BorderSide(
-                                                    color: Colors.grey)),
+                                              right: BorderSide(
+                                                color: Colors.grey,
+                                              ),
+                                              left: BorderSide(
+                                                color: Colors.grey,
+                                              ),
+                                            ),
                                             color: Color(0xFFFFEC9E),
                                           ),
                                           height: 50.0,
                                           child: Center(
                                             child: Padding(
                                               padding: EdgeInsets.symmetric(
-                                                  vertical: 8.0),
+                                                vertical: 8.0,
+                                              ),
                                               child: appText(
                                                 text: 'இரவு',
                                                 style: AppStyle.txtFieldHeader
                                                     .copyWith(
-                                                        color: AppColor
-                                                            .colorSecondary),
+                                                      color: AppColor
+                                                          .colorSecondary,
+                                                    ),
                                               ),
                                             ),
                                           ),
@@ -1257,14 +1363,16 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                   ),
                                 ),
                                 Table(
-                                  border:
-                                      TableBorder.all(color: Colors.black26),
+                                  border: TableBorder.all(
+                                    color: Colors.black26,
+                                  ),
                                   children: [
                                     TableRow(
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 0),
+                                            horizontal: 0,
+                                          ),
                                           child: Column(
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
@@ -1274,89 +1382,96 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                 Container(
                                                   decoration:
                                                       const BoxDecoration(
-                                                          color: AppColor
-                                                              .colorWhite,
-                                                          border: Border(
-                                                              left: BorderSide(
-                                                                  color: Colors
-                                                                      .grey),
-                                                              bottom: BorderSide(
-                                                                  color: Colors
-                                                                      .grey))),
+                                                        color:
+                                                            AppColor.colorWhite,
+                                                        border: Border(
+                                                          left: BorderSide(
+                                                            color: Colors.grey,
+                                                          ),
+                                                          bottom: BorderSide(
+                                                            color: Colors.grey,
+                                                          ),
+                                                        ),
+                                                      ),
                                                   width: 300,
                                                   child: Padding(
                                                     padding:
                                                         const EdgeInsets.only(
-                                                            top: 6.0,
-                                                            bottom: 6.0),
+                                                          top: 6.0,
+                                                          bottom: 6.0,
+                                                        ),
                                                     child: Column(
                                                       crossAxisAlignment:
                                                           CrossAxisAlignment
                                                               .center,
                                                       children: [
                                                         const SizedBox(
-                                                            height: 5),
+                                                          height: 5,
+                                                        ),
                                                         Container(
                                                           padding:
-                                                              const EdgeInsets
-                                                                  .symmetric(
-                                                                  horizontal:
-                                                                      25.0),
-                                                          decoration:
-                                                              BoxDecoration(
-                                                            color: item.horaName ==
+                                                              const EdgeInsets.symmetric(
+                                                                horizontal:
+                                                                    25.0,
+                                                              ),
+                                                          decoration: BoxDecoration(
+                                                            color:
+                                                                item.horaName ==
                                                                     'சோரம்'
                                                                 ? AppColor
-                                                                    .pinkColors
+                                                                      .pinkColors
                                                                 : item.horaName ==
-                                                                        'ரோகம்'
-                                                                    ? AppColor
-                                                                        .pinkColors
-                                                                    : (item.horaName ==
-                                                                            'விஷம்'
-                                                                        ? AppColor
+                                                                      'ரோகம்'
+                                                                ? AppColor
+                                                                      .pinkColors
+                                                                : (item.horaName ==
+                                                                          'விஷம்'
+                                                                      ? AppColor
                                                                             .pinkColors
-                                                                        : AppColor
+                                                                      : AppColor
                                                                             .greenColor),
                                                             borderRadius:
-                                                                const BorderRadius
-                                                                    .only(
-                                                              bottomLeft: Radius
-                                                                  .circular(16),
-                                                              topRight: Radius
-                                                                  .circular(16),
-                                                            ),
+                                                                const BorderRadius.only(
+                                                                  bottomLeft:
+                                                                      Radius.circular(
+                                                                        16,
+                                                                      ),
+                                                                  topRight:
+                                                                      Radius.circular(
+                                                                        16,
+                                                                      ),
+                                                                ),
                                                           ),
                                                           child: Text(
                                                             '${item.horaName}',
                                                             style: AppStyle
                                                                 .txtFieldHeader
                                                                 .copyWith(
-                                                              color:
-                                                                  Colors.white,
-                                                            ),
+                                                                  color: Colors
+                                                                      .white,
+                                                                ),
                                                           ),
                                                         ),
                                                         const SizedBox(
-                                                            height: 5),
+                                                          height: 5,
+                                                        ),
                                                         Text(
                                                           '${item.horaTime}',
-                                                          style: AppStyle
-                                                              .txtFieldValue
-                                                              .copyWith(
-                                                            color: item.horaName ==
+                                                          style: AppStyle.txtFieldValue.copyWith(
+                                                            color:
+                                                                item.horaName ==
                                                                     'சோரம்'
                                                                 ? AppColor
-                                                                    .pinkColors
+                                                                      .pinkColors
                                                                 : item.horaName ==
-                                                                        'ரோகம்'
-                                                                    ? AppColor
-                                                                        .pinkColors
-                                                                    : (item.horaName ==
-                                                                            'விஷம்'
-                                                                        ? AppColor
+                                                                      'ரோகம்'
+                                                                ? AppColor
+                                                                      .pinkColors
+                                                                : (item.horaName ==
+                                                                          'விஷம்'
+                                                                      ? AppColor
                                                                             .pinkColors
-                                                                        : AppColor
+                                                                      : AppColor
                                                                             .greenColor),
                                                           ),
                                                         ),
@@ -1369,7 +1484,8 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                         ),
                                         Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 0),
+                                            horizontal: 0,
+                                          ),
                                           child: Column(
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
@@ -1379,90 +1495,97 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                 Container(
                                                   decoration:
                                                       const BoxDecoration(
-                                                          color: AppColor
-                                                              .colorWhite,
-                                                          border: Border(
-                                                              right: BorderSide(
-                                                                  color: Colors
-                                                                      .grey),
-                                                              bottom: BorderSide(
-                                                                  color: Colors
-                                                                      .grey))),
+                                                        color:
+                                                            AppColor.colorWhite,
+                                                        border: Border(
+                                                          right: BorderSide(
+                                                            color: Colors.grey,
+                                                          ),
+                                                          bottom: BorderSide(
+                                                            color: Colors.grey,
+                                                          ),
+                                                        ),
+                                                      ),
                                                   width: 300,
                                                   // color: AppColor.colorWhite,
                                                   child: Padding(
                                                     padding:
                                                         const EdgeInsets.only(
-                                                            top: 6.0,
-                                                            bottom: 6.0),
+                                                          top: 6.0,
+                                                          bottom: 6.0,
+                                                        ),
                                                     child: Column(
                                                       crossAxisAlignment:
                                                           CrossAxisAlignment
                                                               .center,
                                                       children: [
                                                         const SizedBox(
-                                                            height: 5),
+                                                          height: 5,
+                                                        ),
                                                         Container(
                                                           padding:
-                                                              const EdgeInsets
-                                                                  .symmetric(
-                                                                  horizontal:
-                                                                      25.0),
-                                                          decoration:
-                                                              BoxDecoration(
-                                                            color: item.horaName ==
+                                                              const EdgeInsets.symmetric(
+                                                                horizontal:
+                                                                    25.0,
+                                                              ),
+                                                          decoration: BoxDecoration(
+                                                            color:
+                                                                item.horaName ==
                                                                     'சோரம்'
                                                                 ? AppColor
-                                                                    .pinkColors
+                                                                      .pinkColors
                                                                 : item.horaName ==
-                                                                        'ரோகம்'
-                                                                    ? AppColor
-                                                                        .pinkColors
-                                                                    : (item.horaName ==
-                                                                            'விஷம்'
-                                                                        ? AppColor
+                                                                      'ரோகம்'
+                                                                ? AppColor
+                                                                      .pinkColors
+                                                                : (item.horaName ==
+                                                                          'விஷம்'
+                                                                      ? AppColor
                                                                             .pinkColors
-                                                                        : AppColor
+                                                                      : AppColor
                                                                             .greenColor),
                                                             borderRadius:
-                                                                const BorderRadius
-                                                                    .only(
-                                                              bottomLeft: Radius
-                                                                  .circular(16),
-                                                              topRight: Radius
-                                                                  .circular(16),
-                                                            ),
+                                                                const BorderRadius.only(
+                                                                  bottomLeft:
+                                                                      Radius.circular(
+                                                                        16,
+                                                                      ),
+                                                                  topRight:
+                                                                      Radius.circular(
+                                                                        16,
+                                                                      ),
+                                                                ),
                                                           ),
                                                           child: Text(
                                                             '${item.horaName}',
                                                             style: AppStyle
                                                                 .txtFieldHeader
                                                                 .copyWith(
-                                                              color:
-                                                                  Colors.white,
-                                                            ),
+                                                                  color: Colors
+                                                                      .white,
+                                                                ),
                                                           ),
                                                         ),
                                                         const SizedBox(
-                                                            height: 5),
+                                                          height: 5,
+                                                        ),
                                                         Text(
                                                           '${item.horaTime}',
-                                                          style: AppStyle
-                                                              .txtFieldValue
-                                                              .copyWith(
-                                                            color: item.horaName ==
+                                                          style: AppStyle.txtFieldValue.copyWith(
+                                                            color:
+                                                                item.horaName ==
                                                                     'சோரம்'
                                                                 ? AppColor
-                                                                    .pinkColors
+                                                                      .pinkColors
                                                                 : item.horaName ==
-                                                                        'ரோகம்'
-                                                                    ? AppColor
-                                                                        .pinkColors
-                                                                    : (item.horaName ==
-                                                                            'விஷம்'
-                                                                        ? AppColor
+                                                                      'ரோகம்'
+                                                                ? AppColor
+                                                                      .pinkColors
+                                                                : (item.horaName ==
+                                                                          'விஷம்'
+                                                                      ? AppColor
                                                                             .pinkColors
-                                                                        : AppColor
+                                                                      : AppColor
                                                                             .greenColor),
                                                           ),
                                                         ),
@@ -1486,7 +1609,8 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                         child: Container(
                                           decoration: const BoxDecoration(
                                             borderRadius: BorderRadius.only(
-                                                bottomLeft: Radius.circular(5)),
+                                              bottomLeft: Radius.circular(5),
+                                            ),
                                             color: Color(0xFFFFEC9E),
                                             border: Border(
                                               bottom: BorderSide(
@@ -1508,7 +1632,8 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                             child: Padding(
                                               padding:
                                                   const EdgeInsets.symmetric(
-                                                      vertical: 8.0),
+                                                    vertical: 8.0,
+                                                  ),
                                               child: Row(
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
@@ -1531,8 +1656,10 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                     style: AppStyle
                                                         .txtFieldHeader
                                                         .copyWith(
-                                                      color: Color(0xFF60439A),
-                                                    ),
+                                                          color: Color(
+                                                            0xFF60439A,
+                                                          ),
+                                                        ),
                                                   ),
                                                 ],
                                               ),
@@ -1545,8 +1672,8 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                         child: Container(
                                           decoration: const BoxDecoration(
                                             borderRadius: BorderRadius.only(
-                                                bottomRight:
-                                                    Radius.circular(5)),
+                                              bottomRight: Radius.circular(5),
+                                            ),
                                             color: Color(0xFFFFEC9E),
                                             border: Border(
                                               bottom: BorderSide(
@@ -1568,7 +1695,8 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                             child: Padding(
                                               padding:
                                                   const EdgeInsets.symmetric(
-                                                      vertical: 8.0),
+                                                    vertical: 8.0,
+                                                  ),
                                               child: Row(
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
@@ -1591,8 +1719,10 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                     style: AppStyle
                                                         .txtFieldHeader
                                                         .copyWith(
-                                                            color: Color(
-                                                                0xFF60439A)),
+                                                          color: Color(
+                                                            0xFF60439A,
+                                                          ),
+                                                        ),
                                                   ),
                                                 ],
                                               ),
@@ -1605,13 +1735,16 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                 ),
                               ],
                             ),
-                          )
+                          ),
                         ],
                         if (offlineHoraDayInfo.isNotEmpty ||
                             offlineHoraDayInfo.isNotEmpty) ...[
                           Container(
-                            margin:
-                                EdgeInsets.only(top: 10, left: 10, right: 10),
+                            margin: EdgeInsets.only(
+                              top: 10,
+                              left: 10,
+                              right: 10,
+                            ),
                             child: Column(
                               children: [
                                 Container(
@@ -1625,12 +1758,14 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                   ),
                                   child: Center(
                                     child: Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(vertical: 8.0),
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 8.0,
+                                      ),
                                       child: appText(
                                         text: 'ஹோரை',
                                         style: AppStyle.txtFieldHeader.copyWith(
-                                            color: AppColor.colorWhite),
+                                          color: AppColor.colorWhite,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -1646,7 +1781,8 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                             color: Color(0xFFFFEC9E),
                                             border: Border(
                                               left: BorderSide(
-                                                  color: Colors.grey),
+                                                color: Colors.grey,
+                                              ),
                                               right: BorderSide(
                                                 color: Colors.grey,
                                                 width: 0.5,
@@ -1657,13 +1793,15 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                           child: Center(
                                             child: Padding(
                                               padding: EdgeInsets.symmetric(
-                                                  vertical: 8.0),
+                                                vertical: 8.0,
+                                              ),
                                               child: appText(
                                                 text: 'காலை',
                                                 style: AppStyle.txtFieldHeader
                                                     .copyWith(
-                                                        color: AppColor
-                                                            .colorSecondary),
+                                                      color: AppColor
+                                                          .colorSecondary,
+                                                    ),
                                               ),
                                             ),
                                           ),
@@ -1674,23 +1812,28 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                         child: Container(
                                           decoration: const BoxDecoration(
                                             border: Border(
-                                                right: BorderSide(
-                                                    color: Colors.grey),
-                                                left: BorderSide(
-                                                    color: Colors.grey)),
+                                              right: BorderSide(
+                                                color: Colors.grey,
+                                              ),
+                                              left: BorderSide(
+                                                color: Colors.grey,
+                                              ),
+                                            ),
                                             color: Color(0xFFFFEC9E),
                                           ),
                                           height: 50.0,
                                           child: Center(
                                             child: Padding(
                                               padding: EdgeInsets.symmetric(
-                                                  vertical: 8.0),
+                                                vertical: 8.0,
+                                              ),
                                               child: appText(
                                                 text: 'இரவு',
                                                 style: AppStyle.txtFieldHeader
                                                     .copyWith(
-                                                        color: AppColor
-                                                            .colorSecondary),
+                                                      color: AppColor
+                                                          .colorSecondary,
+                                                    ),
                                               ),
                                             ),
                                           ),
@@ -1700,14 +1843,16 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                   ),
                                 ),
                                 Table(
-                                  border:
-                                      TableBorder.all(color: Colors.black26),
+                                  border: TableBorder.all(
+                                    color: Colors.black26,
+                                  ),
                                   children: [
                                     TableRow(
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 0),
+                                            horizontal: 0,
+                                          ),
                                           child: Column(
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
@@ -1715,17 +1860,20 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                               for (var item
                                                   in offlineHoraDayInfo)
                                                 Padding(
-                                                  padding:
-                                                      const EdgeInsets.all(3.0),
+                                                  padding: const EdgeInsets.all(
+                                                    3.0,
+                                                  ),
                                                   child: Container(
                                                     width: 300,
-                                                    color:
-                                                        const Color(0xFFDCE9E5),
+                                                    color: const Color(
+                                                      0xFFDCE9E5,
+                                                    ),
                                                     child: Padding(
                                                       padding:
                                                           const EdgeInsets.only(
-                                                              top: 6.0,
-                                                              bottom: 6.0),
+                                                            top: 6.0,
+                                                            bottom: 6.0,
+                                                          ),
                                                       child: Column(
                                                         crossAxisAlignment:
                                                             CrossAxisAlignment
@@ -1733,37 +1881,40 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                         children: [
                                                           Container(
                                                             padding:
-                                                                const EdgeInsets
-                                                                    .symmetric(
-                                                                    horizontal:
-                                                                        25.0),
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              color: item.horaName ==
+                                                                const EdgeInsets.symmetric(
+                                                                  horizontal:
+                                                                      25.0,
+                                                                ),
+                                                            decoration: BoxDecoration(
+                                                              color:
+                                                                  item.horaName ==
                                                                       'செவ்வாய்'
                                                                   ? const Color(
-                                                                      0xFFBD081C)
+                                                                      0xFFBD081C,
+                                                                    )
                                                                   : item.horaName ==
-                                                                          'நிலா'
-                                                                      ? Colors
-                                                                          .black
-                                                                      : item.horaName ==
-                                                                              'சூரியன்'
-                                                                          ? Colors
+                                                                        'நிலா'
+                                                                  ? Colors.black
+                                                                  : item.horaName ==
+                                                                        'சூரியன்'
+                                                                  ? Colors.black
+                                                                  : (item.horaName ==
+                                                                            'வியாழன்'
+                                                                        ? Colors
                                                                               .black
-                                                                          : (item.horaName == 'வியாழன்'
-                                                                              ? Colors.black
-                                                                              : Colors.green[800]),
+                                                                        : Colors
+                                                                              .green[800]),
                                                               borderRadius:
-                                                                  const BorderRadius
-                                                                      .only(
-                                                                bottomLeft: Radius
-                                                                    .circular(
-                                                                        16),
-                                                                topRight: Radius
-                                                                    .circular(
-                                                                        16),
-                                                              ),
+                                                                  const BorderRadius.only(
+                                                                    bottomLeft:
+                                                                        Radius.circular(
+                                                                          16,
+                                                                        ),
+                                                                    topRight:
+                                                                        Radius.circular(
+                                                                          16,
+                                                                        ),
+                                                                  ),
                                                             ),
                                                             child: appText(
                                                               text:
@@ -1771,33 +1922,35 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                               style: AppStyle
                                                                   .txtFieldHeader
                                                                   .copyWith(
-                                                                color: Colors
-                                                                    .white,
-                                                              ),
+                                                                    color: Colors
+                                                                        .white,
+                                                                  ),
                                                             ),
                                                           ),
                                                           const SizedBox(
-                                                              height: 5),
+                                                            height: 5,
+                                                          ),
                                                           Text(
                                                             '${item.horaTime}',
-                                                            style: AppStyle
-                                                                .txtFieldValue
-                                                                .copyWith(
-                                                              color: item.horaName ==
+                                                            style: AppStyle.txtFieldValue.copyWith(
+                                                              color:
+                                                                  item.horaName ==
                                                                       'செவ்வாய்'
                                                                   ? const Color(
-                                                                      0xFFBD081C)
+                                                                      0xFFBD081C,
+                                                                    )
                                                                   : item.horaName ==
-                                                                          'நிலா'
-                                                                      ? Colors
-                                                                          .black
-                                                                      : item.horaName ==
-                                                                              'சூரியன்'
-                                                                          ? Colors
+                                                                        'நிலா'
+                                                                  ? Colors.black
+                                                                  : item.horaName ==
+                                                                        'சூரியன்'
+                                                                  ? Colors.black
+                                                                  : (item.horaName ==
+                                                                            'வியாழன்'
+                                                                        ? Colors
                                                                               .black
-                                                                          : (item.horaName == 'வியாழன்'
-                                                                              ? Colors.black
-                                                                              : Colors.green[800]),
+                                                                        : Colors
+                                                                              .green[800]),
                                                             ),
                                                           ),
                                                         ],
@@ -1810,7 +1963,8 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                         ),
                                         Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 0),
+                                            horizontal: 0,
+                                          ),
                                           child: Column(
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
@@ -1818,17 +1972,20 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                               for (var item
                                                   in offlineHoraNightInfo)
                                                 Padding(
-                                                  padding:
-                                                      const EdgeInsets.all(3.0),
+                                                  padding: const EdgeInsets.all(
+                                                    3.0,
+                                                  ),
                                                   child: Container(
                                                     width: 300,
-                                                    color:
-                                                        const Color(0xFFDCE9E5),
+                                                    color: const Color(
+                                                      0xFFDCE9E5,
+                                                    ),
                                                     child: Padding(
                                                       padding:
                                                           const EdgeInsets.only(
-                                                              top: 6.0,
-                                                              bottom: 6.0),
+                                                            top: 6.0,
+                                                            bottom: 6.0,
+                                                          ),
                                                       child: Column(
                                                         crossAxisAlignment:
                                                             CrossAxisAlignment
@@ -1836,71 +1993,76 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                         children: [
                                                           Container(
                                                             padding:
-                                                                const EdgeInsets
-                                                                    .symmetric(
-                                                                    horizontal:
-                                                                        25.0),
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              color: item.horaName ==
+                                                                const EdgeInsets.symmetric(
+                                                                  horizontal:
+                                                                      25.0,
+                                                                ),
+                                                            decoration: BoxDecoration(
+                                                              color:
+                                                                  item.horaName ==
                                                                       'செவ்வாய்'
                                                                   ? const Color(
-                                                                      0xFFBD081C)
+                                                                      0xFFBD081C,
+                                                                    )
                                                                   : item.horaName ==
-                                                                          'நிலா'
-                                                                      ? Colors
-                                                                          .black
-                                                                      : item.horaName ==
-                                                                              'சூரியன்'
-                                                                          ? Colors
+                                                                        'நிலா'
+                                                                  ? Colors.black
+                                                                  : item.horaName ==
+                                                                        'சூரியன்'
+                                                                  ? Colors.black
+                                                                  : (item.horaName ==
+                                                                            'வியாழன்'
+                                                                        ? Colors
                                                                               .black
-                                                                          : (item.horaName == 'வியாழன்'
-                                                                              ? Colors.black
-                                                                              : Colors.green[800]),
+                                                                        : Colors
+                                                                              .green[800]),
                                                               borderRadius:
-                                                                  const BorderRadius
-                                                                      .only(
-                                                                bottomLeft: Radius
-                                                                    .circular(
-                                                                        16),
-                                                                topRight: Radius
-                                                                    .circular(
-                                                                        16),
-                                                              ),
+                                                                  const BorderRadius.only(
+                                                                    bottomLeft:
+                                                                        Radius.circular(
+                                                                          16,
+                                                                        ),
+                                                                    topRight:
+                                                                        Radius.circular(
+                                                                          16,
+                                                                        ),
+                                                                  ),
                                                             ),
                                                             child: Text(
                                                               '${item.horaName}',
                                                               style: AppStyle
                                                                   .txtFieldHeader
                                                                   .copyWith(
-                                                                color: Colors
-                                                                    .white,
-                                                              ),
+                                                                    color: Colors
+                                                                        .white,
+                                                                  ),
                                                             ),
                                                           ),
                                                           const SizedBox(
-                                                              height: 5),
+                                                            height: 5,
+                                                          ),
                                                           appText(
                                                             text:
                                                                 '${item.horaTime}',
-                                                            style: AppStyle
-                                                                .txtFieldValue
-                                                                .copyWith(
-                                                              color: item.horaName ==
+                                                            style: AppStyle.txtFieldValue.copyWith(
+                                                              color:
+                                                                  item.horaName ==
                                                                       'செவ்வாய்'
                                                                   ? const Color(
-                                                                      0xFFBD081C)
+                                                                      0xFFBD081C,
+                                                                    )
                                                                   : item.horaName ==
-                                                                          'நிலா'
-                                                                      ? Colors
-                                                                          .black
-                                                                      : item.horaName ==
-                                                                              'சூரியன்'
-                                                                          ? Colors
+                                                                        'நிலா'
+                                                                  ? Colors.black
+                                                                  : item.horaName ==
+                                                                        'சூரியன்'
+                                                                  ? Colors.black
+                                                                  : (item.horaName ==
+                                                                            'வியாழன்'
+                                                                        ? Colors
                                                                               .black
-                                                                          : (item.horaName == 'வியாழன்'
-                                                                              ? Colors.black
-                                                                              : Colors.green[800]),
+                                                                        : Colors
+                                                                              .green[800]),
                                                             ),
                                                           ),
                                                         ],
@@ -1937,8 +2099,10 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                               height: 50.0,
                                               child: Center(
                                                 child: Padding(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(vertical: 8.0),
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        vertical: 8.0,
+                                                      ),
                                                   child: Row(
                                                     mainAxisSize:
                                                         MainAxisSize.min,
@@ -1948,25 +2112,29 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                         height: 20.0,
                                                         decoration:
                                                             BoxDecoration(
-                                                          color:
-                                                              Colors.green[900],
-                                                          shape:
-                                                              BoxShape.circle,
-                                                          border: Border.all(
-                                                            color: Colors.white,
-                                                            width: 1.0,
-                                                          ),
-                                                        ),
+                                                              color: Colors
+                                                                  .green[900],
+                                                              shape: BoxShape
+                                                                  .circle,
+                                                              border: Border.all(
+                                                                color: Colors
+                                                                    .white,
+                                                                width: 1.0,
+                                                              ),
+                                                            ),
                                                       ),
                                                       const SizedBox(
-                                                          width: 8.0),
+                                                        width: 8.0,
+                                                      ),
                                                       appText(
                                                         text: 'சுப',
                                                         style: AppStyle
                                                             .txtFieldHeader
                                                             .copyWith(
-                                                                color: Color(
-                                                                    0xFF60439A)),
+                                                              color: Color(
+                                                                0xFF60439A,
+                                                              ),
+                                                            ),
                                                       ),
                                                     ],
                                                   ),
@@ -1989,8 +2157,10 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                               height: 50.0,
                                               child: Center(
                                                 child: Padding(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(vertical: 8.0),
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        vertical: 8.0,
+                                                      ),
                                                   child: Row(
                                                     mainAxisSize:
                                                         MainAxisSize.min,
@@ -2000,26 +2170,31 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                                         height: 20.0,
                                                         decoration:
                                                             BoxDecoration(
-                                                          color: const Color(
-                                                              0xFFBD081C),
-                                                          shape:
-                                                              BoxShape.circle,
-                                                          border: Border.all(
-                                                            color: Colors.white,
-                                                            width: 1.0,
-                                                          ),
-                                                        ),
+                                                              color:
+                                                                  const Color(
+                                                                    0xFFBD081C,
+                                                                  ),
+                                                              shape: BoxShape
+                                                                  .circle,
+                                                              border: Border.all(
+                                                                color: Colors
+                                                                    .white,
+                                                                width: 1.0,
+                                                              ),
+                                                            ),
                                                       ),
                                                       const SizedBox(
-                                                          width: 8.0),
+                                                        width: 8.0,
+                                                      ),
                                                       Text(
                                                         'அசுபமானது',
                                                         style: AppStyle
                                                             .txtFieldHeader
                                                             .copyWith(
-                                                          color:
-                                                              Color(0xFF60439A),
-                                                        ),
+                                                              color: Color(
+                                                                0xFF60439A,
+                                                              ),
+                                                            ),
                                                       ),
                                                     ],
                                                   ),
@@ -2034,11 +2209,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                 ),
                               ],
                             ),
-                          )
+                          ),
                         ],
-                        SizedBox(
-                          height: 10,
-                        ),
+                        SizedBox(height: 10),
                       ],
                     )
                   : Center(
@@ -2051,7 +2224,7 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                     ),
             ),
           ),
-        )
+        ),
       ],
     );
   }
@@ -2936,15 +3109,24 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                   initialPage: Constants.currentMonthIndex,
                 ),
                 selectedDate: selectedDate,
-                onSelectDate: (BuildContext context, String returnDate,
-                    List<SpecialDay> specialDay) {
-                  setState(() {
-                    selectedDate = returnDate;
-                    loadOfflineDateWiseHomeInfo(date: selectedDate);
-                  });
-                },
-                onMonthChange: (BuildContext context, int month,
-                    String monthName, String year) {},
+                onSelectDate:
+                    (
+                      BuildContext context,
+                      String returnDate,
+                      List<SpecialDay> specialDay,
+                    ) {
+                      setState(() {
+                        selectedDate = returnDate;
+                        loadOfflineDateWiseHomeInfo(date: selectedDate);
+                      });
+                    },
+                onMonthChange:
+                    (
+                      BuildContext context,
+                      int month,
+                      String monthName,
+                      String year,
+                    ) {},
               ),
               const SizedBox(height: 10),
               if (isDataFound) ...[
@@ -2952,9 +3134,7 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                   margin: EdgeInsets.only(left: 10, right: 10),
                   decoration: BoxDecoration(
                     border: Border.all(color: AppColor.colorBlack, width: 1),
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(10),
-                    ),
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
                   ),
                   child: Column(
                     children: [
@@ -2967,18 +3147,20 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                           color: AppColor.colorsecondPrimary,
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Column(
-                            children: [
-                              Text(
-                                "ராசி பலன்",
-                                style: AppStyle.txtFieldHeader.copyWith(
-                                    color: AppColor.colorthirdPrimary),
-                              ),
-                            ],
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "ராசி பலன்",
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.colorthirdPrimary,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                       Column(
                         children: [
@@ -3022,18 +3204,21 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                               formatRasiPalan(offlineRasiDailyList[10]),
                               formatRasiPalan(offlineRasiDailyList[11]),
                             ],
-                          )
+                          ),
                         ],
                       ),
                     ],
                   ),
                 ),
                 formatRasiTable(
-                    context,
-                    selectedDate,
-                    offlinePanchangamInfo!.tyear.toString(),
-                    offlinePanchangamInfo!.tmonth.toString(),
-                    offlinePanchangamInfo!.tdate.toString()),
+                  context,
+                  selectedDate,
+                  offlinePanchangamInfo!.tyear.toString(),
+                  offlinePanchangamInfo!.tmonth.toString(),
+                  offlinePanchangamInfo!.tdate.toString(),
+                  isBannerAdReady: _isBannerAdReady,
+                  bannerAd: _bannerAd,
+                ),
               ],
               if (!isDataFound) ...[
                 Center(
@@ -3063,15 +3248,24 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
               initialPage: Constants.currentMonthIndex,
             ),
             selectedDate: selectedDate,
-            onSelectDate: (BuildContext context, String returnDate,
-                List<SpecialDay> specialDay) {
-              setState(() {
-                selectedDate = returnDate;
-                loadOfflineDateWiseHomeInfo(date: selectedDate);
-              });
-            },
-            onMonthChange: (BuildContext context, int month, String monthName,
-                String year) {},
+            onSelectDate:
+                (
+                  BuildContext context,
+                  String returnDate,
+                  List<SpecialDay> specialDay,
+                ) {
+                  setState(() {
+                    selectedDate = returnDate;
+                    loadOfflineDateWiseHomeInfo(date: selectedDate);
+                  });
+                },
+            onMonthChange:
+                (
+                  BuildContext context,
+                  int month,
+                  String monthName,
+                  String year,
+                ) {},
           ),
           const SizedBox(height: 10),
           if (offlineGpanchangamDay.isNotEmpty ||
@@ -3094,8 +3288,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                         padding: EdgeInsets.symmetric(vertical: 8.0),
                         child: appText(
                           text: 'கௌரி பஞ்சாங்கம்',
-                          style: AppStyle.txtFieldHeader
-                              .copyWith(color: AppColor.colorWhite),
+                          style: AppStyle.txtFieldHeader.copyWith(
+                            color: AppColor.colorWhite,
+                          ),
                         ),
                       ),
                     ),
@@ -3123,8 +3318,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                 padding: EdgeInsets.symmetric(vertical: 8.0),
                                 child: appText(
                                   text: 'காலை',
-                                  style: AppStyle.txtFieldHeader
-                                      .copyWith(color: AppColor.colorSecondary),
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.colorSecondary,
+                                  ),
                                 ),
                               ),
                             ),
@@ -3135,8 +3331,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                           child: Container(
                             decoration: const BoxDecoration(
                               border: Border(
-                                  right: BorderSide(color: Colors.grey),
-                                  left: BorderSide(color: Colors.grey)),
+                                right: BorderSide(color: Colors.grey),
+                                left: BorderSide(color: Colors.grey),
+                              ),
                               color: Color(0xFFFFEC9E),
                             ),
                             height: 50.0,
@@ -3145,8 +3342,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                 padding: EdgeInsets.symmetric(vertical: 8.0),
                                 child: appText(
                                   text: 'இரவு',
-                                  style: AppStyle.txtFieldHeader
-                                      .copyWith(color: AppColor.colorSecondary),
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.colorSecondary,
+                                  ),
                                 ),
                               ),
                             ),
@@ -3168,16 +3366,18 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                 for (var item in offlineGpanchangamDay)
                                   Container(
                                     decoration: const BoxDecoration(
-                                        color: AppColor.colorWhite,
-                                        border: Border(
-                                            left:
-                                                BorderSide(color: Colors.grey),
-                                            bottom: BorderSide(
-                                                color: Colors.grey))),
+                                      color: AppColor.colorWhite,
+                                      border: Border(
+                                        left: BorderSide(color: Colors.grey),
+                                        bottom: BorderSide(color: Colors.grey),
+                                      ),
+                                    ),
                                     width: 300,
                                     child: Padding(
                                       padding: const EdgeInsets.only(
-                                          top: 6.0, bottom: 6.0),
+                                        top: 6.0,
+                                        bottom: 6.0,
+                                      ),
                                       child: Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.center,
@@ -3185,46 +3385,51 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                           const SizedBox(height: 5),
                                           Container(
                                             padding: const EdgeInsets.symmetric(
-                                                horizontal: 25.0),
+                                              horizontal: 25.0,
+                                            ),
                                             decoration: BoxDecoration(
                                               color: item.horaName == 'சோரம்'
                                                   ? AppColor.pinkColors
                                                   : item.horaName == 'ரோகம்'
-                                                      ? AppColor.pinkColors
-                                                      : (item.horaName ==
-                                                              'விஷம்'
-                                                          ? AppColor.pinkColors
-                                                          : AppColor
-                                                              .greenColor),
+                                                  ? AppColor.pinkColors
+                                                  : (item.horaName == 'விஷம்'
+                                                        ? AppColor.pinkColors
+                                                        : AppColor.greenColor),
                                               borderRadius:
                                                   const BorderRadius.only(
-                                                bottomLeft: Radius.circular(16),
-                                                topRight: Radius.circular(16),
-                                              ),
+                                                    bottomLeft: Radius.circular(
+                                                      16,
+                                                    ),
+                                                    topRight: Radius.circular(
+                                                      16,
+                                                    ),
+                                                  ),
                                             ),
                                             child: Text(
                                               '${item.horaName}',
                                               style: AppStyle.txtFieldHeader
                                                   .copyWith(
-                                                color: Colors.white,
-                                              ),
+                                                    color: Colors.white,
+                                                  ),
                                             ),
                                           ),
                                           const SizedBox(height: 5),
                                           Text(
                                             '${item.horaTime}',
-                                            style:
-                                                AppStyle.txtFieldValue.copyWith(
-                                              color: item.horaName == 'சோரம்'
-                                                  ? AppColor.pinkColors
-                                                  : item.horaName == 'ரோகம்'
+                                            style: AppStyle.txtFieldValue
+                                                .copyWith(
+                                                  color:
+                                                      item.horaName == 'சோரம்'
+                                                      ? AppColor.pinkColors
+                                                      : item.horaName == 'ரோகம்'
                                                       ? AppColor.pinkColors
                                                       : (item.horaName ==
-                                                              'விஷம்'
-                                                          ? AppColor.pinkColors
-                                                          : AppColor
-                                                              .greenColor),
-                                            ),
+                                                                'விஷம்'
+                                                            ? AppColor
+                                                                  .pinkColors
+                                                            : AppColor
+                                                                  .greenColor),
+                                                ),
                                           ),
                                         ],
                                       ),
@@ -3241,17 +3446,19 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                 for (var item in offlineGpanchangamNight)
                                   Container(
                                     decoration: const BoxDecoration(
-                                        color: AppColor.colorWhite,
-                                        border: Border(
-                                            right:
-                                                BorderSide(color: Colors.grey),
-                                            bottom: BorderSide(
-                                                color: Colors.grey))),
+                                      color: AppColor.colorWhite,
+                                      border: Border(
+                                        right: BorderSide(color: Colors.grey),
+                                        bottom: BorderSide(color: Colors.grey),
+                                      ),
+                                    ),
                                     width: 300,
                                     // color: AppColor.colorWhite,
                                     child: Padding(
                                       padding: const EdgeInsets.only(
-                                          top: 6.0, bottom: 6.0),
+                                        top: 6.0,
+                                        bottom: 6.0,
+                                      ),
                                       child: Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.center,
@@ -3259,46 +3466,51 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                           const SizedBox(height: 5),
                                           Container(
                                             padding: const EdgeInsets.symmetric(
-                                                horizontal: 25.0),
+                                              horizontal: 25.0,
+                                            ),
                                             decoration: BoxDecoration(
                                               color: item.horaName == 'சோரம்'
                                                   ? AppColor.pinkColors
                                                   : item.horaName == 'ரோகம்'
-                                                      ? AppColor.pinkColors
-                                                      : (item.horaName ==
-                                                              'விஷம்'
-                                                          ? AppColor.pinkColors
-                                                          : AppColor
-                                                              .greenColor),
+                                                  ? AppColor.pinkColors
+                                                  : (item.horaName == 'விஷம்'
+                                                        ? AppColor.pinkColors
+                                                        : AppColor.greenColor),
                                               borderRadius:
                                                   const BorderRadius.only(
-                                                bottomLeft: Radius.circular(16),
-                                                topRight: Radius.circular(16),
-                                              ),
+                                                    bottomLeft: Radius.circular(
+                                                      16,
+                                                    ),
+                                                    topRight: Radius.circular(
+                                                      16,
+                                                    ),
+                                                  ),
                                             ),
                                             child: Text(
                                               '${item.horaName}',
                                               style: AppStyle.txtFieldHeader
                                                   .copyWith(
-                                                color: Colors.white,
-                                              ),
+                                                    color: Colors.white,
+                                                  ),
                                             ),
                                           ),
                                           const SizedBox(height: 5),
                                           Text(
                                             '${item.horaTime}',
-                                            style:
-                                                AppStyle.txtFieldValue.copyWith(
-                                              color: item.horaName == 'சோரம்'
-                                                  ? AppColor.pinkColors
-                                                  : item.horaName == 'ரோகம்'
+                                            style: AppStyle.txtFieldValue
+                                                .copyWith(
+                                                  color:
+                                                      item.horaName == 'சோரம்'
+                                                      ? AppColor.pinkColors
+                                                      : item.horaName == 'ரோகம்'
                                                       ? AppColor.pinkColors
                                                       : (item.horaName ==
-                                                              'விஷம்'
-                                                          ? AppColor.pinkColors
-                                                          : AppColor
-                                                              .greenColor),
-                                            ),
+                                                                'விஷம்'
+                                                            ? AppColor
+                                                                  .pinkColors
+                                                            : AppColor
+                                                                  .greenColor),
+                                                ),
                                           ),
                                         ],
                                       ),
@@ -3320,7 +3532,8 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                           child: Container(
                             decoration: const BoxDecoration(
                               borderRadius: BorderRadius.only(
-                                  bottomLeft: Radius.circular(5)),
+                                bottomLeft: Radius.circular(5),
+                              ),
                               color: Color(0xFFFFEC9E),
                               border: Border(
                                 bottom: BorderSide(
@@ -3340,8 +3553,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                             height: 50.0,
                             child: Center(
                               child: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 8.0),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8.0,
+                                ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -3375,7 +3589,8 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                           child: Container(
                             decoration: const BoxDecoration(
                               borderRadius: BorderRadius.only(
-                                  bottomRight: Radius.circular(5)),
+                                bottomRight: Radius.circular(5),
+                              ),
                               color: Color(0xFFFFEC9E),
                               border: Border(
                                 bottom: BorderSide(
@@ -3395,8 +3610,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                             height: 50.0,
                             child: Center(
                               child: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 8.0),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8.0,
+                                ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -3415,8 +3631,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                     const SizedBox(width: 8.0),
                                     Text(
                                       'அசுபமானது',
-                                      style: AppStyle.txtFieldHeader
-                                          .copyWith(color: Color(0xFF60439A)),
+                                      style: AppStyle.txtFieldHeader.copyWith(
+                                        color: Color(0xFF60439A),
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -3429,7 +3646,7 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                   ),
                 ],
               ),
-            )
+            ),
           ],
           if (!isDataFound) ...[
             Center(
@@ -3457,15 +3674,24 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
               initialPage: Constants.currentMonthIndex,
             ),
             selectedDate: selectedDate,
-            onSelectDate: (BuildContext context, String returnDate,
-                List<SpecialDay> specialDay) {
-              setState(() {
-                selectedDate = returnDate;
-                loadOfflineDateWiseHomeInfo(date: selectedDate);
-              });
-            },
-            onMonthChange: (BuildContext context, int month, String monthName,
-                String year) {},
+            onSelectDate:
+                (
+                  BuildContext context,
+                  String returnDate,
+                  List<SpecialDay> specialDay,
+                ) {
+                  setState(() {
+                    selectedDate = returnDate;
+                    loadOfflineDateWiseHomeInfo(date: selectedDate);
+                  });
+                },
+            onMonthChange:
+                (
+                  BuildContext context,
+                  int month,
+                  String monthName,
+                  String year,
+                ) {},
           ),
           const SizedBox(height: 10),
           if (offlineHoraDayInfo.isNotEmpty ||
@@ -3488,8 +3714,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                         padding: EdgeInsets.symmetric(vertical: 8.0),
                         child: appText(
                           text: 'ஹோரை',
-                          style: AppStyle.txtFieldHeader
-                              .copyWith(color: AppColor.colorWhite),
+                          style: AppStyle.txtFieldHeader.copyWith(
+                            color: AppColor.colorWhite,
+                          ),
                         ),
                       ),
                     ),
@@ -3517,8 +3744,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                 padding: EdgeInsets.symmetric(vertical: 8.0),
                                 child: appText(
                                   text: 'காலை',
-                                  style: AppStyle.txtFieldHeader
-                                      .copyWith(color: AppColor.colorSecondary),
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.colorSecondary,
+                                  ),
                                 ),
                               ),
                             ),
@@ -3529,8 +3757,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                           child: Container(
                             decoration: const BoxDecoration(
                               border: Border(
-                                  right: BorderSide(color: Colors.grey),
-                                  left: BorderSide(color: Colors.grey)),
+                                right: BorderSide(color: Colors.grey),
+                                left: BorderSide(color: Colors.grey),
+                              ),
                               color: Color(0xFFFFEC9E),
                             ),
                             height: 50.0,
@@ -3539,8 +3768,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                 padding: EdgeInsets.symmetric(vertical: 8.0),
                                 child: appText(
                                   text: 'இரவு',
-                                  style: AppStyle.txtFieldHeader
-                                      .copyWith(color: AppColor.colorSecondary),
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.colorSecondary,
+                                  ),
                                 ),
                               ),
                             ),
@@ -3567,7 +3797,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                       color: const Color(0xFFDCE9E5),
                                       child: Padding(
                                         padding: const EdgeInsets.only(
-                                            top: 6.0, bottom: 6.0),
+                                          top: 6.0,
+                                          bottom: 6.0,
+                                        ),
                                         child: Column(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.center,
@@ -3575,34 +3807,35 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                             Container(
                                               padding:
                                                   const EdgeInsets.symmetric(
-                                                      horizontal: 25.0),
+                                                    horizontal: 25.0,
+                                                  ),
                                               decoration: BoxDecoration(
-                                                color: item.horaName ==
-                                                        'செவ்வாய்'
+                                                color:
+                                                    item.horaName == 'செவ்வாய்'
                                                     ? const Color(0xFFBD081C)
                                                     : item.horaName == 'நிலா'
-                                                        ? Colors.black
-                                                        : item.horaName ==
-                                                                'சூரியன்'
-                                                            ? Colors.black
-                                                            : (item.horaName ==
-                                                                    'வியாழன்'
-                                                                ? Colors.black
-                                                                : Colors.green[
-                                                                    800]),
+                                                    ? Colors.black
+                                                    : item.horaName == 'சூரியன்'
+                                                    ? Colors.black
+                                                    : (item.horaName ==
+                                                              'வியாழன்'
+                                                          ? Colors.black
+                                                          : Colors.green[800]),
                                                 borderRadius:
                                                     const BorderRadius.only(
-                                                  bottomLeft:
-                                                      Radius.circular(16),
-                                                  topRight: Radius.circular(16),
-                                                ),
+                                                      bottomLeft:
+                                                          Radius.circular(16),
+                                                      topRight: Radius.circular(
+                                                        16,
+                                                      ),
+                                                    ),
                                               ),
                                               child: appText(
                                                 text: '${item.horaName}',
                                                 style: AppStyle.txtFieldHeader
                                                     .copyWith(
-                                                  color: Colors.white,
-                                                ),
+                                                      color: Colors.white,
+                                                    ),
                                               ),
                                             ),
                                             const SizedBox(height: 5),
@@ -3610,20 +3843,24 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                               '${item.horaTime}',
                                               style: AppStyle.txtFieldValue
                                                   .copyWith(
-                                                color: item.horaName ==
-                                                        'செவ்வாய்'
-                                                    ? const Color(0xFFBD081C)
-                                                    : item.horaName == 'நிலா'
+                                                    color:
+                                                        item.horaName ==
+                                                            'செவ்வாய்'
+                                                        ? const Color(
+                                                            0xFFBD081C,
+                                                          )
+                                                        : item.horaName ==
+                                                              'நிலா'
                                                         ? Colors.black
                                                         : item.horaName ==
-                                                                'சூரியன்'
-                                                            ? Colors.black
-                                                            : (item.horaName ==
-                                                                    'வியாழன்'
-                                                                ? Colors.black
-                                                                : Colors.green[
-                                                                    800]),
-                                              ),
+                                                              'சூரியன்'
+                                                        ? Colors.black
+                                                        : (item.horaName ==
+                                                                  'வியாழன்'
+                                                              ? Colors.black
+                                                              : Colors
+                                                                    .green[800]),
+                                                  ),
                                             ),
                                           ],
                                         ),
@@ -3646,7 +3883,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                       color: const Color(0xFFDCE9E5),
                                       child: Padding(
                                         padding: const EdgeInsets.only(
-                                            top: 6.0, bottom: 6.0),
+                                          top: 6.0,
+                                          bottom: 6.0,
+                                        ),
                                         child: Column(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.center,
@@ -3654,34 +3893,35 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                             Container(
                                               padding:
                                                   const EdgeInsets.symmetric(
-                                                      horizontal: 25.0),
+                                                    horizontal: 25.0,
+                                                  ),
                                               decoration: BoxDecoration(
-                                                color: item.horaName ==
-                                                        'செவ்வாய்'
+                                                color:
+                                                    item.horaName == 'செவ்வாய்'
                                                     ? const Color(0xFFBD081C)
                                                     : item.horaName == 'நிலா'
-                                                        ? Colors.black
-                                                        : item.horaName ==
-                                                                'சூரியன்'
-                                                            ? Colors.black
-                                                            : (item.horaName ==
-                                                                    'வியாழன்'
-                                                                ? Colors.black
-                                                                : Colors.green[
-                                                                    800]),
+                                                    ? Colors.black
+                                                    : item.horaName == 'சூரியன்'
+                                                    ? Colors.black
+                                                    : (item.horaName ==
+                                                              'வியாழன்'
+                                                          ? Colors.black
+                                                          : Colors.green[800]),
                                                 borderRadius:
                                                     const BorderRadius.only(
-                                                  bottomLeft:
-                                                      Radius.circular(16),
-                                                  topRight: Radius.circular(16),
-                                                ),
+                                                      bottomLeft:
+                                                          Radius.circular(16),
+                                                      topRight: Radius.circular(
+                                                        16,
+                                                      ),
+                                                    ),
                                               ),
                                               child: Text(
                                                 '${item.horaName}',
                                                 style: AppStyle.txtFieldHeader
                                                     .copyWith(
-                                                  color: Colors.white,
-                                                ),
+                                                      color: Colors.white,
+                                                    ),
                                               ),
                                             ),
                                             const SizedBox(height: 5),
@@ -3689,20 +3929,24 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                               text: '${item.horaTime}',
                                               style: AppStyle.txtFieldValue
                                                   .copyWith(
-                                                color: item.horaName ==
-                                                        'செவ்வாய்'
-                                                    ? const Color(0xFFBD081C)
-                                                    : item.horaName == 'நிலா'
+                                                    color:
+                                                        item.horaName ==
+                                                            'செவ்வாய்'
+                                                        ? const Color(
+                                                            0xFFBD081C,
+                                                          )
+                                                        : item.horaName ==
+                                                              'நிலா'
                                                         ? Colors.black
                                                         : item.horaName ==
-                                                                'சூரியன்'
-                                                            ? Colors.black
-                                                            : (item.horaName ==
-                                                                    'வியாழன்'
-                                                                ? Colors.black
-                                                                : Colors.green[
-                                                                    800]),
-                                              ),
+                                                              'சூரியன்'
+                                                        ? Colors.black
+                                                        : (item.horaName ==
+                                                                  'வியாழன்'
+                                                              ? Colors.black
+                                                              : Colors
+                                                                    .green[800]),
+                                                  ),
                                             ),
                                           ],
                                         ),
@@ -3739,7 +3983,8 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                 child: Center(
                                   child: Padding(
                                     padding: const EdgeInsets.symmetric(
-                                        vertical: 8.0),
+                                      vertical: 8.0,
+                                    ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
@@ -3760,7 +4005,8 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                           text: 'சுப',
                                           style: AppStyle.txtFieldHeader
                                               .copyWith(
-                                                  color: Color(0xFF60439A)),
+                                                color: Color(0xFF60439A),
+                                              ),
                                         ),
                                       ],
                                     ),
@@ -3784,7 +4030,8 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                 child: Center(
                                   child: Padding(
                                     padding: const EdgeInsets.symmetric(
-                                        vertical: 8.0),
+                                      vertical: 8.0,
+                                    ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
@@ -3803,10 +4050,10 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                         const SizedBox(width: 8.0),
                                         Text(
                                           'அசுபமானது',
-                                          style:
-                                              AppStyle.txtFieldHeader.copyWith(
-                                            color: Color(0xFF60439A),
-                                          ),
+                                          style: AppStyle.txtFieldHeader
+                                              .copyWith(
+                                                color: Color(0xFF60439A),
+                                              ),
                                         ),
                                       ],
                                     ),
@@ -3821,7 +4068,7 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                   ),
                 ],
               ),
-            )
+            ),
           ],
           if (offlineHoraDayInfo.isEmpty || offlineHoraDayInfo.isEmpty) ...[
             Center(
@@ -3843,31 +4090,36 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
     screenshotController!
         .capture(delay: const Duration(milliseconds: 10))
         .then((capturedImage) async {
-      String appName = 'மக்கள் நாட்காட்டி மூலம் பகிரப்பட்டது';
-      String baseURL =
-          'http://play.google.com/store/apps/details?id=com.makkal.calendar';
-      try {
-        Uint8List? capturedImage = await screenshotController.capture(
-          delay: const Duration(milliseconds: 10),
-        );
+          String appName = 'மக்கள் நாட்காட்டி மூலம் பகிரப்பட்டது';
+          String baseURL =
+              'http://play.google.com/store/apps/details?id=com.makkal.calendar';
+          try {
+            Uint8List? capturedImage = await screenshotController.capture(
+              delay: const Duration(milliseconds: 10),
+            );
 
-        if (capturedImage != null) {
-          final directory = await getTemporaryDirectory();
-          final imagePath =
-              await File('${directory.path}/captured_widget.png').create();
-          await imagePath.writeAsBytes(capturedImage);
-          setState(() {
-            isShareLoading = false;
-          });
-          Share.shareXFiles([XFile(imagePath.path, mimeType: 'image/png')],
-              text: '$appName\n$baseURL', subject: 'மக்கள் நாட்காட்டி');
-        }
-      } catch (e) {
-        print("Error capturing image: $e");
-      }
-    }).catchError((onError) {
-      print(onError);
-    });
+            if (capturedImage != null) {
+              final directory = await getTemporaryDirectory();
+              final imagePath = await File(
+                '${directory.path}/captured_widget.png',
+              ).create();
+              await imagePath.writeAsBytes(capturedImage);
+              setState(() {
+                isShareLoading = false;
+              });
+              Share.shareXFiles(
+                [XFile(imagePath.path, mimeType: 'image/png')],
+                text: '$appName\n$baseURL',
+                subject: 'மக்கள் நாட்காட்டி',
+              );
+            }
+          } catch (e) {
+            print("Error capturing image: $e");
+          }
+        })
+        .catchError((onError) {
+          print(onError);
+        });
   }
 
   loadContainer1() {
@@ -3921,7 +4173,7 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                 fontWeight: FontWeight.w700,
               ),
             ),
-          )
+          ),
         ],
       ),
     );
@@ -3936,10 +4188,7 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
             gradient: LinearGradient(
-              colors: [
-                Color(0xFFFFA585),
-                Color(0xFFFFEDA0),
-              ],
+              colors: [Color(0xFFFFA585), Color(0xFFFFEDA0)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -3956,9 +4205,10 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                   child: Text(
                     dailyInfo!.mainDays.toString(),
                     style: AppStyle.textAppStyle.copyWith(
-                        color: AppColor.colorBlack,
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold),
+                      color: AppColor.colorBlack,
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -3967,7 +4217,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                   .toString()
                   .isNotEmpty) ...[
                 formatDayType(
-                    offlinePanchangamInfo!.thithiimages.toString(), muhurtham),
+                  offlinePanchangamInfo!.thithiimages.toString(),
+                  muhurtham,
+                ),
               ],
             ],
           ),
@@ -3978,10 +4230,7 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
             gradient: LinearGradient(
-              colors: [
-                Color(0xFFFFA585),
-                Color(0xFFFFEDA0),
-              ],
+              colors: [Color(0xFFFFA585), Color(0xFFFFEDA0)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -3991,21 +4240,19 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
             children: [
               if (dailyInfo!.dayDetails.toString() != "") ...[
                 appText(
-                    text: dailyInfo!.dayDetails,
-                    style: AppStyle.txtFieldHeader.copyWith(fontSize: 13),
-                    textAlign: TextAlign.center)
+                  text: dailyInfo!.dayDetails,
+                  style: AppStyle.txtFieldHeader.copyWith(fontSize: 13),
+                  textAlign: TextAlign.center,
+                ),
               ],
               if (dailyInfo!.subDays != "") ...[
-                Divider(
-                  height: 16,
-                  color: AppColor.colorWhite,
-                  thickness: 1,
-                ),
+                Divider(height: 16, color: AppColor.colorWhite, thickness: 1),
                 appText(
-                    text: dailyInfo!.subDays,
-                    textAlign: TextAlign.center,
-                    style: AppStyle.txtFieldHeader.copyWith(fontSize: 12)),
-              ]
+                  text: dailyInfo!.subDays,
+                  textAlign: TextAlign.center,
+                  style: AppStyle.txtFieldHeader.copyWith(fontSize: 12),
+                ),
+              ],
             ],
           ),
         ),
@@ -4021,24 +4268,24 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
           child: Row(
             children: [
               Expanded(
-                  child: formatNerams(
-                      "நல்ல நேரம்",
-                      "காலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.nneramMrg),
-                      "மாலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.nneramEve),
-                      AppColor.colorWhite,
-                      Color(0xFF05783B))),
+                child: formatNerams(
+                  "நல்ல நேரம்",
+                  "காலை: " + formatNeramTime(offlinePanchangamInfo!.nneramMrg),
+                  "மாலை: " + formatNeramTime(offlinePanchangamInfo!.nneramEve),
+                  AppColor.colorWhite,
+                  Color(0xFF05783B),
+                ),
+              ),
               SizedBox(width: 10),
               Expanded(
-                  child: formatNerams(
-                      "கௌரி நல்ல நேரம்",
-                      "காலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.gneramMrg),
-                      "மாலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.gneramEve),
-                      AppColor.colorWhite,
-                      Color(0xFF05783B)))
+                child: formatNerams(
+                  "கௌரி நல்ல நேரம்",
+                  "காலை: " + formatNeramTime(offlinePanchangamInfo!.gneramMrg),
+                  "மாலை: " + formatNeramTime(offlinePanchangamInfo!.gneramEve),
+                  AppColor.colorWhite,
+                  Color(0xFF05783B),
+                ),
+              ),
             ],
           ),
         ),
@@ -4047,22 +4294,31 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
           child: Row(
             children: [
               Expanded(
-                  child: formatNerams1("இராகு", inaspiciousDay!.ragu.toString(),
-                      AppColor.colorWhite, Color(0xFF515839))),
+                child: formatNerams1(
+                  "இராகு",
+                  inaspiciousDay!.ragu.toString(),
+                  AppColor.colorWhite,
+                  Color(0xFF515839),
+                ),
+              ),
               SizedBox(width: 5),
               Expanded(
-                  child: formatNerams1(
-                      "குளிகை",
-                      inaspiciousDay!.kuligai.toString(),
-                      AppColor.colorWhite,
-                      Color(0xFFFFB607))),
+                child: formatNerams1(
+                  "குளிகை",
+                  inaspiciousDay!.kuligai.toString(),
+                  AppColor.colorWhite,
+                  Color(0xFFFFB607),
+                ),
+              ),
               SizedBox(width: 5),
               Expanded(
-                  child: formatNerams1(
-                      "எமகண்டம்",
-                      inaspiciousDay!.yama.toString(),
-                      AppColor.colorWhite,
-                      Color(0xFF981414)))
+                child: formatNerams1(
+                  "எமகண்டம்",
+                  inaspiciousDay!.yama.toString(),
+                  AppColor.colorWhite,
+                  Color(0xFF981414),
+                ),
+              ),
             ],
           ),
         ),
@@ -4089,42 +4345,50 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                   children: [
                     Expanded(
                       child: Container(
-                          padding: EdgeInsets.all(12),
-                          decoration: const BoxDecoration(
-                              border: Border(
-                                  right:
-                                      BorderSide(color: AppColor.colorGray))),
-                          child: Column(
-                            children: [
-                              appText(
-                                  text: "சூரியோதயம்",
-                                  style: AppStyle.txtFieldHeader
-                                      .copyWith(color: AppColor.colorPrimary)),
-                              SizedBox(height: 5),
-                              appText(
-                                text: dailyInfo!.sunrise + " AM",
-                                style: AppStyle.txtFieldValue,
-                              )
-                            ],
-                          )),
+                        padding: EdgeInsets.all(12),
+                        decoration: const BoxDecoration(
+                          border: Border(
+                            right: BorderSide(color: AppColor.colorGray),
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            appText(
+                              text: "சூரியோதயம்",
+                              style: AppStyle.txtFieldHeader.copyWith(
+                                color: AppColor.colorPrimary,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            appText(
+                              text: dailyInfo!.sunrise + " AM",
+                              style: AppStyle.txtFieldValue,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                     Expanded(
                       child: Container(
                         padding: EdgeInsets.all(12),
                         decoration: const BoxDecoration(
-                            border: Border(
-                                left: BorderSide(color: Colors.transparent))),
+                          border: Border(
+                            left: BorderSide(color: Colors.transparent),
+                          ),
+                        ),
                         child: Column(
                           children: [
                             appText(
-                                text: "கரணன்",
-                                style: AppStyle.txtFieldHeader
-                                    .copyWith(color: AppColor.colorPrimary)),
+                              text: "கரணன்",
+                              style: AppStyle.txtFieldHeader.copyWith(
+                                color: AppColor.colorPrimary,
+                              ),
+                            ),
                             SizedBox(height: 5),
                             appText(
                               text: dailyInfo!.karanan.replaceAll("-", " - "),
                               style: AppStyle.txtFieldValue,
-                            )
+                            ),
                           ],
                         ),
                       ),
@@ -4139,46 +4403,53 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                   children: [
                     Expanded(
                       child: Container(
-                          padding: EdgeInsets.all(12),
-                          decoration: const BoxDecoration(
-                              border: Border(
-                                  right:
-                                      BorderSide(color: AppColor.colorGray))),
-                          child: Column(
-                            children: [
-                              appText(
-                                  text: "சூலம்",
-                                  style: AppStyle.txtFieldHeader
-                                      .copyWith(color: AppColor.colorPrimary)),
-                              SizedBox(height: 5),
-                              appText(
-                                text: dailyInfo!.sulam,
-                                style: AppStyle.txtFieldValue,
-                              )
-                            ],
-                          )),
+                        padding: EdgeInsets.all(12),
+                        decoration: const BoxDecoration(
+                          border: Border(
+                            right: BorderSide(color: AppColor.colorGray),
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            appText(
+                              text: "சூலம்",
+                              style: AppStyle.txtFieldHeader.copyWith(
+                                color: AppColor.colorPrimary,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            appText(
+                              text: dailyInfo!.sulam,
+                              style: AppStyle.txtFieldValue,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                     Expanded(
                       child: Container(
-                          padding: EdgeInsets.all(12),
-                          decoration: const BoxDecoration(
-                            border: Border(
-                              left: BorderSide(color: Colors.transparent),
-                            ),
+                        padding: EdgeInsets.all(12),
+                        decoration: const BoxDecoration(
+                          border: Border(
+                            left: BorderSide(color: Colors.transparent),
                           ),
-                          child: Column(
-                            children: [
-                              appText(
-                                  text: "பரிகாரம்",
-                                  style: AppStyle.txtFieldHeader
-                                      .copyWith(color: AppColor.colorPrimary)),
-                              SizedBox(height: 5),
-                              appText(
-                                text: dailyInfo!.parikaram,
-                                style: AppStyle.txtFieldValue,
-                              )
-                            ],
-                          )),
+                        ),
+                        child: Column(
+                          children: [
+                            appText(
+                              text: "பரிகாரம்",
+                              style: AppStyle.txtFieldHeader.copyWith(
+                                color: AppColor.colorPrimary,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            appText(
+                              text: dailyInfo!.parikaram,
+                              style: AppStyle.txtFieldValue,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -4197,36 +4468,47 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(width: 12),
-                formatDayNathachathiramThithi('assets/panjangam/star.png',
-                    'நட்சத்திரம்', dailyInfo!.starDetails.toString()),
-                const Divider(height: 25),
-                formatDayNathachathiramThithi('assets/panjangam/thithi.png',
-                    'திதி', offlinePanchangam!.info!.tithi.toString()),
+                formatDayNathachathiramThithi(
+                  'assets/panjangam/star.png',
+                  'நட்சத்திரம்',
+                  dailyInfo!.starDetails.toString(),
+                ),
                 const Divider(height: 25),
                 formatDayNathachathiramThithi(
-                    'assets/panjangam/santhirahtamam.png',
-                    'நாமயோகம்',
-                    dailyInfo!.namyogam.toString()),
+                  'assets/panjangam/thithi.png',
+                  'திதி',
+                  offlinePanchangam!.info!.tithi.toString(),
+                ),
                 const Divider(height: 25),
                 formatDayNathachathiramThithi(
-                    'assets/panjangam/santhirahtamam.png',
-                    'அமிர்தாதி யோகம்',
-                    dailyInfo!.amirthathiyogam.toString()),
+                  'assets/panjangam/santhirahtamam.png',
+                  'நாமயோகம்',
+                  dailyInfo!.namyogam.toString(),
+                ),
                 const Divider(height: 25),
                 formatDayNathachathiramThithi(
-                    'assets/panjangam/santhirahtamam.png',
-                    'கரணம்',
-                    dailyInfo!.karanamDetails.toString()),
+                  'assets/panjangam/santhirahtamam.png',
+                  'அமிர்தாதி யோகம்',
+                  dailyInfo!.amirthathiyogam.toString(),
+                ),
                 const Divider(height: 25),
                 formatDayNathachathiramThithi(
-                    'assets/panjangam/santhirahtamam.png',
-                    'நேத்திரம்',
-                    dailyInfo!.nethiram.toString()),
+                  'assets/panjangam/santhirahtamam.png',
+                  'கரணம்',
+                  dailyInfo!.karanamDetails.toString(),
+                ),
                 const Divider(height: 25),
                 formatDayNathachathiramThithi(
-                    'assets/panjangam/santhirahtamam.png',
-                    'ஜீவன்',
-                    dailyInfo!.jeevan.toString()),
+                  'assets/panjangam/santhirahtamam.png',
+                  'நேத்திரம்',
+                  dailyInfo!.nethiram.toString(),
+                ),
+                const Divider(height: 25),
+                formatDayNathachathiramThithi(
+                  'assets/panjangam/santhirahtamam.png',
+                  'ஜீவன்',
+                  dailyInfo!.jeevan.toString(),
+                ),
                 const SizedBox(width: 12),
               ],
             ),
@@ -4260,18 +4542,20 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                           color: AppColor.headerBar,
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Column(
-                            children: [
-                              Text(
-                                "சந்திராஷ்டமம் ராசி",
-                                style: AppStyle.txtFieldHeader
-                                    .copyWith(color: AppColor.colorBlack),
-                              ),
-                            ],
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "சந்திராஷ்டமம் ராசி",
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.colorBlack,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                       IntrinsicHeight(
                         child: Row(
@@ -4281,14 +4565,16 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                             Expanded(
                               flex: 3,
                               child: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 10),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 10,
+                                ),
                                 child: Text(
                                   textAlign: TextAlign.center,
                                   offlienChandrastamamRasi!.rashiName
                                       .toString(),
-                                  style: AppStyle.txtFieldHeader
-                                      .copyWith(color: AppColor.prPurple),
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.prPurple,
+                                  ),
                                 ),
                               ),
                             ),
@@ -4299,28 +4585,26 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const SizedBox(
-                                    height: 10,
-                                  ),
+                                  const SizedBox(height: 10),
                                   Padding(
                                     padding: const EdgeInsets.all(5),
                                     child: Text(
-                                        "${offlienChandrastamamRasi!.startDate},${offlienChandrastamamRasi!.startTime}",
-                                        style: AppStyle.txtFieldValue),
+                                      "${offlienChandrastamamRasi!.startDate},${offlienChandrastamamRasi!.startTime}",
+                                      style: AppStyle.txtFieldValue,
+                                    ),
                                   ),
                                   const Divider(),
                                   Padding(
                                     padding: const EdgeInsets.all(5),
                                     child: Text(
-                                        "${offlienChandrastamamRasi!.endDate},${offlienChandrastamamRasi!.endTime}",
-                                        style: AppStyle.txtFieldValue),
+                                      "${offlienChandrastamamRasi!.endDate},${offlienChandrastamamRasi!.endTime}",
+                                      style: AppStyle.txtFieldValue,
+                                    ),
                                   ),
-                                  const SizedBox(
-                                    height: 10,
-                                  ),
+                                  const SizedBox(height: 10),
                                 ],
                               ),
-                            )
+                            ),
                           ],
                         ),
                       ),
@@ -4338,8 +4622,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
         ? Container(
             margin: const EdgeInsets.only(left: 10, right: 10, bottom: 10),
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColor.colorBlack, width: 1)),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppColor.colorBlack, width: 1),
+            ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -4356,36 +4641,40 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                           color: Color(0xFF515839),
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Column(
-                            children: [
-                              Text(
-                                "சந்திராஷ்டமம்",
-                                style: AppStyle.txtFieldHeader
-                                    .copyWith(color: AppColor.colorWhite),
-                              ),
-                            ],
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "சந்திராஷ்டமம்",
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.colorWhite,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                       Container(
                         decoration: const BoxDecoration(
                           color: Color(0xFFFFE9D1),
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Column(
-                            children: [
-                              Text(
-                                "நட்சத்திரம்",
-                                style: AppStyle.txtFieldHeader
-                                    .copyWith(color: AppColor.colorSecondary),
-                              ),
-                            ],
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "நட்சத்திரம்",
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.colorSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                       ListView.separated(
                         physics: const NeverScrollableScrollPhysics(),
@@ -4404,19 +4693,18 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                                   padding: const EdgeInsets.all(15),
                                   child: Text(
                                     textAlign: TextAlign.center,
-                                    offlineChandrastamamList[index]
-                                        .details
+                                    offlineChandrastamamList[index].details
                                         .toString()
                                         .replaceAll(RegExp(r','), '')
                                         .trim(),
                                     style: AppStyle.txtFieldValue,
                                   ),
                                 ),
-                              )
+                              ),
                             ],
                           );
                         },
-                      )
+                      ),
                     ],
                   ),
                 ),
@@ -4431,9 +4719,7 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
       margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
       decoration: BoxDecoration(
         border: Border.all(color: AppColor.colorBlack, width: 1),
-        borderRadius: BorderRadius.all(
-          Radius.circular(10),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(10)),
       ),
       child: Column(
         children: [
@@ -4446,18 +4732,20 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
               color: AppColor.colorsecondPrimary,
             ),
             child: Center(
-                child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              child: Column(
-                children: [
-                  Text(
-                    "ராசி பலன்",
-                    style: AppStyle.txtFieldHeader
-                        .copyWith(color: AppColor.colorthirdPrimary),
-                  ),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Column(
+                  children: [
+                    Text(
+                      "ராசி பலன்",
+                      style: AppStyle.txtFieldHeader.copyWith(
+                        color: AppColor.colorthirdPrimary,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            )),
+            ),
           ),
           Column(
             children: [
@@ -4501,9 +4789,9 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
                   formatRasiPalan(offlineRasiDailyList[10]),
                   formatRasiPalan(offlineRasiDailyList[11]),
                 ],
-              )
+              ),
             ],
-          )
+          ),
         ],
       ),
     );
@@ -4516,42 +4804,39 @@ class _PanjangamscreenState extends State<Panjangamscreen> with TickerProviderSt
             margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [
-                  Color(0xFFB9D7E5),
-                  Color(0xFFA7EFFD),
-                ],
+                colors: [Color(0xFFB9D7E5), Color(0xFFA7EFFD)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
             ),
             padding: EdgeInsets.all(10),
             child: appText(
-                text: dailyInfo!.subDays,
-                textAlign: TextAlign.center,
-                style: AppStyle.txtFieldHeader.copyWith(fontSize: 12)),
+              text: dailyInfo!.subDays,
+              textAlign: TextAlign.center,
+              style: AppStyle.txtFieldHeader.copyWith(fontSize: 12),
+            ),
           )
         : Container();
   }
 }
 
 class AppLoaderWidget extends StatelessWidget {
-  const AppLoaderWidget({
-    super.key,
-  });
+  const AppLoaderWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-          decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.5),
-              borderRadius: BorderRadius.circular(10)),
-          height: 100,
-          width: 100,
-          child: const Center(
-              child: CircularProgressIndicator(
-            color: Color(0xFFE65100),
-          ))),
+        decoration: BoxDecoration(
+          color: Colors.black.withOpacity(0.5),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        height: 100,
+        width: 100,
+        child: const Center(
+          child: CircularProgressIndicator(color: Color(0xFFE65100)),
+        ),
+      ),
     );
   }
 }
@@ -4564,7 +4849,7 @@ class TamilDateLocalization {
     'வியாழன்',
     'வெள்ளி',
     'சனிக்கிழமை',
-    'ஞாயிறு'
+    'ஞாயிறு',
   ];
 
   static const List<String> monthsOfYear = [
@@ -4579,6 +4864,6 @@ class TamilDateLocalization {
     'செப்டெம்பர்',
     'அக்டோபர்',
     'நவம்பர்',
-    'டிசம்பர்'
+    'டிசம்பர்',
   ];
 }

@@ -20,7 +20,7 @@ class _MbbsCollegeListPageState extends State<MbbsCollegeListPage> {
   final TextEditingController searchController = TextEditingController();
 
   List<MbbsCollege> filteredCollegeList = [];
-
+ 
   @override
   void initState() {
     super.initState();

@@ -3,6 +3,8 @@ import 'dart:convert';
 
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/res/AppStyle.dart';
@@ -34,8 +36,9 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
   String muhurtham = '';
   bool _isDateLoading = true;
   bool _isMonthLoading = true;
-  String strSelectedDate =
-      AppDateUtils.getCurrentTime(AppDateUtils.DatePattern10);
+  String strSelectedDate = AppDateUtils.getCurrentTime(
+    AppDateUtils.DatePattern10,
+  );
   String strToday = AppDateUtils.getCurrentTime(AppDateUtils.DatePattern10);
 
   List<ViradhamDay> listViradhamDays = [];
@@ -80,19 +83,52 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
       _isMonthLoading = false;
     });
     loadOfflineDateWiseHomeInfo(date: strSelectedDate);
-    loadOfflineFestivals(AppDateUtils.getCurrentTime("MMM"),
-        AppDateUtils.getCurrentTime("yyyy"));
+    loadOfflineFestivals(
+      AppDateUtils.getCurrentTime("MMM"),
+      AppDateUtils.getCurrentTime("yyyy"),
+    );
   }
 
   late PageController _monthController;
+
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
       loadMonth(context);
-      _monthController =
-          PageController(initialPage: Constants.currentMonthIndex);
+      _loadBannerAd();
+      _monthController = PageController(
+        initialPage: Constants.currentMonthIndex,
+      );
     });
   }
 
@@ -106,16 +142,13 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
         title: Text(
           "மாத காட்டி",
           style: GoogleFonts.anekTamil(
-              fontSize: 15,
-              color: AppColor.colorBlack,
-              fontWeight: FontWeight.w700),
+            fontSize: 15,
+            color: AppColor.colorBlack,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         leading: IconButton(
-          icon: Image.asset(
-            AppImage.lookitnavback,
-            height: 24,
-            width: 24,
-          ),
+          icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -134,8 +167,8 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
           SizedBox(height: 16),
           Container(
             decoration: BoxDecoration(
-                // borderRadius: BorderRadius.circular(10)
-                ),
+              // borderRadius: BorderRadius.circular(10)
+            ),
             margin: EdgeInsets.only(left: 10, right: 10),
             child: Stack(
               children: [
@@ -146,21 +179,24 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                       decoration: BoxDecoration(
                         color: AppColor.calenderprimay,
                         borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(5),
-                            topRight: Radius.circular(5)),
+                          topLeft: Radius.circular(5),
+                          topRight: Radius.circular(5),
+                        ),
                       ),
                       padding: EdgeInsets.all(5),
                       child: Column(
                         children: [
                           appText(
-                              text: Constants
-                                  .calendarData[Constants.currentMonthIndex]
-                                  .monthName,
-                              style: GoogleFonts.poppins(
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 22,
-                                  color: AppColor.colorwhite),
-                              textAlign: TextAlign.center),
+                            text: Constants
+                                .calendarData[Constants.currentMonthIndex]
+                                .monthName,
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 22,
+                              color: AppColor.colorwhite,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
                         ],
                       ),
                     ),
@@ -170,22 +206,25 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                       decoration: BoxDecoration(
                         color: AppColor.calenderprimay,
                         borderRadius: BorderRadius.only(
-                            bottomLeft: Radius.circular(5),
-                            bottomRight: Radius.circular(5)),
+                          bottomLeft: Radius.circular(5),
+                          bottomRight: Radius.circular(5),
+                        ),
                       ),
                       margin: EdgeInsets.only(bottom: 10),
                       child: Column(
                         children: [
                           appText(
-                              text: Constants
-                                  .calendarData[Constants.currentMonthIndex]
-                                  .monthNameTamil,
-                              style: GoogleFonts.anekTamil(
-                                  // fontWeight: FontWeight.w600,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColor.colorwhite),
-                              textAlign: TextAlign.center),
+                            text: Constants
+                                .calendarData[Constants.currentMonthIndex]
+                                .monthNameTamil,
+                            style: GoogleFonts.anekTamil(
+                              // fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              color: AppColor.colorwhite,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
                         ],
                       ),
                     ),
@@ -197,9 +236,9 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                   left: 10,
                   child: InkWell(
                     onTap: () {
-                      int currentPage = convertToInteger(_monthController.page
-                          .toString()
-                          .replaceAll(".0", ""));
+                      int currentPage = convertToInteger(
+                        _monthController.page.toString().replaceAll(".0", ""),
+                      );
                       if (currentPage > 0) {
                         _monthController.animateToPage(
                           currentPage - 1,
@@ -226,9 +265,9 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                   right: 10,
                   child: InkWell(
                     onTap: () {
-                      int currentPage = convertToInteger(_monthController.page
-                          .toString()
-                          .replaceAll(".0", ""));
+                      int currentPage = convertToInteger(
+                        _monthController.page.toString().replaceAll(".0", ""),
+                      );
                       if (currentPage < (Constants.calendarData.length - 1)) {
                         _monthController.animateToPage(
                           currentPage + 1,
@@ -258,19 +297,32 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 context: context,
                 monthController: _monthController,
                 selectedDate: strSelectedDate,
-                onSelectDate: (BuildContext context, String returnDate,
-                    List<SpecialDay> specialDay) {
-                  setState(() {
-                    showDateViewBottomSheet(
-                        context: context,
-                        selectedDate: returnDate,
-                        specialDay: specialDay);
-                  });
-                },
-                onMonthChange: (BuildContext context, int month,
-                    String monthName, String year) {
-                  loadOfflineFestivals(Constants.enMonthName[month - 1], year);
-                },
+                onSelectDate:
+                    (
+                      BuildContext context,
+                      String returnDate,
+                      List<SpecialDay> specialDay,
+                    ) {
+                      setState(() {
+                        showDateViewBottomSheet(
+                          context: context,
+                          selectedDate: returnDate,
+                          specialDay: specialDay,
+                        );
+                      });
+                    },
+                onMonthChange:
+                    (
+                      BuildContext context,
+                      int month,
+                      String monthName,
+                      String year,
+                    ) {
+                      loadOfflineFestivals(
+                        Constants.enMonthName[month - 1],
+                        year,
+                      );
+                    },
                 isShowHeader: false,
               ),
               if (!_isMonthDataLoading) ...[
@@ -291,27 +343,31 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                             color: AppColor.calenderprimay,
                           ),
                           child: Center(
-                              child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  "சிறப்பு நாட்கள்",
-                                  style: GoogleFonts.anekTamil(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    "சிறப்பு நாட்கள்",
+                                    style: GoogleFonts.anekTamil(
                                       fontSize: 14,
                                       letterSpacing: 1,
                                       fontWeight: FontWeight.w800,
-                                      color: AppColor.colorwhite),
-                                ),
-                              ],
+                                      color: AppColor.colorwhite,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          )),
+                          ),
                         ),
                         Container(
                           decoration: BoxDecoration(),
                           padding: EdgeInsets.symmetric(
-                              horizontal: 2.0, vertical: 5.0),
+                            horizontal: 2.0,
+                            vertical: 5.0,
+                          ),
                           child: ListView.separated(
                             padding: EdgeInsets.zero,
                             physics: const NeverScrollableScrollPhysics(),
@@ -327,9 +383,10 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                               String evetyear = g.year.toString();
 
                               List<String> daydate = buildDateListFromString(
-                                  dayno: eventdate,
-                                  monthName: eventmonth,
-                                  year: evetyear);
+                                dayno: eventdate,
+                                monthName: eventmonth,
+                                year: evetyear,
+                              );
                               // String selecteddate =
 
                               return GestureDetector(
@@ -341,19 +398,24 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                                       builder: (_) => Padding(
                                         padding: const EdgeInsets.all(16.0),
                                         child: Column(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Text(g.dayName,
-                                                  style: const TextStyle(
-                                                      fontSize: 18,
-                                                      fontWeight:
-                                                          FontWeight.bold)),
-                                              const SizedBox(height: 8),
-                                              ...g.timings
-                                                  .map((t) =>
-                                                      ListTile(title: Text(t)))
-                                                  .toList(),
-                                            ]),
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Text(
+                                              g.dayName,
+                                              style: const TextStyle(
+                                                fontSize: 18,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 8),
+                                            ...g.timings
+                                                .map(
+                                                  (t) =>
+                                                      ListTile(title: Text(t)),
+                                                )
+                                                .toList(),
+                                          ],
+                                        ),
                                       ),
                                     );
                                   }
@@ -361,10 +423,14 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                                 child: Container(
                                   // height: 80,
                                   padding: EdgeInsets.symmetric(
-                                      vertical: 2.0, horizontal: 3.0),
+                                    vertical: 2.0,
+                                    horizontal: 3.0,
+                                  ),
                                   decoration: getEventOutlineDecoration(
-                                      AppDateUtils.checkDateStatusFromList(
-                                          daydate)),
+                                    AppDateUtils.checkDateStatusFromList(
+                                      daydate,
+                                    ),
+                                  ),
                                   child: Row(
                                     children: [
                                       Container(
@@ -372,12 +438,13 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                                         width: 30,
                                         padding: EdgeInsets.all(3.0),
                                         decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            shape: BoxShape.circle,
-                                            border: Border.all(
-                                                width: 1,
-                                                color:
-                                                    AppColor.colorbordercolor)),
+                                          color: Colors.white,
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            width: 1,
+                                            color: AppColor.colorbordercolor,
+                                          ),
+                                        ),
                                         child: Image.asset(
                                           getEventthithiimage(g.dayName),
                                           height: 25,
@@ -385,22 +452,25 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                                         ),
                                       ),
                                       Expanded(
-                                          child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 5.0,
-                                        ),
-                                        child: Text(
-                                          g.dayName,
-                                          style: GoogleFonts.anekTamil(
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 5.0,
+                                          ),
+                                          child: Text(
+                                            g.dayName,
+                                            style: GoogleFonts.anekTamil(
                                               fontSize: 13,
                                               fontWeight: FontWeight.w600,
-                                              color: AppColor.colorBlack),
+                                              color: AppColor.colorBlack,
+                                            ),
+                                          ),
                                         ),
-                                      )),
+                                      ),
                                       Expanded(
-                                        child: Text(g.dateno.join(","),
-                                            style:
-                                                const TextStyle(fontSize: 13)),
+                                        child: Text(
+                                          g.dateno.join(","),
+                                          style: const TextStyle(fontSize: 13),
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -429,33 +499,31 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                             color: AppColor.calenderprimay,
                           ),
                           child: Center(
-                              child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
-                            child: Column(
-                              children: [
-                                Text(
-                                  "முகூர்த்த தினங்கள்",
-                                  style: GoogleFonts.anekTamil(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              child: Column(
+                                children: [
+                                  Text(
+                                    "முகூர்த்த தினங்கள்",
+                                    style: GoogleFonts.anekTamil(
                                       fontSize: 14,
                                       letterSpacing: 1,
                                       fontWeight: FontWeight.w600,
-                                      color: AppColor.colorwhite),
-                                ),
-                              ],
+                                      color: AppColor.colorwhite,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          )),
+                          ),
                         ),
-                        SizedBox(
-                          height: 5,
-                        ),
+                        SizedBox(height: 5),
                         Container(
                           // decoration: BoxDecoration(
                           // border: Border.all(color: AppColor.colorBlack)),
                           child: ListView.separated(
                             separatorBuilder: (context, index) {
-                              return Container(
-                                height: 2,
-                              );
+                              return Container(height: 2);
                             },
                             itemCount: listMughurtamDays.length,
                             physics: const NeverScrollableScrollPhysics(),
@@ -467,74 +535,82 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                                   listMughurtamDays[index].mysqlDateFormat;
                               return Container(
                                 padding: EdgeInsets.symmetric(
-                                    vertical: 2.0, horizontal: 3.0),
+                                  vertical: 2.0,
+                                  horizontal: 3.0,
+                                ),
                                 decoration: BoxDecoration(
                                   color: AppColor.colorboxcolor,
                                   borderRadius: BorderRadius.circular(5),
                                   border: Border.all(
-                                      color: AppColor.colorbordercolor,
-                                      width: 1.2),
+                                    color: AppColor.colorbordercolor,
+                                    width: 1.2,
+                                  ),
                                 ),
                                 child: Row(
                                   children: [
                                     Expanded(
-                                        flex: 7,
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 5.0, vertical: 5.0),
-                                          child: Text(
-                                            "${datamur.tamilMonth} ${datamur.englishDay} - ${datamur.tamiltranslation} ${datamur.tamilDay}",
-                                            style: GoogleFonts.anekTamil(
-                                                fontSize: 15,
-                                                fontWeight: FontWeight.w600,
-                                                color: AppColor.colorBlack),
+                                      flex: 7,
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 5.0,
+                                          vertical: 5.0,
+                                        ),
+                                        child: Text(
+                                          "${datamur.tamilMonth} ${datamur.englishDay} - ${datamur.tamiltranslation} ${datamur.tamilDay}",
+                                          style: GoogleFonts.anekTamil(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColor.colorBlack,
                                           ),
-                                        )),
+                                        ),
+                                      ),
+                                    ),
                                     Expanded(
-                                        flex: 4,
-                                        child: Align(
-                                            alignment: Alignment.centerRight,
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.end,
-                                              children: [
-                                                Text(
-                                                  "${datamur.tamilDayName}",
-                                                  style: GoogleFonts.anekTamil(
-                                                      fontSize: 15,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      color:
-                                                          AppColor.colorBlack),
-                                                ),
-                                                if (listMughurtamDays[index]
-                                                        .vaalarpirai ==
-                                                    "வளர்பிறை") ...[
-                                                  Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment.end,
-                                                    children: [
-                                                      Image.asset(
-                                                        "assets/images/png/valarpirai.webp",
-                                                        height: 10,
-                                                      ),
-                                                      // SizedBox(height: 10),
-                                                      Text(
-                                                        "வளர்பிறை முகூர்த்தம்",
-                                                        style: GoogleFonts
-                                                            .anekTamil(
-                                                                fontSize: 8,
-                                                                color: AppColor
-                                                                    .colorSecondary,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500),
-                                                      ),
-                                                    ],
+                                      flex: 4,
+                                      child: Align(
+                                        alignment: Alignment.centerRight,
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          children: [
+                                            Text(
+                                              "${datamur.tamilDayName}",
+                                              style: GoogleFonts.anekTamil(
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w500,
+                                                color: AppColor.colorBlack,
+                                              ),
+                                            ),
+                                            if (listMughurtamDays[index]
+                                                    .vaalarpirai ==
+                                                "வளர்பிறை") ...[
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.end,
+                                                children: [
+                                                  Image.asset(
+                                                    "assets/images/png/valarpirai.webp",
+                                                    height: 10,
                                                   ),
-                                                ]
-                                              ],
-                                            ))),
+                                                  // SizedBox(height: 10),
+                                                  Text(
+                                                    "வளர்பிறை முகூர்த்தம்",
+                                                    style:
+                                                        GoogleFonts.anekTamil(
+                                                          fontSize: 8,
+                                                          color: AppColor
+                                                              .colorSecondary,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                        ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
+                                          ],
+                                        ),
+                                      ),
+                                    ),
                                   ],
                                 ),
                               );
@@ -679,33 +755,31 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                             color: AppColor.calenderprimay,
                           ),
                           child: Center(
-                              child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
-                            child: Column(
-                              children: [
-                                Text(
-                                  "அரசு விடுமுறை",
-                                  style: GoogleFonts.anekTamil(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              child: Column(
+                                children: [
+                                  Text(
+                                    "அரசு விடுமுறை",
+                                    style: GoogleFonts.anekTamil(
                                       fontSize: 14,
                                       letterSpacing: 1,
                                       fontWeight: FontWeight.w600,
-                                      color: AppColor.colorwhite),
-                                ),
-                              ],
+                                      color: AppColor.colorwhite,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          )),
+                          ),
                         ),
-                        SizedBox(
-                          height: 10,
-                        ),
+                        SizedBox(height: 10),
                         Container(
                           // decoration: BoxDecoration(
                           //     border: Border.all(color: AppColor.colorBlack)),
                           child: ListView.separated(
                             separatorBuilder: (context, index) {
-                              return SizedBox(
-                                height: 5,
-                              );
+                              return SizedBox(height: 5);
                             },
                             itemCount: listGovtHolidays.length,
                             physics: const NeverScrollableScrollPhysics(),
@@ -717,13 +791,16 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                                   listGovtHolidays[index].mysqlDateFormat;
                               return Container(
                                 padding: EdgeInsets.symmetric(
-                                    vertical: 2.0, horizontal: 3.0),
+                                  vertical: 2.0,
+                                  horizontal: 3.0,
+                                ),
                                 decoration: BoxDecoration(
                                   color: AppColor.colorboxcolor,
                                   borderRadius: BorderRadius.circular(5),
                                   border: Border.all(
-                                      color: AppColor.colorbordercolor,
-                                      width: 1.2),
+                                    color: AppColor.colorbordercolor,
+                                    width: 1.2,
+                                  ),
                                 ),
                                 child: Row(
                                   children: [
@@ -742,34 +819,40 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                                             Text(
                                               "${datamur.englishDay}",
                                               style: GoogleFonts.anekTamil(
-                                                  fontSize: 15,
-                                                  fontWeight: FontWeight.w500,
-                                                  color: AppColor.colorBlack),
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w500,
+                                                color: AppColor.colorBlack,
+                                              ),
                                             ),
                                             Text(
                                               "${datamur.tamilDayName}",
                                               style: GoogleFonts.anekTamil(
-                                                  fontSize: 8,
-                                                  fontWeight: FontWeight.w500,
-                                                  color: AppColor.colorBlack),
+                                                fontSize: 8,
+                                                fontWeight: FontWeight.w500,
+                                                color: AppColor.colorBlack,
+                                              ),
                                             ),
                                           ],
                                         ),
                                       ),
                                     ),
                                     Expanded(
-                                        flex: 7,
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 5.0, vertical: 5.0),
-                                          child: Text(
-                                            "${datamur.description}",
-                                            style: GoogleFonts.anekTamil(
-                                                fontSize: 15,
-                                                fontWeight: FontWeight.w500,
-                                                color: AppColor.colorBlack),
+                                      flex: 7,
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 5.0,
+                                          vertical: 5.0,
+                                        ),
+                                        child: Text(
+                                          "${datamur.description}",
+                                          style: GoogleFonts.anekTamil(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w500,
+                                            color: AppColor.colorBlack,
                                           ),
-                                        )),
+                                        ),
+                                      ),
+                                    ),
                                   ],
                                 ),
                               );
@@ -859,6 +942,37 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                             },
                           ),
                         ),
+                        SizedBox(height: 10),
+                        if (_isBannerAdReady && _bannerAd != null)
+                          Container(
+                            margin: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 12,
+                            ),
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: AppColor.colorbordercolor,
+                                width: 1,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.06),
+                                  blurRadius: 5,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ],
+                            ),
+                            child: Center(
+                              child: SizedBox(
+                                width: _bannerAd!.size.width.toDouble(),
+                                height: _bannerAd!.size.height.toDouble(),
+                                child: AdWidget(ad: _bannerAd!),
+                              ),
+                            ),
+                          ),
                         const SizedBox(height: 16),
                       ],
                     ),
@@ -1318,9 +1432,9 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 // ),
                 // ]
                 SizedBox(height: 50),
-              ]
+              ],
             ],
-          )
+          ),
         ],
       ),
     );
@@ -1350,18 +1464,20 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
 
     return dayno // ["1 வியாழன்", "16 சனி", "30 சனி"]
         .map((item) {
-      print(item[0]);
-      final day = item.trim().split(" ").first.padLeft(2, '0');
-      // extract day number
-      print(day[0]);
-      return "$year-$month-$day";
-    }).toList();
+          print(item[0]);
+          final day = item.trim().split(" ").first.padLeft(2, '0');
+          // extract day number
+          print(day[0]);
+          return "$year-$month-$day";
+        })
+        .toList();
   }
 
-  Future<String?> showDateViewBottomSheet(
-      {required context,
-      required String selectedDate,
-      required List<SpecialDay> specialDay}) async {
+  Future<String?> showDateViewBottomSheet({
+    required context,
+    required String selectedDate,
+    required List<SpecialDay> specialDay,
+  }) async {
     loadOfflineDateWiseHomeInfo(date: selectedDate);
     final res = await showModalBottomSheet(
       context: context,
@@ -1380,22 +1496,28 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                       child: Text(
                         "நாட்கள்",
                         style: AppStyle.textAppStyle.copyWith(
-                            color: AppColor.calenderprimay,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 20),
+                          color: AppColor.calenderprimay,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 20,
+                        ),
                       ),
                     ),
                     Align(
-                        alignment: Alignment.topRight,
-                        child: Padding(
-                            padding: const EdgeInsets.only(top: 0, right: 0),
-                            child: InkWell(
-                              onTap: () {
-                                navigatePop(context);
-                              },
-                              child: const Icon(Icons.cancel,
-                                  size: 30, color: AppColor.calenderprimay),
-                            )))
+                      alignment: Alignment.topRight,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 0, right: 0),
+                        child: InkWell(
+                          onTap: () {
+                            navigatePop(context);
+                          },
+                          child: const Icon(
+                            Icons.cancel,
+                            size: 30,
+                            color: AppColor.calenderprimay,
+                          ),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -1408,156 +1530,157 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                           margin: const EdgeInsets.symmetric(horizontal: 10),
                           padding: const EdgeInsets.symmetric(vertical: 5),
                           decoration: BoxDecoration(
-                              color: AppColor.calenderprimay,
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(10))),
+                            color: AppColor.calenderprimay,
+                            borderRadius: const BorderRadius.all(
+                              Radius.circular(10),
+                            ),
+                          ),
                           width: double.maxFinite,
                           child: Row(
                             children: [
                               const SizedBox(width: 10),
                               Expanded(
-                                  child: (offlineHomedates == null)
-                                      ? Container()
-                                      : Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            if (!_isDateLoading) ...[
-                                              Container(
-                                                // color: Colors.blue,
-                                                width: double.maxFinite,
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: [
-                                                    Row(
-                                                      children: [
-                                                        Text(
-                                                          '${offlineHomedates?.engMonth} - ${offlineHomedates?.tamilWeekDay}',
-                                                          textAlign:
-                                                              TextAlign.center,
-                                                          style: GoogleFonts
-                                                              .anekTamil(
-                                                                  color: AppColor
-                                                                      .colorwhite,
-                                                                  fontSize: 13,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w500),
-                                                        ),
-                                                        // SizedBox(width: 5),
-                                                      ],
-                                                    ),
-                                                    Container(
-                                                      width: 2,
-                                                      height: 10,
-                                                      color: Color(0XFF219EBC),
-                                                      margin:
-                                                          EdgeInsetsDirectional
-                                                              .symmetric(
-                                                                  horizontal:
-                                                                      5),
-                                                    ),
-                                                    Row(
-                                                      children: [
-                                                        Text(
-                                                          '${offlinePanchangamInfo!.tyear}, ${offlinePanchangamInfo!.tdate}, ${offlinePanchangamInfo!.tmonth}',
-                                                          // textAlign: TextAlign.center,
-                                                          style: GoogleFonts
-                                                              .anekTamil(
-                                                                  color: AppColor
-                                                                      .colorwhite,
-                                                                  fontSize: 13,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w500),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ],
+                                child: (offlineHomedates == null)
+                                    ? Container()
+                                    : Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          if (!_isDateLoading) ...[
                                             Container(
+                                              // color: Colors.blue,
+                                              width: double.maxFinite,
                                               child: Row(
                                                 mainAxisAlignment:
                                                     MainAxisAlignment.center,
                                                 children: [
-                                                  // InkWell(
-                                                  //   onTap: () {
-                                                  //     setState(() {
-                                                  //       selectedDate =
-                                                  //           AppDateUtils
-                                                  //               .getSub1Date(
-                                                  //                   selectedDate);
-                                                  //       loadOfflineDateWiseHomeInfo(
-                                                  //           date: selectedDate);
-                                                  //     });
-                                                  //   },
-                                                  //   child: Container(
-                                                  //     child: Center(
-                                                  //       child: Image.asset(
-                                                  //         'assets/images/calenderimage/leftsidearrow.png',
-                                                  //         height: 30,
-                                                  //         width: 30,
-                                                  //         // color: AppColor.colorwhite,
-                                                  //       ),
-                                                  //     ),
-                                                  //   ),
-                                                  // ),
-                                                  Text(
-                                                    AppDateUtils
-                                                        .formatDateFromString(
-                                                            selectedDate,
-                                                            AppDateUtils
-                                                                .DatePattern9),
-                                                    style: GoogleFonts.poppins(
-                                                      color: AppColor
-                                                          .colorsecondarytexttext,
-                                                      fontSize: 35,
-                                                      fontWeight:
-                                                          FontWeight.w700,
-                                                    ),
+                                                  Row(
+                                                    children: [
+                                                      Text(
+                                                        '${offlineHomedates?.engMonth} - ${offlineHomedates?.tamilWeekDay}',
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                        style:
+                                                            GoogleFonts.anekTamil(
+                                                              color: AppColor
+                                                                  .colorwhite,
+                                                              fontSize: 13,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w500,
+                                                            ),
+                                                      ),
+                                                      // SizedBox(width: 5),
+                                                    ],
                                                   ),
-                                                  // InkWell(
-                                                  //   onTap: () {
-                                                  //     setState(() {
-                                                  //       selectedDate =
-                                                  //           AppDateUtils
-                                                  //               .getAdd1Date(
-                                                  //                   selectedDate);
-                                                  //       loadOfflineDateWiseHomeInfo(
-                                                  //           date: selectedDate);
-                                                  //     });
-                                                  //   },
-                                                  //   child: Container(
-                                                  //     child: Center(
-                                                  //       child: Image.asset(
-                                                  //         'assets/images/calenderimage/rightsidearrow.png',
-                                                  //         height: 30,
-                                                  //         width: 30,
-                                                  //         // color: AppColor.colorwhite,
-                                                  //       ),
-                                                  //     ),
-                                                  //   ),
-                                                  // ),
+                                                  Container(
+                                                    width: 2,
+                                                    height: 10,
+                                                    color: Color(0XFF219EBC),
+                                                    margin:
+                                                        EdgeInsetsDirectional.symmetric(
+                                                          horizontal: 5,
+                                                        ),
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      Text(
+                                                        '${offlinePanchangamInfo!.tyear}, ${offlinePanchangamInfo!.tdate}, ${offlinePanchangamInfo!.tmonth}',
+                                                        // textAlign: TextAlign.center,
+                                                        style:
+                                                            GoogleFonts.anekTamil(
+                                                              color: AppColor
+                                                                  .colorwhite,
+                                                              fontSize: 13,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w500,
+                                                            ),
+                                                      ),
+                                                    ],
+                                                  ),
                                                 ],
                                               ),
                                             ),
-                                            if (!_isDateLoading) ...[
-                                              appText(
-                                                text:
-                                                    '${dailyInfo!.dayDetails}',
-                                                textAlign: TextAlign.center,
-                                                style: GoogleFonts.anekTamil(
-                                                  color: AppColor.colorwhite,
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                              )
-                                            ],
                                           ],
-                                        )),
+                                          Container(
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                // InkWell(
+                                                //   onTap: () {
+                                                //     setState(() {
+                                                //       selectedDate =
+                                                //           AppDateUtils
+                                                //               .getSub1Date(
+                                                //                   selectedDate);
+                                                //       loadOfflineDateWiseHomeInfo(
+                                                //           date: selectedDate);
+                                                //     });
+                                                //   },
+                                                //   child: Container(
+                                                //     child: Center(
+                                                //       child: Image.asset(
+                                                //         'assets/images/calenderimage/leftsidearrow.png',
+                                                //         height: 30,
+                                                //         width: 30,
+                                                //         // color: AppColor.colorwhite,
+                                                //       ),
+                                                //     ),
+                                                //   ),
+                                                // ),
+                                                Text(
+                                                  AppDateUtils.formatDateFromString(
+                                                    selectedDate,
+                                                    AppDateUtils.DatePattern9,
+                                                  ),
+                                                  style: GoogleFonts.poppins(
+                                                    color: AppColor
+                                                        .colorsecondarytexttext,
+                                                    fontSize: 35,
+                                                    fontWeight: FontWeight.w700,
+                                                  ),
+                                                ),
+                                                // InkWell(
+                                                //   onTap: () {
+                                                //     setState(() {
+                                                //       selectedDate =
+                                                //           AppDateUtils
+                                                //               .getAdd1Date(
+                                                //                   selectedDate);
+                                                //       loadOfflineDateWiseHomeInfo(
+                                                //           date: selectedDate);
+                                                //     });
+                                                //   },
+                                                //   child: Container(
+                                                //     child: Center(
+                                                //       child: Image.asset(
+                                                //         'assets/images/calenderimage/rightsidearrow.png',
+                                                //         height: 30,
+                                                //         width: 30,
+                                                //         // color: AppColor.colorwhite,
+                                                //       ),
+                                                //     ),
+                                                //   ),
+                                                // ),
+                                              ],
+                                            ),
+                                          ),
+                                          if (!_isDateLoading) ...[
+                                            appText(
+                                              text: '${dailyInfo!.dayDetails}',
+                                              textAlign: TextAlign.center,
+                                              style: GoogleFonts.anekTamil(
+                                                color: AppColor.colorwhite,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ],
+                                        ],
+                                      ),
+                              ),
                               SizedBox(width: 10),
                             ],
                           ),
@@ -1573,17 +1696,20 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                           loadContainer6(),
                           loadContainer8(),
                           formatRasiTable(
-                              context,
-                              selectedDate,
-                              offlinePanchangamInfo!.tyear.toString(),
-                              offlinePanchangamInfo!.tmonth.toString(),
-                              offlinePanchangamInfo!.tdate.toString()),
-                        ]
+                            context,
+                            selectedDate,
+                            offlinePanchangamInfo!.tyear.toString(),
+                            offlinePanchangamInfo!.tmonth.toString(),
+                            offlinePanchangamInfo!.tdate.toString(),
+                            isBannerAdReady: _isBannerAdReady,
+                            bannerAd: _bannerAd,
+                          ),
+                        ],
                       ],
                     ),
                   ),
                 ),
-              )
+              ),
             ],
           ),
         );
@@ -1596,91 +1722,103 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
 
   loadContainer1() {
     return Container(
-        // padding: EdgeInsets.all(2),
-        margin: EdgeInsets.only(left: 10, right: 10, bottom: 5),
-        decoration: BoxDecoration(
-          color: Color(0xFFF8F2FE),
-          border: Border.all(color: Color(0xFFD7AFFD), width: 0.5),
-          // color: AppColor.colorparigreen.withOpacity(0.9),
-          borderRadius: BorderRadius.circular(5),
-        ),
-        child: Column(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(5), topRight: Radius.circular(5)),
+      // padding: EdgeInsets.all(2),
+      margin: EdgeInsets.only(left: 10, right: 10, bottom: 5),
+      decoration: BoxDecoration(
+        color: Color(0xFFF8F2FE),
+        border: Border.all(color: Color(0xFFD7AFFD), width: 0.5),
+        // color: AppColor.colorparigreen.withOpacity(0.9),
+        borderRadius: BorderRadius.circular(5),
+      ),
+      child: Column(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(5),
+                topRight: Radius.circular(5),
               ),
-              child: dailyInfo!.mainDays != "-"
-                  ? Container(
-                      padding:
-                          EdgeInsets.symmetric(vertical: 3.0, horizontal: 6.0),
-                      alignment: Alignment.center,
-                      child: Row(
-                        spacing: 10,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (dailyInfo!.mainDays != "") ...[
-                            Expanded(
-                              child: Text(
-                                dailyInfo!.mainDays.toString(),
-                                style: GoogleFonts.anekTamil(
-                                    color: Color(0xFF595151),
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500),
-                                textAlign: TextAlign.center,
+            ),
+            child: dailyInfo!.mainDays != "-"
+                ? Container(
+                    padding: EdgeInsets.symmetric(
+                      vertical: 3.0,
+                      horizontal: 6.0,
+                    ),
+                    alignment: Alignment.center,
+                    child: Row(
+                      spacing: 10,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (dailyInfo!.mainDays != "") ...[
+                          Expanded(
+                            child: Text(
+                              dailyInfo!.mainDays.toString(),
+                              style: GoogleFonts.anekTamil(
+                                color: Color(0xFF595151),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
                               ),
+                              textAlign: TextAlign.center,
                             ),
-                          ],
+                          ),
                         ],
-                      ),
-                    )
-                  : SizedBox(),
+                      ],
+                    ),
+                  )
+                : SizedBox(),
+          ),
+          Row(
+            children: List.generate(
+              150 ~/ 2,
+              (index) => Expanded(
+                child: Container(
+                  color: index % 2 == 0
+                      ? Colors.transparent
+                      : Color(0xFFD1D1D1),
+                  height: 1,
+                ),
+              ),
             ),
-            Row(
-              children: List.generate(
-                  150 ~/ 2,
-                  (index) => Expanded(
-                        child: Container(
-                          color: index % 2 == 0
-                              ? Colors.transparent
-                              : Color(0xFFD1D1D1),
-                          height: 1,
-                        ),
-                      )),
+          ),
+          if (offlinePanchangamInfo!.thithiimages.toString().isNotEmpty) ...[
+            Container(
+              padding: EdgeInsets.symmetric(vertical: 5),
+              // color: Colors.amber,
+              width: MediaQuery.of(context).size.width,
+              child: formatDayType(
+                offlinePanchangamInfo!.thithiimages.toString(),
+                muhurtham,
+              ),
             ),
-            if (offlinePanchangamInfo!.thithiimages.toString().isNotEmpty) ...[
-              Container(
-                padding: EdgeInsets.symmetric(vertical: 5),
-                // color: Colors.amber,
-                width: MediaQuery.of(context).size.width,
-                child: formatDayType(
-                    offlinePanchangamInfo!.thithiimages.toString(), muhurtham),
-              )
-            ],
-            Row(
-              children: List.generate(
-                  150 ~/ 2,
-                  (index) => Expanded(
-                        child: Container(
-                          color: index % 2 == 0
-                              ? Colors.transparent
-                              : Color(0xFFD1D1D1),
-                          height: 1,
-                        ),
-                      )),
-            ),
-            appText(
-                text: dailyInfo!.subDays,
-                textAlign: TextAlign.center,
-                style: GoogleFonts.anekTamil(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 12,
-                    color: Color(0xFF540C97))),
           ],
-        ));
+          Row(
+            children: List.generate(
+              150 ~/ 2,
+              (index) => Expanded(
+                child: Container(
+                  color: index % 2 == 0
+                      ? Colors.transparent
+                      : Color(0xFFD1D1D1),
+                  height: 1,
+                ),
+              ),
+            ),
+          ),
+          appText(
+            text: dailyInfo!.subDays,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.anekTamil(
+              fontWeight: FontWeight.w600,
+              fontSize: 12,
+              color: Color(0xFF540C97),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   loadContainer2(String selecteddate) {
@@ -1694,22 +1832,24 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   formatNeramlayoutleft(
-                      "நல்ல நேரம்",
-                      "காலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.nneramMrg),
-                      "மாலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.nneramEve),
-                      Color(0xFF358C03),
-                      AppColor.colorboxcolor),
+                    "நல்ல நேரம்",
+                    "காலை: " +
+                        formatNeramTime(offlinePanchangamInfo!.nneramMrg),
+                    "மாலை: " +
+                        formatNeramTime(offlinePanchangamInfo!.nneramEve),
+                    Color(0xFF358C03),
+                    AppColor.colorboxcolor,
+                  ),
                   SizedBox(width: 5),
                   formatNeramlayoutright(
-                      "கௌரி நல்ல நேரம்",
-                      "காலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.gneramMrg),
-                      "மாலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.gneramEve),
-                      Color(0xFF358C03),
-                      AppColor.colorboxcolor)
+                    "கௌரி நல்ல நேரம்",
+                    "காலை: " +
+                        formatNeramTime(offlinePanchangamInfo!.gneramMrg),
+                    "மாலை: " +
+                        formatNeramTime(offlinePanchangamInfo!.gneramEve),
+                    Color(0xFF358C03),
+                    AppColor.colorboxcolor,
+                  ),
                 ],
               ),
               // Positioned(
@@ -1788,30 +1928,37 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
   loadContainer3() {
     return Column(
       children: [
-        SizedBox(
-          height: 10,
-        ),
+        SizedBox(height: 10),
         Container(
           margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
           child: Row(
             children: [
               Expanded(
-                  child: formatbadneramlayout("இராகு", inaspiciousDay!.ragu!,
-                      Color(0xFFB73E3F), AppColor.colorboxcolor)),
+                child: formatbadneramlayout(
+                  "இராகு",
+                  inaspiciousDay!.ragu!,
+                  Color(0xFFB73E3F),
+                  AppColor.colorboxcolor,
+                ),
+              ),
               SizedBox(width: 5),
               Expanded(
-                  child: formatbadneramlayout(
-                      "குளிகை",
-                      inaspiciousDay!.kuligai.toString(),
-                      Color(0xFF976C06),
-                      AppColor.colorboxcolor)),
+                child: formatbadneramlayout(
+                  "குளிகை",
+                  inaspiciousDay!.kuligai.toString(),
+                  Color(0xFF976C06),
+                  AppColor.colorboxcolor,
+                ),
+              ),
               SizedBox(width: 5),
               Expanded(
-                  child: formatbadneramlayout(
-                      "எமகண்டம்",
-                      inaspiciousDay!.yama.toString(),
-                      Color(0xFFD40F11),
-                      AppColor.colorboxcolor))
+                child: formatbadneramlayout(
+                  "எமகண்டம்",
+                  inaspiciousDay!.yama.toString(),
+                  Color(0xFFD40F11),
+                  AppColor.colorboxcolor,
+                ),
+              ),
             ],
           ),
         ),
@@ -1820,22 +1967,24 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
           child: Row(
             children: [
               Expanded(
-                  child: formatsunmoonNeram(
-                "சூரியன்",
-                offlineSunmoon!.sunRise.toString(),
-                offlineSunmoon!.sunSet.toString(),
-                "assets/images/calenderimage/sunrise.png",
-                "assets/images/calenderimage/sunset.png",
-              )),
+                child: formatsunmoonNeram(
+                  "சூரியன்",
+                  offlineSunmoon!.sunRise.toString(),
+                  offlineSunmoon!.sunSet.toString(),
+                  "assets/images/calenderimage/sunrise.png",
+                  "assets/images/calenderimage/sunset.png",
+                ),
+              ),
               SizedBox(width: 5),
               Expanded(
-                  child: formatsunmoonNeram(
-                "சந்திரன்",
-                offlineSunmoon!.moonRise.toString(),
-                offlineSunmoon!.moonSet.toString(),
-                "assets/images/calenderimage/moonrise.png",
-                "assets/images/calenderimage/moonset.png",
-              )),
+                child: formatsunmoonNeram(
+                  "சந்திரன்",
+                  offlineSunmoon!.moonRise.toString(),
+                  offlineSunmoon!.moonSet.toString(),
+                  "assets/images/calenderimage/moonrise.png",
+                  "assets/images/calenderimage/moonset.png",
+                ),
+              ),
             ],
           ),
         ),
@@ -1878,14 +2027,19 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 decoration: BoxDecoration(
                   color: const Color(0xFFF6F6F6),
                   borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(5),
-                      topRight: Radius.circular(5)),
+                    topLeft: Radius.circular(5),
+                    topRight: Radius.circular(5),
+                  ),
                   border: Border(
-                    left:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    left: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                     top: BorderSide(width: 1, color: AppColor.colorbordercolor),
-                    right:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    right: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                   ),
                 ),
                 child: Center(
@@ -1908,8 +2062,10 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 decoration: BoxDecoration(
                   color: AppColor.colorwhite,
                   border: Border(
-                    right:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    right: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                   ),
                 ),
                 child: Row(
@@ -1921,11 +2077,17 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                         color: AppColor.colorwhite,
                         border: Border(
                           top: BorderSide(
-                              width: 1, color: AppColor.colorbordercolor),
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
                           bottom: BorderSide(
-                              width: 1, color: AppColor.colorbordercolor),
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
                           right: BorderSide(
-                              width: 1, color: AppColor.colorbordercolor),
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
                         ),
                         borderRadius: const BorderRadius.horizontal(
                           right: Radius.circular(50),
@@ -1957,15 +2119,22 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 decoration: BoxDecoration(
                   color: AppColor.colorwhite,
                   borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(5),
-                      bottomRight: Radius.circular(5)),
+                    bottomLeft: Radius.circular(5),
+                    bottomRight: Radius.circular(5),
+                  ),
                   border: Border(
-                    left:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
-                    bottom:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
-                    right:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    left: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
+                    bottom: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
+                    right: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                   ),
                 ),
                 child: Center(
@@ -2021,14 +2190,19 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 decoration: BoxDecoration(
                   color: const Color(0xFFF6F6F6),
                   borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(5),
-                      topRight: Radius.circular(5)),
+                    topLeft: Radius.circular(5),
+                    topRight: Radius.circular(5),
+                  ),
                   border: Border(
-                    left:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    left: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                     top: BorderSide(width: 1, color: AppColor.colorbordercolor),
-                    right:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    right: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                   ),
                 ),
                 child: Center(
@@ -2051,8 +2225,10 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 decoration: BoxDecoration(
                   color: AppColor.colorwhite,
                   border: Border(
-                    left:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    left: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                   ),
                 ),
                 child: Row(
@@ -2077,11 +2253,17 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                         color: AppColor.colorwhite,
                         border: Border(
                           top: BorderSide(
-                              width: 1, color: AppColor.colorbordercolor),
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
                           bottom: BorderSide(
-                              width: 1, color: AppColor.colorbordercolor),
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
                           left: BorderSide(
-                              width: 1, color: AppColor.colorbordercolor),
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
                         ),
                         borderRadius: const BorderRadius.horizontal(
                           left: Radius.circular(200),
@@ -2099,15 +2281,22 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 decoration: BoxDecoration(
                   color: AppColor.colorwhite,
                   borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(5),
-                      bottomRight: Radius.circular(5)),
+                    bottomLeft: Radius.circular(5),
+                    bottomRight: Radius.circular(5),
+                  ),
                   border: Border(
-                    left:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
-                    bottom:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
-                    right:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    left: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
+                    bottom: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
+                    right: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                   ),
                 ),
                 child: Center(
@@ -2129,13 +2318,15 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
   }
 
   formatbadneramlayout(
-      String title, String mTime, Color titleColor, Color color) {
+    String title,
+    String mTime,
+    Color titleColor,
+    Color color,
+  ) {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: AppColor.colorbordercolor, width: 1),
-        borderRadius: BorderRadius.all(
-          Radius.circular(5),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(5)),
       ),
       child: Column(
         // crossAxisAlignment: CrossAxisAlignment.start,
@@ -2149,43 +2340,52 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
               color: color,
             ),
             child: Center(
-                child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
-              child: Text(title,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Text(
+                  title,
                   style: GoogleFonts.anekTamil(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: titleColor,
-                  )),
-            )),
+                  ),
+                ),
+              ),
+            ),
           ),
           SizedBox(height: 5),
           Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(mTime.split("-")[0],
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.anekTamil(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.colortextcolor,
-                  )),
-              Text("-",
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.anekTamil(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w300,
-                    color: AppColor.colortextcolor,
-                  )),
+              Text(
+                mTime.split("-")[0],
+                textAlign: TextAlign.center,
+                style: GoogleFonts.anekTamil(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.colortextcolor,
+                ),
+              ),
+              Text(
+                "-",
+                textAlign: TextAlign.center,
+                style: GoogleFonts.anekTamil(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w300,
+                  color: AppColor.colortextcolor,
+                ),
+              ),
               mTime.split("-")[1] != ""
-                  ? Text(mTime.split("-")[1],
+                  ? Text(
+                      mTime.split("-")[1],
                       textAlign: TextAlign.center,
                       style: GoogleFonts.anekTamil(
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                         color: AppColor.colortextcolor,
-                      ))
+                      ),
+                    )
                   : SizedBox(),
             ],
           ),
@@ -2206,9 +2406,7 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
       decoration: BoxDecoration(
         color: AppColor.colorwhite,
         border: Border.all(color: AppColor.colorbordercolor, width: 1),
-        borderRadius: BorderRadius.all(
-          Radius.circular(5),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(5)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2244,34 +2442,39 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 Container(
-                    padding: EdgeInsets.all(1),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                          color: AppColor.colorbordercolor, width: 1),
+                  padding: EdgeInsets.all(1),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: AppColor.colorbordercolor,
+                      width: 1,
                     ),
-                    child: Image.asset(image1, height: 25, width: 25)),
+                  ),
+                  child: Image.asset(image1, height: 25, width: 25),
+                ),
                 Text(
                   "${mTime}",
                   style: GoogleFonts.anekTamil(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: AppColor.colortextcolor),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.colortextcolor,
+                  ),
                 ),
               ],
             ),
           ),
           Row(
             children: List.generate(
-                150 ~/ 1.5,
-                (index) => Expanded(
-                      child: Container(
-                        color: index % 2 == 0
-                            ? Colors.transparent
-                            : Color(0xFFD1D1D1),
-                        height: 1,
-                      ),
-                    )),
+              150 ~/ 1.5,
+              (index) => Expanded(
+                child: Container(
+                  color: index % 2 == 0
+                      ? Colors.transparent
+                      : Color(0xFFD1D1D1),
+                  height: 1,
+                ),
+              ),
+            ),
           ),
           Container(
             padding: EdgeInsets.symmetric(vertical: 2),
@@ -2279,19 +2482,23 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 Container(
-                    padding: EdgeInsets.all(1),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                          color: AppColor.colorbordercolor, width: 1),
+                  padding: EdgeInsets.all(1),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: AppColor.colorbordercolor,
+                      width: 1,
                     ),
-                    child: Image.asset(image2, height: 25, width: 25)),
+                  ),
+                  child: Image.asset(image2, height: 25, width: 25),
+                ),
                 Text(
                   "${eTime}",
                   style: GoogleFonts.anekTamil(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: AppColor.colortextcolor),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.colortextcolor,
+                  ),
                 ),
               ],
             ),
@@ -2303,14 +2510,17 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
   }
 
   formatNeramlayout(
-      String title, String mTime, String eTime, Color titleColor, Color color) {
+    String title,
+    String mTime,
+    String eTime,
+    Color titleColor,
+    Color color,
+  ) {
     return Container(
       decoration: BoxDecoration(
         color: AppColor.colorwhite,
         border: Border.all(color: AppColor.colorbordercolor, width: 1),
-        borderRadius: BorderRadius.all(
-          Radius.circular(5),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(5)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2325,15 +2535,16 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
               color: color,
             ),
             child: Center(
-                child: Text(
-              textAlign: TextAlign.center,
-              title,
-              style: GoogleFonts.anekTamil(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: titleColor,
+              child: Text(
+                textAlign: TextAlign.center,
+                title,
+                style: GoogleFonts.anekTamil(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: titleColor,
+                ),
               ),
-            )),
+            ),
           ),
           // SizedBox(height: 10),
           Container(
@@ -2345,23 +2556,25 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
               child: Text(
                 "${mTime}",
                 style: GoogleFonts.anekTamil(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.colortextcolor),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.colortextcolor,
+                ),
               ),
             ),
           ),
           Row(
             children: List.generate(
-                150 ~/ 1.5,
-                (index) => Expanded(
-                      child: Container(
-                        color: index % 2 == 0
-                            ? Colors.transparent
-                            : Color(0xFFD1D1D1),
-                        height: 1,
-                      ),
-                    )),
+              150 ~/ 1.5,
+              (index) => Expanded(
+                child: Container(
+                  color: index % 2 == 0
+                      ? Colors.transparent
+                      : Color(0xFFD1D1D1),
+                  height: 1,
+                ),
+              ),
+            ),
           ),
           // const Divider(height: 10),
           Container(
@@ -2370,9 +2583,10 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
               child: Text(
                 "${eTime}",
                 style: GoogleFonts.anekTamil(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.colortextcolor),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.colortextcolor,
+                ),
               ),
             ),
           ),
@@ -2396,18 +2610,20 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
               color: AppColor.calenderprimay,
             ),
             child: Center(
-                child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
-              child: Column(
-                children: [
-                  Text(
-                    "மேலும் தகவல்கள்",
-                    style: AppStyle.txtFieldHeader
-                        .copyWith(color: AppColor.colorwhite),
-                  ),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Column(
+                  children: [
+                    Text(
+                      "மேலும் தகவல்கள்",
+                      style: AppStyle.txtFieldHeader.copyWith(
+                        color: AppColor.colorwhite,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            )),
+            ),
           ),
           Container(
             // padding: const EdgeInsets.all(8),
@@ -2416,8 +2632,9 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
               // color: const Color(0xFFFFEC9E),
               color: Colors.white,
               borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(10),
-                  bottomRight: Radius.circular(10)),
+                bottomLeft: Radius.circular(10),
+                bottomRight: Radius.circular(10),
+              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -2430,28 +2647,31 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                     children: [
                       Expanded(
                         child: Container(
-                            // height: 50,
-                            padding: EdgeInsets.symmetric(vertical: 3),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                appText(
-                                  text: "சூலம் - ",
-                                  style: GoogleFonts.anekTamil(
-                                      color: Color(0xFFC55255),
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600),
+                          // height: 50,
+                          padding: EdgeInsets.symmetric(vertical: 3),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              appText(
+                                text: "சூலம் - ",
+                                style: GoogleFonts.anekTamil(
+                                  color: Color(0xFFC55255),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
                                 ),
-                                // SizedBox(height: 5),
-                                appText(
-                                  text: dailyInfo!.sulam,
-                                  style: GoogleFonts.anekTamil(
-                                      color: AppColor.colortextcolor,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w400),
-                                )
-                              ],
-                            )),
+                              ),
+                              // SizedBox(height: 5),
+                              appText(
+                                text: dailyInfo!.sulam,
+                                style: GoogleFonts.anekTamil(
+                                  color: AppColor.colortextcolor,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                       VerticalDivider(
                         color: AppColor.colorbordercolor,
@@ -2460,28 +2680,31 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                       ),
                       Expanded(
                         child: Container(
-                            // height: 50,
-                            padding: EdgeInsets.symmetric(vertical: 3),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                appText(
-                                  text: "பரிகாரம் - ",
-                                  style: GoogleFonts.anekTamil(
-                                      color: Color(0xFFC55255),
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600),
+                          // height: 50,
+                          padding: EdgeInsets.symmetric(vertical: 3),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              appText(
+                                text: "பரிகாரம் - ",
+                                style: GoogleFonts.anekTamil(
+                                  color: Color(0xFFC55255),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
                                 ),
-                                // SizedBox(height: 5),
-                                appText(
-                                  text: dailyInfo!.parikaram,
-                                  style: GoogleFonts.anekTamil(
-                                      color: AppColor.colortextcolor,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w400),
-                                )
-                              ],
-                            )),
+                              ),
+                              // SizedBox(height: 5),
+                              appText(
+                                text: dailyInfo!.parikaram,
+                                style: GoogleFonts.anekTamil(
+                                  color: AppColor.colortextcolor,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -2491,14 +2714,16 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                   child: Row(
                     children: [
                       Expanded(
-                          child: Container(
-                        padding: EdgeInsets.symmetric(vertical: 3),
-                        // height: 50,
-                        child: formatDayNathachathirambox(
+                        child: Container(
+                          padding: EdgeInsets.symmetric(vertical: 3),
+                          // height: 50,
+                          child: formatDayNathachathirambox(
                             'assets/panjangam/star.png',
                             'சூரியோதயம்',
-                            dailyInfo!.sunrise.toString()),
-                      )),
+                            dailyInfo!.sunrise.toString(),
+                          ),
+                        ),
+                      ),
                       // const Divider(height: 25),
                       VerticalDivider(
                         color: AppColor.colorbordercolor,
@@ -2506,57 +2731,34 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                         thickness: 1,
                       ),
                       Expanded(
-                          child: Container(
-                              padding: EdgeInsets.symmetric(vertical: 3),
-                              // height: 50,
+                        child: Container(
+                          padding: EdgeInsets.symmetric(vertical: 3),
 
-                              child: formatDayNathachathirambox(
-                                  'assets/panjangam/thithi.png',
-                                  'கரணன்',
-                                  dailyInfo!.karanan!.toString()))),
-                    ],
-                  ),
-                ),
-                dashBoardDivider(),
-                IntrinsicHeight(
-                  child: Row(
-                    children: [
-                      Expanded(
-                          child: Container(
-                              // height: 80,
-                              child: formatDayNathachathirambox(
-                                  'assets/panjangam/thithi.png',
-                                  'திதி',
-                                  offlinePanchangam!.info!.tithi.toString()))),
-                      VerticalDivider(
-                        color: AppColor.colorbordercolor,
-                        width: 1,
-                        thickness: 1,
+                          // height: 50,
+                          child: formatDayNathachathirambox(
+                            'assets/panjangam/thithi.png',
+                            'கரணன்',
+                            dailyInfo!.karanan!.toString(),
+                          ),
+                        ),
                       ),
-                      Expanded(
-                          child: Container(
-                        // height: 115,
-
-                        child: formatDayNathachathirambox(
-                            'assets/panjangam/star.png',
-                            'நட்சத்திரம்',
-                            dailyInfo!.starDetails.toString()),
-                      )),
                     ],
                   ),
                 ),
-
                 dashBoardDivider(),
                 IntrinsicHeight(
                   child: Row(
                     children: [
                       Expanded(
-                          child: Container(
-                              // height: 115,
-                              child: formatDayNathachathirambox(
-                                  'assets/panjangam/santhirahtamam.png',
-                                  'நாமயோகம்',
-                                  dailyInfo!.namyogam.toString()))),
+                        child: Container(
+                          // height: 80,
+                          child: formatDayNathachathirambox(
+                            'assets/panjangam/thithi.png',
+                            'திதி',
+                            offlinePanchangam!.info!.tithi.toString(),
+                          ),
+                        ),
+                      ),
                       VerticalDivider(
                         color: AppColor.colorbordercolor,
                         width: 1,
@@ -2564,12 +2766,46 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                       ),
                       Expanded(
                         child: Container(
-                            // height: 115,
+                          // height: 115,
+                          child: formatDayNathachathirambox(
+                            'assets/panjangam/star.png',
+                            'நட்சத்திரம்',
+                            dailyInfo!.starDetails.toString(),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
 
-                            child: formatDayNathachathirambox(
-                                'assets/panjangam/santhirahtamam.png',
-                                'கரணம்',
-                                dailyInfo!.karanamDetails.toString())),
+                dashBoardDivider(),
+                IntrinsicHeight(
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Container(
+                          // height: 115,
+                          child: formatDayNathachathirambox(
+                            'assets/panjangam/santhirahtamam.png',
+                            'நாமயோகம்',
+                            dailyInfo!.namyogam.toString(),
+                          ),
+                        ),
+                      ),
+                      VerticalDivider(
+                        color: AppColor.colorbordercolor,
+                        width: 1,
+                        thickness: 1,
+                      ),
+                      Expanded(
+                        child: Container(
+                          // height: 115,
+                          child: formatDayNathachathirambox(
+                            'assets/panjangam/santhirahtamam.png',
+                            'கரணம்',
+                            dailyInfo!.karanamDetails.toString(),
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -2579,42 +2815,51 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                   child: Row(
                     children: [
                       Expanded(
-                          child: Container(
-                              // height: 115,
-                              decoration: const BoxDecoration(
-                                border: Border(
-                                  right: BorderSide(
-                                      color: AppColor.colorbordercolor,
-                                      width: 0.5),
-                                ),
+                        child: Container(
+                          // height: 115,
+                          decoration: const BoxDecoration(
+                            border: Border(
+                              right: BorderSide(
+                                color: AppColor.colorbordercolor,
+                                width: 0.5,
                               ),
-                              child: formatDayNathachathirambox(
-                                  'assets/panjangam/santhirahtamam.png',
-                                  'அமிர்தாதி யோகம்',
-                                  dailyInfo!.amirthathiyogam.toString()))),
+                            ),
+                          ),
+                          child: formatDayNathachathirambox(
+                            'assets/panjangam/santhirahtamam.png',
+                            'அமிர்தாதி யோகம்',
+                            dailyInfo!.amirthathiyogam.toString(),
+                          ),
+                        ),
+                      ),
                       VerticalDivider(
                         color: AppColor.colorbordercolor,
                         width: 1,
                         thickness: 1,
                       ),
                       Expanded(
-                          child: Container(
-                        child: formatDayNathachathirambox(
+                        child: Container(
+                          child: formatDayNathachathirambox(
                             'assets/panjangam/santhirahtamam.png',
                             'நேத்திரம்',
-                            dailyInfo!.nethiram.toString()),
-                      ))
+                            dailyInfo!.nethiram.toString(),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
                 dashBoardDivider(),
                 Container(
-                    padding: EdgeInsets.symmetric(vertical: 5.0),
-                    child: Center(
-                        child: formatDayNathachathirambox(
-                            'assets/panjangam/santhirahtamam.png',
-                            'ஜீவன்',
-                            dailyInfo!.jeevan.toString()))),
+                  padding: EdgeInsets.symmetric(vertical: 5.0),
+                  child: Center(
+                    child: formatDayNathachathirambox(
+                      'assets/panjangam/santhirahtamam.png',
+                      'ஜீவன்',
+                      dailyInfo!.jeevan.toString(),
+                    ),
+                  ),
+                ),
                 const SizedBox(width: 12),
               ],
             ),
@@ -2635,9 +2880,10 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
           appText(
             text: title,
             style: GoogleFonts.anekTamil(
-                color: Color(0xFFC55255),
-                fontSize: 14,
-                fontWeight: FontWeight.w600),
+              color: Color(0xFFC55255),
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           SizedBox(height: 3),
           Text(
@@ -2660,15 +2906,16 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
   dashBoardDivider() {
     return Row(
       children: List.generate(
-          150 ~/ 2,
-          (index) => Expanded(
-                child: Container(
-                  color: index % 2 == 0
-                      ? Colors.transparent
-                      : AppColor.colorbordercolor,
-                  height: 1,
-                ),
-              )),
+        150 ~/ 2,
+        (index) => Expanded(
+          child: Container(
+            color: index % 2 == 0
+                ? Colors.transparent
+                : AppColor.colorbordercolor,
+            height: 1,
+          ),
+        ),
+      ),
     );
   }
 
@@ -2696,18 +2943,20 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                           color: AppColor.headerBar,
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Column(
-                            children: [
-                              Text(
-                                "சந்திராஷ்டமம் ராசி",
-                                style: AppStyle.txtFieldHeader
-                                    .copyWith(color: AppColor.colorBlack),
-                              ),
-                            ],
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "சந்திராஷ்டமம் ராசி",
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.colorBlack,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                       IntrinsicHeight(
                         child: Row(
@@ -2717,14 +2966,16 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                             Expanded(
                               flex: 3,
                               child: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 10),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 10,
+                                ),
                                 child: Text(
                                   textAlign: TextAlign.center,
                                   offlienChandrastamamRasi!.rashiName
                                       .toString(),
-                                  style: AppStyle.txtFieldHeader
-                                      .copyWith(color: AppColor.prPurple),
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.prPurple,
+                                  ),
                                 ),
                               ),
                             ),
@@ -2735,28 +2986,26 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const SizedBox(
-                                    height: 10,
-                                  ),
+                                  const SizedBox(height: 10),
                                   Padding(
                                     padding: const EdgeInsets.all(5),
                                     child: Text(
-                                        "${offlienChandrastamamRasi!.startDate},${offlienChandrastamamRasi!.startTime}",
-                                        style: AppStyle.txtFieldValue),
+                                      "${offlienChandrastamamRasi!.startDate},${offlienChandrastamamRasi!.startTime}",
+                                      style: AppStyle.txtFieldValue,
+                                    ),
                                   ),
                                   const Divider(),
                                   Padding(
                                     padding: const EdgeInsets.all(5),
                                     child: Text(
-                                        "${offlienChandrastamamRasi!.endDate},${offlienChandrastamamRasi!.endTime}",
-                                        style: AppStyle.txtFieldValue),
+                                      "${offlienChandrastamamRasi!.endDate},${offlienChandrastamamRasi!.endTime}",
+                                      style: AppStyle.txtFieldValue,
+                                    ),
                                   ),
-                                  const SizedBox(
-                                    height: 10,
-                                  ),
+                                  const SizedBox(height: 10),
                                 ],
                               ),
-                            )
+                            ),
                           ],
                         ),
                       ),
@@ -2774,8 +3023,9 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
         ? Container(
             margin: const EdgeInsets.only(left: 10, right: 10, bottom: 10),
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(width: 1, color: AppColor.colorbordercolor)),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(width: 1, color: AppColor.colorbordercolor),
+            ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -2792,37 +3042,39 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                           color: AppColor.calenderprimay,
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 5.0),
-                          child: Column(
-                            children: [
-                              Text(
-                                "சந்திராஷ்டமம்",
-                                style: GoogleFonts.anekTamil(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 5.0),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "சந்திராஷ்டமம்",
+                                  style: GoogleFonts.anekTamil(
                                     fontWeight: FontWeight.w600,
-                                    color: AppColor.colorWhite),
-                              ),
-                            ],
+                                    color: AppColor.colorWhite,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                       Padding(
                         padding: const EdgeInsets.all(5.0),
                         child: Container(
                           child: Text(
                             textAlign: TextAlign.center,
-                            offlineChandrastamamList[0]
-                                .details
+                            offlineChandrastamamList[0].details
                                 .toString()
                                 .replaceAll(RegExp(r','), '')
                                 .trim(),
                             style: GoogleFonts.anekTamil(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 14,
-                                color: AppColor.colortextcolor),
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                              color: AppColor.colortextcolor,
+                            ),
                           ),
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),
@@ -2837,9 +3089,7 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
       margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
       decoration: BoxDecoration(
         border: Border.all(color: AppColor.colorbordercolor, width: 1),
-        borderRadius: BorderRadius.all(
-          Radius.circular(10),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(10)),
       ),
       child: Column(
         children: [
@@ -2852,18 +3102,20 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
               color: AppColor.calenderprimay,
             ),
             child: Center(
-                child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
-              child: Column(
-                children: [
-                  Text(
-                    "இன்றைய ராசிபலன்",
-                    style: AppStyle.txtFieldHeader
-                        .copyWith(color: AppColor.colorwhite),
-                  ),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Column(
+                  children: [
+                    Text(
+                      "இன்றைய ராசிபலன்",
+                      style: AppStyle.txtFieldHeader.copyWith(
+                        color: AppColor.colorwhite,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            )),
+            ),
           ),
           Column(
             children: [
@@ -2871,14 +3123,18 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 children: [
                   Expanded(child: formatRasiPalanview(offlineRasiDailyList[0])),
                   Expanded(
-                      child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                  color: AppColor.colorbordercolor, width: 1),
-                            ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          left: BorderSide(
+                            color: AppColor.colorbordercolor,
+                            width: 1,
                           ),
-                          child: formatRasiPalanview(offlineRasiDailyList[1]))),
+                        ),
+                      ),
+                      child: formatRasiPalanview(offlineRasiDailyList[1]),
+                    ),
+                  ),
                 ],
               ),
               dashBoardDivider(),
@@ -2887,14 +3143,18 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 children: [
                   Expanded(child: formatRasiPalanview(offlineRasiDailyList[2])),
                   Expanded(
-                      child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                  color: AppColor.colorbordercolor, width: 1),
-                            ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          left: BorderSide(
+                            color: AppColor.colorbordercolor,
+                            width: 1,
                           ),
-                          child: formatRasiPalanview(offlineRasiDailyList[3]))),
+                        ),
+                      ),
+                      child: formatRasiPalanview(offlineRasiDailyList[3]),
+                    ),
+                  ),
                 ],
               ),
               dashBoardDivider(),
@@ -2902,14 +3162,18 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 children: [
                   Expanded(child: formatRasiPalanview(offlineRasiDailyList[4])),
                   Expanded(
-                      child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                  color: AppColor.colorbordercolor, width: 1),
-                            ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          left: BorderSide(
+                            color: AppColor.colorbordercolor,
+                            width: 1,
                           ),
-                          child: formatRasiPalanview(offlineRasiDailyList[5]))),
+                        ),
+                      ),
+                      child: formatRasiPalanview(offlineRasiDailyList[5]),
+                    ),
+                  ),
                 ],
               ),
               dashBoardDivider(),
@@ -2917,14 +3181,18 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 children: [
                   Expanded(child: formatRasiPalanview(offlineRasiDailyList[6])),
                   Expanded(
-                      child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                  color: AppColor.colorbordercolor, width: 1),
-                            ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          left: BorderSide(
+                            color: AppColor.colorbordercolor,
+                            width: 1,
                           ),
-                          child: formatRasiPalanview(offlineRasiDailyList[7]))),
+                        ),
+                      ),
+                      child: formatRasiPalanview(offlineRasiDailyList[7]),
+                    ),
+                  ),
                 ],
               ),
               dashBoardDivider(),
@@ -2932,35 +3200,43 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 children: [
                   Expanded(child: formatRasiPalanview(offlineRasiDailyList[8])),
                   Expanded(
-                      child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                  color: AppColor.colorbordercolor, width: 1),
-                            ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          left: BorderSide(
+                            color: AppColor.colorbordercolor,
+                            width: 1,
                           ),
-                          child: formatRasiPalanview(offlineRasiDailyList[9]))),
+                        ),
+                      ),
+                      child: formatRasiPalanview(offlineRasiDailyList[9]),
+                    ),
+                  ),
                 ],
               ),
               dashBoardDivider(),
               Row(
                 children: [
                   Expanded(
-                      child: formatRasiPalanview(offlineRasiDailyList[10])),
+                    child: formatRasiPalanview(offlineRasiDailyList[10]),
+                  ),
                   Expanded(
-                      child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                  color: AppColor.colorbordercolor, width: 1),
-                            ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          left: BorderSide(
+                            color: AppColor.colorbordercolor,
+                            width: 1,
                           ),
-                          child:
-                              formatRasiPalanview(offlineRasiDailyList[11]))),
+                        ),
+                      ),
+                      child: formatRasiPalanview(offlineRasiDailyList[11]),
+                    ),
+                  ),
                 ],
               ),
             ],
-          )
+          ),
         ],
       ),
     );
@@ -4330,31 +4606,36 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
   formatRasiPalanview(RasiDailyData item) {
     return Container(
       padding: EdgeInsets.only(top: 5, bottom: 5),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        // Image.asset(rasiImages[index], width: 25, height: 25),
-        SizedBox(width: 5),
-        Expanded(
-          flex: 5,
-          child: Text(
-            item.name.toString(),
-            style: GoogleFonts.anekTamil(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          // Image.asset(rasiImages[index], width: 25, height: 25),
+          SizedBox(width: 5),
+          Expanded(
+            flex: 5,
+            child: Text(
+              item.name.toString(),
+              style: GoogleFonts.anekTamil(
                 fontSize: 12,
                 color: AppColor.colortextcolor,
-                fontWeight: FontWeight.w600),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
-        ),
-        Expanded(flex: 1, child: Text("-")),
-        Expanded(
-          flex: 5,
-          child: Text(
-            item.info.toString(),
-            style: GoogleFonts.anekTamil(
+          Expanded(flex: 1, child: Text("-")),
+          Expanded(
+            flex: 5,
+            child: Text(
+              item.info.toString(),
+              style: GoogleFonts.anekTamil(
                 color: AppColor.colortextcolor,
                 fontSize: 12,
-                fontWeight: FontWeight.w500),
+                fontWeight: FontWeight.w500,
+              ),
+            ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 
@@ -4366,10 +4647,7 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
               gradient: LinearGradient(
-                colors: [
-                  Color(0xFFFFA585),
-                  Color(0xFFFFEDA0),
-                ],
+                colors: [Color(0xFFFFA585), Color(0xFFFFEDA0)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -4378,9 +4656,10 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
             child: Column(
               children: [
                 appText(
-                    text: dailyInfo!.subDays,
-                    textAlign: TextAlign.center,
-                    style: AppStyle.txtFieldHeader.copyWith(fontSize: 12)),
+                  text: dailyInfo!.subDays,
+                  textAlign: TextAlign.center,
+                  style: AppStyle.txtFieldHeader.copyWith(fontSize: 12),
+                ),
               ],
             ),
           )
@@ -4438,7 +4717,7 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                 fontWeight: FontWeight.w700,
               ),
             ),
-          )
+          ),
         ],
       ),
     );
@@ -4564,9 +4843,10 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                   child: Text(
                     dailyInfo!.mainDays.toString(),
                     style: AppStyle.textAppStyle.copyWith(
-                        color: AppColor.colorBlack,
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold),
+                      color: AppColor.colorBlack,
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -4575,7 +4855,9 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                   .toString()
                   .isNotEmpty) ...[
                 formatDayType(
-                    offlinePanchangamInfo!.thithiimages.toString(), muhurtham),
+                  offlinePanchangamInfo!.thithiimages.toString(),
+                  muhurtham,
+                ),
               ],
             ],
           ),
@@ -4600,21 +4882,19 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
             children: [
               if (dailyInfo!.dayDetails.toString() != "") ...[
                 appText(
-                    text: dailyInfo!.dayDetails,
-                    style: AppStyle.txtFieldHeader.copyWith(fontSize: 13),
-                    textAlign: TextAlign.center)
+                  text: dailyInfo!.dayDetails,
+                  style: AppStyle.txtFieldHeader.copyWith(fontSize: 13),
+                  textAlign: TextAlign.center,
+                ),
               ],
               if (dailyInfo!.subDays != "") ...[
-                Divider(
-                  height: 16,
-                  color: AppColor.colorWhite,
-                  thickness: 1,
-                ),
+                Divider(height: 16, color: AppColor.colorWhite, thickness: 1),
                 appText(
-                    text: dailyInfo!.subDays,
-                    textAlign: TextAlign.center,
-                    style: AppStyle.txtFieldHeader.copyWith(fontSize: 12)),
-              ]
+                  text: dailyInfo!.subDays,
+                  textAlign: TextAlign.center,
+                  style: AppStyle.txtFieldHeader.copyWith(fontSize: 12),
+                ),
+              ],
             ],
           ),
         ),
@@ -5147,8 +5427,9 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
       _isDateLoading = true;
     });
 
-    final String response = await rootBundle
-        .loadString('assets/json/homeScreenJson/$date-Home.json');
+    final String response = await rootBundle.loadString(
+      'assets/json/homeScreenJson/$date-Home.json',
+    );
     final Map<String, dynamic> data = jsonDecode(response);
 
     final List<dynamic> rasidailyJson = data['rasiDaily'];
@@ -5158,27 +5439,31 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
     setState(() {
       if (strToday == date) {
         todayInfo = DailyInfo.fromJson(data['dailyInfo']);
-        offlineTodayPanchangamInfo =
-            PanchangamInfoData.fromJson(data['panchangamInfo']);
+        offlineTodayPanchangamInfo = PanchangamInfoData.fromJson(
+          data['panchangamInfo'],
+        );
         offlineTodayHomedates = HomedateDate.fromJson(data['homedates']);
       }
       offlineSunmoon = SunmoonData.fromJson(data['sunmoon']);
-      offlinePanchangamInfo =
-          PanchangamInfoData.fromJson(data['panchangamInfo']);
+      offlinePanchangamInfo = PanchangamInfoData.fromJson(
+        data['panchangamInfo'],
+      );
       dailyInfo = DailyInfo.fromJson(data['dailyInfo']);
       offlineHomedates = HomedateDate.fromJson(data['homedates']);
       offlineCustomData = CustomDataData.fromJson(data['customData']);
       inaspiciousDay = InaspiciousDay.fromJson(data['inaspiciousDay']);
       offlinePanchangam = PanchangamData.fromJson(data['panchangam']);
       if (data['chandrastamamRasi'].toString() != "[]") {
-        offlienChandrastamamRasi =
-            ChandrastamamRasiData.fromJson(data['chandrastamamRasi']);
+        offlienChandrastamamRasi = ChandrastamamRasiData.fromJson(
+          data['chandrastamamRasi'],
+        );
       }
       offlineChandrastamamList = chandrastamamJson
           .map((json) => ChandrastamamData.fromJson(json))
           .toList();
-      offlineRasiDailyList =
-          rasidailyJson.map((json) => RasiDailyData.fromJson(json)).toList();
+      offlineRasiDailyList = rasidailyJson
+          .map((json) => RasiDailyData.fromJson(json))
+          .toList();
       _isDateLoading = false;
     });
   }
@@ -5189,12 +5474,15 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
     });
     print("$month, $year");
     print(
-        'assets/json/monthDataJson/month-data-${month.toLowerCase()}-${year}.json');
+      'assets/json/monthDataJson/month-data-${month.toLowerCase()}-${year}.json',
+    );
     final String jsonString = await rootBundle.loadString(
-        'assets/json/monthDataJson/month-data-${month.toLowerCase()}-${year}.json');
+      'assets/json/monthDataJson/month-data-${month.toLowerCase()}-${year}.json',
+    );
 
-    OfflineMonthModel jsonResponse =
-        OfflineMonthModel.fromJson(json.decode(jsonString));
+    OfflineMonthModel jsonResponse = OfflineMonthModel.fromJson(
+      json.decode(jsonString),
+    );
 
     setState(() {
       listViradhamDays = jsonResponse.viradhamDays;
@@ -5204,8 +5492,11 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
       listTamilFestivals = jsonResponse.tamilFestivals;
       listHinduFestivals = jsonResponse.hinduFestivals;
 
-      listFestivalDays.sort((a, b) => DateTime.parse(a.festivalDate)
-          .compareTo(DateTime.parse(b.festivalDate)));
+      listFestivalDays.sort(
+        (a, b) => DateTime.parse(
+          a.festivalDate,
+        ).compareTo(DateTime.parse(b.festivalDate)),
+      );
       grouped = groupByDayName(listViradhamDays);
       print(grouped.length);
       _isMonthDataLoading = false;
@@ -5308,16 +5599,18 @@ List<ViradhamGrouped> groupByDayName(List<ViradhamDay> items) {
   }
 
   return temp.values
-      .map((e) => ViradhamGrouped(
-            dayName: e.dayName,
-            dateno: List<String>.from(e.dateno),
-            tamilDay: e.tamilDay,
-            year: e.year,
-            month_name: e.month_name,
-            imgName: e.imgName,
-            dates: List<String>.from(e.dates),
-            tamilDates: List<String>.from(e.tamilDates),
-            timings: List<String>.from(e.timings),
-          ))
+      .map(
+        (e) => ViradhamGrouped(
+          dayName: e.dayName,
+          dateno: List<String>.from(e.dateno),
+          tamilDay: e.tamilDay,
+          year: e.year,
+          month_name: e.month_name,
+          imgName: e.imgName,
+          dates: List<String>.from(e.dates),
+          tamilDates: List<String>.from(e.tamilDates),
+          timings: List<String>.from(e.timings),
+        ),
+      )
       .toList();
 }

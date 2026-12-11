@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:makkalcalendar/admob/AdmobHelper.dart';
 
 import '../../core/widgets/app_loader.dart';
 import '../Core/res/AppStyle.dart';
@@ -307,9 +308,7 @@ class Categoryfourapi {
     try {
       String url =
           'https://tnreaders.in/api/user/pagenationPostsBK?category=ஜோதிடம்&currentPage=$page&postsPerPage=$limit';
-      final response = await http.get(
-        Uri.parse(url),
-      );
+      final response = await http.get(Uri.parse(url));
       print(url);
       if (response.statusCode == 200) {
         final mybody = jsonDecode(response.body);
@@ -325,7 +324,7 @@ class Categoryfourapi {
               'user_name': item['user_name'],
               'created_at': item['created_at'],
               'BlogURL': item['BlogURL'],
-              'category_name': item['category_name']
+              'category_name': item['category_name'],
             });
           }
         }

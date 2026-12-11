@@ -1,10 +1,11 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/res/AppStyle.dart';
@@ -34,8 +35,10 @@ class _JothidamcategoryState extends State<Jothidamcategory>
   @override
   void initState() {
     super.initState();
-    _tabController =
-        TabController(length: Constants.listTab9.length, vsync: this); // 3 tabs
+    _tabController = TabController(
+      length: Constants.listTab9.length,
+      vsync: this,
+    ); // 3 tabs
   }
 
   List<Color> gridcolors = [
@@ -80,7 +83,7 @@ class _JothidamcategoryState extends State<Jothidamcategory>
     Thithi(),
     Rasitype(),
     Manthras(),
-    Homangal()
+    Homangal(),
   ];
 
   int selectedTabIndex = 0;
@@ -90,113 +93,114 @@ class _JothidamcategoryState extends State<Jothidamcategory>
     return DefaultTabController(
       length: Constants.listTab9.length,
       child: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: AppBar(
           backgroundColor: Colors.white,
-          appBar: AppBar(
-            backgroundColor: Colors.white,
-            title: Text(
-              "Astrology Information",
-              style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w600,
-                  color: AppColor.colorBlack,
-                  fontSize: 15),
+          title: Text(
+            "Astrology Information",
+            style: GoogleFonts.poppins(
+              fontWeight: FontWeight.w600,
+              color: AppColor.colorBlack,
+              fontSize: 15,
             ),
-            leading: IconButton(
-              icon: Image.asset(
-                AppImage.lookitnavback,
-                height: 24,
-                width: 24,
-              ),
-              onPressed: () {
-                Navigator.pop(context);
-                // Your cancel action
-              },
-            ),
-            bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(80),
-              child: Container(
-                // padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: List.generate(Constants.listTab9.length, (index) {
-                      final tab = Constants.listTab9[index];
-                      final isSelected = selectedTabIndex == index;
-                      final gridcolor = gridcolors[index % gridcolors.length];
-                      final circle = circlecolors[index % circlecolors.length];
-                      return InkWell(
-                        onTap: () {
-                          setState(() {
-                            selectedTabIndex = index;
-                          });
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 2, vertical: 1),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                height: 50,
-                                width: 50,
-                                padding:
-                                    isSelected ? EdgeInsets.all(5.0) : null,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
-                                    color: isSelected ? gridcolor : null),
-                                child: CircleAvatar(
-                                  // backgroundColor:
-                                  //     isSelected ? circlecolor : null,
-                                  backgroundColor:
-                                      isSelected ? circle : Colors.white,
-                                  child: Image.asset(
-                                    tab.image,
-                                    height: isSelected ? 35 : 40,
-                                    width: isSelected ? 35 : 40,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Container(
-                                width: 60,
-                                child: Text(
-                                  tab.title,
-                                  textAlign: TextAlign.center,
-                                  style: GoogleFonts.anekTamil(
-                                    fontSize: isSelected ? 8 : 8,
-                                    color: isSelected
-                                        ? AppColor.colorBlack
-                                        : AppColor.colorBlack.withOpacity(0.8),
-                                    fontWeight: isSelected
-                                        ? FontWeight.w700
-                                        : FontWeight.w500,
-                                  ),
-                                ),
-                              ),
-                              if (isSelected)
-                                Container(
-                                  decoration: BoxDecoration(
-                                      color: AppColor.colorPrimary,
-                                      borderRadius: BorderRadius.only(
-                                          topLeft: Radius.circular(5),
-                                          topRight: Radius.circular(5))),
-                                  margin: const EdgeInsets.only(top: 4),
-                                  height: 3,
-                                  width: 30,
-                                ),
-                              Divider(
-                                color: AppColor.colorAppHint,
-                              )
-                            ],
-                          ),
+          ),
+          leading: IconButton(
+            icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
+            onPressed: () {
+              Navigator.pop(context);
+              // Your cancel action
+            },
+          ),
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(80),
+            child: Container(
+              // padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: List.generate(Constants.listTab9.length, (index) {
+                    final tab = Constants.listTab9[index];
+                    final isSelected = selectedTabIndex == index;
+                    final gridcolor = gridcolors[index % gridcolors.length];
+                    final circle = circlecolors[index % circlecolors.length];
+                    return InkWell(
+                      onTap: () {
+                        setState(() {
+                          selectedTabIndex = index;
+                        });
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 2,
+                          vertical: 1,
                         ),
-                      );
-                    }),
-                  ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              height: 50,
+                              width: 50,
+                              padding: isSelected ? EdgeInsets.all(5.0) : null,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                color: isSelected ? gridcolor : null,
+                              ),
+                              child: CircleAvatar(
+                                // backgroundColor:
+                                //     isSelected ? circlecolor : null,
+                                backgroundColor: isSelected
+                                    ? circle
+                                    : Colors.white,
+                                child: Image.asset(
+                                  tab.image,
+                                  height: isSelected ? 35 : 40,
+                                  width: isSelected ? 35 : 40,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Container(
+                              width: 60,
+                              child: Text(
+                                tab.title,
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.anekTamil(
+                                  fontSize: isSelected ? 8 : 8,
+                                  color: isSelected
+                                      ? AppColor.colorBlack
+                                      : AppColor.colorBlack.withOpacity(0.8),
+                                  fontWeight: isSelected
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                            if (isSelected)
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: AppColor.colorPrimary,
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(5),
+                                    topRight: Radius.circular(5),
+                                  ),
+                                ),
+                                margin: const EdgeInsets.only(top: 4),
+                                height: 3,
+                                width: 30,
+                              ),
+                            Divider(color: AppColor.colorAppHint),
+                          ],
+                        ),
+                      ),
+                    );
+                  }),
                 ),
               ),
             ),
           ),
-          body: pages[selectedTabIndex]),
+        ),
+        body: pages[selectedTabIndex],
+      ),
     );
   }
 }
@@ -221,8 +225,9 @@ class _JothidamtypeState extends State<Jothidamtype> {
     isLoading = true;
     setState(() {});
 
-    final String response = await rootBundle
-        .loadString('assets/json/commonDataJson/common_data.json');
+    final String response = await rootBundle.loadString(
+      'assets/json/commonDataJson/common_data.json',
+    );
     final Map<String, dynamic> data = jsonDecode(response);
 
     final List<dynamic> horoAttributesJson = data['horoAttributes'];
@@ -257,76 +262,126 @@ class _JothidamtypeState extends State<Jothidamtype> {
     "assets/images/lookithome/astrology/rasithithi.png",
     "assets/images/lookithome/astrology/rasicommon.png",
     "assets/images/lookithome/astrology/rasianayogam.png",
-    "assets/images/lookithome/astrology/rasisamvathra.png"
+    "assets/images/lookithome/astrology/rasisamvathra.png",
   ];
 
   DateTime _selectedDate = DateTime.now();
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         Container(
-            margin: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-            decoration: BoxDecoration(
-                // color: AppColor.silverBackground,r
-                borderRadius: BorderRadius.circular(10)),
-            child: GridView.builder(
-              shrinkWrap: true,
-              physics:
-                  NeverScrollableScrollPhysics(), // If nested inside another scroll
-              itemCount: offlineHoroAttributesList.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3, // change to 3 or 4 based on your design
-                mainAxisSpacing: 10,
-                crossAxisSpacing: 10,
-                childAspectRatio: 0.8, // Adjust height/width ratio as needed
-              ),
-              itemBuilder: (context, index) {
-                final isSelected = selectedindex == index;
-                var item = offlineHoroAttributesList[index];
+          margin: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+          decoration: BoxDecoration(
+            // color: AppColor.silverBackground,r
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: GridView.builder(
+            shrinkWrap: true,
+            physics:
+                NeverScrollableScrollPhysics(), // If nested inside another scroll
+            itemCount: offlineHoroAttributesList.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3, // change to 3 or 4 based on your design
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              childAspectRatio: 0.8, // Adjust height/width ratio as needed
+            ),
+            itemBuilder: (context, index) {
+              final isSelected = selectedindex == index;
+              var item = offlineHoroAttributesList[index];
 
-                return InkWell(
-                  onTap: () {
-                    navigatePush(
-                        context,
-                        Jothidamsubcategory(
-                          typename: item.type!,
-                        ));
-                  },
-                  child: Container(
-                    height: 200,
-                    decoration: BoxDecoration(
-                        color: isSelected
-                            ? AppColor.colorPrimary
-                            : AppColor.silverBackground,
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(
-                          color: isSelected
-                              ? AppColor.colorPrimary
-                              : const Color(0xFF808080),
-                        ),
-                        image: DecorationImage(
-                            image: AssetImage(colors[index % colors.length]))),
-                    // padding:
-                    //     const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
-                    // child: Center(
-                    //   child: Text(
-                    //     offlineHoroAttributesList[index].type.toString(),
-                    //     textAlign: TextAlign.center,
-                    //     style: TextStyle(
-                    //       fontWeight: FontWeight.bold,
-                    //       fontSize: 13,
-                    //       color: isSelected
-                    //           ? AppColor.colorWhite
-                    //           : const Color(0xFF808080),
-                    //     ),
-                    //   ),
-                    // ),
+              return InkWell(
+                onTap: () {
+                  navigatePush(
+                    context,
+                    Jothidamsubcategory(typename: item.type!),
+                  );
+                },
+                child: Container(
+                  height: 200,
+                  decoration: BoxDecoration(
+                    color: isSelected
+                        ? AppColor.colorPrimary
+                        : AppColor.silverBackground,
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(
+                      color: isSelected
+                          ? AppColor.colorPrimary
+                          : const Color(0xFF808080),
+                    ),
+                    image: DecorationImage(
+                      image: AssetImage(colors[index % colors.length]),
+                    ),
                   ),
-                );
-              },
-            ))
+                  // padding:
+                  //     const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+                  // child: Center(
+                  //   child: Text(
+                  //     offlineHoroAttributesList[index].type.toString(),
+                  //     textAlign: TextAlign.center,
+                  //     style: TextStyle(
+                  //       fontWeight: FontWeight.bold,
+                  //       fontSize: 13,
+                  //       color: isSelected
+                  //           ? AppColor.colorWhite
+                  //           : const Color(0xFF808080),
+                  //     ),
+                  //   ),
+                  // ),
+                ),
+              );
+            },
+          ),
+        ),
+        SizedBox(height: 15),
+        if (_isBannerAdReady && _bannerAd != null)
+          Container(
+            width: double.infinity,
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(vertical: 5),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              border: Border(
+                top: BorderSide(color: AppColor.colorbordercolor, width: 0.5),
+              ),
+            ),
+            child: SizedBox(
+              width: _bannerAd!.size.width.toDouble(),
+              height: _bannerAd!.size.height.toDouble(),
+              child: AdWidget(ad: _bannerAd!),
+            ),
+          ),
+        SizedBox(height: 40),
       ],
     );
   }
@@ -348,8 +403,9 @@ class _HoraitypeState extends State<Horaitype> {
   String screenName = '';
 
   Future<void> loadOfflineJothidamInfo() async {
-    final String response =
-        await rootBundle.loadString('assets/json/extraJson/jothidam.json');
+    final String response = await rootBundle.loadString(
+      'assets/json/extraJson/jothidam.json',
+    );
     final Map<String, dynamic> data = jsonDecode(response);
     final List<dynamic> offlineHoraiDataList = data['horai'];
 
@@ -397,18 +453,24 @@ class _HoraitypeState extends State<Horaitype> {
       children: [
         formattitle("ஹோரை"),
         Expanded(
-            child: ListView.builder(
-          itemCount: listJothidamData.length,
-          itemBuilder: (context, index) {
-            final item = listJothidamData[index];
-            final gridcolor = gridcolors[index % gridcolors.length];
-            final svgcolor =
-                svgcolors[index % svgcolors.length]; // Rotate colors safely
+          child: ListView.builder(
+            itemCount: listJothidamData.length,
+            itemBuilder: (context, index) {
+              final item = listJothidamData[index];
+              final gridcolor = gridcolors[index % gridcolors.length];
+              final svgcolor =
+                  svgcolors[index % svgcolors.length]; // Rotate colors safely
 
-            return formatcolorcontainer(
-                screenwidth, svgcolor, gridcolor, item.value, item.description);
-          },
-        ))
+              return formatcolorcontainer(
+                screenwidth,
+                svgcolor,
+                gridcolor,
+                item.value,
+                item.description,
+              );
+            },
+          ),
+        ),
       ],
     );
   }
@@ -430,8 +492,9 @@ class _MarriagetypeState extends State<Marriagetype> {
   String screenName = '';
 
   Future<void> loadOfflineJothidamInfo() async {
-    final String response =
-        await rootBundle.loadString('assets/json/extraJson/jothidam.json');
+    final String response = await rootBundle.loadString(
+      'assets/json/extraJson/jothidam.json',
+    );
     final Map<String, dynamic> data = jsonDecode(response);
     final List<dynamic> offlineMatchingDataList = data['marriagematching'];
 
@@ -479,17 +542,23 @@ class _MarriagetypeState extends State<Marriagetype> {
       children: [
         formattitle("திருமண பொருத்தங்கள்"),
         Expanded(
-            child: ListView.builder(
-          itemCount: listJothidamData.length,
-          itemBuilder: (context, index) {
-            final item = listJothidamData[index];
-            final gridcolor = gridcolors[index % gridcolors.length];
-            final svgcolor = svgcolors[index % svgcolors.length];
+          child: ListView.builder(
+            itemCount: listJothidamData.length,
+            itemBuilder: (context, index) {
+              final item = listJothidamData[index];
+              final gridcolor = gridcolors[index % gridcolors.length];
+              final svgcolor = svgcolors[index % svgcolors.length];
 
-            return formatcolorcontainer(
-                screenwidth, svgcolor, gridcolor, item.value, item.description);
-          },
-        ))
+              return formatcolorcontainer(
+                screenwidth,
+                svgcolor,
+                gridcolor,
+                item.value,
+                item.description,
+              );
+            },
+          ),
+        ),
       ],
     );
   }
@@ -509,20 +578,22 @@ class _AstroangelState extends State<Astroangel> {
   // Kattam listData = Kattam(description: '', info: []);
 
   AstroModelList jsonResponse = AstroModelList(
-      panchangamdefinition: '',
-      panchangamAttributes: '',
-      starandgod: [],
-      planetandstar: [],
-      kattam: Kattam(description: '', info: []),
-      moonday: Kattam(description: '', info: []),
-      rasi: []);
+    panchangamdefinition: '',
+    panchangamAttributes: '',
+    starandgod: [],
+    planetandstar: [],
+    kattam: Kattam(description: '', info: []),
+    moonday: Kattam(description: '', info: []),
+    rasi: [],
+  );
 
   String objectJson = '';
   String screenName = '';
 
   Future<void> loadOfflineAstroInfo() async {
-    final String jsonString =
-        await rootBundle.loadString('assets/json/extraJson/astro.json');
+    final String jsonString = await rootBundle.loadString(
+      'assets/json/extraJson/astro.json',
+    );
 
     jsonResponse = AstroModelList.fromJson(json.decode(jsonString));
 
@@ -561,16 +632,20 @@ class _AstroangelState extends State<Astroangel> {
       children: [
         formattitle("கிரக தேவதைகள்"),
         Expanded(
-            child: ListView.separated(
-                itemCount: starandgod.length, // Replace with actual data count
-                itemBuilder: (context, index) {
-                  var item = starandgod[index];
-                  return formatpatterncontainer(
-                      MediaQuery.of(context).size.width, item);
-                },
-                separatorBuilder: (context, index) => SizedBox(
-                      height: 15, // Adjust the height as needed
-                    )))
+          child: ListView.separated(
+            itemCount: starandgod.length, // Replace with actual data count
+            itemBuilder: (context, index) {
+              var item = starandgod[index];
+              return formatpatterncontainer(
+                MediaQuery.of(context).size.width,
+                item,
+              );
+            },
+            separatorBuilder: (context, index) => SizedBox(
+              height: 15, // Adjust the height as needed
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -590,20 +665,22 @@ class _AstrostarState extends State<Astrostar> {
   // Kattam listData = Kattam(description: '', info: []);
 
   AstroModelList jsonResponse = AstroModelList(
-      panchangamdefinition: '',
-      panchangamAttributes: '',
-      starandgod: [],
-      planetandstar: [],
-      kattam: Kattam(description: '', info: []),
-      moonday: Kattam(description: '', info: []),
-      rasi: []);
+    panchangamdefinition: '',
+    panchangamAttributes: '',
+    starandgod: [],
+    planetandstar: [],
+    kattam: Kattam(description: '', info: []),
+    moonday: Kattam(description: '', info: []),
+    rasi: [],
+  );
 
   String objectJson = '';
   String screenName = '';
 
   Future<void> loadOfflineAstroInfo() async {
-    final String jsonString =
-        await rootBundle.loadString('assets/json/extraJson/astro.json');
+    final String jsonString = await rootBundle.loadString(
+      'assets/json/extraJson/astro.json',
+    );
 
     jsonResponse = AstroModelList.fromJson(json.decode(jsonString));
 
@@ -642,17 +719,20 @@ class _AstrostarState extends State<Astrostar> {
       children: [
         formattitle("கிரகங்கள் நட்சத்திரங்கள்"),
         Expanded(
-            child: ListView.separated(
-                itemCount:
-                    planetandstar.length, // Replace with actual data count
-                itemBuilder: (context, index) {
-                  var item = planetandstar[index];
-                  return formattablepatterncontainer(
-                      MediaQuery.of(context).size.width, item);
-                },
-                separatorBuilder: (context, index) => SizedBox(
-                      height: 15, // Adjust the height as needed
-                    )))
+          child: ListView.separated(
+            itemCount: planetandstar.length, // Replace with actual data count
+            itemBuilder: (context, index) {
+              var item = planetandstar[index];
+              return formattablepatterncontainer(
+                MediaQuery.of(context).size.width,
+                item,
+              );
+            },
+            separatorBuilder: (context, index) => SizedBox(
+              height: 15, // Adjust the height as needed
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -672,20 +752,22 @@ class _RasikattamState extends State<Rasikattam> {
   Kattam listData = Kattam(description: '', info: []);
 
   AstroModelList jsonResponse = AstroModelList(
-      panchangamdefinition: '',
-      panchangamAttributes: '',
-      starandgod: [],
-      planetandstar: [],
-      kattam: Kattam(description: '', info: []),
-      moonday: Kattam(description: '', info: []),
-      rasi: []);
+    panchangamdefinition: '',
+    panchangamAttributes: '',
+    starandgod: [],
+    planetandstar: [],
+    kattam: Kattam(description: '', info: []),
+    moonday: Kattam(description: '', info: []),
+    rasi: [],
+  );
 
   String objectJson = '';
   String screenName = '';
 
   Future<void> loadOfflineAstroInfo() async {
-    final String jsonString =
-        await rootBundle.loadString('assets/json/extraJson/astro.json');
+    final String jsonString = await rootBundle.loadString(
+      'assets/json/extraJson/astro.json',
+    );
 
     jsonResponse = AstroModelList.fromJson(json.decode(jsonString));
 
@@ -729,30 +811,34 @@ class _RasikattamState extends State<Rasikattam> {
               margin: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
               padding: EdgeInsets.all(5),
               decoration: BoxDecoration(
-                  // color: AppColor.colorwhite,
-                  borderRadius: BorderRadius.circular(10)),
+                // color: AppColor.colorwhite,
+                borderRadius: BorderRadius.circular(10),
+              ),
               child: Text(
                 textAlign: TextAlign.left,
                 listData.description,
                 style: AppStyle.textStyleNormal.copyWith(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.colorBlack),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.colorBlack,
+                ),
               ),
             ),
             ListView.separated(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemCount:
-                    listData.info.length, // Replace with actual data count
-                itemBuilder: (context, index) {
-                  var item = listData.info[index];
-                  return formatpatterncontainerinfo(
-                      MediaQuery.of(context).size.width, item);
-                },
-                separatorBuilder: (context, index) => SizedBox(
-                      height: 15, // Adjust the height as needed
-                    ))
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: listData.info.length, // Replace with actual data count
+              itemBuilder: (context, index) {
+                var item = listData.info[index];
+                return formatpatterncontainerinfo(
+                  MediaQuery.of(context).size.width,
+                  item,
+                );
+              },
+              separatorBuilder: (context, index) => SizedBox(
+                height: 15, // Adjust the height as needed
+              ),
+            ),
           ],
         ),
       ),
@@ -774,20 +860,22 @@ class _ThithiState extends State<Thithi> {
   Kattam listData = Kattam(description: '', info: []);
 
   AstroModelList jsonResponse = AstroModelList(
-      panchangamdefinition: '',
-      panchangamAttributes: '',
-      starandgod: [],
-      planetandstar: [],
-      kattam: Kattam(description: '', info: []),
-      moonday: Kattam(description: '', info: []),
-      rasi: []);
+    panchangamdefinition: '',
+    panchangamAttributes: '',
+    starandgod: [],
+    planetandstar: [],
+    kattam: Kattam(description: '', info: []),
+    moonday: Kattam(description: '', info: []),
+    rasi: [],
+  );
 
   String objectJson = '';
   String screenName = '';
 
   Future<void> loadOfflineAstroInfo() async {
-    final String jsonString =
-        await rootBundle.loadString('assets/json/extraJson/astro.json');
+    final String jsonString = await rootBundle.loadString(
+      'assets/json/extraJson/astro.json',
+    );
 
     jsonResponse = AstroModelList.fromJson(json.decode(jsonString));
 
@@ -853,36 +941,39 @@ class _ThithiState extends State<Thithi> {
               margin: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
               padding: EdgeInsets.all(5),
               decoration: BoxDecoration(
-                  // color: AppColor.colorwhite,
-                  borderRadius: BorderRadius.circular(10)),
+                // color: AppColor.colorwhite,
+                borderRadius: BorderRadius.circular(10),
+              ),
               child: Text(
                 textAlign: TextAlign.left,
                 listData.description,
                 style: AppStyle.textStyleNormal.copyWith(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.colorBlack),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.colorBlack,
+                ),
               ),
             ),
             ListView.separated(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemCount:
-                    listData.info.length, // Replace with actual data count
-                itemBuilder: (context, index) {
-                  var item = listData.info[index];
-                  final gridcolor = gridcolors[index % gridcolors.length];
-                  final svgcolor = svgcolors[index % svgcolors.length];
-                  return formatcolorcontainerthithi(
-                      MediaQuery.of(context).size.width,
-                      svgcolor,
-                      gridcolor,
-                      item.name,
-                      item.desc);
-                },
-                separatorBuilder: (context, index) => SizedBox(
-                      height: 15, // Adjust the height as needed
-                    ))
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: listData.info.length, // Replace with actual data count
+              itemBuilder: (context, index) {
+                var item = listData.info[index];
+                final gridcolor = gridcolors[index % gridcolors.length];
+                final svgcolor = svgcolors[index % svgcolors.length];
+                return formatcolorcontainerthithi(
+                  MediaQuery.of(context).size.width,
+                  svgcolor,
+                  gridcolor,
+                  item.name,
+                  item.desc,
+                );
+              },
+              separatorBuilder: (context, index) => SizedBox(
+                height: 15, // Adjust the height as needed
+              ),
+            ),
           ],
         ),
       ),
@@ -904,20 +995,22 @@ class _RasitypeState extends State<Rasitype> {
   // Kattam listData = Kattam(description: '', info: []);
 
   AstroModelList jsonResponse = AstroModelList(
-      panchangamdefinition: '',
-      panchangamAttributes: '',
-      starandgod: [],
-      planetandstar: [],
-      kattam: Kattam(description: '', info: []),
-      moonday: Kattam(description: '', info: []),
-      rasi: []);
+    panchangamdefinition: '',
+    panchangamAttributes: '',
+    starandgod: [],
+    planetandstar: [],
+    kattam: Kattam(description: '', info: []),
+    moonday: Kattam(description: '', info: []),
+    rasi: [],
+  );
 
   String objectJson = '';
   String screenName = '';
 
   Future<void> loadOfflineAstroInfo() async {
-    final String jsonString =
-        await rootBundle.loadString('assets/json/extraJson/astro.json');
+    final String jsonString = await rootBundle.loadString(
+      'assets/json/extraJson/astro.json',
+    );
 
     jsonResponse = AstroModelList.fromJson(json.decode(jsonString));
 
@@ -957,17 +1050,20 @@ class _RasitypeState extends State<Rasitype> {
         formattitle("ராசி"),
         Expanded(
           child: ListView.separated(
-              itemCount: listRasi.length,
-              itemBuilder: (context, index) {
-                var item = listRasi[index];
+            itemCount: listRasi.length,
+            itemBuilder: (context, index) {
+              var item = listRasi[index];
 
-                return formattablepatternrasi(
-                    MediaQuery.of(context).size.width, item);
-              },
-              separatorBuilder: (context, index) => SizedBox(
-                    height: 15, // Adjust the height as needed
-                  )),
-        )
+              return formattablepatternrasi(
+                MediaQuery.of(context).size.width,
+                item,
+              );
+            },
+            separatorBuilder: (context, index) => SizedBox(
+              height: 15, // Adjust the height as needed
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -989,8 +1085,9 @@ class _ManthrasState extends State<Manthras> {
   String screenName = '';
 
   Future<void> loadOfflineAstroInfo() async {
-    final String jsonString =
-        await rootBundle.loadString('assets/json/extraJson/mantra.json');
+    final String jsonString = await rootBundle.loadString(
+      'assets/json/extraJson/mantra.json',
+    );
 
     jsonResponse = MathraModelList.fromJson(json.decode(jsonString));
 
@@ -1014,17 +1111,20 @@ class _ManthrasState extends State<Manthras> {
         formattitle("மந்திரங்கள்"),
         Expanded(
           child: ListView.separated(
-              itemCount: planetsmantra.length,
-              itemBuilder: (context, index) {
-                var item = planetsmantra[index];
+            itemCount: planetsmantra.length,
+            itemBuilder: (context, index) {
+              var item = planetsmantra[index];
 
-                return formattablepatternmantra(
-                    MediaQuery.of(context).size.width, item);
-              },
-              separatorBuilder: (context, index) => SizedBox(
-                    height: 15, // Adjust the height as needed
-                  )),
-        )
+              return formattablepatternmantra(
+                MediaQuery.of(context).size.width,
+                item,
+              );
+            },
+            separatorBuilder: (context, index) => SizedBox(
+              height: 15, // Adjust the height as needed
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -1046,8 +1146,9 @@ class _HomangalState extends State<Homangal> {
   List<String> offlineExtraDList = [];
 
   Future<void> loadOfflineCommonInfo() async {
-    final String response =
-        await rootBundle.loadString('assets/json/extraJson/extras.json');
+    final String response = await rootBundle.loadString(
+      'assets/json/extraJson/extras.json',
+    );
     final Map<String, dynamic> data = jsonDecode(response);
     // print(widget.objectName);
 
@@ -1107,13 +1208,14 @@ class _HomangalState extends State<Homangal> {
               final svgcolor = svgcolors[index % svgcolors.length];
 
               return formatcolorcontainerhomangal(
-                  MediaQuery.of(context).size.width,
-                  svgcolor,
-                  gridcolor,
-                  offlineExtraDList[index]);
+                MediaQuery.of(context).size.width,
+                svgcolor,
+                gridcolor,
+                offlineExtraDList[index],
+              );
             },
           ),
-        )
+        ),
       ],
     );
   }
@@ -1125,24 +1227,32 @@ formattitle(String title) {
     child: Center(
       child: Text(
         title,
-        style: AppStyle.textStyleBold
-            .copyWith(fontSize: 18, color: AppColor.colorPrimary),
+        style: AppStyle.textStyleBold.copyWith(
+          fontSize: 18,
+          color: AppColor.colorPrimary,
+        ),
       ),
     ),
   );
 }
 
-formatcolorcontainer(double screenwidth, Color svgcolor, Color gridcolor,
-    String title, String desc) {
+formatcolorcontainer(
+  double screenwidth,
+  Color svgcolor,
+  Color gridcolor,
+  String title,
+  String desc,
+) {
   return Container(
-      width: screenwidth,
-      decoration: BoxDecoration(
-        color: gridcolor,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      margin: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      padding: EdgeInsets.all(10),
-      child: Stack(children: [
+    width: screenwidth,
+    decoration: BoxDecoration(
+      color: gridcolor,
+      borderRadius: BorderRadius.circular(10),
+    ),
+    margin: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+    padding: EdgeInsets.all(10),
+    child: Stack(
+      children: [
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -1156,7 +1266,9 @@ formatcolorcontainer(double screenwidth, Color svgcolor, Color gridcolor,
                   width: 25,
                   fit: BoxFit.contain,
                   colorFilter: ColorFilter.mode(
-                      svgcolor, BlendMode.srcIn), // optional color
+                    svgcolor,
+                    BlendMode.srcIn,
+                  ), // optional color
                 ),
                 // Image.asset(
                 //   'assets/images/lookithome/bottomsvg/whatsapp.png',
@@ -1168,17 +1280,17 @@ formatcolorcontainer(double screenwidth, Color svgcolor, Color gridcolor,
               ],
             ),
             Container(
-              child: Text(title,
-                  style: AppStyle.textStyleBold.copyWith(
-                    fontSize: 16,
-                  )),
+              child: Text(
+                title,
+                style: AppStyle.textStyleBold.copyWith(fontSize: 16),
+              ),
             ),
             Container(
-              child: Text(desc,
-                  textAlign: TextAlign.center,
-                  style: AppStyle.textStyleNormal.copyWith(
-                    fontSize: 12,
-                  )),
+              child: Text(
+                desc,
+                textAlign: TextAlign.center,
+                style: AppStyle.textStyleNormal.copyWith(fontSize: 12),
+              ),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1190,7 +1302,9 @@ formatcolorcontainer(double screenwidth, Color svgcolor, Color gridcolor,
                   width: 40,
                   // fit: BoxFit.contain,
                   colorFilter: ColorFilter.mode(
-                      svgcolor, BlendMode.srcIn), // optional color
+                    svgcolor,
+                    BlendMode.srcIn,
+                  ), // optional color
                 ),
                 SvgPicture.asset(
                   'assets/images/lookithome/bottomsvg/bottomcenter.svg',
@@ -1198,7 +1312,9 @@ formatcolorcontainer(double screenwidth, Color svgcolor, Color gridcolor,
                   width: 25,
                   fit: BoxFit.contain,
                   colorFilter: ColorFilter.mode(
-                      svgcolor, BlendMode.srcIn), // optional color
+                    svgcolor,
+                    BlendMode.srcIn,
+                  ), // optional color
                 ),
                 SvgPicture.asset(
                   'assets/images/lookithome/bottomsvg/rightcorner.svg',
@@ -1206,13 +1322,17 @@ formatcolorcontainer(double screenwidth, Color svgcolor, Color gridcolor,
                   width: 40,
                   // fit: BoxFit.contain,
                   colorFilter: ColorFilter.mode(
-                      svgcolor, BlendMode.srcIn), // optional color
+                    svgcolor,
+                    BlendMode.srcIn,
+                  ), // optional color
                 ),
               ],
             ),
           ],
         ),
-      ]));
+      ],
+    ),
+  );
 }
 
 formatpatterncontainer(double screenwidth, Starandgod item) {
@@ -1224,30 +1344,44 @@ formatpatterncontainer(double screenwidth, Starandgod item) {
         Container(
           height: 50,
           decoration: BoxDecoration(
-              color: AppColor.colorwhite,
-              border: Border.all(color: AppColor.colorPrimary, width: 0.5),
-              borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(10), topRight: Radius.circular(10))),
+            color: AppColor.colorwhite,
+            border: Border.all(color: AppColor.colorPrimary, width: 0.5),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(10),
+              topRight: Radius.circular(10),
+            ),
+          ),
           child: Row(
             // mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Expanded(
-                  child: Container(
-                child: Center(
-                  child: Text(item.star,
-                      style: AppStyle.textStyleSemiBold.copyWith(fontSize: 13)),
+                child: Container(
+                  child: Center(
+                    child: Text(
+                      item.star,
+                      style: AppStyle.textStyleSemiBold.copyWith(fontSize: 13),
+                    ),
+                  ),
                 ),
-              )),
+              ),
               Expanded(
-                  child: Container(
-                child: Image.asset('assets/images/star/' + item.image,
-                    height: 20, width: 20, fit: BoxFit.fitHeight),
-              )),
+                child: Container(
+                  child: Image.asset(
+                    'assets/images/star/' + item.image,
+                    height: 20,
+                    width: 20,
+                    fit: BoxFit.fitHeight,
+                  ),
+                ),
+              ),
               Expanded(
-                  child: Container(
-                child: Text(item.god,
-                    style: AppStyle.textStyleSemiBold.copyWith(fontSize: 13)),
-              ))
+                child: Container(
+                  child: Text(
+                    item.god,
+                    style: AppStyle.textStyleSemiBold.copyWith(fontSize: 13),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -1255,14 +1389,18 @@ formatpatterncontainer(double screenwidth, Starandgod item) {
         Container(
           padding: EdgeInsets.all(10),
           decoration: BoxDecoration(
-              color: AppColor.colorwhite,
-              border: Border.all(color: AppColor.colorPrimary, width: 0.5),
-              borderRadius: BorderRadius.only(
-                  bottomRight: Radius.circular(10),
-                  bottomLeft: Radius.circular(10))),
-          child: Text(item.temples,
-              textAlign: TextAlign.center,
-              style: AppStyle.textStyleMedium.copyWith(fontSize: 12)),
+            color: AppColor.colorwhite,
+            border: Border.all(color: AppColor.colorPrimary, width: 0.5),
+            borderRadius: BorderRadius.only(
+              bottomRight: Radius.circular(10),
+              bottomLeft: Radius.circular(10),
+            ),
+          ),
+          child: Text(
+            item.temples,
+            textAlign: TextAlign.center,
+            style: AppStyle.textStyleMedium.copyWith(fontSize: 12),
+          ),
         ),
       ],
     ),
@@ -1283,47 +1421,49 @@ formattablepatterncontainer(double screenwidth, Planetandstar item) {
         Row(
           children: [
             Expanded(
-                child: Container(
-              child: Center(
-                child: Text(item.planet,
-                    style: AppStyle.textStyleBold
-                        .copyWith(fontSize: 15, color: AppColor.colorPrimary)),
-              ),
-            )),
-            Expanded(
-                child: Container(
-              height: 50,
-              width: 50,
-              decoration: BoxDecoration(
-                color: AppColor.slidergrey,
-                shape: BoxShape.circle,
-                image: DecorationImage(
-                    fit: BoxFit.contain,
-                    image: AssetImage(
-                      'assets/images/planets/' + item.image,
-                    )),
-              ),
-            )),
-            Expanded(
-                child: Container(
-              child: Text(item.star,
-                  style: AppStyle.textStyleNormal.copyWith(
-                      fontSize: 12,
+              child: Container(
+                child: Center(
+                  child: Text(
+                    item.planet,
+                    style: AppStyle.textStyleBold.copyWith(
+                      fontSize: 15,
                       color: AppColor.colorPrimary,
-                      fontWeight: FontWeight.w600)),
-            ))
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: Container(
+                height: 50,
+                width: 50,
+                decoration: BoxDecoration(
+                  color: AppColor.slidergrey,
+                  shape: BoxShape.circle,
+                  image: DecorationImage(
+                    fit: BoxFit.contain,
+                    image: AssetImage('assets/images/planets/' + item.image),
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: Container(
+                child: Text(
+                  item.star,
+                  style: AppStyle.textStyleNormal.copyWith(
+                    fontSize: 12,
+                    color: AppColor.colorPrimary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
-        SizedBox(
-          height: 10,
-        ),
-        Divider(
-          color: AppColor.colorGray,
-          height: 0.5,
-        ),
-        SizedBox(
-          height: 10,
-        ),
+        SizedBox(height: 10),
+        Divider(color: AppColor.colorGray, height: 0.5),
+        SizedBox(height: 10),
         Row(
           // mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -1333,19 +1473,22 @@ formattablepatterncontainer(double screenwidth, Planetandstar item) {
                 // mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   appText(
-                      text: "கோவில்",
-                      style: AppStyle.txtTitle.copyWith(
-                          fontSize: 13, color: AppColor.appbartitlecolor)),
-                  SizedBox(
-                    height: 5,
+                    text: "கோவில்",
+                    style: AppStyle.txtTitle.copyWith(
+                      fontSize: 13,
+                      color: AppColor.appbartitlecolor,
+                    ),
                   ),
+                  SizedBox(height: 5),
                   // Spacer(),
                   appText(
-                      text: item.directions,
-                      style: AppStyle.txtFieldValue.copyWith(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.colorBlack))
+                    text: item.directions,
+                    style: AppStyle.txtFieldValue.copyWith(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColor.colorBlack,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -1354,8 +1497,9 @@ formattablepatterncontainer(double screenwidth, Planetandstar item) {
               width: 2,
               margin: EdgeInsets.symmetric(horizontal: 5),
               decoration: BoxDecoration(
-                  color: AppColor.darkGrey,
-                  borderRadius: BorderRadius.circular(1)),
+                color: AppColor.darkGrey,
+                borderRadius: BorderRadius.circular(1),
+              ),
             ),
             Expanded(
               child: Column(
@@ -1363,52 +1507,51 @@ formattablepatterncontainer(double screenwidth, Planetandstar item) {
                 // mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   appText(
-                      text: "மனைவி",
-                      style: AppStyle.txtTitle.copyWith(
-                          fontSize: 13, color: AppColor.appbartitlecolor)),
-                  SizedBox(
-                    height: 5,
+                    text: "மனைவி",
+                    style: AppStyle.txtTitle.copyWith(
+                      fontSize: 13,
+                      color: AppColor.appbartitlecolor,
+                    ),
                   ),
+                  SizedBox(height: 5),
                   // Spacer(),
                   appText(
-                      text: item.directions,
-                      style: AppStyle.textStyleNormal.copyWith(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.colorBlack))
+                    text: item.directions,
+                    style: AppStyle.textStyleNormal.copyWith(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColor.colorBlack,
+                    ),
+                  ),
                 ],
               ),
             ),
           ],
         ),
-        SizedBox(
-          height: 10,
-        ),
-        Divider(
-          color: AppColor.colorGray,
-          height: 0.5,
-        ),
-        SizedBox(
-          height: 10,
-        ),
+        SizedBox(height: 10),
+        Divider(color: AppColor.colorGray, height: 0.5),
+        SizedBox(height: 10),
         Row(
           children: [
             Expanded(
               child: Column(
                 children: [
                   appText(
-                      text: "திசை",
-                      style: AppStyle.txtTitle.copyWith(
-                          fontSize: 13, color: AppColor.appbartitlecolor)),
-                  SizedBox(
-                    height: 5,
+                    text: "திசை",
+                    style: AppStyle.txtTitle.copyWith(
+                      fontSize: 13,
+                      color: AppColor.appbartitlecolor,
+                    ),
                   ),
+                  SizedBox(height: 5),
                   appText(
-                      text: item.directions,
-                      style: AppStyle.txtFieldValue.copyWith(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.colorBlack))
+                    text: item.directions,
+                    style: AppStyle.txtFieldValue.copyWith(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColor.colorBlack,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -1417,8 +1560,9 @@ formattablepatterncontainer(double screenwidth, Planetandstar item) {
               width: 2,
               margin: EdgeInsets.symmetric(horizontal: 5),
               decoration: BoxDecoration(
-                  color: AppColor.darkGrey,
-                  borderRadius: BorderRadius.circular(1)),
+                color: AppColor.darkGrey,
+                borderRadius: BorderRadius.circular(1),
+              ),
             ),
             Expanded(
               child: Column(
@@ -1426,19 +1570,22 @@ formattablepatterncontainer(double screenwidth, Planetandstar item) {
                 // mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   appText(
-                      text: "வண்ணம்",
-                      style: AppStyle.txtTitle.copyWith(
-                          fontSize: 13, color: AppColor.appbartitlecolor)),
-                  SizedBox(
-                    height: 5,
+                    text: "வண்ணம்",
+                    style: AppStyle.txtTitle.copyWith(
+                      fontSize: 13,
+                      color: AppColor.appbartitlecolor,
+                    ),
                   ),
+                  SizedBox(height: 5),
                   // Spacer(),
                   appText(
-                      text: item.directions,
-                      style: AppStyle.txtFieldValue.copyWith(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.colorBlack))
+                    text: item.directions,
+                    style: AppStyle.txtFieldValue.copyWith(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColor.colorBlack,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -1461,43 +1608,62 @@ formatpatterncontainerinfo(double screenwidth, Info item) {
           alignment: Alignment.center,
           padding: EdgeInsets.all(10),
           decoration: BoxDecoration(
-              color: AppColor.colorwhite,
-              border: Border.all(color: AppColor.colorGray, width: 0.5),
-              borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(10), topRight: Radius.circular(10))),
-          child: Text(item.name,
-              style: AppStyle.textStyleSemiBold
-                  .copyWith(fontSize: 15, color: AppColor.colorPrimary)),
+            color: AppColor.colorwhite,
+            border: Border.all(color: AppColor.colorGray, width: 0.5),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(10),
+              topRight: Radius.circular(10),
+            ),
+          ),
+          child: Text(
+            item.name,
+            style: AppStyle.textStyleSemiBold.copyWith(
+              fontSize: 15,
+              color: AppColor.colorPrimary,
+            ),
+          ),
         ),
         Container(
           padding: EdgeInsets.all(10),
           decoration: BoxDecoration(
-              color: AppColor.colorwhite,
-              border: Border.all(color: AppColor.colorGray, width: 0.5),
-              borderRadius: BorderRadius.only(
-                  bottomRight: Radius.circular(10),
-                  bottomLeft: Radius.circular(10))),
-          child: Text(item.desc,
-              textAlign: TextAlign.center,
-              style: AppStyle.textStyleMedium
-                  .copyWith(fontSize: 12, color: AppColor.colorLightBlack)),
+            color: AppColor.colorwhite,
+            border: Border.all(color: AppColor.colorGray, width: 0.5),
+            borderRadius: BorderRadius.only(
+              bottomRight: Radius.circular(10),
+              bottomLeft: Radius.circular(10),
+            ),
+          ),
+          child: Text(
+            item.desc,
+            textAlign: TextAlign.center,
+            style: AppStyle.textStyleMedium.copyWith(
+              fontSize: 12,
+              color: AppColor.colorLightBlack,
+            ),
+          ),
         ),
       ],
     ),
   );
 }
 
-formatcolorcontainerthithi(double screenwidth, Color svgcolor, Color gridcolor,
-    String title, String desc) {
+formatcolorcontainerthithi(
+  double screenwidth,
+  Color svgcolor,
+  Color gridcolor,
+  String title,
+  String desc,
+) {
   return Container(
-      width: screenwidth,
-      decoration: BoxDecoration(
-        color: gridcolor,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      margin: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      padding: EdgeInsets.all(10),
-      child: Stack(children: [
+    width: screenwidth,
+    decoration: BoxDecoration(
+      color: gridcolor,
+      borderRadius: BorderRadius.circular(10),
+    ),
+    margin: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+    padding: EdgeInsets.all(10),
+    child: Stack(
+      children: [
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -1515,17 +1681,17 @@ formatcolorcontainerthithi(double screenwidth, Color svgcolor, Color gridcolor,
               ],
             ),
             Container(
-              child: Text(title,
-                  style: AppStyle.textStyleBold.copyWith(
-                    fontSize: 16,
-                  )),
+              child: Text(
+                title,
+                style: AppStyle.textStyleBold.copyWith(fontSize: 16),
+              ),
             ),
             Container(
-              child: Text(desc,
-                  textAlign: TextAlign.center,
-                  style: AppStyle.textStyleNormal.copyWith(
-                    fontSize: 12,
-                  )),
+              child: Text(
+                desc,
+                textAlign: TextAlign.center,
+                style: AppStyle.textStyleNormal.copyWith(fontSize: 12),
+              ),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1537,7 +1703,9 @@ formatcolorcontainerthithi(double screenwidth, Color svgcolor, Color gridcolor,
                   width: 40,
                   // fit: BoxFit.contain,
                   colorFilter: ColorFilter.mode(
-                      svgcolor, BlendMode.srcIn), // optional color
+                    svgcolor,
+                    BlendMode.srcIn,
+                  ), // optional color
                 ),
                 SvgPicture.asset(
                   'assets/images/lookithome/bottomsvg/bottomcenter.svg',
@@ -1545,7 +1713,9 @@ formatcolorcontainerthithi(double screenwidth, Color svgcolor, Color gridcolor,
                   width: 25,
                   fit: BoxFit.contain,
                   colorFilter: ColorFilter.mode(
-                      svgcolor, BlendMode.srcIn), // optional color
+                    svgcolor,
+                    BlendMode.srcIn,
+                  ), // optional color
                 ),
                 SvgPicture.asset(
                   'assets/images/lookithome/bottomsvg/rightcorner.svg',
@@ -1553,13 +1723,17 @@ formatcolorcontainerthithi(double screenwidth, Color svgcolor, Color gridcolor,
                   width: 40,
                   // fit: BoxFit.contain,
                   colorFilter: ColorFilter.mode(
-                      svgcolor, BlendMode.srcIn), // optional color
+                    svgcolor,
+                    BlendMode.srcIn,
+                  ), // optional color
                 ),
               ],
             ),
           ],
         ),
-      ]));
+      ],
+    ),
+  );
 }
 
 formattablepatternrasi(double screenwidth, Rasis item) {
@@ -1576,29 +1750,33 @@ formattablepatternrasi(double screenwidth, Rasis item) {
         Row(
           children: [
             Expanded(
-                child: Container(
-              height: 50,
-              width: 50,
-              decoration: BoxDecoration(
-                color: AppColor.slidergrey,
-                shape: BoxShape.circle,
-                image: DecorationImage(
+              child: Container(
+                height: 50,
+                width: 50,
+                decoration: BoxDecoration(
+                  color: AppColor.slidergrey,
+                  shape: BoxShape.circle,
+                  image: DecorationImage(
                     fit: BoxFit.contain,
-                    image: AssetImage(
-                      'assets/images/rasi/rasi/' + item.icon,
-                    )),
+                    image: AssetImage('assets/images/rasi/rasi/' + item.icon),
+                  ),
+                ),
               ),
-            )),
+            ),
             Expanded(
-                child: Container(
-              child: Center(
-                child: Text(item.name,
+              child: Container(
+                child: Center(
+                  child: Text(
+                    item.name,
                     style: GoogleFonts.anekTamil(
-                        fontSize: 15,
-                        color: AppColor.colorBlack,
-                        fontWeight: FontWeight.w700)),
+                      fontSize: 15,
+                      color: AppColor.colorBlack,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
               ),
-            )),
+            ),
             // Expanded(
             //     child: Container(
             //   child: Text(item.star,
@@ -1609,16 +1787,9 @@ formattablepatternrasi(double screenwidth, Rasis item) {
             // ))
           ],
         ),
-        SizedBox(
-          height: 10,
-        ),
-        Divider(
-          color: AppColor.colorGray,
-          height: 0.5,
-        ),
-        SizedBox(
-          height: 10,
-        ),
+        SizedBox(height: 10),
+        Divider(color: AppColor.colorGray, height: 0.5),
+        SizedBox(height: 10),
         Row(
           // mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -1628,19 +1799,22 @@ formattablepatternrasi(double screenwidth, Rasis item) {
                 // mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   appText(
-                      text: "நட்சத்திரம்",
-                      style: AppStyle.txtTitle.copyWith(
-                          fontSize: 13, color: AppColor.appbartitlecolor)),
-                  SizedBox(
-                    height: 5,
+                    text: "நட்சத்திரம்",
+                    style: AppStyle.txtTitle.copyWith(
+                      fontSize: 13,
+                      color: AppColor.appbartitlecolor,
+                    ),
                   ),
+                  SizedBox(height: 5),
                   // Spacer(),
                   appText(
-                      text: item.star,
-                      style: AppStyle.textStyleNormal.copyWith(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.colorBlack))
+                    text: item.star,
+                    style: AppStyle.textStyleNormal.copyWith(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.colorBlack,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -1649,8 +1823,9 @@ formattablepatternrasi(double screenwidth, Rasis item) {
               width: 2,
               margin: EdgeInsets.symmetric(horizontal: 5),
               decoration: BoxDecoration(
-                  color: AppColor.darkGrey,
-                  borderRadius: BorderRadius.circular(1)),
+                color: AppColor.darkGrey,
+                borderRadius: BorderRadius.circular(1),
+              ),
             ),
             Expanded(
               child: Column(
@@ -1658,19 +1833,22 @@ formattablepatternrasi(double screenwidth, Rasis item) {
                 // mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   appText(
-                      text: "கிரகம்",
-                      style: AppStyle.txtTitle.copyWith(
-                          fontSize: 13, color: AppColor.appbartitlecolor)),
-                  SizedBox(
-                    height: 5,
+                    text: "கிரகம்",
+                    style: AppStyle.txtTitle.copyWith(
+                      fontSize: 13,
+                      color: AppColor.appbartitlecolor,
+                    ),
                   ),
+                  SizedBox(height: 5),
                   // Spacer(),
                   appText(
-                      text: item.planet,
-                      style: AppStyle.textStyleNormal.copyWith(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.colorBlack))
+                    text: item.planet,
+                    style: AppStyle.textStyleNormal.copyWith(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColor.colorBlack,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -1769,26 +1947,30 @@ Widget formattablepatternmantra(double screenwidth, Planetsmantra item) {
         ),
 
         Padding(
-            padding: EdgeInsets.symmetric(vertical: 10),
-            child: Divider(color: AppColor.colorGrayLight, height: 0.5)),
+          padding: EdgeInsets.symmetric(vertical: 10),
+          child: Divider(color: AppColor.colorGrayLight, height: 0.5),
+        ),
 
         // மூல மந்திரம்
         buildFieldBlock("மூல மந்திரம்", item.moolamantra),
         Padding(
-            padding: EdgeInsets.symmetric(vertical: 10),
-            child: Divider(color: AppColor.colorGrayLight, height: 0.5)),
+          padding: EdgeInsets.symmetric(vertical: 10),
+          child: Divider(color: AppColor.colorGrayLight, height: 0.5),
+        ),
 
         // சோஸ்திரம்
         buildFieldBlock("சோஸ்திரம்", item.sosthiram),
         Padding(
-            padding: EdgeInsets.symmetric(vertical: 10),
-            child: Divider(color: AppColor.colorGrayLight, height: 0.5)),
+          padding: EdgeInsets.symmetric(vertical: 10),
+          child: Divider(color: AppColor.colorGrayLight, height: 0.5),
+        ),
 
         // சோஸ்திரம் தமிழ்
         buildFieldBlock("சோஸ்திரம் தமிழ்", item.sosthiramtamil),
         Padding(
-            padding: EdgeInsets.symmetric(vertical: 10),
-            child: Divider(color: AppColor.colorGrayLight, height: 0.5)),
+          padding: EdgeInsets.symmetric(vertical: 10),
+          child: Divider(color: AppColor.colorGrayLight, height: 0.5),
+        ),
 
         // காயத்ரி மந்திரம்
         buildFieldBlock("காயத்ரி மந்திரம்", item.gayathrimantra),
@@ -1823,16 +2005,21 @@ Widget buildFieldBlock(String title, String value) {
 }
 
 formatcolorcontainerhomangal(
-    double screenwidth, Color svgcolor, Color gridcolor, String title) {
+  double screenwidth,
+  Color svgcolor,
+  Color gridcolor,
+  String title,
+) {
   return Container(
-      width: screenwidth,
-      decoration: BoxDecoration(
-        color: gridcolor,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      margin: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      padding: EdgeInsets.all(10),
-      child: Stack(children: [
+    width: screenwidth,
+    decoration: BoxDecoration(
+      color: gridcolor,
+      borderRadius: BorderRadius.circular(10),
+    ),
+    margin: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+    padding: EdgeInsets.all(10),
+    child: Stack(
+      children: [
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -1846,15 +2033,17 @@ formatcolorcontainerhomangal(
                   width: 25,
                   fit: BoxFit.contain,
                   colorFilter: ColorFilter.mode(
-                      svgcolor, BlendMode.srcIn), // optional color
+                    svgcolor,
+                    BlendMode.srcIn,
+                  ), // optional color
                 ),
               ],
             ),
             Container(
-              child: Text(title,
-                  style: AppStyle.textStyleSemiBold.copyWith(
-                    fontSize: 13,
-                  )),
+              child: Text(
+                title,
+                style: AppStyle.textStyleSemiBold.copyWith(fontSize: 13),
+              ),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1866,7 +2055,9 @@ formatcolorcontainerhomangal(
                   width: 40,
                   // fit: BoxFit.contain,
                   colorFilter: ColorFilter.mode(
-                      svgcolor, BlendMode.srcIn), // optional color
+                    svgcolor,
+                    BlendMode.srcIn,
+                  ), // optional color
                 ),
                 SvgPicture.asset(
                   'assets/images/lookithome/bottomsvg/bottomcenter.svg',
@@ -1874,7 +2065,9 @@ formatcolorcontainerhomangal(
                   width: 25,
                   fit: BoxFit.contain,
                   colorFilter: ColorFilter.mode(
-                      svgcolor, BlendMode.srcIn), // optional color
+                    svgcolor,
+                    BlendMode.srcIn,
+                  ), // optional color
                 ),
                 SvgPicture.asset(
                   'assets/images/lookithome/bottomsvg/rightcorner.svg',
@@ -1882,11 +2075,15 @@ formatcolorcontainerhomangal(
                   width: 40,
                   // fit: BoxFit.contain,
                   colorFilter: ColorFilter.mode(
-                      svgcolor, BlendMode.srcIn), // optional color
+                    svgcolor,
+                    BlendMode.srcIn,
+                  ), // optional color
                 ),
               ],
             ),
           ],
         ),
-      ]));
+      ],
+    ),
+  );
 }

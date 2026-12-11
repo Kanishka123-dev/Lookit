@@ -4,6 +4,7 @@ import 'package:makkalcalendar/NewSplashscreen.dart';
 import 'package:makkalcalendar/Providers/Authprovider.dart';
 import 'package:makkalcalendar/Providers/Channelprovider.dart';
 import 'package:makkalcalendar/Providers/Followprovider.dart';
+import 'package:makkalcalendar/Providers/PremiumProvider.dart';
 import 'package:makkalcalendar/Providers/calendar_provider.dart';
 import 'package:makkalcalendar/Providers/Collegeprovider.dart';
 import 'package:makkalcalendar/Providers/home_provider.dart';
@@ -58,11 +59,13 @@ late FirebaseMessaging messaging;
 // }
 
 Future<void> notificationTapBackground(
-    NotificationResponse notificationResponse) async {
+  NotificationResponse notificationResponse,
+) async {
   if (notificationResponse.payload == null) return;
 
-  final Map<String, dynamic> notificationData =
-      jsonDecode(notificationResponse.payload!);
+  final Map<String, dynamic> notificationData = jsonDecode(
+    notificationResponse.payload!,
+  );
 
   Constants.notificationType = notificationData["notification_type"];
 
@@ -124,7 +127,10 @@ initializePushNotification() async {
   });
 
   messaging.setForegroundNotificationPresentationOptions(
-      alert: true, badge: true, sound: true);
+    alert: true,
+    badge: true,
+    sound: true,
+  );
   messaging.getInitialMessage().then((RemoteMessage? message) async {
     if (message != null) {
       Constants.notificationType = message.data["notification_type"];
@@ -135,13 +141,14 @@ initializePushNotification() async {
   });
 
   channel = const AndroidNotificationChannel(
-      'makkal-calendar', // id
-      'makkal-calendar', // title
-      importance: Importance.high,
-      enableLights: true,
-      enableVibration: true,
-      showBadge: true,
-      playSound: true);
+    'makkal-calendar', // id
+    'makkal-calendar', // title
+    importance: Importance.high,
+    enableLights: true,
+    enableVibration: true,
+    showBadge: true,
+    playSound: true,
+  );
 
   const android = AndroidInitializationSettings('@mipmap/ic_notification');
   const iOS = DarwinInitializationSettings();
@@ -171,8 +178,11 @@ initializePushNotification() async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  WidgetsBinding.instance.addObserver(AppLifecycleObserver());
-  await MobileAds.instance.initialize();
+  // WidgetsBinding.instance.addObserver(AppLifecycleObserver());
+  // await MobileAds.instance.initialize();
+  // await MobileAds.instance.updateRequestConfiguration(
+  //   RequestConfiguration(testDeviceIds: ['E868F2FAFF90CAF85C4278442B929496']),
+  // );
   await NotificationAPI.instance.init();
 
   SystemChrome.setSystemUIOverlayStyle(
@@ -201,11 +211,13 @@ void main() async {
 
   if (Platform.isAndroid) {
     await Firebase.initializeApp(
-        options: const FirebaseOptions(
-            apiKey: "AIzaSyCGb7jt6Rt9BKvhi_wTx_Of4zMwJRPEkOg",
-            appId: "1:418591956683:android:992e6800ef1eba9919c54e",
-            messagingSenderId: "418591956683",
-            projectId: "makkal-calendar"));
+      options: const FirebaseOptions(
+        apiKey: "AIzaSyCGb7jt6Rt9BKvhi_wTx_Of4zMwJRPEkOg",
+        appId: "1:418591956683:android:992e6800ef1eba9919c54e",
+        messagingSenderId: "418591956683",
+        projectId: "makkal-calendar",
+      ),
+    );
   } else if (Platform.isIOS) {
     await Firebase.initializeApp();
   }
@@ -216,58 +228,72 @@ void main() async {
     e.printError();
   }
 
-  runApp(MultiProvider(
+  runApp(
+    MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => HomeProvider()),
         ChangeNotifierProvider(create: (_) => CalendarProvider()),
         ChangeNotifierProvider(create: (_) => FollowStore()),
         ChangeNotifierProvider(create: (_) => Channelstore()),
         ChangeNotifierProvider(create: (_) => fetchAuthprovider()),
+        // ChangeNotifierProvider(create: (_) => PremiumProvider()),
         ChangeNotifierProvider(create: (_) => Collegeprovider()),
+        ChangeNotifierProvider<PremiumProvider>(
+          lazy: false,
+          create: (_) {
+            debugPrint('🔥 PREMIUM PROVIDER CREATED SUCCESSFULLY');
+            return PremiumProvider();
+          },
+        ),
         ChangeNotifierProvider(
-            create: (context) => BaseProvider(context, "", "")),
+          create: (context) => BaseProvider(context, "", ""),
+        ),
       ],
       child: ValueListenableBuilder(
-          valueListenable: ThemeStore.isDarkNotifier,
-          builder: (_, isDark, __) {
-            return GetMaterialApp(
-              debugShowCheckedModeBanner: false,
-              title: 'Lookit',
-              color: AppColor.colorPrimary,
-              localizationsDelegates: const [
-                FlutterQuillLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
-              supportedLocales: const [Locale('en', ''), Locale('ta', '')],
-              theme: ThemeData(
-                primaryColor: AppColor.colorPrimary,
-                checkboxTheme: CheckboxThemeData(
-                    visualDensity: zeroVisualDensity(),
-                    fillColor: MaterialStateProperty.resolveWith((states) {
-                      if (states.contains(MaterialState.selected)) {
-                        return AppColor.colorPrimary;
-                      }
-                      return AppColor.colorWhite;
-                    }),
-                    checkColor: MaterialStateProperty.resolveWith((states) {
-                      return AppColor.colorWhite;
-                    })),
-                radioTheme: RadioThemeData(
-                  fillColor: MaterialStateProperty.resolveWith((states) {
-                    if (states.contains(MaterialState.selected)) {
-                      return AppColor.colorPrimary;
-                    }
-                    return AppColor.colorGray;
-                  }),
-                  visualDensity: zeroVisualDensity(),
-                ),
-                useMaterial3: true,
+        valueListenable: ThemeStore.isDarkNotifier,
+        builder: (_, isDark, __) {
+          return GetMaterialApp(
+            debugShowCheckedModeBanner: false,
+            title: 'Lookit',
+            color: AppColor.colorPrimary,
+            localizationsDelegates: const [
+              FlutterQuillLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: const [Locale('en', ''), Locale('ta', '')],
+            theme: ThemeData(
+              primaryColor: AppColor.colorPrimary,
+              checkboxTheme: CheckboxThemeData(
+                visualDensity: zeroVisualDensity(),
+                fillColor: MaterialStateProperty.resolveWith((states) {
+                  if (states.contains(MaterialState.selected)) {
+                    return AppColor.colorPrimary;
+                  }
+                  return AppColor.colorWhite;
+                }),
+                checkColor: MaterialStateProperty.resolveWith((states) {
+                  return AppColor.colorWhite;
+                }),
               ),
-              home: const NewSplashscreen(),
-            );
-          })));
+              radioTheme: RadioThemeData(
+                fillColor: MaterialStateProperty.resolveWith((states) {
+                  if (states.contains(MaterialState.selected)) {
+                    return AppColor.colorPrimary;
+                  }
+                  return AppColor.colorGray;
+                }),
+                visualDensity: zeroVisualDensity(),
+              ),
+              useMaterial3: true,
+            ),
+            home: const NewSplashscreen(),
+          );
+        },
+      ),
+    ),
+  );
   // child: GetMaterialApp(
   //   debugShowCheckedModeBanner: false,
   //   debugShowMaterialGrid: false,

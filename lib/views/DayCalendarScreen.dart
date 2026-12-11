@@ -1,11 +1,13 @@
- import 'dart:async';
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:intl/intl.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/controllers/get_benner_list_controller.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppStyle.dart';
@@ -55,14 +57,42 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
   List<RasiDailyData> offlineRasiDailyList = [];
   final ScreenshotController _screenshotController = ScreenshotController();
 
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
+
   @override
   void initState() {
     super.initState();
     selectedDate = widget.mainDate;
     loadMonth();
+    _loadBannerAd();
   }
-
-
 
   Future<void> loadMonth() async {
     // Load the JSON file from assets
@@ -71,8 +101,9 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
   }
 
   Future<void> loadResiDatum() async {
-    final String jsonString = await rootBundle
-        .loadString('assets/json/2025YearJson/RasiHoroscope48.json');
+    final String jsonString = await rootBundle.loadString(
+      'assets/json/2025YearJson/RasiHoroscope48.json',
+    );
 
     final jsonData = json.decode(jsonString);
     RasiTableModel data = RasiTableModel.fromJson(jsonData);
@@ -84,8 +115,9 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
       _isDateLoading = true;
     });
 
-    final String response = await rootBundle
-        .loadString('assets/json/homeScreenJson/$date-Home.json');
+    final String response = await rootBundle.loadString(
+      'assets/json/homeScreenJson/$date-Home.json',
+    );
     final Map<String, dynamic> data = jsonDecode(response);
 
     final List<dynamic> rasidailyJson = data['rasiDaily'];
@@ -95,15 +127,17 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
     setState(() {
       dailyInfo = DailyInfo.fromJson(data['dailyInfo']);
       offlineSunmoon = SunmoonData.fromJson(data['sunmoon']);
-      offlinePanchangamInfo =
-          PanchangamInfoData.fromJson(data['panchangamInfo']);
+      offlinePanchangamInfo = PanchangamInfoData.fromJson(
+        data['panchangamInfo'],
+      );
       offlineHomedates = HomedateDate.fromJson(data['homedates']);
       offlineCustomData = CustomDataData.fromJson(data['customData']);
       inaspiciousDay = InaspiciousDay.fromJson(data['inaspiciousDay']);
       offlinePanchangam = PanchangamData.fromJson(data['panchangam']);
       if (data['chandrastamamRasi'].toString() != "[]") {
-        offlienChandrastamamRasi =
-            ChandrastamamRasiData.fromJson(data['chandrastamamRasi']);
+        offlienChandrastamamRasi = ChandrastamamRasiData.fromJson(
+          data['chandrastamamRasi'],
+        );
       }
 
       if (offlinePanchangamInfo != []) {
@@ -112,8 +146,9 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
       offlineChandrastamamList = chandrastamamJson
           .map((json) => ChandrastamamData.fromJson(json))
           .toList();
-      offlineRasiDailyList =
-          rasidailyJson.map((json) => RasiDailyData.fromJson(json)).toList();
+      offlineRasiDailyList = rasidailyJson
+          .map((json) => RasiDailyData.fromJson(json))
+          .toList();
       _isDateLoading = false;
     });
   }
@@ -123,14 +158,16 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
     super.dispose();
   }
 
-  GetBennerListController getBannerListController =
-      Get.put(GetBennerListController());
+  GetBennerListController getBannerListController = Get.put(
+    GetBennerListController(),
+  );
   var _currentIndex = 0;
 
   int selectedMonthId =
       convertToInteger(DateFormat('MM').format(DateTime.now())) - 1;
-  int selectedYear =
-      convertToInteger(DateFormat('yyyy').format(DateTime.now()));
+  int selectedYear = convertToInteger(
+    DateFormat('yyyy').format(DateTime.now()),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -139,15 +176,10 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-         
           surfaceTintColor: AppColor.colorWhite,
           elevation: 3,
           leading: IconButton(
-            icon: Image.asset(
-              AppImage.lookitnavback,
-              height: 24,
-              width: 24,
-            ),
+            icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
             // icon: const Icon(Icons.arrow_back, color: AppColor.colorPrimary),
             onPressed: () {
               navigatePop(context);
@@ -155,8 +187,10 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
           ),
           title: Text(
             "மக்கள் நாட்காட்டி",
-            style: AppStyle.txtTitle
-                .copyWith(fontSize: 20, color: AppColor.colorPrimary),
+            style: AppStyle.txtTitle.copyWith(
+              fontSize: 20,
+              color: AppColor.colorPrimary,
+            ),
           ),
           actions: [
             InkWell(
@@ -186,10 +220,7 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
                 height: 45,
                 width: 45,
                 child: Center(
-                  child: const Icon(
-                    Icons.share,
-                    color: AppColor.colorPrimary,
-                  ),
+                  child: const Icon(Icons.share, color: AppColor.colorPrimary),
                 ),
               ),
             ),
@@ -284,20 +315,20 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
                   bottom: 5,
                 ),
                 decoration: BoxDecoration(
-                    color: AppColor.colorPrimary,
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(10),
-                      topRight: Radius.circular(10),
-                      bottomLeft: Radius.circular(10),
-                      bottomRight: Radius.circular(10),
-                    )),
+                  color: AppColor.colorPrimary,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(10),
+                    topRight: Radius.circular(10),
+                    bottomLeft: Radius.circular(10),
+                    bottomRight: Radius.circular(10),
+                  ),
+                ),
                 // borderRadius: const BorderRadius.all(Radius.circular(10))),
                 width: double.maxFinite,
                 child: Row(
                   // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const SizedBox(width: 10),
-                    
 
                     InkWell(
                       onTap: () {
@@ -318,40 +349,42 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
                       ),
                     ),
                     Expanded(
-                        child: (offlineHomedates == null)
-                            ? Container()
-                            : Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      if (!_isDateLoading) ...[
-                                        Text(
-                                          '${offlineHomedates?.engMonth} - ${offlineHomedates?.tamilWeekDay}',
-                                          textAlign: TextAlign.center,
-                                          style: AppStyle.textAppStyle.copyWith(
-                                            color: AppColor.colortextyellow,
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.w700,
-                                          ),
+                      child: (offlineHomedates == null)
+                          ? Container()
+                          : Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    if (!_isDateLoading) ...[
+                                      Text(
+                                        '${offlineHomedates?.engMonth} - ${offlineHomedates?.tamilWeekDay}',
+                                        textAlign: TextAlign.center,
+                                        style: AppStyle.textAppStyle.copyWith(
+                                          color: AppColor.colortextyellow,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w700,
                                         ),
-                                      ],
+                                      ),
                                     ],
+                                  ],
+                                ),
+                                Text(
+                                  AppDateUtils.formatDateFromString(
+                                    selectedDate,
+                                    AppDateUtils.DatePattern9,
                                   ),
-                                  Text(
-                                    AppDateUtils.formatDateFromString(
-                                        selectedDate,
-                                        AppDateUtils.DatePattern9),
-                                    style: AppStyle.textAppStyle.copyWith(
-                                      color: AppColor.colorwhite,
-                                      fontSize: 34,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                  style: AppStyle.textAppStyle.copyWith(
+                                    color: AppColor.colorwhite,
+                                    fontSize: 34,
+                                    fontWeight: FontWeight.bold,
                                   ),
-                                ],
-                              )),
+                                ),
+                              ],
+                            ),
+                    ),
                     InkWell(
                       onTap: () {
                         setState(() {
@@ -374,7 +407,7 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
                   ],
                 ),
               ),
-              Expanded(child: loadDayView(context))
+              Expanded(child: loadDayView(context)),
             ],
           ),
         ),
@@ -384,103 +417,108 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
 
   loadContainer1() {
     return Container(
-        // padding: EdgeInsets.all(2),
-        margin: EdgeInsets.only(left: 10, right: 10, bottom: 5),
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColor.colorBlack, width: 0.5),
-          // color: AppColor.colorparigreen.withOpacity(0.9),
-          borderRadius: BorderRadius.circular(5),
-        ),
-        child: Column(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                color: AppColor.colorparigreen.withOpacity(0.9),
-                borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(5), topRight: Radius.circular(5)),
+      // padding: EdgeInsets.all(2),
+      margin: EdgeInsets.only(left: 10, right: 10, bottom: 5),
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColor.colorBlack, width: 0.5),
+        // color: AppColor.colorparigreen.withOpacity(0.9),
+        borderRadius: BorderRadius.circular(5),
+      ),
+      child: Column(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              color: AppColor.colorparigreen.withOpacity(0.9),
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(5),
+                topRight: Radius.circular(5),
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Container(
-                    // color: Colors.amber,
-                    width: MediaQuery.of(context).size.width / 3,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Container(
+                  // color: Colors.amber,
+                  width: MediaQuery.of(context).size.width / 3,
+                  child: Center(
+                    child: appText(
+                      text: '${offlinePanchangamInfo!.tmonth}',
+                      style: AppStyle.textAppStyle.copyWith(
+                        color: AppColor.colorwhite,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+                // SizedBox(
+                //   width: 10,
+                // ),
+                Container(
+                  // color: Colors.amber,
+                  margin: EdgeInsets.all(2),
+                  width: MediaQuery.of(context).size.width / 6,
+                  child: Container(
+                    // width: 10,
+                    decoration: BoxDecoration(
+                      color: AppColor.colorWhite,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                     child: Center(
                       child: appText(
-                        text: '${offlinePanchangamInfo!.tmonth}',
+                        text: '${offlinePanchangamInfo!.tdate}',
+                        textAlign: TextAlign.center,
                         style: AppStyle.textAppStyle.copyWith(
-                          color: AppColor.colorwhite,
-                          fontSize: 14,
+                          color: AppColor.colorPrimary,
+                          fontSize: 26,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
                   ),
-                  // SizedBox(
-                  //   width: 10,
-                  // ),
-                  Container(
-                    // color: Colors.amber,
-                    margin: EdgeInsets.all(2),
-                    width: MediaQuery.of(context).size.width / 6,
-                    child: Container(
-                      // width: 10,
-                      decoration: BoxDecoration(
-                        color: AppColor.colorWhite,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Center(
-                        child: appText(
-                          text: '${offlinePanchangamInfo!.tdate}',
-                          textAlign: TextAlign.center,
-                          style: AppStyle.textAppStyle.copyWith(
-                            color: AppColor.colorPrimary,
-                            fontSize: 26,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
+                ),
+
+                Container(
+                  // color: Colors.amber,
+                  width: MediaQuery.of(context).size.width / 3,
+                  child: Center(
+                    child: appText(
+                      text: '${offlinePanchangamInfo!.tyear}',
+                      style: AppStyle.textAppStyle.copyWith(
+                        color: AppColor.colorwhite,
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
+                ),
 
-                  Container(
-                    // color: Colors.amber,
-                    width: MediaQuery.of(context).size.width / 3,
-                    child: Center(
-                      child: appText(
-                        text: '${offlinePanchangamInfo!.tyear}',
-                        style: AppStyle.textAppStyle.copyWith(
-                          color: AppColor.colorwhite,
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  // SizedBox(
-                  //   width: 10,
-                  // ),
-                ],
+                // SizedBox(
+                //   width: 10,
+                // ),
+              ],
+            ),
+          ),
+          Divider(
+            height: 10,
+            color: AppColor.colorWhite,
+            indent: 10,
+            endIndent: 10,
+            thickness: 1,
+          ),
+          if (offlinePanchangamInfo!.thithiimages.toString().isNotEmpty) ...[
+            Container(
+              // color: Colors.amber,
+              width: MediaQuery.of(context).size.width,
+              child: formatDayType(
+                offlinePanchangamInfo!.thithiimages.toString(),
+                muhurtham,
               ),
             ),
-            Divider(
-              height: 10,
-              color: AppColor.colorWhite,
-              indent: 10,
-              endIndent: 10,
-              thickness: 1,
-            ),
-            if (offlinePanchangamInfo!.thithiimages.toString().isNotEmpty) ...[
-              Container(
-                // color: Colors.amber,
-                width: MediaQuery.of(context).size.width,
-                child: formatDayType(
-                    offlinePanchangamInfo!.thithiimages.toString(), muhurtham),
-              )
-            ],
           ],
-        ));
+        ],
+      ),
+    );
   }
 
   loadContainer2() {
@@ -548,23 +586,25 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
             children: [
               if (dailyInfo!.dayDetails.toString() != "") ...[
                 appText(
-                    text: dailyInfo!.dayDetails,
-                    style: AppStyle.textStyleSemiBold
-                        .copyWith(fontSize: 12, color: AppColor.colorBlack),
-                    textAlign: TextAlign.center)
+                  text: dailyInfo!.dayDetails,
+                  style: AppStyle.textStyleSemiBold.copyWith(
+                    fontSize: 12,
+                    color: AppColor.colorBlack,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
               ],
               if (dailyInfo!.subDays != "") ...[
-                Divider(
-                  height: 16,
-                  color: AppColor.colorWhite,
-                  thickness: 1,
-                ),
+                Divider(height: 16, color: AppColor.colorWhite, thickness: 1),
                 appText(
-                    text: dailyInfo!.subDays,
-                    textAlign: TextAlign.center,
-                    style: AppStyle.textStyleSemiBold
-                        .copyWith(fontSize: 12, color: AppColor.colorBlack)),
-              ]
+                  text: dailyInfo!.subDays,
+                  textAlign: TextAlign.center,
+                  style: AppStyle.textStyleSemiBold.copyWith(
+                    fontSize: 12,
+                    color: AppColor.colorBlack,
+                  ),
+                ),
+              ],
             ],
           ),
         ),
@@ -580,24 +620,24 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
           child: Row(
             children: [
               Expanded(
-                  child: formatNerams(
-                      "நல்ல நேரம்",
-                      "காலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.nneramMrg),
-                      "மாலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.nneramEve),
-                      AppColor.colorparigreen,
-                      Color(0xFF4EC95C).withOpacity(0.5))),
+                child: formatNerams(
+                  "நல்ல நேரம்",
+                  "காலை: " + formatNeramTime(offlinePanchangamInfo!.nneramMrg),
+                  "மாலை: " + formatNeramTime(offlinePanchangamInfo!.nneramEve),
+                  AppColor.colorparigreen,
+                  Color(0xFF4EC95C).withOpacity(0.5),
+                ),
+              ),
               SizedBox(width: 10),
               Expanded(
-                  child: formatNerams(
-                      "கௌரி நல்ல நேரம்",
-                      "காலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.gneramMrg),
-                      "மாலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.gneramEve),
-                      AppColor.colorparigreen,
-                      Color(0xFF4EC95C).withOpacity(0.5)))
+                child: formatNerams(
+                  "கௌரி நல்ல நேரம்",
+                  "காலை: " + formatNeramTime(offlinePanchangamInfo!.gneramMrg),
+                  "மாலை: " + formatNeramTime(offlinePanchangamInfo!.gneramEve),
+                  AppColor.colorparigreen,
+                  Color(0xFF4EC95C).withOpacity(0.5),
+                ),
+              ),
             ],
           ),
         ),
@@ -606,22 +646,31 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
           child: Row(
             children: [
               Expanded(
-                  child: formatNerams1("இராகு", inaspiciousDay!.ragu.toString(),
-                      AppColor.colorWhite, Color(0xFF515839))),
+                child: formatNerams1(
+                  "இராகு",
+                  inaspiciousDay!.ragu.toString(),
+                  AppColor.colorWhite,
+                  Color(0xFF515839),
+                ),
+              ),
               SizedBox(width: 5),
               Expanded(
-                  child: formatNerams1(
-                      "குளிகை",
-                      inaspiciousDay!.kuligai.toString(),
-                      AppColor.colorWhite,
-                      Color(0xFFFFB606))),
+                child: formatNerams1(
+                  "குளிகை",
+                  inaspiciousDay!.kuligai.toString(),
+                  AppColor.colorWhite,
+                  Color(0xFFFFB606),
+                ),
+              ),
               SizedBox(width: 5),
               Expanded(
-                  child: formatNerams1(
-                      "எமகண்டம்",
-                      inaspiciousDay!.yama.toString(),
-                      AppColor.colorWhite,
-                      Color(0xFF981414)))
+                child: formatNerams1(
+                  "எமகண்டம்",
+                  inaspiciousDay!.yama.toString(),
+                  AppColor.colorWhite,
+                  Color(0xFF981414),
+                ),
+              ),
             ],
           ),
         ),
@@ -648,42 +697,50 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
                   children: [
                     Expanded(
                       child: Container(
-                          padding: EdgeInsets.all(12),
-                          decoration: const BoxDecoration(
-                              border: Border(
-                                  right:
-                                      BorderSide(color: AppColor.colorGray))),
-                          child: Column(
-                            children: [
-                              appText(
-                                  text: "சூரியோதயம்",
-                                  style: AppStyle.txtFieldHeader
-                                      .copyWith(color: AppColor.colorPrimary)),
-                              SizedBox(height: 5),
-                              appText(
-                                text: dailyInfo!.sunrise + " AM",
-                                style: AppStyle.txtFieldValue,
-                              )
-                            ],
-                          )),
+                        padding: EdgeInsets.all(12),
+                        decoration: const BoxDecoration(
+                          border: Border(
+                            right: BorderSide(color: AppColor.colorGray),
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            appText(
+                              text: "சூரியோதயம்",
+                              style: AppStyle.txtFieldHeader.copyWith(
+                                color: AppColor.colorPrimary,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            appText(
+                              text: dailyInfo!.sunrise + " AM",
+                              style: AppStyle.txtFieldValue,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                     Expanded(
                       child: Container(
                         padding: EdgeInsets.all(12),
                         decoration: const BoxDecoration(
-                            border: Border(
-                                left: BorderSide(color: Colors.transparent))),
+                          border: Border(
+                            left: BorderSide(color: Colors.transparent),
+                          ),
+                        ),
                         child: Column(
                           children: [
                             appText(
-                                text: "கரணன்",
-                                style: AppStyle.txtFieldHeader
-                                    .copyWith(color: AppColor.colorPrimary)),
+                              text: "கரணன்",
+                              style: AppStyle.txtFieldHeader.copyWith(
+                                color: AppColor.colorPrimary,
+                              ),
+                            ),
                             SizedBox(height: 5),
                             appText(
                               text: dailyInfo!.karanan.replaceAll("-", " - "),
                               style: AppStyle.txtFieldValue,
-                            )
+                            ),
                           ],
                         ),
                       ),
@@ -698,46 +755,53 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
                   children: [
                     Expanded(
                       child: Container(
-                          padding: EdgeInsets.all(12),
-                          decoration: const BoxDecoration(
-                              border: Border(
-                                  right:
-                                      BorderSide(color: AppColor.colorGray))),
-                          child: Column(
-                            children: [
-                              appText(
-                                  text: "சூலம்",
-                                  style: AppStyle.txtFieldHeader
-                                      .copyWith(color: AppColor.colorPrimary)),
-                              SizedBox(height: 5),
-                              appText(
-                                text: dailyInfo!.sulam,
-                                style: AppStyle.txtFieldValue,
-                              )
-                            ],
-                          )),
+                        padding: EdgeInsets.all(12),
+                        decoration: const BoxDecoration(
+                          border: Border(
+                            right: BorderSide(color: AppColor.colorGray),
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            appText(
+                              text: "சூலம்",
+                              style: AppStyle.txtFieldHeader.copyWith(
+                                color: AppColor.colorPrimary,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            appText(
+                              text: dailyInfo!.sulam,
+                              style: AppStyle.txtFieldValue,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                     Expanded(
                       child: Container(
-                          padding: EdgeInsets.all(12),
-                          decoration: const BoxDecoration(
-                            border: Border(
-                              left: BorderSide(color: Colors.transparent),
-                            ),
+                        padding: EdgeInsets.all(12),
+                        decoration: const BoxDecoration(
+                          border: Border(
+                            left: BorderSide(color: Colors.transparent),
                           ),
-                          child: Column(
-                            children: [
-                              appText(
-                                  text: "பரிகாரம்",
-                                  style: AppStyle.txtFieldHeader
-                                      .copyWith(color: AppColor.colorPrimary)),
-                              SizedBox(height: 5),
-                              appText(
-                                text: dailyInfo!.parikaram,
-                                style: AppStyle.txtFieldValue,
-                              )
-                            ],
-                          )),
+                        ),
+                        child: Column(
+                          children: [
+                            appText(
+                              text: "பரிகாரம்",
+                              style: AppStyle.txtFieldHeader.copyWith(
+                                color: AppColor.colorPrimary,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            appText(
+                              text: dailyInfo!.parikaram,
+                              style: AppStyle.txtFieldValue,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -756,36 +820,47 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(width: 12),
-                formatDayNathachathiramThithi('assets/panjangam/star.png',
-                    'நட்சத்திரம்', dailyInfo!.starDetails.toString()),
-                const Divider(height: 25),
-                formatDayNathachathiramThithi('assets/panjangam/thithi.png',
-                    'திதி', offlinePanchangam!.info!.tithi.toString()),
+                formatDayNathachathiramThithi(
+                  'assets/panjangam/star.png',
+                  'நட்சத்திரம்',
+                  dailyInfo!.starDetails.toString(),
+                ),
                 const Divider(height: 25),
                 formatDayNathachathiramThithi(
-                    'assets/panjangam/santhirahtamam.png',
-                    'நாமயோகம்',
-                    dailyInfo!.namyogam.toString()),
+                  'assets/panjangam/thithi.png',
+                  'திதி',
+                  offlinePanchangam!.info!.tithi.toString(),
+                ),
                 const Divider(height: 25),
                 formatDayNathachathiramThithi(
-                    'assets/panjangam/santhirahtamam.png',
-                    'அமிர்தாதி யோகம்',
-                    dailyInfo!.amirthathiyogam.toString()),
+                  'assets/panjangam/santhirahtamam.png',
+                  'நாமயோகம்',
+                  dailyInfo!.namyogam.toString(),
+                ),
                 const Divider(height: 25),
                 formatDayNathachathiramThithi(
-                    'assets/panjangam/santhirahtamam.png',
-                    'கரணம்',
-                    dailyInfo!.karanamDetails.toString()),
+                  'assets/panjangam/santhirahtamam.png',
+                  'அமிர்தாதி யோகம்',
+                  dailyInfo!.amirthathiyogam.toString(),
+                ),
                 const Divider(height: 25),
                 formatDayNathachathiramThithi(
-                    'assets/panjangam/santhirahtamam.png',
-                    'நேத்திரம்',
-                    dailyInfo!.nethiram.toString()),
+                  'assets/panjangam/santhirahtamam.png',
+                  'கரணம்',
+                  dailyInfo!.karanamDetails.toString(),
+                ),
                 const Divider(height: 25),
                 formatDayNathachathiramThithi(
-                    'assets/panjangam/santhirahtamam.png',
-                    'ஜீவன்',
-                    dailyInfo!.jeevan.toString()),
+                  'assets/panjangam/santhirahtamam.png',
+                  'நேத்திரம்',
+                  dailyInfo!.nethiram.toString(),
+                ),
+                const Divider(height: 25),
+                formatDayNathachathiramThithi(
+                  'assets/panjangam/santhirahtamam.png',
+                  'ஜீவன்',
+                  dailyInfo!.jeevan.toString(),
+                ),
                 const SizedBox(width: 12),
               ],
             ),
@@ -819,18 +894,20 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
                           color: AppColor.headerBar,
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Column(
-                            children: [
-                              Text(
-                                "சந்திராஷ்டமம் ராசி",
-                                style: AppStyle.txtFieldHeader
-                                    .copyWith(color: AppColor.colorBlack),
-                              ),
-                            ],
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "சந்திராஷ்டமம் ராசி",
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.colorBlack,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                       IntrinsicHeight(
                         child: Row(
@@ -840,14 +917,16 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
                             Expanded(
                               flex: 3,
                               child: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 10),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 10,
+                                ),
                                 child: Text(
                                   textAlign: TextAlign.center,
                                   offlienChandrastamamRasi!.rashiName
                                       .toString(),
-                                  style: AppStyle.txtFieldHeader
-                                      .copyWith(color: AppColor.prPurple),
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.prPurple,
+                                  ),
                                 ),
                               ),
                             ),
@@ -858,28 +937,26 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const SizedBox(
-                                    height: 10,
-                                  ),
+                                  const SizedBox(height: 10),
                                   Padding(
                                     padding: const EdgeInsets.all(5),
                                     child: Text(
-                                        "${offlienChandrastamamRasi!.startDate},${offlienChandrastamamRasi!.startTime}",
-                                        style: AppStyle.txtFieldValue),
+                                      "${offlienChandrastamamRasi!.startDate},${offlienChandrastamamRasi!.startTime}",
+                                      style: AppStyle.txtFieldValue,
+                                    ),
                                   ),
                                   const Divider(),
                                   Padding(
                                     padding: const EdgeInsets.all(5),
                                     child: Text(
-                                        "${offlienChandrastamamRasi!.endDate},${offlienChandrastamamRasi!.endTime}",
-                                        style: AppStyle.txtFieldValue),
+                                      "${offlienChandrastamamRasi!.endDate},${offlienChandrastamamRasi!.endTime}",
+                                      style: AppStyle.txtFieldValue,
+                                    ),
                                   ),
-                                  const SizedBox(
-                                    height: 10,
-                                  ),
+                                  const SizedBox(height: 10),
                                 ],
                               ),
-                            )
+                            ),
                           ],
                         ),
                       ),
@@ -897,8 +974,9 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
         ? Container(
             margin: const EdgeInsets.only(left: 10, right: 10, bottom: 10),
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColor.colorBlack, width: 1)),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppColor.colorBlack, width: 1),
+            ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -915,36 +993,40 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
                           color: Color(0xFF515839),
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Column(
-                            children: [
-                              Text(
-                                "சந்திராஷ்டமம்",
-                                style: AppStyle.txtFieldHeader
-                                    .copyWith(color: AppColor.colorWhite),
-                              ),
-                            ],
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "சந்திராஷ்டமம்",
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.colorWhite,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                       Container(
                         decoration: const BoxDecoration(
                           color: Color(0xFFFFE9D1),
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Column(
-                            children: [
-                              Text(
-                                "நட்சத்திரம்",
-                                style: AppStyle.txtFieldHeader
-                                    .copyWith(color: AppColor.colorPrimary),
-                              ),
-                            ],
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "நட்சத்திரம்",
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.colorPrimary,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                       ListView.separated(
                         physics: const NeverScrollableScrollPhysics(),
@@ -963,19 +1045,18 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
                                   padding: const EdgeInsets.all(15),
                                   child: Text(
                                     textAlign: TextAlign.center,
-                                    offlineChandrastamamList[index]
-                                        .details
+                                    offlineChandrastamamList[index].details
                                         .toString()
                                         .replaceAll(RegExp(r','), '')
                                         .trim(),
                                     style: AppStyle.txtFieldValue,
                                   ),
                                 ),
-                              )
+                              ),
                             ],
                           );
                         },
-                      )
+                      ),
                     ],
                   ),
                 ),
@@ -990,9 +1071,7 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
       margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
       decoration: BoxDecoration(
         border: Border.all(color: AppColor.colorBlack, width: 1),
-        borderRadius: BorderRadius.all(
-          Radius.circular(10),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(10)),
       ),
       child: Column(
         children: [
@@ -1005,18 +1084,20 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
               color: AppColor.colorsecondPrimary,
             ),
             child: Center(
-                child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              child: Column(
-                children: [
-                  Text(
-                    "ராசி பலன்",
-                    style: AppStyle.txtFieldHeader
-                        .copyWith(color: AppColor.colorthirdPrimary),
-                  ),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Column(
+                  children: [
+                    Text(
+                      "ராசி பலன்",
+                      style: AppStyle.txtFieldHeader.copyWith(
+                        color: AppColor.colorthirdPrimary,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            )),
+            ),
           ),
           Column(
             children: [
@@ -1060,9 +1141,9 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
                   formatRasiPalan(offlineRasiDailyList[10]),
                   formatRasiPalan(offlineRasiDailyList[11]),
                 ],
-              )
+              ),
             ],
-          )
+          ),
         ],
       ),
     );
@@ -1076,10 +1157,7 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
               gradient: LinearGradient(
-                colors: [
-                  Color(0xFFFFA585),
-                  Color(0xFFFFEDA0),
-                ],
+                colors: [Color(0xFFFFA585), Color(0xFFFFEDA0)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -1088,9 +1166,10 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
             child: Column(
               children: [
                 appText(
-                    text: dailyInfo!.subDays,
-                    textAlign: TextAlign.center,
-                    style: AppStyle.txtFieldHeader.copyWith(fontSize: 12)),
+                  text: dailyInfo!.subDays,
+                  textAlign: TextAlign.center,
+                  style: AppStyle.txtFieldHeader.copyWith(fontSize: 12),
+                ),
               ],
             ),
           )
@@ -1112,14 +1191,17 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
             loadContainer6(),
             loadContainer8(),
             formatRasiTable(
-                context,
-                selectedDate,
-                offlinePanchangamInfo!.tyear.toString(),
-                offlinePanchangamInfo!.tmonth.toString(),
-                offlinePanchangamInfo!.tdate.toString()),
+              context,
+              selectedDate,
+              offlinePanchangamInfo!.tyear.toString(),
+              offlinePanchangamInfo!.tmonth.toString(),
+              offlinePanchangamInfo!.tdate.toString(),
+              isBannerAdReady: _isBannerAdReady,
+              bannerAd: _bannerAd,
+            ),
             // loadContainer9(),
             SizedBox(height: 25),
-          ]
+          ],
         ],
       ),
     );
@@ -1132,32 +1214,37 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
     screenshotController!
         .capture(delay: const Duration(milliseconds: 10))
         .then((capturedImage) async {
-      String appName = 'மக்கள் நாட்காட்டி மூலம் பகிரப்பட்டது';
-      String baseURL =
-          'http://play.google.com/store/apps/details?id=com.makkal.calendar';
-      try {
-        Uint8List? capturedImage = await screenshotController.capture(
-          delay: const Duration(milliseconds: 10),
-        );
+          String appName = 'மக்கள் நாட்காட்டி மூலம் பகிரப்பட்டது';
+          String baseURL =
+              'http://play.google.com/store/apps/details?id=com.makkal.calendar';
+          try {
+            Uint8List? capturedImage = await screenshotController.capture(
+              delay: const Duration(milliseconds: 10),
+            );
 
-        if (capturedImage != null) {
-          final directory = await getTemporaryDirectory();
-          final imagePath =
-              await File('${directory.path}/captured_widget.png').create();
-          await imagePath.writeAsBytes(capturedImage);
+            if (capturedImage != null) {
+              final directory = await getTemporaryDirectory();
+              final imagePath = await File(
+                '${directory.path}/captured_widget.png',
+              ).create();
+              await imagePath.writeAsBytes(capturedImage);
 
-          setState(() {
-            isShareLoading = false;
-          });
-          Share.shareXFiles([XFile(imagePath.path, mimeType: 'image/png')],
-              text: '$appName\n$baseURL', subject: 'மக்கள் நாட்காட்டி');
-        }
-      } catch (e) {
-        print("Error capturing image: $e");
-      }
-    }).catchError((onError) {
-      print(onError);
-    });
+              setState(() {
+                isShareLoading = false;
+              });
+              Share.shareXFiles(
+                [XFile(imagePath.path, mimeType: 'image/png')],
+                text: '$appName\n$baseURL',
+                subject: 'மக்கள் நாட்காட்டி',
+              );
+            }
+          } catch (e) {
+            print("Error capturing image: $e");
+          }
+        })
+        .catchError((onError) {
+          print(onError);
+        });
   }
 
   Future<String?> showBottomSheetCalendar({required context}) async {
@@ -1178,16 +1265,25 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
             initialPage: Constants.currentMonthIndex,
           ),
           selectedDate: selectedDate,
-          onSelectDate: (BuildContext context, String returnDate,
-              List<SpecialDay> specialDay) {
-            setState(() {
-              toast(returnDate);
-              selectedDate = returnDate;
-              Navigator.of(context).pop();
-            });
-          },
-          onMonthChange: (BuildContext context, int month, String monthName,
-              String year) {},
+          onSelectDate:
+              (
+                BuildContext context,
+                String returnDate,
+                List<SpecialDay> specialDay,
+              ) {
+                setState(() {
+                  toast(returnDate);
+                  selectedDate = returnDate;
+                  Navigator.of(context).pop();
+                });
+              },
+          onMonthChange:
+              (
+                BuildContext context,
+                int month,
+                String monthName,
+                String year,
+              ) {},
         );
       },
     );
@@ -1227,92 +1323,96 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
         navigatePush(context, InfoNotificationListScreen(type: subMenu.id));
       },
       child: Container(
-          width: (MediaQuery.of(context).size.width - 50) / subMenu.len,
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(5),
-              gradient: LinearGradient(
-                colors: [
-                  listStartColors[subMenu.color],
-                  listEndColors[subMenu.color]
-                ],
-              ),
-              boxShadow: const [
-                BoxShadow(
-                  color: Colors.grey,
-                  offset: Offset(
-                    1.0,
-                    1.0,
-                  ),
-                  blurRadius: 0.5,
-                  spreadRadius: 0.0,
-                )
-              ]),
-          child: Row(
-            spacing: 10,
-            children: [
-              Container(
-                margin: EdgeInsets.all(5),
-                height: 40,
-                width: 40,
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: listInnerColors[subMenu.color]),
-                child: Container(
-                    padding: EdgeInsets.all(2),
-                    child: Image.asset(subMenu.icon)),
-              ),
-              Text(subMenu.name,
-                  textAlign: TextAlign.center,
-                  style: AppStyle.txtFieldHeader.copyWith(fontSize: 14)),
+        width: (MediaQuery.of(context).size.width - 50) / subMenu.len,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(5),
+          gradient: LinearGradient(
+            colors: [
+              listStartColors[subMenu.color],
+              listEndColors[subMenu.color],
             ],
-          )),
+          ),
+          boxShadow: const [
+            BoxShadow(
+              color: Colors.grey,
+              offset: Offset(1.0, 1.0),
+              blurRadius: 0.5,
+              spreadRadius: 0.0,
+            ),
+          ],
+        ),
+        child: Row(
+          spacing: 10,
+          children: [
+            Container(
+              margin: EdgeInsets.all(5),
+              height: 40,
+              width: 40,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                color: listInnerColors[subMenu.color],
+              ),
+              child: Container(
+                padding: EdgeInsets.all(2),
+                child: Image.asset(subMenu.icon),
+              ),
+            ),
+            Text(
+              subMenu.name,
+              textAlign: TextAlign.center,
+              style: AppStyle.txtFieldHeader.copyWith(fontSize: 14),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   formatTopButtons(buttonName, String icon, startColor, endColor) {
     return Container(
-        height: 50,
-        padding: EdgeInsets.only(right: 5),
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(5),
-            gradient: LinearGradient(
-              colors: [startColor, endColor],
+      height: 50,
+      padding: EdgeInsets.only(right: 5),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(5),
+        gradient: LinearGradient(colors: [startColor, endColor]),
+        boxShadow: const [
+          BoxShadow(
+            color: Colors.grey,
+            offset: Offset(1.0, 1.0),
+            blurRadius: 0.5,
+            spreadRadius: 0.0,
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          if (icon != "")
+            Container(
+              margin: EdgeInsets.all(5),
+              padding: EdgeInsets.all(5),
+              height: 40,
+              width: 40,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                color: const Color(0x80FFFFFF),
+              ),
+              child: Image.asset(icon, height: 30, width: 30),
             ),
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.grey,
-                offset: Offset(
-                  1.0,
-                  1.0,
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 5.0),
+              child: appText(
+                text: buttonName,
+                style: AppStyle.txtFieldHeader.copyWith(
+                  fontSize: 13,
+                  color: AppColor.colorLightBlack,
                 ),
-                blurRadius: 0.5,
-                spreadRadius: 0.0,
-              )
-            ]),
-        child: Row(
-          children: [
-            if (icon != "")
-              Container(
-                margin: EdgeInsets.all(5),
-                padding: EdgeInsets.all(5),
-                height: 40,
-                width: 40,
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: const Color(0x80FFFFFF)),
-                child: Image.asset(icon, height: 30, width: 30),
-              ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(left: 5.0),
-                child: appText(
-                    text: buttonName,
-                    style: AppStyle.txtFieldHeader.copyWith(
-                        fontSize: 13, color: AppColor.colorLightBlack)),
               ),
             ),
-          ],
-        ));
+          ),
+        ],
+      ),
+    );
   }
 
   final ScreenshotController screenshotController = ScreenshotController();
@@ -1324,15 +1424,19 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
 
     if (image != null) {
       final directory = await getTemporaryDirectory();
-      final imagePath =
-          await File('${directory.path}/captured_widget.png').create();
+      final imagePath = await File(
+        '${directory.path}/captured_widget.png',
+      ).create();
       await imagePath.writeAsBytes(image);
 
       String appName = 'மக்கள் நாட்காட்டி மூலம் பகிரப்பட்டது';
       String baseURL =
           'http://play.google.com/store/apps/details?id=com.makkal.calendar';
-      Share.shareXFiles([XFile(imagePath.path, mimeType: 'image/png')],
-          text: '$appName\n$baseURL', subject: 'மக்கள் நாட்காட்டி');
+      Share.shareXFiles(
+        [XFile(imagePath.path, mimeType: 'image/png')],
+        text: '$appName\n$baseURL',
+        subject: 'மக்கள் நாட்காட்டி',
+      );
     }
 
     // if (image != null) {
@@ -1360,54 +1464,58 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
         children: [
           Row(
             children: [
-              Image.asset(
-                AppImage.login,
-                height: 40,
-              ),
+              Image.asset(AppImage.login, height: 40),
               Text(
                 "மக்கள் நாட்காட்டி",
-                style: AppStyle.txtTitle
-                    .copyWith(fontSize: 20, color: AppColor.colorPrimary),
-              )
+                style: AppStyle.txtTitle.copyWith(
+                  fontSize: 20,
+                  color: AppColor.colorPrimary,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
-                color: AppColor.colorPrimary,
-                borderRadius: const BorderRadius.all(Radius.circular(10))),
+              color: AppColor.colorPrimary,
+              borderRadius: const BorderRadius.all(Radius.circular(10)),
+            ),
             width: double.maxFinite,
             child: Row(
               children: [
                 const SizedBox(width: 10),
                 Expanded(
-                    child: (offlineHomedates == null)
-                        ? Container()
-                        : Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              if (!_isDateLoading) ...[
-                                Text(
-                                  '${offlineHomedates?.engMonth} - ${offlineHomedates?.tamilWeekDay}',
-                                  textAlign: TextAlign.center,
-                                  style: AppStyle.textAppStyle.copyWith(
-                                      color: AppColor.colorWhite,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w700),
-                                ),
-                              ],
+                  child: (offlineHomedates == null)
+                      ? Container()
+                      : Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            if (!_isDateLoading) ...[
                               Text(
-                                AppDateUtils.formatDateFromString(
-                                    selectedDate, AppDateUtils.DatePattern9),
+                                '${offlineHomedates?.engMonth} - ${offlineHomedates?.tamilWeekDay}',
+                                textAlign: TextAlign.center,
                                 style: AppStyle.textAppStyle.copyWith(
-                                  color: Colors.white,
-                                  fontSize: 34,
-                                  fontWeight: FontWeight.bold,
+                                  color: AppColor.colorWhite,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ],
-                          )),
+                            Text(
+                              AppDateUtils.formatDateFromString(
+                                selectedDate,
+                                AppDateUtils.DatePattern9,
+                              ),
+                              style: AppStyle.textAppStyle.copyWith(
+                                color: Colors.white,
+                                fontSize: 34,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                ),
                 SizedBox(width: 10),
               ],
             ),
@@ -1437,53 +1545,73 @@ class _DayCalendarScreenState extends State<DayCalendarScreen>
               child: Stack(
                 children: [
                   Align(
-                      alignment: Alignment.topRight,
-                      child: Padding(
-                          padding: const EdgeInsets.only(top: 0, right: 0),
-                          child: InkWell(
-                            onTap: () {
-                              navigatePop(mainContext);
-                            },
-                            child: const Icon(Icons.cancel,
-                                size: 30, color: AppColor.colorRed),
-                          )))
+                    alignment: Alignment.topRight,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 0, right: 0),
+                      child: InkWell(
+                        onTap: () {
+                          navigatePop(mainContext);
+                        },
+                        child: const Icon(
+                          Icons.cancel,
+                          size: 30,
+                          color: AppColor.colorRed,
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
             appText(
-                text: "நாட்காட்டி",
-                style: AppStyle.textStyleSemiBold.copyWith(
-                    fontSize: 18, decoration: TextDecoration.underline)),
+              text: "நாட்காட்டி",
+              style: AppStyle.textStyleSemiBold.copyWith(
+                fontSize: 18,
+                decoration: TextDecoration.underline,
+              ),
+            ),
             SizedBox(height: 16),
             Container(
               margin: EdgeInsets.all(10),
               child: Column(
                 spacing: 10,
                 children: [
-                  buildGridViewLayout(menus(
+                  buildGridViewLayout(
+                    menus(
                       id: 'இன்றைய ராசி பலன்',
                       icon: 'assets/images/bottom_nat/img_rasi_palan.png',
                       name: 'இன்றைய ராசி பலன்',
                       color: 4,
-                      len: 1)),
-                  buildGridViewLayout(menus(
+                      len: 1,
+                    ),
+                  ),
+                  buildGridViewLayout(
+                    menus(
                       id: 'இன்றைய சிறப்பு',
                       icon: 'assets/images/bottom_nat/img_today_spl.png',
                       name: 'இன்றைய சிறப்பு',
                       color: 4,
-                      len: 1)),
-                  buildGridViewLayout(menus(
+                      len: 1,
+                    ),
+                  ),
+                  buildGridViewLayout(
+                    menus(
                       id: 'பரிகாரங்கள்',
                       icon: 'assets/images/bottom_nat/img_parikaram.png',
                       name: 'பரிகாரங்கள்',
                       color: 4,
-                      len: 1)),
-                  buildGridViewLayout(menus(
+                      len: 1,
+                    ),
+                  ),
+                  buildGridViewLayout(
+                    menus(
                       id: 'பலன்கள்',
                       icon: 'assets/images/bottom_nat/img_palankal.png',
                       name: 'பலன்கள்',
                       color: 4,
-                      len: 1)),
+                      len: 1,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -1514,7 +1642,10 @@ class _StickyHeaderDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
     return child;
   }
 
@@ -1548,13 +1679,18 @@ class menus {
   });
 
   factory menus.fromJson(Map<String, dynamic> json) => menus(
-        id: json["id"],
-        icon: json["icon"],
-        name: json["name"],
-        color: json["color"],
-        len: json["len"],
-      );
+    id: json["id"],
+    icon: json["icon"],
+    name: json["name"],
+    color: json["color"],
+    len: json["len"],
+  );
 
-  Map<String, dynamic> toJson() =>
-      {"id": id, "icon": icon, "name": name, "color": color, "len": len};
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "icon": icon,
+    "name": name,
+    "color": color,
+    "len": len,
+  };
 }

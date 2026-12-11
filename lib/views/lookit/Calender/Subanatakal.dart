@@ -5,7 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:intl/intl.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/res/AppStyle.dart';
@@ -53,32 +55,32 @@ class _SubanatakalState extends State<Subanatakal> {
     Menu.fromJson({
       "title": "ALL",
       "image": "assets/images/rasi/rasi/all.webp",
-      "object": "All"
+      "object": "All",
     }),
     Menu.fromJson({
       "title": "முகூர்த்தம்\nநாட்கள்",
       "image": "assets/images/rasi/rasi/mugurtham.webp",
-      "object": "marriagedays"
+      "object": "marriagedays",
     }),
     Menu.fromJson({
       "title": "வாஸ்து\nநாள்",
       "image": "assets/images/rasi/rasi/vaasthu.webp",
-      "object": "vastunal"
+      "object": "vastunal",
     }),
     Menu.fromJson({
       "title": "கிரக\nபிரவேசம்",
       "image": "assets/images/rasi/rasi/inaguration.webp",
-      "object": "GrihaPravesh"
+      "object": "GrihaPravesh",
     }),
     Menu.fromJson({
       "title": "நிலம் வீடு\nவாங்குவது",
       "image": "assets/images/rasi/rasi/house.webp",
-      "object": "PropertyPurchase"
+      "object": "PropertyPurchase",
     }),
     Menu.fromJson({
       "title": "வாகனங்கள்\nவாங்குவது",
       "image": "assets/images/rasi/rasi/vehicle.webp",
-      "object": "VehiclePurchase"
+      "object": "VehiclePurchase",
     }),
   ];
 
@@ -86,35 +88,65 @@ class _SubanatakalState extends State<Subanatakal> {
     Menu.fromJson({
       "title": "முகூர்த்தம்\nநாட்கள்",
       "image": "assets/images/rasi/rasi/mugurtham.webp",
-      "object": "marriagedays"
+      "object": "marriagedays",
     }),
     Menu.fromJson({
       "title": "வாஸ்து\nநாள்",
       "image": "assets/images/rasi/rasi/vaasthu.webp",
-      "object": "vastunal"
+      "object": "vastunal",
     }),
     Menu.fromJson({
       "title": "கிரக\nபிரவேசம்",
       "image": "assets/images/rasi/rasi/inaguration.webp",
-      "object": "GrihaPravesh"
+      "object": "GrihaPravesh",
     }),
     Menu.fromJson({
       "title": "நிலம் வீடு\nவாங்குவது",
       "image": "assets/images/rasi/rasi/house.webp",
-      "object": "PropertyPurchase"
+      "object": "PropertyPurchase",
     }),
     Menu.fromJson({
       "title": "வாகனங்கள்\nவாங்குவது",
       "image": "assets/images/rasi/rasi/vehicle.webp",
-      "object": "VehiclePurchase"
+      "object": "VehiclePurchase",
     }),
   ];
+
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
 
   // ================= INIT =================
   @override
   void initState() {
     super.initState();
     loadData();
+    _loadBannerAd();
   }
 
   bool isloading = false;
@@ -124,8 +156,9 @@ class _SubanatakalState extends State<Subanatakal> {
     setState(() {
       isloading = true;
     });
-    final jsonString = await rootBundle
-        .loadString('assets/json/2025YearJson/specialday2025.json');
+    final jsonString = await rootBundle.loadString(
+      'assets/json/2025YearJson/specialday2025.json',
+    );
 
     final jsonData = json.decode(jsonString);
     final data = Modalsubathinam.fromJson(jsonData);
@@ -160,8 +193,9 @@ class _SubanatakalState extends State<Subanatakal> {
 
       // ================= SORT BY DATE =================
       allData.sort((a, b) {
-        return DateTime.parse(a.dBdateformat)
-            .compareTo(DateTime.parse(b.dBdateformat));
+        return DateTime.parse(
+          a.dBdateformat,
+        ).compareTo(DateTime.parse(b.dBdateformat));
       });
     } else if (objectJson == "marriagedays") {
       allData = data.marriagedays;
@@ -278,10 +312,12 @@ class _SubanatakalState extends State<Subanatakal> {
           builder: (context, setModalState) {
             return Container(
               decoration: BoxDecoration(
-                  color: AppColor.colorwhite,
-                  borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(10),
-                      topRight: Radius.circular(10))),
+                color: AppColor.colorwhite,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(10),
+                  topRight: Radius.circular(10),
+                ),
+              ),
               height: MediaQuery.of(context).size.height * 0.8,
               child: Column(
                 children: [
@@ -292,7 +328,9 @@ class _SubanatakalState extends State<Subanatakal> {
                         Text(
                           "Apply Filter",
                           style: GoogleFonts.poppins(
-                              fontSize: 14, fontWeight: FontWeight.w500),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                         Spacer(),
                         InkWell(
@@ -304,7 +342,7 @@ class _SubanatakalState extends State<Subanatakal> {
                             height: 25,
                             width: 25,
                           ),
-                        )
+                        ),
                       ],
                     ),
                   ),
@@ -326,45 +364,94 @@ class _SubanatakalState extends State<Subanatakal> {
                                 final isSelected = tempSelectedCategories
                                     .contains(item.object);
 
-                                return _categoryItem(setModalState,
-                                    tempSelectedCategories, item);
+                                return _categoryItem(
+                                  setModalState,
+                                  tempSelectedCategories,
+                                  item,
+                                );
                               },
                             ),
                           ),
                         ),
-                        SizedBox(
-                          width: 5,
-                        ),
+                        SizedBox(width: 5),
 
                         /// ===== RIGHT : MONTHS =====
                         Expanded(
                           flex: 7,
                           child: Column(
                             children: [
-                              _monthItem(setModalState, tempSelectedMonths,
-                                  "January", "ஜனவரி"),
-                              _monthItem(setModalState, tempSelectedMonths,
-                                  "February", "பிப்ரவரி"),
-                              _monthItem(setModalState, tempSelectedMonths,
-                                  "March", "மார்ச்"),
-                              _monthItem(setModalState, tempSelectedMonths,
-                                  "April", "ஏப்ரல்"),
-                              _monthItem(setModalState, tempSelectedMonths,
-                                  "May", "மே"),
-                              _monthItem(setModalState, tempSelectedMonths,
-                                  "June", "ஜூன்"),
-                              _monthItem(setModalState, tempSelectedMonths,
-                                  "July", "ஜூலை"),
-                              _monthItem(setModalState, tempSelectedMonths,
-                                  "August", "ஆகஸ்ட்"),
-                              _monthItem(setModalState, tempSelectedMonths,
-                                  "September", "செப்டம்பர்"),
-                              _monthItem(setModalState, tempSelectedMonths,
-                                  "October", "அக்டோபர்"),
-                              _monthItem(setModalState, tempSelectedMonths,
-                                  "November", "நவம்பர்"),
-                              _monthItem(setModalState, tempSelectedMonths,
-                                  "December", "டிசம்பர்"),
+                              _monthItem(
+                                setModalState,
+                                tempSelectedMonths,
+                                "January",
+                                "ஜனவரி",
+                              ),
+                              _monthItem(
+                                setModalState,
+                                tempSelectedMonths,
+                                "February",
+                                "பிப்ரவரி",
+                              ),
+                              _monthItem(
+                                setModalState,
+                                tempSelectedMonths,
+                                "March",
+                                "மார்ச்",
+                              ),
+                              _monthItem(
+                                setModalState,
+                                tempSelectedMonths,
+                                "April",
+                                "ஏப்ரல்",
+                              ),
+                              _monthItem(
+                                setModalState,
+                                tempSelectedMonths,
+                                "May",
+                                "மே",
+                              ),
+                              _monthItem(
+                                setModalState,
+                                tempSelectedMonths,
+                                "June",
+                                "ஜூன்",
+                              ),
+                              _monthItem(
+                                setModalState,
+                                tempSelectedMonths,
+                                "July",
+                                "ஜூலை",
+                              ),
+                              _monthItem(
+                                setModalState,
+                                tempSelectedMonths,
+                                "August",
+                                "ஆகஸ்ட்",
+                              ),
+                              _monthItem(
+                                setModalState,
+                                tempSelectedMonths,
+                                "September",
+                                "செப்டம்பர்",
+                              ),
+                              _monthItem(
+                                setModalState,
+                                tempSelectedMonths,
+                                "October",
+                                "அக்டோபர்",
+                              ),
+                              _monthItem(
+                                setModalState,
+                                tempSelectedMonths,
+                                "November",
+                                "நவம்பர்",
+                              ),
+                              _monthItem(
+                                setModalState,
+                                tempSelectedMonths,
+                                "December",
+                                "டிசம்பர்",
+                              ),
                             ],
                           ),
                         ),
@@ -376,64 +463,78 @@ class _SubanatakalState extends State<Subanatakal> {
                   Row(
                     children: [
                       Expanded(
-                          child: GestureDetector(
-                        onTap: () {
-                          setModalState(() {
-                            tempSelectedMonths.clear();
-                          });
-                        },
-                        child: Container(
-                          padding: EdgeInsets.symmetric(vertical: 5),
-                          margin:
-                              EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(
+                        child: GestureDetector(
+                          onTap: () {
+                            setModalState(() {
+                              tempSelectedMonths.clear();
+                            });
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(vertical: 5),
+                            margin: EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
                               color: AppColor.colorboxcolor,
                               border: Border.all(
-                                  color: AppColor.colorbordercolor, width: 1)),
-                          child: Center(
-                            child: Text("Clear",
+                                color: AppColor.colorbordercolor,
+                                width: 1,
+                              ),
+                            ),
+                            child: Center(
+                              child: Text(
+                                "Clear",
                                 style: GoogleFonts.anekTamil(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 13,
-                                    color: AppColor.colorBlack)),
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 13,
+                                  color: AppColor.colorBlack,
+                                ),
+                              ),
+                            ),
                           ),
                         ),
-                      )),
+                      ),
                       Expanded(
-                          child: GestureDetector(
-                              onTap: () async {
-                                setState(() {
-                                  selectedCategories = tempSelectedCategories;
-                                  selectedMonths = tempSelectedMonths;
-                                });
+                        child: GestureDetector(
+                          onTap: () async {
+                            setState(() {
+                              selectedCategories = tempSelectedCategories;
+                              selectedMonths = tempSelectedMonths;
+                            });
 
-                                await loadData();
-                                Navigator.pop(context);
-                              },
-                              child: Container(
-                                padding: EdgeInsets.symmetric(vertical: 5),
-                                margin: EdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 2),
-                                decoration: BoxDecoration(
-                                    color: AppColor.calenderprimay,
-                                    border: Border.all(
-                                        color: AppColor.colorbordercolor,
-                                        width: 1)),
-                                child: Center(
-                                  child: Text(
-                                    "Apply",
-                                    style: GoogleFonts.anekTamil(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 13,
-                                        color: AppColor.colorwhite),
-                                  ),
+                            await loadData();
+                            Navigator.pop(context);
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(vertical: 5),
+                            margin: EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColor.calenderprimay,
+                              border: Border.all(
+                                color: AppColor.colorbordercolor,
+                                width: 1,
+                              ),
+                            ),
+                            child: Center(
+                              child: Text(
+                                "Apply",
+                                style: GoogleFonts.anekTamil(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 13,
+                                  color: AppColor.colorwhite,
                                 ),
-                              ))),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
-                  SizedBox(
-                    height: 50,
-                  )
+                  SizedBox(height: 50),
                 ],
               ),
             );
@@ -462,10 +563,12 @@ class _SubanatakalState extends State<Subanatakal> {
       },
       child: Container(
         decoration: BoxDecoration(
-            border: Border(
-                top: BorderSide(width: 1, color: AppColor.colorbordercolor),
-                bottom: BorderSide(width: 1, color: AppColor.colorbordercolor),
-                right: BorderSide(width: 1, color: AppColor.colorbordercolor))),
+          border: Border(
+            top: BorderSide(width: 1, color: AppColor.colorbordercolor),
+            bottom: BorderSide(width: 1, color: AppColor.colorbordercolor),
+            right: BorderSide(width: 1, color: AppColor.colorbordercolor),
+          ),
+        ),
         child: Container(
           height: 60,
           width: 60,
@@ -474,14 +577,8 @@ class _SubanatakalState extends State<Subanatakal> {
             shape: BoxShape.circle,
             color: Colors.white,
             border: isSelected
-                ? Border.all(
-                    color: AppColor.calenderprimay,
-                    width: 2,
-                  )
-                : Border.all(
-                    color: AppColor.colorbordercolor,
-                    width: 2,
-                  ),
+                ? Border.all(color: AppColor.calenderprimay, width: 2)
+                : Border.all(color: AppColor.colorbordercolor, width: 2),
           ),
           child: Padding(
             padding: const EdgeInsets.all(8.0),
@@ -535,10 +632,7 @@ class _SubanatakalState extends State<Subanatakal> {
                     : Border.all(color: Colors.black, width: 1),
               ),
               child: isSelected
-                  ? Icon(
-                      Icons.check,
-                      color: AppColor.colorWhite,
-                    )
+                  ? Icon(Icons.check, color: AppColor.colorWhite)
                   : SizedBox(),
             ),
             Container(
@@ -571,16 +665,13 @@ class _SubanatakalState extends State<Subanatakal> {
         title: Text(
           "சுப நாட்கள்",
           style: GoogleFonts.anekTamil(
-              fontSize: 15,
-              color: AppColor.colorBlack,
-              fontWeight: FontWeight.w700),
+            fontSize: 15,
+            color: AppColor.colorBlack,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         leading: IconButton(
-          icon: Image.asset(
-            AppImage.lookitnavback,
-            height: 24,
-            width: 24,
-          ),
+          icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -593,14 +684,16 @@ class _SubanatakalState extends State<Subanatakal> {
             child: Row(
               children: [
                 appText(
-                    text: "Select Year",
-                    style: GoogleFonts.poppins(fontSize: 18)),
+                  text: "Select Year",
+                  style: GoogleFonts.poppins(fontSize: 18),
+                ),
                 Spacer(),
                 Container(
                   height: 30,
                   decoration: BoxDecoration(
-                      color: AppColor.calenderprimay,
-                      borderRadius: BorderRadius.circular(5)),
+                    color: AppColor.calenderprimay,
+                    borderRadius: BorderRadius.circular(5),
+                  ),
                   child: DropdownButton2(
                     iconStyleData: IconStyleData(
                       icon: Padding(
@@ -612,7 +705,8 @@ class _SubanatakalState extends State<Subanatakal> {
                       ),
                     ),
                     dropdownStyleData: DropdownStyleData(
-                        decoration: BoxDecoration(color: AppColor.colorWhite)),
+                      decoration: BoxDecoration(color: AppColor.colorWhite),
+                    ),
                     underline: SizedBox.shrink(),
                     value: dropdownvalue,
                     selectedItemBuilder: (BuildContext context) {
@@ -623,9 +717,7 @@ class _SubanatakalState extends State<Subanatakal> {
                             padding: EdgeInsets.symmetric(horizontal: 20),
                             child: Text(
                               value,
-                              style: TextStyle(
-                                color: AppColor.colorWhite,
-                              ),
+                              style: TextStyle(color: AppColor.colorWhite),
                             ),
                           ),
                         );
@@ -634,10 +726,7 @@ class _SubanatakalState extends State<Subanatakal> {
                     items: _dropdownItems.map((String items) {
                       return DropdownMenuItem(
                         value: items,
-                        child: Text(
-                          items,
-                          style: AppStyle.colorBlack12,
-                        ),
+                        child: Text(items, style: AppStyle.colorBlack12),
                       );
                     }).toList(),
                     onChanged: (String? newValue) {
@@ -651,9 +740,7 @@ class _SubanatakalState extends State<Subanatakal> {
               ],
             ),
           ),
-          SizedBox(
-            height: 10,
-          ),
+          SizedBox(height: 10),
           // ================= CATEGORY MENU =================
           SizedBox(
             height: 85,
@@ -679,7 +766,9 @@ class _SubanatakalState extends State<Subanatakal> {
                         height: 40,
                         width: 40,
                         margin: const EdgeInsets.symmetric(
-                            vertical: 5, horizontal: 5),
+                          vertical: 5,
+                          horizontal: 5,
+                        ),
                         padding: const EdgeInsets.all(2),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
@@ -703,20 +792,21 @@ class _SubanatakalState extends State<Subanatakal> {
                       ),
                       // const SizedBox(height: 5),
                       SizedBox(
-                          width: 80,
-                          child: Text(
-                            menuList[index].title,
-                            textAlign: TextAlign.center,
-                            style: GoogleFonts.anekTamil(
-                              fontSize: 11,
-                              fontWeight: currentIndex == index
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                              color: currentIndex == index
-                                  ? AppColor.colorPrimary
-                                  : AppColor.colorBlack,
-                            ),
-                          )),
+                        width: 80,
+                        child: Text(
+                          menuList[index].title,
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.anekTamil(
+                            fontSize: 11,
+                            fontWeight: currentIndex == index
+                                ? FontWeight.w700
+                                : FontWeight.w500,
+                            color: currentIndex == index
+                                ? AppColor.colorPrimary
+                                : AppColor.colorBlack,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 );
@@ -730,27 +820,32 @@ class _SubanatakalState extends State<Subanatakal> {
                 Text(
                   "Apply Filter",
                   style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: AppColor.colorBlack),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: AppColor.colorBlack,
+                  ),
                 ),
                 Spacer(),
                 InkWell(
-                    onTap: () {
-                      openMonthFilter(context);
-                    },
-                    child: Container(
-                      padding: EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                              width: 1, color: AppColor.colorbordercolor)),
-                      child: Image.asset(
-                        "assets/images/lookithome/filter.png",
-                        height: 20,
-                        width: 20,
+                  onTap: () {
+                    openMonthFilter(context);
+                  },
+                  child: Container(
+                    padding: EdgeInsets.all(5),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        width: 1,
+                        color: AppColor.colorbordercolor,
                       ),
-                    ))
+                    ),
+                    child: Image.asset(
+                      "assets/images/lookithome/filter.png",
+                      height: 20,
+                      width: 20,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -780,6 +875,25 @@ class _SubanatakalState extends State<Subanatakal> {
                     ],
                   ),
                 ),
+          SizedBox(height: 15),
+          if (_isBannerAdReady && _bannerAd != null)
+            Container(
+              width: double.infinity,
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border(
+                  top: BorderSide(color: AppColor.colorbordercolor, width: 0.5),
+                ),
+              ),
+              child: SizedBox(
+                width: _bannerAd!.size.width.toDouble(),
+                height: _bannerAd!.size.height.toDouble(),
+                child: AdWidget(ad: _bannerAd!),
+              ),
+            ),
+          SizedBox(height: 40),
         ],
       ),
     );
@@ -798,9 +912,12 @@ class _SubanatakalState extends State<Subanatakal> {
           margin: const EdgeInsets.symmetric(horizontal: 16),
           width: double.infinity,
           decoration: BoxDecoration(
-              color: AppColor.calenderprimay,
-              borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(10), topRight: Radius.circular(10))),
+            color: AppColor.calenderprimay,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(10),
+              topRight: Radius.circular(10),
+            ),
+          ),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: Center(
             child: Text(
@@ -822,49 +939,46 @@ class _SubanatakalState extends State<Subanatakal> {
   Widget buildDayCard(GrihaPravesh item) {
     return Container(
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(width: 1, color: AppColor.colorbordercolor)),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(width: 1, color: AppColor.colorbordercolor),
+      ),
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Column(
         children: [
-          SizedBox(
-            height: 5,
-          ),
+          SizedBox(height: 5),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
                 padding: EdgeInsets.all(3.0),
                 decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColor.colorboxcolor,
-                    border:
-                        Border.all(width: 1, color: AppColor.colorbordercolor)),
+                  shape: BoxShape.circle,
+                  color: AppColor.colorboxcolor,
+                  border: Border.all(
+                    width: 1,
+                    color: AppColor.colorbordercolor,
+                  ),
+                ),
                 child: Image.asset(
                   formatImageicon(item.type),
                   height: 25,
                   width: 25,
                 ),
               ),
-              SizedBox(
-                width: 5,
-              ),
+              SizedBox(width: 5),
               Text(
                 item.description,
                 style: GoogleFonts.anekTamil(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 14,
-                    color: Color(0xFFC55255)),
-              )
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                  color: Color(0xFFC55255),
+                ),
+              ),
             ],
           ),
-          SizedBox(
-            height: 5,
-          ),
+          SizedBox(height: 5),
           dashBoardDivider(),
-          SizedBox(
-            height: 5,
-          ),
+          SizedBox(height: 5),
           Column(
             children: [
               Row(
@@ -873,52 +987,51 @@ class _SubanatakalState extends State<Subanatakal> {
                   Text(
                     "${item.monthTranslation} - ",
                     style: GoogleFonts.anekTamil(
-                        fontSize: 14,
-                        color: AppColor.colorBlack,
-                        fontWeight: FontWeight.w500),
+                      fontSize: 14,
+                      color: AppColor.colorBlack,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                   Text(
                     item.tamDayName,
                     style: GoogleFonts.anekTamil(
-                        fontSize: 14,
-                        color: AppColor.colorBlack,
-                        fontWeight: FontWeight.w500),
+                      fontSize: 14,
+                      color: AppColor.colorBlack,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                  SizedBox(
-                    width: 10,
-                  ),
+                  SizedBox(width: 10),
                   Text(
                     "${item.tamilDay} - ",
                     style: GoogleFonts.poppins(
-                        fontSize: 13,
-                        color: AppColor.colorBlack,
-                        fontWeight: FontWeight.w500),
+                      fontSize: 13,
+                      color: AppColor.colorBlack,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                   Text(
                     item.tamilMonth,
                     style: GoogleFonts.anekTamil(
-                        fontSize: 14,
-                        color: AppColor.colorBlack,
-                        fontWeight: FontWeight.w500),
+                      fontSize: 14,
+                      color: AppColor.colorBlack,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ],
               ),
               Text(
                 item.dBdateformat,
                 style: GoogleFonts.poppins(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    color: const Color.fromARGB(255, 43, 40, 40)),
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  color: const Color.fromARGB(255, 43, 40, 40),
+                ),
               ),
             ],
           ),
-          SizedBox(
-            height: 5,
-          ),
+          SizedBox(height: 5),
           dashBoardDivider(),
-          SizedBox(
-            height: 5,
-          ),
+          SizedBox(height: 5),
           // if (item.timing != "") ...[
           //   Row(
           //     mainAxisAlignment: MainAxisAlignment.center,
@@ -956,32 +1069,32 @@ class _SubanatakalState extends State<Subanatakal> {
                 Container(
                   padding: EdgeInsets.all(5.0),
                   decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColor.colorboxcolor,
-                      border: Border.all(
-                          width: 1, color: AppColor.colorbordercolor)),
+                    shape: BoxShape.circle,
+                    color: AppColor.colorboxcolor,
+                    border: Border.all(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
+                  ),
                   child: Image.asset(
                     "assets/images/calenderimage/timingclock.png",
                     height: 20,
                     width: 20,
                   ),
                 ),
-                SizedBox(
-                  width: 5,
-                ),
+                SizedBox(width: 5),
                 Text(
                   item.timing,
                   style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 11,
-                      color: AppColor.colorBlack),
-                )
+                    fontWeight: FontWeight.w500,
+                    fontSize: 11,
+                    color: AppColor.colorBlack,
+                  ),
+                ),
               ],
             ),
-            SizedBox(
-              height: 5,
-            ),
-          ]
+            SizedBox(height: 5),
+          ],
         ],
       ),
     );
@@ -1016,14 +1129,15 @@ String formatImageicon(String value) {
 dashBoardDivider() {
   return Row(
     children: List.generate(
-        150 ~/ 1,
-        (index) => Expanded(
-              child: Container(
-                color: index % 2 == 0
-                    ? Colors.transparent
-                    : AppColor.colorbordercolor,
-                height: 1,
-              ),
-            )),
+      150 ~/ 1,
+      (index) => Expanded(
+        child: Container(
+          color: index % 2 == 0
+              ? Colors.transparent
+              : AppColor.colorbordercolor,
+          height: 1,
+        ),
+      ),
+    ),
   );
 }

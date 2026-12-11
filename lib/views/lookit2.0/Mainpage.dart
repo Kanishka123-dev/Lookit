@@ -3,11 +3,12 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:makkalcalendar/admob/AdmobHelper.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:makkalcalendar/admob/AdmobHelper.dart' as admob;
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:makkalcalendar/MyHomePage.dart';
 import 'package:makkalcalendar/Providers/home_provider.dart';
@@ -16,6 +17,7 @@ import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/res/AppStyle.dart';
 import 'package:makkalcalendar/core/utils/AppDateUtils.dart';
+import 'package:makkalcalendar/admob/AdmobHelper.dart';
 import 'package:makkalcalendar/core/utils/AppNavigator.dart';
 import 'package:makkalcalendar/core/utils/Constants.dart';
 import 'package:makkalcalendar/core/utils/PreferencesManager.dart';
@@ -26,6 +28,8 @@ import 'package:makkalcalendar/core/widgets/WidgetText.dart';
 import 'package:makkalcalendar/hive/Findandviewpost.dart';
 import 'package:makkalcalendar/hive/article_detail_page.dart';
 import 'package:makkalcalendar/models/ResultInfoNotification.dart';
+import 'package:makkalcalendar/Providers/PremiumProvider.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/services/Notificationview.dart';
 import 'package:makkalcalendar/views/Assets/AssetsDetailsScreen.dart';
 import 'package:makkalcalendar/views/Creatersection/CreaterAccount.dart';
@@ -74,6 +78,9 @@ class Mainpage extends StatefulWidget {
 class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
   int _selectedIndex = 0;
 
+  int _tabChangesSinceInterstitial = 0;
+  static const int _showInterstitialEvery = 3;
+
   final List<Widget> _pages = [
     const NewsPage(),
     const TrendArticle(),
@@ -119,27 +126,160 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+
       _handleDeepLink();
+
+      if (Constants.isLoggedIn) {
+        debugPrint('🔥 MAINPAGE: Fetching Premium Status');
+
+        await context.read<PremiumProvider>().fetchPremiumStatus();
+
+        if (!mounted) return;
+
+        if (!context.read<PremiumProvider>().isPremium) {
+          AdMobHelper.loadInterstitialarticle();
+        }
+      } else {
+        AdMobHelper.updatePremiumStatus(false);
+        AdMobHelper.loadInterstitialarticle();
+      }
     });
   }
 
   // ── Navigation ─────────────────────────────────────────────────────────────
 
+  // void _onNavTapped(int index) {
+  //   if (index == 2) {
+  //     // _showPollcardPopup();
+  //     QuickAccessBottomSheet.show(context);
+  //     return;
+  //   }
+  //   final pageIndex = index < 2 ? index : index - 1;
+  //   setState(() => _selectedIndex = pageIndex);
+  // }
+
   void _onNavTapped(int index) {
     if (index == 2) {
-      // _showPollcardPopup();
       QuickAccessBottomSheet.show(context);
       return;
     }
-    final pageIndex = index < 2 ? index : index - 1;
-    setState(() => _selectedIndex = pageIndex);
-  }
 
+    final pageIndex = index < 2 ? index : index - 1;
+
+    // Don't show an ad when the same tab is selected.
+    if (pageIndex == _selectedIndex) return;
+
+    _tabChangesSinceInterstitial++;
+
+    if (_tabChangesSinceInterstitial >= _showInterstitialEvery) {
+      _tabChangesSinceInterstitial = 0;
+
+      AdMobHelper.showInterstitialarticlesection(
+        onAdClosed: () {
+          if (!mounted) return;
+
+          setState(() {
+            _selectedIndex = pageIndex;
+          });
+        },
+      );
+
+      return;
+    }
+
+    setState(() {
+      _selectedIndex = pageIndex;
+    });
+  }
   // ── Back / exit dialog ─────────────────────────────────────────────────────
+
+  // Future<bool> _onWillPop() async {
+  //   final randomIndex = Random().nextInt(Constants.bottommenus.length);
+  //   final shouldExit = await showModalBottomSheet<bool>(
+  //     context: context,
+  //     isDismissible: true,
+  //     backgroundColor: Colors.white,
+  //     shape: const RoundedRectangleBorder(
+  //       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+  //     ),
+  //     builder: (_) => Padding(
+  //       padding: const EdgeInsets.all(20),
+  //       child: Wrap(
+  //         children: [
+  //           ClipRRect(
+  //             borderRadius: BorderRadius.circular(10),
+  //             child: Image.asset(Constants.bottommenus[randomIndex]),
+  //           ),
+  //           const Center(
+  //             child: Text(
+  //               'Do you want to exit?',
+  //               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+  //             ),
+  //           ),
+  //           const SizedBox(height: 20),
+  //           Row(
+  //             children: [
+  //               Expanded(
+  //                 child: GestureDetector(
+  //                   onTap: () => Navigator.of(context).pop(false),
+  //                   child: Container(
+  //                     margin: const EdgeInsets.all(10),
+  //                     height: 50,
+  //                     alignment: Alignment.center,
+  //                     decoration: BoxDecoration(
+  //                       color: AppColor.colorwhite,
+  //                       borderRadius: BorderRadius.circular(10),
+  //                     ),
+  //                     child: Text(
+  //                       'Explore',
+  //                       style: AppStyle.textStyleSemiBold.copyWith(
+  //                         fontSize: 13,
+  //                         color: AppColor.colorPrimary,
+  //                       ),
+  //                     ),
+  //                   ),
+  //                 ),
+  //               ),
+  //               Expanded(
+  //                 child: GestureDetector(
+  //                   onTap: () => exit(0),
+  //                   child: Container(
+  //                     margin: const EdgeInsets.all(10),
+  //                     height: 50,
+  //                     alignment: Alignment.center,
+  //                     decoration: BoxDecoration(
+  //                       color: AppColor.colorPrimary,
+  //                       borderRadius: BorderRadius.circular(10),
+  //                       border: Border.all(
+  //                         color: AppColor.colorwhite,
+  //                         width: 1.0,
+  //                       ),
+  //                     ),
+  //                     child: Text(
+  //                       'Exit',
+  //                       style: AppStyle.textStyleSemiBold.copyWith(
+  //                         fontSize: 13,
+  //                         color: AppColor.colorwhite,
+  //                       ),
+  //                     ),
+  //                   ),
+  //                 ),
+  //               ),
+  //             ],
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  //   return shouldExit ?? false;
+  // }
 
   Future<bool> _onWillPop() async {
     final randomIndex = Random().nextInt(Constants.bottommenus.length);
+
     final shouldExit = await showModalBottomSheet<bool>(
       context: context,
       isDismissible: true,
@@ -147,7 +287,7 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (_) => Padding(
+      builder: (sheetContext) => Padding(
         padding: const EdgeInsets.all(20),
         child: Wrap(
           children: [
@@ -164,9 +304,14 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
             const SizedBox(height: 20),
             Row(
               children: [
+                // EXPLORE: close the sheet, show the ad, stay on the same page
                 Expanded(
                   child: GestureDetector(
-                    onTap: () => Navigator.of(context).pop(false),
+                    onTap: () {
+                      debugPrint('EXIT POPUP: Explore tapped');
+                      Navigator.of(sheetContext).pop(false);
+                      AdMobHelper.showInterstitialarticlesection();
+                    },
                     child: Container(
                       margin: const EdgeInsets.all(10),
                       height: 50,
@@ -185,9 +330,13 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
                     ),
                   ),
                 ),
+                // EXIT: close the app
                 Expanded(
                   child: GestureDetector(
-                    onTap: () => exit(0),
+                    onTap: () {
+                      debugPrint('EXIT POPUP: Exit tapped');
+                      Navigator.of(sheetContext).pop(true);
+                    },
                     child: Container(
                       margin: const EdgeInsets.all(10),
                       height: 50,
@@ -216,6 +365,7 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
         ),
       ),
     );
+
     return shouldExit ?? false;
   }
 
@@ -252,12 +402,7 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
         _showContentPopup(image: image, content: content);
 
       case 'ARTICLE':
-        navigatePush(
-          context,
-          Feeddesgin(
-            feeddataid: id,
-          ),
-        );
+        navigatePush(context, Feeddesgin(feeddataid: id));
         break;
 
       case 'DEEPLINK-ARTICLE':
@@ -270,35 +415,19 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
           return;
         }
 
-        navigatePush(
-          context,
-          Feeddesgin(
-            feeddataid: article.id!,
-          ),
-        );
+        navigatePush(context, Feeddesgin(feeddataid: article.id!));
         break;
 
       case 'NEWS-UPDATE':
       case 'DEEPLINK-NEWS-UPDATE':
-        navigatePush(
-            context,
-            FoldArticleViewer(
-              initialIndex: 0,
-            ));
+        navigatePush(context, FoldArticleViewer(initialIndex: 0));
 
       case 'POSTER':
       case 'DEEPLINK-POST':
-        navigatePush(
-            context,
-            FoldArticleViewer(
-              initialIndex: 0,
-            ));
+        navigatePush(context, FoldArticleViewer(initialIndex: 0));
 
       case 'NOTIFICATION':
-        navigatePush(
-          context,
-          NotificationDetailPage(id: int.parse(id ?? '0')),
-        );
+        navigatePush(context, NotificationDetailPage(id: int.parse(id ?? '0')));
 
       case 'CONTENT-GALLERY':
       case 'CONTENT-WHATSAPP':
@@ -436,18 +565,18 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
                           child: GestureDetector(
                             onTap: () => Navigator.pop(dialogContext),
                             child: Container(
-                                height: 35,
-                                width: 35,
-                                padding: const EdgeInsets.all(5),
-                                decoration: BoxDecoration(
-                                  color: Color(0xFFF6F6F6),
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: Color(0xFFEAEAEA),
-                                  ),
-                                ),
-                                child: Image.asset(
-                                    "assets/images/lookithome/Closecircle.png")),
+                              height: 35,
+                              width: 35,
+                              padding: const EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                color: Color(0xFFF6F6F6),
+                                shape: BoxShape.circle,
+                                border: Border.all(color: Color(0xFFEAEAEA)),
+                              ),
+                              child: Image.asset(
+                                "assets/images/lookithome/Closecircle.png",
+                              ),
+                            ),
                           ),
                         ),
                         Image.asset(
@@ -494,9 +623,7 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
                           ),
                         ),
                         const SizedBox(height: 16),
-                        PopupPollCard(
-                          poll: p.pollbyslug!,
-                        ),
+                        PopupPollCard(poll: p.pollbyslug!),
                         const SizedBox(height: 22),
                         GestureDetector(
                           onTap: () => Navigator.pop(dialogContext),
@@ -593,7 +720,9 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
     if (value.code != 200) {
       Vibration.vibrate();
       failedSnackBar(
-          context: context, strMessage: 'Failed to refresh user info');
+        context: context,
+        strMessage: 'Failed to refresh user info',
+      );
       return;
     }
 
@@ -638,13 +767,11 @@ class _MainPageState extends State<Mainpage> with TickerProviderStateMixin {
       child: Scaffold(
         resizeToAvoidBottomInset: true,
         extendBody: true,
-        body: IndexedStack(
-          index: _selectedIndex,
-          children: _pages,
-        ),
+        body: IndexedStack(index: _selectedIndex, children: _pages),
         bottomNavigationBar: CustomBottomNavBar(
-          selectedIndex:
-              _selectedIndex < 2 ? _selectedIndex : _selectedIndex + 1,
+          selectedIndex: _selectedIndex < 2
+              ? _selectedIndex
+              : _selectedIndex + 1,
           navItems: _navItems,
           onItemTapped: _onNavTapped,
         ),
@@ -675,8 +802,10 @@ class _PopupButton extends StatelessWidget {
           child: appText(
             text: label,
             textAlign: TextAlign.center,
-            style: AppStyle.txtFieldHeader
-                .copyWith(fontSize: 13, color: AppColor.colorWhite),
+            style: AppStyle.txtFieldHeader.copyWith(
+              fontSize: 13,
+              color: AppColor.colorWhite,
+            ),
           ),
         ),
       ),
@@ -757,10 +886,7 @@ class CustomBottomNavBar extends StatelessWidget {
             bottom: 0,
             left: 0,
             right: 0,
-            child: Container(
-              height: bottomPadding,
-              color: _barColor,
-            ),
+            child: Container(height: bottomPadding, color: _barColor),
           ),
 
           Positioned(
@@ -769,8 +895,8 @@ class CustomBottomNavBar extends StatelessWidget {
             right: 0,
             child: ClipPath(
               clipper: RPSCustomClipper(
-                  // screenWidth: MediaQuery.of(context).size.width,
-                  ),
+                // screenWidth: MediaQuery.of(context).size.width,
+              ),
               child: Container(
                 width: screenWidth,
                 height: clipHeight + bottomPadding,
@@ -1295,23 +1421,9 @@ class NotchClipper extends CustomClipper<Path> {
 
     path.lineTo(left - 28, 10);
 
-    path.cubicTo(
-      left - 10,
-      10,
-      left - 6,
-      notchDepth,
-      cx,
-      notchDepth,
-    );
+    path.cubicTo(left - 10, 10, left - 6, notchDepth, cx, notchDepth);
 
-    path.cubicTo(
-      right + 6,
-      notchDepth,
-      right + 10,
-      10,
-      right + 28,
-      10,
-    );
+    path.cubicTo(right + 6, notchDepth, right + 10, 10, right + 28, 10);
 
     path.lineTo(size.width, 10);
     path.lineTo(size.width, size.height);

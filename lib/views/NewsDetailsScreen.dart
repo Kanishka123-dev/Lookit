@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter_html/flutter_html.dart';
+import 'package:makkalcalendar/admob/AdmobHelper.dart';
 import 'package:makkalcalendar/core/APIConfig.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
@@ -45,10 +46,7 @@ String formatHtml(String html) {
   return html.replaceAll('\n', '<br>');
 }
 
-Widget buildDescription(
-  String? description, {
-  bool isDark = false,
-}) {
+Widget buildDescription(String? description, {bool isDark = false}) {
   return Html(
     data: formatHtml(description ?? ""),
     style: {
@@ -58,9 +56,7 @@ Widget buildDescription(
         color: isDark ? Colors.white : Colors.black87,
         fontSize: FontSize(15),
       ),
-      "p": Style(
-        margin: Margins.zero,
-      ),
+      "p": Style(margin: Margins.zero),
     },
   );
 }
@@ -104,9 +100,9 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
       apiGetPostComments(widget.postId);
       _fetchRelatedNews(widget.postId);
       _getCommendDetails(widget.postId);
-      SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-        statusBarColor: Colors.white,
-      ));
+      SystemChrome.setSystemUIOverlayStyle(
+        const SystemUiOverlayStyle(statusBarColor: Colors.white),
+      );
     });
   }
 
@@ -123,13 +119,16 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
       if (postResponse.statusCode == 200) {
         final Map<String, dynamic> data = jsonDecode(postResponse.body);
 
-        relatedNews =
-            List<Map<String, dynamic>>.from(data['relatedPosts'] ?? []);
+        relatedNews = List<Map<String, dynamic>>.from(
+          data['relatedPosts'] ?? [],
+        );
         if (data['assetsInfo'] != null && data['assetsInfo'] is Map) {
           audioFiles = List<Map<String, dynamic>>.from(
-              data['assetsInfo']['audio'] ?? []);
+            data['assetsInfo']['audio'] ?? [],
+          );
           videoFiles = List<Map<String, dynamic>>.from(
-              data['assetsInfo']['video'] ?? []);
+            data['assetsInfo']['video'] ?? [],
+          );
         }
 
         setState(() {});
@@ -219,7 +218,7 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
     var request = {
       'userId': Constants.strUserId,
       'post_id': widget.postId.toString(),
-      'comment': comments
+      'comment': comments,
     };
     showProgress(buildContext);
     APIServices().postCommentForNews(request).then((response) {
@@ -236,7 +235,8 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
 
   Future<void> _fetchPostDetails(int postId) async {
     final response = await http.get(
-        Uri.parse('https://tnreaders.in/api/user/findPostById?id=$postId'));
+      Uri.parse('https://tnreaders.in/api/user/findPostById?id=$postId'),
+    );
     print(response);
     if (response.statusCode == 200) {
       setState(() {
@@ -253,9 +253,12 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
   }
 
   Future<void> _getCommendDetails(int postId) async {
-    final response = await http.get(Uri.parse(
-        'https://${APIConfig.appURL}/api/get-post-comment-count/$postId'));
-        
+    final response = await http.get(
+      Uri.parse(
+        'https://${APIConfig.appURL}/api/get-post-comment-count/$postId',
+      ),
+    );
+
     if (response.statusCode == 200) {
       setState(() {
         _getCommond = json.decode(response.body);
@@ -378,8 +381,11 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
         body: _isLoading
             ? Center(
                 child: CircularProgressIndicator(
-                    valueColor:
-                        AlwaysStoppedAnimation<Color>(AppColor.colorPrimary!)))
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    AppColor.colorPrimary!,
+                  ),
+                ),
+              )
             : Container(
                 color: Colors.transparent,
                 child: SingleChildScrollView(
@@ -392,8 +398,9 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                           children: [
                             Container(
                               decoration: BoxDecoration(
-                                  color: AppColor.colorGray.withOpacity(0.1),
-                                  borderRadius: BorderRadius.circular(10)),
+                                color: AppColor.colorGray.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
                               child: Padding(
                                 padding: const EdgeInsets.all(10),
                                 child: Column(
@@ -408,70 +415,80 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                                             decoration: const BoxDecoration(
                                               // color: Colors.grey[200],
                                               borderRadius: BorderRadius.all(
-                                                  Radius.circular(10)),
+                                                Radius.circular(10),
+                                              ),
                                             ),
                                             child: ClipRRect(
                                               borderRadius:
                                                   const BorderRadius.all(
-                                                      Radius.circular(10)),
+                                                    Radius.circular(10),
+                                                  ),
                                               child: Image.network(
                                                 _postDetails['FullImgPath'],
                                                 width: double.infinity,
                                                 height: 200,
                                                 fit: BoxFit.fitWidth,
                                                 loadingBuilder:
-                                                    (BuildContext context,
-                                                        Widget child,
-                                                        ImageChunkEvent?
-                                                            loadingProgress) {
-                                                  if (loadingProgress == null) {
-                                                    return child;
-                                                  } else {
-                                                    return Center(
-                                                      child:
-                                                          CircularProgressIndicator(
-                                                        value: loadingProgress
-                                                                    .expectedTotalBytes !=
-                                                                null
-                                                            ? loadingProgress
-                                                                    .cumulativeBytesLoaded /
-                                                                (loadingProgress
-                                                                        .expectedTotalBytes ??
-                                                                    1)
-                                                            : null,
-                                                      ),
-                                                    );
-                                                  }
-                                                },
-                                                errorBuilder: (BuildContext
-                                                        context,
-                                                    Object exception,
-                                                    StackTrace? stackTrace) {
-                                                  return Container(
-                                                    width: double.infinity,
-                                                    height: 200,
-                                                    color: Colors.white,
-                                                    child: Image.asset(
-                                                      'assets/default_image.png',
-                                                      width: double.infinity,
-                                                      height: 200,
-                                                    ),
-                                                  );
-                                                },
+                                                    (
+                                                      BuildContext context,
+                                                      Widget child,
+                                                      ImageChunkEvent?
+                                                      loadingProgress,
+                                                    ) {
+                                                      if (loadingProgress ==
+                                                          null) {
+                                                        return child;
+                                                      } else {
+                                                        return Center(
+                                                          child: CircularProgressIndicator(
+                                                            value:
+                                                                loadingProgress
+                                                                        .expectedTotalBytes !=
+                                                                    null
+                                                                ? loadingProgress
+                                                                          .cumulativeBytesLoaded /
+                                                                      (loadingProgress
+                                                                              .expectedTotalBytes ??
+                                                                          1)
+                                                                : null,
+                                                          ),
+                                                        );
+                                                      }
+                                                    },
+                                                errorBuilder:
+                                                    (
+                                                      BuildContext context,
+                                                      Object exception,
+                                                      StackTrace? stackTrace,
+                                                    ) {
+                                                      return Container(
+                                                        width: double.infinity,
+                                                        height: 200,
+                                                        color: Colors.white,
+                                                        child: Image.asset(
+                                                          'assets/default_image.png',
+                                                          width:
+                                                              double.infinity,
+                                                          height: 200,
+                                                        ),
+                                                      );
+                                                    },
                                               ),
                                             ),
                                           )
                                         : Container(
                                             decoration: const BoxDecoration(
                                               borderRadius: BorderRadius.all(
-                                                  Radius.circular(10)),
+                                                Radius.circular(10),
+                                              ),
                                             ),
                                             width: double.infinity,
                                             height: 200,
                                             child: ClipRRect(
                                               borderRadius:
                                                   const BorderRadius.all(
-                                                      Radius.circular(10)),
+                                                    Radius.circular(10),
+                                                  ),
                                               child: Image.asset(
                                                 'assets/default_image.png',
                                                 width: double.infinity,
@@ -531,23 +548,25 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                                                   .withOpacity(0.5),
                                               borderRadius:
                                                   const BorderRadius.all(
-                                                      Radius.circular(5)),
+                                                    Radius.circular(5),
+                                                  ),
                                             ),
                                             padding: const EdgeInsets.symmetric(
-                                                vertical: 5, horizontal: 10),
+                                              vertical: 5,
+                                              horizontal: 10,
+                                            ),
                                             child: Row(
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
                                                 const Text(
                                                   'கட்டுரை',
                                                   style: TextStyle(
-                                                      fontSize: 14,
-                                                      color: AppColor
-                                                          .colorPrimary),
+                                                    fontSize: 14,
+                                                    color:
+                                                        AppColor.colorPrimary,
+                                                  ),
                                                 ),
-                                                const SizedBox(
-                                                  width: 10,
-                                                ),
+                                                const SizedBox(width: 10),
                                                 SvgPicture.asset(
                                                   AppImage.ic_article,
                                                 ),
@@ -569,25 +588,30 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                                                     .withOpacity(0.5),
                                                 borderRadius:
                                                     const BorderRadius.all(
-                                                        Radius.circular(10)),
+                                                      Radius.circular(10),
+                                                    ),
                                               ),
                                               padding:
                                                   const EdgeInsets.symmetric(
-                                                      vertical: 5,
-                                                      horizontal: 10),
+                                                    vertical: 5,
+                                                    horizontal: 10,
+                                                  ),
                                               child: const Row(
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
                                                   Text(
                                                     'காணொளி',
                                                     style: TextStyle(
-                                                        fontSize: 14,
-                                                        color: AppColor
-                                                            .colorPrimary),
+                                                      fontSize: 14,
+                                                      color:
+                                                          AppColor.colorPrimary,
+                                                    ),
                                                   ),
-                                                  Icon(Icons.video_chat,
-                                                      color: AppColor
-                                                          .colorPrimary),
+                                                  Icon(
+                                                    Icons.video_chat,
+                                                    color:
+                                                        AppColor.colorPrimary,
+                                                  ),
                                                   SizedBox(width: 8),
                                                 ],
                                               ),
@@ -612,10 +636,10 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                                                         key: _commentformkey,
                                                         child: Padding(
                                                           padding:
-                                                              const EdgeInsets
-                                                                  .all(8.0),
-                                                          child:
-                                                              WidgetTextFormField(
+                                                              const EdgeInsets.all(
+                                                                8.0,
+                                                              ),
+                                                          child: WidgetTextFormField(
                                                             validator: (value) {
                                                               if (value ==
                                                                       null ||
@@ -643,22 +667,26 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                                                                 TextInputAction
                                                                     .next,
                                                             suffix: IconButton(
-                                                                icon: const Icon(
-                                                                    Icons.send,
-                                                                    color: Color(
-                                                                        0xFF440058)),
-                                                                onPressed: () {
-                                                                  apiPostComments(
-                                                                      buildContext:
-                                                                          context);
-                                                                  _getCommendDetails(
-                                                                      widget
-                                                                          .postId);
-                                                                }),
+                                                              icon: const Icon(
+                                                                Icons.send,
+                                                                color: Color(
+                                                                  0xFF440058,
+                                                                ),
+                                                              ),
+                                                              onPressed: () {
+                                                                apiPostComments(
+                                                                  buildContext:
+                                                                      context,
+                                                                );
+                                                                _getCommendDetails(
+                                                                  widget.postId,
+                                                                );
+                                                              },
+                                                            ),
                                                           ),
                                                         ),
                                                       ),
-                                                      formatCommentList()
+                                                      formatCommentList(),
                                                     ],
                                                   ),
                                                 );
@@ -668,65 +696,72 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                                           child: Row(
                                             children: [
                                               SvgPicture.asset(
-                                                  AppImage.ic_message,
-                                                  height: 35),
-                                              const SizedBox(
-                                                width: 5,
+                                                AppImage.ic_message,
+                                                height: 35,
                                               ),
-                                              Text(_getCommond['commentCount']
-                                                          .toString() !=
-                                                      null
-                                                  ? _getCommond['commentCount']
-                                                      .toString()
-                                                  : '')
+                                              const SizedBox(width: 5),
+                                              Text(
+                                                _getCommond['commentCount']
+                                                            .toString() !=
+                                                        null
+                                                    ? _getCommond['commentCount']
+                                                          .toString()
+                                                    : '',
+                                              ),
                                             ],
                                           ),
                                         ),
                                         const SizedBox(width: 5),
                                         AnimatedSwitcher(
-                                          duration:
-                                              const Duration(milliseconds: 300),
-                                          transitionBuilder: (Widget child,
-                                              Animation<double> animation) {
-                                            return ScaleTransition(
-                                                scale: animation, child: child);
-                                          },
+                                          duration: const Duration(
+                                            milliseconds: 300,
+                                          ),
+                                          transitionBuilder:
+                                              (
+                                                Widget child,
+                                                Animation<double> animation,
+                                              ) {
+                                                return ScaleTransition(
+                                                  scale: animation,
+                                                  child: child,
+                                                );
+                                              },
                                           child: userLike
                                               ? InkWell(
                                                   onTap: () async {
                                                     apiDislikeNews(context);
                                                     APIServices()
                                                         .postLikeDetails(
-                                                            'dislike',
-                                                            widget.postId)
+                                                          'dislike',
+                                                          widget.postId,
+                                                        )
                                                         .then((val) {
-                                                      _fetchPostDetails(
-                                                          widget.postId);
-                                                    });
+                                                          _fetchPostDetails(
+                                                            widget.postId,
+                                                          );
+                                                        });
                                                   },
                                                   child: Row(
                                                     children: [
                                                       SvgPicture.asset(
-                                                          AppImage
-                                                              .ic_svgFillHeart,
-                                                          colorFilter:
-                                                              const ColorFilter
-                                                                  .mode(
-                                                                  AppColor
-                                                                      .colorPrimary,
-                                                                  BlendMode
-                                                                      .srcIn),
-                                                          height: 35),
-                                                      const SizedBox(
-                                                        width: 5,
+                                                        AppImage
+                                                            .ic_svgFillHeart,
+                                                        colorFilter:
+                                                            const ColorFilter.mode(
+                                                              AppColor
+                                                                  .colorPrimary,
+                                                              BlendMode.srcIn,
+                                                            ),
+                                                        height: 35,
                                                       ),
-                                                      Text(_postDetails[
-                                                                  'likes_count'] !=
-                                                              null
-                                                          ? _postDetails[
-                                                                  'likes_count']
-                                                              .toString()
-                                                          : '0')
+                                                      const SizedBox(width: 5),
+                                                      Text(
+                                                        _postDetails['likes_count'] !=
+                                                                null
+                                                            ? _postDetails['likes_count']
+                                                                  .toString()
+                                                            : '0',
+                                                      ),
                                                     ],
                                                   ),
                                                 )
@@ -734,35 +769,36 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                                                   onTap: () async {
                                                     apiLikeNews(context);
                                                     APIServices()
-                                                        .postLikeDetails('like',
-                                                            widget.postId)
+                                                        .postLikeDetails(
+                                                          'like',
+                                                          widget.postId,
+                                                        )
                                                         .then((val) {
-                                                      _fetchPostDetails(
-                                                          widget.postId);
-                                                    });
+                                                          _fetchPostDetails(
+                                                            widget.postId,
+                                                          );
+                                                        });
                                                   },
                                                   child: Row(
                                                     children: [
                                                       SvgPicture.asset(
-                                                          AppImage.ic_heart,
-                                                          colorFilter:
-                                                              const ColorFilter
-                                                                  .mode(
-                                                                  AppColor
-                                                                      .colorPrimary,
-                                                                  BlendMode
-                                                                      .srcIn),
-                                                          height: 35),
-                                                      const SizedBox(
-                                                        width: 5,
+                                                        AppImage.ic_heart,
+                                                        colorFilter:
+                                                            const ColorFilter.mode(
+                                                              AppColor
+                                                                  .colorPrimary,
+                                                              BlendMode.srcIn,
+                                                            ),
+                                                        height: 35,
                                                       ),
-                                                      Text(_postDetails[
-                                                                  'likes_count'] !=
-                                                              null
-                                                          ? _postDetails[
-                                                                  'likes_count']
-                                                              .toString()
-                                                          : '0')
+                                                      const SizedBox(width: 5),
+                                                      Text(
+                                                        _postDetails['likes_count'] !=
+                                                                null
+                                                            ? _postDetails['likes_count']
+                                                                  .toString()
+                                                            : '0',
+                                                      ),
                                                     ],
                                                   ),
                                                 ),
@@ -774,20 +810,24 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                                                 _postDetails['BlogURL'] ?? '';
                                             String title =
                                                 _postDetails['title'] ??
-                                                    'No title';
+                                                'No title';
                                             if (!slug.contains("https://www")) {
                                               slug = slug.replaceAll(
-                                                  "https://", "https://www.");
+                                                "https://",
+                                                "https://www.",
+                                              );
                                             }
                                             await Share.share(
-                                                title + "\n\n" + slug);
+                                              title + "\n\n" + slug,
+                                            );
                                           },
                                           child: SvgPicture.asset(
-                                              key: ValueKey<bool>(userLike),
-                                              AppImage.ic_share_post,
-                                              color: AppColor.colorPrimary,
-                                              height: 35),
-                                        )
+                                            key: ValueKey<bool>(userLike),
+                                            AppImage.ic_share_post,
+                                            color: AppColor.colorPrimary,
+                                            height: 35,
+                                          ),
+                                        ),
                                       ],
                                     ),
                                   ],
@@ -799,17 +839,20 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Container(
-                                        decoration: BoxDecoration(
-                                            border: Border.all(
-                                              color: const Color(0xFF60439A),
-                                            ),
-                                            color: Colors.white,
-                                            borderRadius:
-                                                BorderRadius.circular(20)),
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 4, vertical: 2),
-                                          child: Row(children: [
+                                      decoration: BoxDecoration(
+                                        border: Border.all(
+                                          color: const Color(0xFF60439A),
+                                        ),
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 4,
+                                          vertical: 2,
+                                        ),
+                                        child: Row(
+                                          children: [
                                             SvgPicture.asset(
                                               AppImage.ic_author,
                                               height: 20,
@@ -826,16 +869,18 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),
-                                            const SizedBox(
-                                              width: 5,
-                                            )
-                                          ]),
-                                        )),
+                                            const SizedBox(width: 5),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
                                     Text(
                                       _postDetails['created_at'] != null
                                           ? DateFormat.yMMMd().format(
                                               DateTime.parse(
-                                                  _postDetails['created_at']))
+                                                _postDetails['created_at'],
+                                              ),
+                                            )
                                           : 'Unknown date',
                                       style: const TextStyle(
                                         fontSize: 14.0,
@@ -848,41 +893,46 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                                 const SizedBox(height: 15),
                                 if (showDescription)
                                   Container(
-                                      decoration: BoxDecoration(
-                                        color:
-                                            AppColor.colorGray.withOpacity(0.1),
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(10)),
+                                    decoration: BoxDecoration(
+                                      color: AppColor.colorGray.withOpacity(
+                                        0.1,
                                       ),
-                                      padding: const EdgeInsets.all(15),
-                                      child: Text(
-                                        extractTextFromHtml(
-                                            _postDetails['description']
-                                                .toString()),
-                                        style: TextStyle(
-                                          fontSize: _fontSize + 5,
-                                        ),
-                                      )),
+                                      borderRadius: const BorderRadius.all(
+                                        Radius.circular(10),
+                                      ),
+                                    ),
+                                    padding: const EdgeInsets.all(15),
+                                    child: Text(
+                                      extractTextFromHtml(
+                                        _postDetails['description'].toString(),
+                                      ),
+                                      style: TextStyle(fontSize: _fontSize + 5),
+                                    ),
+                                  ),
                                 const SizedBox(height: 20),
                                 if (showVideo)
                                   if (videoFiles.isNotEmpty)
                                     isLoading
                                         ? Center(
                                             child: CircularProgressIndicator(
-                                                valueColor:
-                                                    AlwaysStoppedAnimation<
-                                                            Color>(
-                                                        AppColor
-                                                            .colorPrimary!)))
+                                              valueColor:
+                                                  AlwaysStoppedAnimation<Color>(
+                                                    AppColor.colorPrimary!,
+                                                  ),
+                                            ),
+                                          )
                                         : SingleChildScrollView(
                                             child: isLoading
                                                 ? Center(
                                                     child: CircularProgressIndicator(
-                                                        valueColor:
-                                                            AlwaysStoppedAnimation<
-                                                                    Color>(
-                                                                Colors.orange[
-                                                                    900]!)))
+                                                      valueColor:
+                                                          AlwaysStoppedAnimation<
+                                                            Color
+                                                          >(
+                                                            Colors.orange[900]!,
+                                                          ),
+                                                    ),
+                                                  )
                                                 : Container(
                                                     color: Colors.white,
                                                     child: ListView.builder(
@@ -891,24 +941,23 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                                                           const NeverScrollableScrollPhysics(),
                                                       itemCount:
                                                           videoFiles.length,
-                                                      itemBuilder:
-                                                          (context, index) {
+                                                      itemBuilder: (context, index) {
                                                         final videoUrl =
-                                                            videoFiles[index]
-                                                                ['filepath'];
+                                                            videoFiles[index]['filepath'];
                                                         final videoId =
                                                             _extractVideoId(
-                                                                videoUrl);
+                                                              videoUrl,
+                                                            );
                                                         return Container(
                                                           color: Colors.black,
                                                           margin:
-                                                              const EdgeInsets
-                                                                  .symmetric(
-                                                                  vertical:
-                                                                      8.0),
+                                                              const EdgeInsets.symmetric(
+                                                                vertical: 8.0,
+                                                              ),
                                                           height: 400,
                                                           child: Text(
-                                                              'VimeoPlayer Hide'),
+                                                            'VimeoPlayer Hide',
+                                                          ),
                                                           // child: VimeoPlayer(
                                                           //   videoId: videoId,
                                                           // ),
@@ -921,17 +970,19 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                                     isLoading
                                         ? Center(
                                             child: CircularProgressIndicator(
-                                                valueColor:
-                                                    AlwaysStoppedAnimation<
-                                                            Color>(
-                                                        AppColor
-                                                            .colorPrimary!)))
+                                              valueColor:
+                                                  AlwaysStoppedAnimation<Color>(
+                                                    AppColor.colorPrimary!,
+                                                  ),
+                                            ),
+                                          )
                                         : const Padding(
                                             padding: EdgeInsets.only(
-                                                top: 6.0,
-                                                bottom: 10,
-                                                left: 10,
-                                                right: 10),
+                                              top: 6.0,
+                                              bottom: 10,
+                                              left: 10,
+                                              right: 10,
+                                            ),
                                             child: Text(
                                               'வீடியோ இல்லை',
                                               style: TextStyle(
@@ -946,16 +997,14 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
 
                             // Related News
                             const Padding(
-                              padding: EdgeInsets.only(
-                                top: 6.0,
-                                bottom: 10,
-                              ),
+                              padding: EdgeInsets.only(top: 6.0, bottom: 10),
                               child: Text(
                                 'தொடர்புடைய செய்திகள்',
                                 style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppColor.prPurple),
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColor.prPurple,
+                                ),
                               ),
                             ),
 
@@ -964,230 +1013,274 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
                               child: isLoading
                                   ? Center(
                                       child: CircularProgressIndicator(
-                                          valueColor:
-                                              AlwaysStoppedAnimation<Color>(
-                                                  AppColor.colorPrimary!)))
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                              AppColor.colorPrimary!,
+                                            ),
+                                      ),
+                                    )
                                   : Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       mainAxisAlignment:
                                           MainAxisAlignment.start,
-                                      children: relatedNews.map((newsItem) {
-                                        final postId = newsItem['id'];
-                                        final title =
-                                            newsItem['title'] ?? 'No Title';
-                                        final subTitle =
-                                            newsItem['sub_title'] ?? '';
-                                        final blogUrl = newsItem['BlogURL'];
-                                        final fullImgPath =
-                                            newsItem['FullImgPath'] ?? '';
-                                        final createdAt =
-                                            newsItem['created_at'] != null
-                                                ? DateFormat.yMMMd().format(
-                                                    DateTime.parse(
-                                                        newsItem['created_at']))
-                                                : 'Unknown date';
-                                        final user_name =
-                                            newsItem['user_name'] ?? '';
 
-                                        return InkWell(
-                                          onTap: () {
-                                            Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) =>
-                                                    NewsDetailsPage(
-                                                        postId: postId),
-                                              ),
-                                            );
-                                          },
-                                          child: Container(
-                                            padding: const EdgeInsets.all(8.0),
-                                            margin: const EdgeInsets.only(
-                                                bottom: 8.0),
-                                            decoration: BoxDecoration(
-                                              border: Border.all(
-                                                  color: AppColor.silverLight),
-                                              //   color: Colors.grey[200],
-                                              borderRadius:
-                                                  BorderRadius.circular(8.0),
-                                            ),
-                                            child: Row(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.start,
-                                              children: [
-                                                ClipRRect(
-                                                  borderRadius:
-                                                      const BorderRadius.all(
-                                                          Radius.circular(10)),
-                                                  child: Image.network(
-                                                    fullImgPath,
-                                                    width: 100,
-                                                    height: 100,
-                                                    fit: BoxFit.cover,
-                                                    errorBuilder: (context,
-                                                        error, stackTrace) {
-                                                      return Image.asset(
-                                                        'assets/default_image.png',
-                                                        width: 100,
-                                                        height: 100.0,
-                                                        fit: BoxFit.cover,
-                                                      );
-                                                    },
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 10),
-                                                Expanded(
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Row(
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .end,
-                                                          children: [
-                                                            Expanded(
-                                                              child: Text(
-                                                                title,
-                                                                maxLines: 10,
-                                                                overflow:
-                                                                    TextOverflow
-                                                                        .ellipsis,
-                                                                style:
-                                                                    const TextStyle(
-                                                                  fontSize: 13,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .bold,
-                                                                ),
-                                                              ),
-                                                            ),
-                                                            IconButton(
-                                                              onPressed: () {
-                                                                setState(() {
-                                                                  isShareLoading =
-                                                                      true;
-                                                                });
-                                                                _shareLink(
-                                                                  blogUrl:
-                                                                      blogUrl,
-                                                                );
-                                                              },
-                                                              icon: SvgPicture
-                                                                  .asset(
-                                                                AppImage
-                                                                    .ic_share_post,
-                                                                height: 30,
-                                                                color: AppColor
-                                                                    .colorPrimary,
-                                                              ),
-                                                            ),
-                                                          ]),
-                                                      const SizedBox(
-                                                          height: 10),
-                                                      Row(
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .center,
-                                                        mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .spaceBetween,
-                                                        children: [
-                                                          Container(
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              // border: Border.all(color: Colors.orange),
-                                                              border: Border.all(
-                                                                  color: const Color(
-                                                                      0xFF60439A)),
+                                      // children: relatedNews.map((newsItem) {
+                                      //   final postId = newsItem['id'];
+                                      //   final title =
+                                      //       newsItem['title'] ?? 'No Title';
+                                      //   final subTitle =
+                                      //       newsItem['sub_title'] ?? '';
+                                      //   final blogUrl = newsItem['BlogURL'];
+                                      //   final fullImgPath =
+                                      //       newsItem['FullImgPath'] ?? '';
+                                      //   final createdAt =
+                                      //       newsItem['created_at'] != null
+                                      //           ? DateFormat.yMMMd().format(
+                                      //               DateTime.parse(
+                                      //                   newsItem['created_at']))
+                                      //           : 'Unknown date';
+                                      //   final user_name =
+                                      //       newsItem['user_name'] ?? '';
 
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                          20),
-                                                            ),
-                                                            child: Padding(
-                                                              padding:
-                                                                  const EdgeInsets
-                                                                      .symmetric(
-                                                                      horizontal:
-                                                                          3,
-                                                                      vertical:
-                                                                          2),
-                                                              child: Row(
-                                                                  children: [
-                                                                    SvgPicture.asset(
-                                                                        color: const Color(
-                                                                            0xFF60439A),
-                                                                        AppImage
-                                                                            .ic_author,
-                                                                        height:
-                                                                            15),
-                                                                    const SizedBox(
-                                                                        width:
-                                                                            6),
-                                                                    Text(
-                                                                      '${_postDetails['user_name'] ?? 'Unknown'}',
-                                                                      style:
-                                                                          const TextStyle(
-                                                                        fontSize:
-                                                                            10.0,
-                                                                        color: Color(
-                                                                            0xFF60439A),
-                                                                        // color: AppColor
-                                                                        //     .colorPrimary
-                                                                        //     .withOpacity(
-                                                                        //         0.8),
-                                                                        fontWeight:
-                                                                            FontWeight.bold,
-                                                                      ),
-                                                                    ),
-                                                                    const SizedBox(
-                                                                      width: 5,
-                                                                    ),
-                                                                  ]),
-                                                            ),
-                                                          ),
-                                                          const SizedBox(
-                                                              width: 10),
-                                                          Text(
-                                                            _postDetails[
-                                                                        'created_at'] !=
-                                                                    null
-                                                                ? DateFormat
-                                                                        .yMMMd()
-                                                                    .format(DateTime.parse(
-                                                                        _postDetails[
-                                                                            'created_at']))
-                                                                : 'Unknown date',
-                                                            style:
-                                                                const TextStyle(
-                                                              fontSize: 12.0,
-                                                              color:
-                                                                  Colors.orange,
-                                                            ),
-                                                          ),
-                                                          const Spacer(),
-                                                        ],
+                                      //   return InkWell(
+                                      //     onTap: () {
+                                      //       Navigator.push(
+                                      //         context,
+                                      //         MaterialPageRoute(
+                                      //           builder: (context) =>
+                                      //               NewsDetailsPage(
+                                      //                   postId: postId),
+                                      //         ),
+                                      //       );
+                                      //     },
+                                      //     child: Container(
+                                      //       padding: const EdgeInsets.all(8.0),
+                                      //       margin: const EdgeInsets.only(
+                                      //           bottom: 8.0),
+                                      //       decoration: BoxDecoration(
+                                      //         border: Border.all(
+                                      //             color: AppColor.silverLight),
+                                      //         //   color: Colors.grey[200],
+                                      //         borderRadius:
+                                      //             BorderRadius.circular(8.0),
+                                      //       ),
+                                      //       child: Row(
+                                      //         crossAxisAlignment:
+                                      //             CrossAxisAlignment.start,
+                                      //         mainAxisAlignment:
+                                      //             MainAxisAlignment.start,
+                                      //         children: [
+                                      //           ClipRRect(
+                                      //             borderRadius:
+                                      //                 const BorderRadius.all(
+                                      //                     Radius.circular(10)),
+                                      //             child: Image.network(
+                                      //               fullImgPath,
+                                      //               width: 100,
+                                      //               height: 100,
+                                      //               fit: BoxFit.cover,
+                                      //               errorBuilder: (context,
+                                      //                   error, stackTrace) {
+                                      //                 return Image.asset(
+                                      //                   'assets/default_image.png',
+                                      //                   width: 100,
+                                      //                   height: 100.0,
+                                      //                   fit: BoxFit.cover,
+                                      //                 );
+                                      //               },
+                                      //             ),
+                                      //           ),
+                                      //           const SizedBox(width: 10),
+                                      //           Expanded(
+                                      //             child: Column(
+                                      //               crossAxisAlignment:
+                                      //                   CrossAxisAlignment
+                                      //                       .start,
+                                      //               children: [
+                                      //                 Row(
+                                      //                     mainAxisAlignment:
+                                      //                         MainAxisAlignment
+                                      //                             .end,
+                                      //                     children: [
+                                      //                       Expanded(
+                                      //                         child: Text(
+                                      //                           title,
+                                      //                           maxLines: 10,
+                                      //                           overflow:
+                                      //                               TextOverflow
+                                      //                                   .ellipsis,
+                                      //                           style:
+                                      //                               const TextStyle(
+                                      //                             fontSize: 13,
+                                      //                             fontWeight:
+                                      //                                 FontWeight
+                                      //                                     .bold,
+                                      //                           ),
+                                      //                         ),
+                                      //                       ),
+                                      //                       IconButton(
+                                      //                         onPressed: () {
+                                      //                           setState(() {
+                                      //                             isShareLoading =
+                                      //                                 true;
+                                      //                           });
+                                      //                           _shareLink(
+                                      //                             blogUrl:
+                                      //                                 blogUrl,
+                                      //                           );
+                                      //                         },
+                                      //                         icon: SvgPicture
+                                      //                             .asset(
+                                      //                           AppImage
+                                      //                               .ic_share_post,
+                                      //                           height: 30,
+                                      //                           color: AppColor
+                                      //                               .colorPrimary,
+                                      //                         ),
+                                      //                       ),
+                                      //                     ]),
+                                      //                 const SizedBox(
+                                      //                     height: 10),
+                                      //                 Row(
+                                      //                   crossAxisAlignment:
+                                      //                       CrossAxisAlignment
+                                      //                           .center,
+                                      //                   mainAxisAlignment:
+                                      //                       MainAxisAlignment
+                                      //                           .spaceBetween,
+                                      //                   children: [
+                                      //                     Container(
+                                      //                       decoration:
+                                      //                           BoxDecoration(
+                                      //                         // border: Border.all(color: Colors.orange),
+                                      //                         border: Border.all(
+                                      //                             color: const Color(
+                                      //                                 0xFF60439A)),
+
+                                      //                         borderRadius:
+                                      //                             BorderRadius
+                                      //                                 .circular(
+                                      //                                     20),
+                                      //                       ),
+                                      //                       child: Padding(
+                                      //                         padding:
+                                      //                             const EdgeInsets
+                                      //                                 .symmetric(
+                                      //                                 horizontal:
+                                      //                                     3,
+                                      //                                 vertical:
+                                      //                                     2),
+                                      //                         child: Row(
+                                      //                             children: [
+                                      //                               SvgPicture.asset(
+                                      //                                   color: const Color(
+                                      //                                       0xFF60439A),
+                                      //                                   AppImage
+                                      //                                       .ic_author,
+                                      //                                   height:
+                                      //                                       15),
+                                      //                               const SizedBox(
+                                      //                                   width:
+                                      //                                       6),
+                                      //                               Text(
+                                      //                                 '${_postDetails['user_name'] ?? 'Unknown'}',
+                                      //                                 style:
+                                      //                                     const TextStyle(
+                                      //                                   fontSize:
+                                      //                                       10.0,
+                                      //                                   color: Color(
+                                      //                                       0xFF60439A),
+                                      //                                   // color: AppColor
+                                      //                                   //     .colorPrimary
+                                      //                                   //     .withOpacity(
+                                      //                                   //         0.8),
+                                      //                                   fontWeight:
+                                      //                                       FontWeight.bold,
+                                      //                                 ),
+                                      //                               ),
+                                      //                               const SizedBox(
+                                      //                                 width: 5,
+                                      //                               ),
+                                      //                             ]),
+                                      //                       ),
+                                      //                     ),
+                                      //                     const SizedBox(
+                                      //                         width: 10),
+                                      //                     Text(
+                                      //                       _postDetails[
+                                      //                                   'created_at'] !=
+                                      //                               null
+                                      //                           ? DateFormat
+                                      //                                   .yMMMd()
+                                      //                               .format(DateTime.parse(
+                                      //                                   _postDetails[
+                                      //                                       'created_at']))
+                                      //                           : 'Unknown date',
+                                      //                       style:
+                                      //                           const TextStyle(
+                                      //                         fontSize: 12.0,
+                                      //                         color:
+                                      //                             Colors.orange,
+                                      //                       ),
+                                      //                     ),
+                                      //                     const Spacer(),
+                                      //                   ],
+                                      //                 ),
+                                      //                 const SizedBox(height: 4),
+                                      //               ],
+                                      //             ),
+                                      //           ),
+                                      //         ],
+                                      //       ),
+                                      //     ),
+                                      //   );
+                                      // }).toList(),
+                                      children: List.generate(
+                                        relatedNews.length +
+                                            (relatedNews.length ~/ 3),
+                                        (index) {
+                                          // Insert Native Ad after every 3 news cards
+                                          if ((index + 1) % 4 == 0) {
+                                            return  NativeAdExample();
+                                          }
+
+                                          // Get the correct original news index
+                                          final newsIndex =
+                                              index - ((index + 1) ~/ 4);
+                                          final newsItem =
+                                              relatedNews[newsIndex];
+
+                                          final postId = newsItem['id'];
+                                          final title =
+                                              newsItem['title'] ?? 'No Title';
+                                          final blogUrl = newsItem['BlogURL'];
+                                          final fullImgPath =
+                                              newsItem['FullImgPath'] ?? '';
+
+                                          return InkWell(
+                                            onTap: () {
+                                              Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      NewsDetailsPage(
+                                                        postId: postId,
                                                       ),
-                                                      const SizedBox(height: 4),
-                                                    ],
-                                                  ),
                                                 ),
-                                              ],
+                                              );
+                                            },
+                                            child: Container(
+                                              // KEEP YOUR EXISTING RELATED NEWS CARD UI HERE
                                             ),
-                                          ),
-                                        );
-                                      }).toList(),
+                                          );
+                                        },
+                                      ),
                                     ),
                             ),
                           ],
                         ),
-                        isShareLoading ? AppLoader() : const SizedBox.shrink()
+                        isShareLoading ? AppLoader() : const SizedBox.shrink(),
                       ],
                     ),
                   ),
@@ -1197,9 +1290,7 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
     );
   }
 
-  Future<void> _shareLink({
-    required String blogUrl,
-  }) async {
+  Future<void> _shareLink({required String blogUrl}) async {
     // String updatedUrl = _replaceDomain(imageUrl);
 
     try {
@@ -1248,45 +1339,41 @@ class _NewsDetailsPageState extends State<NewsDetailsPage> {
         var item = commentsdata[innerIndex];
         return Container(
           padding: EdgeInsets.all(10),
-          child: Row(children: [
-            Image.asset(
-              'assets/profile.png',
-              width: 40,
-              height: 30,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
+          child: Row(
+            children: [
+              Image.asset('assets/profile.png', width: 40, height: 30),
+              const SizedBox(width: 12),
+              Expanded(
                 child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      item.userName,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
-                      ),
+                    Row(
+                      children: [
+                        Text(
+                          item.userName,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                        Spacer(),
+                        Text(
+                          AppDateUtils.formatPostDate(
+                            item.createdAt.toString(),
+                          ),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
                     ),
-                    Spacer(),
-                    Text(
-                      AppDateUtils.formatPostDate(item.createdAt.toString()),
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey,
-                      ),
-                    ),
+                    Text(item.comments, style: const TextStyle(fontSize: 12)),
                   ],
                 ),
-                Text(
-                  item.comments,
-                  style: const TextStyle(
-                    fontSize: 12,
-                  ),
-                ),
-              ],
-            ))
-          ]),
+              ),
+            ],
+          ),
         );
       },
     );
@@ -1347,10 +1434,7 @@ class CommentsScreen extends StatefulWidget {
         children: [
           Text(
             'Comments',
-            style: TextStyle(
-              fontSize: 20.0,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold),
           ),
         ],
       ),

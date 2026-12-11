@@ -2,6 +2,8 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/res/AppStyle.dart';
@@ -122,15 +124,45 @@ class _NumerlogyState extends State<Numerlogy> {
     "Z",
   ];
 
-// List<String> alphabet =
-//     List.generate(26, (index) => String.fromCharCode(65 + index));
+  // List<String> alphabet =
+  //     List.generate(26, (index) => String.fromCharCode(65 + index));
 
   final List<int> dates = List.generate(31, (index) => index + 1);
 
   bool isloading = false;
 
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
+
   @override
   void initState() {
+    _loadBannerAd();
     super.initState();
   }
 
@@ -273,7 +305,11 @@ class _NumerlogyState extends State<Numerlogy> {
   }
 
   showBottomPopupdialog(
-      BuildContext context, String type, String title, String imgurl) {
+    BuildContext context,
+    String type,
+    String title,
+    String imgurl,
+  ) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -634,8 +670,9 @@ class _NumerlogyState extends State<Numerlogy> {
                     } else if (type == "birthnumerlogy") {
                       result = searchdate?.toString();
                     } else if (type == "vehiclenumerlogy") {
-                      result =
-                          calculateAlphaNumericNumber(_ttfvale.text).toString();
+                      result = calculateAlphaNumericNumber(
+                        _ttfvale.text,
+                      ).toString();
                     }
 
                     /// 🔥 CLEAR ALL VALUES
@@ -731,11 +768,11 @@ class _NumerlogyState extends State<Numerlogy> {
                           padding: const EdgeInsets.symmetric(horizontal: 15),
                           gridDelegate:
                               SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            mainAxisSpacing: 10,
-                            crossAxisSpacing: 15,
-                            childAspectRatio: 1.3,
-                          ),
+                                crossAxisCount: 2,
+                                mainAxisSpacing: 10,
+                                crossAxisSpacing: 15,
+                                childAspectRatio: 1.3,
+                              ),
                           itemCount: menuList.length,
                           itemBuilder: (context, index) {
                             final item = menuList[index];
@@ -752,8 +789,12 @@ class _NumerlogyState extends State<Numerlogy> {
                                     ),
                                   );
                                 } else {
-                                  showBottomPopupdialog(context, item.object,
-                                      item.title, item.image);
+                                  showBottomPopupdialog(
+                                    context,
+                                    item.object,
+                                    item.title,
+                                    item.image,
+                                  );
                                 }
                               },
                               child: Container(
@@ -794,7 +835,28 @@ class _NumerlogyState extends State<Numerlogy> {
                           },
                         ),
                       ),
-                SizedBox(height: 50),
+                SizedBox(height: 15),
+                if (_isBannerAdReady && _bannerAd != null)
+                  Container(
+                    width: double.infinity,
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      border: Border(
+                        top: BorderSide(
+                          color: AppColor.colorbordercolor,
+                          width: 0.5,
+                        ),
+                      ),
+                    ),
+                    child: SizedBox(
+                      width: _bannerAd!.size.width.toDouble(),
+                      height: _bannerAd!.size.height.toDouble(),
+                      child: AdWidget(ad: _bannerAd!),
+                    ),
+                  ),
+                SizedBox(height: 40),
               ],
             ),
     );

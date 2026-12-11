@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/res/AppStyle.dart';
@@ -14,7 +16,7 @@ class Jothidamsubcategory extends StatefulWidget {
   final String typename;
 
   const Jothidamsubcategory({Key? key, required this.typename})
-      : super(key: key);
+    : super(key: key);
 
   @override
   _JothidamsubcategoryState createState() => _JothidamsubcategoryState();
@@ -33,8 +35,9 @@ class _JothidamsubcategoryState extends State<Jothidamsubcategory> {
     isLoading = true;
     setState(() {});
 
-    final String response = await rootBundle
-        .loadString('assets/json/commonDataJson/common_data.json');
+    final String response = await rootBundle.loadString(
+      'assets/json/commonDataJson/common_data.json',
+    );
     final Map<String, dynamic> data = jsonDecode(response);
 
     // final List<dynamic> horoAttributesJson = data['horoAttributes'];
@@ -62,9 +65,39 @@ class _JothidamsubcategoryState extends State<Jothidamsubcategory> {
     setState(() {});
   }
 
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
+
   @override
   void initState() {
     super.initState();
+    _loadBannerAd();
     loadArributesData();
   }
 
@@ -98,15 +131,13 @@ class _JothidamsubcategoryState extends State<Jothidamsubcategory> {
         backgroundColor: Colors.white,
         title: Text(
           "Astrology Information",
-          style: AppStyle.textStyleSemiBold
-              .copyWith(color: AppColor.colorBlack, fontSize: 15),
+          style: AppStyle.textStyleSemiBold.copyWith(
+            color: AppColor.colorBlack,
+            fontSize: 15,
+          ),
         ),
         leading: IconButton(
-          icon: Image.asset(
-            AppImage.lookitnavback,
-            height: 24,
-            width: 24,
-          ),
+          icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
           onPressed: () {
             Navigator.pop(context);
             // Your cancel action
@@ -121,67 +152,63 @@ class _JothidamsubcategoryState extends State<Jothidamsubcategory> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: ListView.separated(
-                  shrinkWrap: true,
-                  itemCount: offlineHoroAttributesInfoList.length,
-                  itemBuilder: (context, index) {
-                    return Center(
-                      child: Container(
-                        width: double.infinity,
-                        padding: EdgeInsets.symmetric(horizontal: 10),
-                        decoration: BoxDecoration(
-                          borderRadius: index == 0
-                              ? const BorderRadius.only(
-                                  topLeft: Radius.circular(5),
-                                  topRight: Radius.circular(5),
-                                )
-                              : index ==
-                                      offlineHoroAttributesInfoList.length - 1
-                                  ? const BorderRadius.only(
-                                      bottomLeft: Radius.circular(5),
-                                      bottomRight: Radius.circular(5),
-                                    )
-                                  : BorderRadius.zero,
-                          // color: colors[index % colors.length],
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 10,
-                              height: 40,
-                              decoration: BoxDecoration(
-                                color: AppColor.colorPrimary.withOpacity(0.2),
-                                borderRadius: BorderRadius.only(
-                                  topRight: Radius.circular(10),
-                                  bottomRight: Radius.circular(10),
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              width: 20,
-                            ),
-                            Text(
-                              offlineHoroAttributesInfoList[index]
-                                  .name
-                                  .toString(),
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontSize: 13,
-                                color: AppColor.colorBlack,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
+                shrinkWrap: true,
+                itemCount: offlineHoroAttributesInfoList.length,
+                itemBuilder: (context, index) {
+                  return Center(
+                    child: Container(
+                      width: double.infinity,
+                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(
+                        borderRadius: index == 0
+                            ? const BorderRadius.only(
+                                topLeft: Radius.circular(5),
+                                topRight: Radius.circular(5),
+                              )
+                            : index == offlineHoroAttributesInfoList.length - 1
+                            ? const BorderRadius.only(
+                                bottomLeft: Radius.circular(5),
+                                bottomRight: Radius.circular(5),
+                              )
+                            : BorderRadius.zero,
+                        // color: colors[index % colors.length],
                       ),
-                    );
-                  },
-                  separatorBuilder: (context, index) => Divider(
-                        indent: 12,
-                        endIndent: 12,
-                        color: AppColor.colorAppHint.withOpacity(0.7),
-                      )
-                  // const SizedBox(height: 1),
-                  ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 10,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              color: AppColor.colorPrimary.withOpacity(0.2),
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(10),
+                                bottomRight: Radius.circular(10),
+                              ),
+                            ),
+                          ),
+                          SizedBox(width: 20),
+                          Text(
+                            offlineHoroAttributesInfoList[index].name
+                                .toString(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: AppColor.colorBlack,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+                separatorBuilder: (context, index) => Divider(
+                  indent: 12,
+                  endIndent: 12,
+                  color: AppColor.colorAppHint.withOpacity(0.7),
+                ),
+                // const SizedBox(height: 1),
+              ),
             ),
           ),
           Divider(
@@ -189,7 +216,26 @@ class _JothidamsubcategoryState extends State<Jothidamsubcategory> {
             endIndent: 20,
             color: AppColor.colorAppHint.withOpacity(0.7),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 15),
+          if (_isBannerAdReady && _bannerAd != null)
+            Container(
+              width: double.infinity,
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border(
+                  top: BorderSide(color: AppColor.colorbordercolor, width: 0.5),
+                ),
+              ),
+              child: SizedBox(
+                width: _bannerAd!.size.width.toDouble(),
+                height: _bannerAd!.size.height.toDouble(),
+                child: AdWidget(ad: _bannerAd!),
+              ),
+            ),
+
+          SizedBox(height: 40),
         ],
       ),
     );
@@ -202,8 +248,10 @@ formattitle(String title) {
     child: Center(
       child: Text(
         title,
-        style: AppStyle.textStyleBold
-            .copyWith(fontSize: 18, color: AppColor.colorPrimary),
+        style: AppStyle.textStyleBold.copyWith(
+          fontSize: 18,
+          color: AppColor.colorPrimary,
+        ),
       ),
     ),
   );

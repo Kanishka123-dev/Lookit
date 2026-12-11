@@ -1,7 +1,9 @@
 import 'dart:convert';
 
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:intl/intl.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/utils/Constants.dart';
 import 'package:makkalcalendar/models/ModelHolidaysList.dart';
@@ -40,18 +42,20 @@ class _FestivalHolidayState extends State<FestivalHoliday> {
   static const List<String> _dropdownItems = ['2025', '2026'];
 
   ModelHolidaysList jsonResponse = ModelHolidaysList(
-      govtHolidays: [],
-      hinduFestivals: [],
-      christian: [],
-      muslim: [],
-      tamilFestivals: [],
-      bankHolidays: [],
-      muhuratham: [],
-      nationalHoliday: []);
+    govtHolidays: [],
+    hinduFestivals: [],
+    christian: [],
+    muslim: [],
+    tamilFestivals: [],
+    bankHolidays: [],
+    muhuratham: [],
+    nationalHoliday: [],
+  );
 
   Future<void> loadOfflineRashiInfo() async {
-    final String jsonString = await rootBundle
-        .loadString('assets/json/2025YearJson/Festivals2025.json');
+    final String jsonString = await rootBundle.loadString(
+      'assets/json/2025YearJson/Festivals2025.json',
+    );
 
     jsonResponse = ModelHolidaysList.fromJson(json.decode(jsonString));
     if (objectJson == "HinduFestivals") {
@@ -196,13 +200,44 @@ class _FestivalHolidayState extends State<FestivalHoliday> {
     }
   }
 
-  int selectedYear =
-      convertToInteger(DateFormat('yyyy').format(DateTime.now()));
+  int selectedYear = convertToInteger(
+    DateFormat('yyyy').format(DateTime.now()),
+  );
   late TabController tabController;
   int calenderMonthId =
       convertToInteger(DateFormat('MM').format(DateTime.now())) - 1;
-  int calenderYear =
-      convertToInteger(DateFormat('yyyy').format(DateTime.now()));
+  int calenderYear = convertToInteger(
+    DateFormat('yyyy').format(DateTime.now()),
+  );
+
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
 
   @override
   void initState() {
@@ -211,6 +246,7 @@ class _FestivalHolidayState extends State<FestivalHoliday> {
     loadOfflineRashiInfo();
     selectedMonthId = DateTime.now().month - 1;
     selectedMonthList = getMonthList(selectedMonthId);
+    _loadBannerAd();
     super.initState();
   }
 
@@ -232,14 +268,11 @@ class _FestivalHolidayState extends State<FestivalHoliday> {
 
         // centerTitle: true,
         leading: IconButton(
-            onPressed: () {
-              navigatePop(context);
-            },
-            icon: Image.asset(
-              AppImage.lookitnavback,
-              height: 24,
-              width: 24,
-            )),
+          onPressed: () {
+            navigatePop(context);
+          },
+          icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
+        ),
       ),
 
       // backgroundColor: AppColor.colorWhite,
@@ -268,8 +301,9 @@ class _FestivalHolidayState extends State<FestivalHoliday> {
                 Container(
                   height: 32,
                   decoration: BoxDecoration(
-                      color: AppColor.calenderprimay,
-                      borderRadius: BorderRadius.circular(5)),
+                    color: AppColor.calenderprimay,
+                    borderRadius: BorderRadius.circular(5),
+                  ),
                   child: DropdownButton2(
                     iconStyleData: IconStyleData(
                       icon: Padding(
@@ -281,7 +315,8 @@ class _FestivalHolidayState extends State<FestivalHoliday> {
                       ),
                     ),
                     dropdownStyleData: DropdownStyleData(
-                        decoration: BoxDecoration(color: AppColor.colorWhite)),
+                      decoration: BoxDecoration(color: AppColor.colorWhite),
+                    ),
                     underline: SizedBox.shrink(),
                     value: dropdownvalue,
                     selectedItemBuilder: (BuildContext context) {
@@ -292,9 +327,7 @@ class _FestivalHolidayState extends State<FestivalHoliday> {
                             padding: EdgeInsets.symmetric(horizontal: 2),
                             child: Text(
                               value,
-                              style: TextStyle(
-                                color: AppColor.colorWhite,
-                              ),
+                              style: TextStyle(color: AppColor.colorWhite),
                             ),
                           ),
                         );
@@ -303,10 +336,7 @@ class _FestivalHolidayState extends State<FestivalHoliday> {
                     items: _dropdownItems.map((String items) {
                       return DropdownMenuItem(
                         value: items,
-                        child: Text(
-                          items,
-                          style: AppStyle.colorBlack12,
-                        ),
+                        child: Text(items, style: AppStyle.colorBlack12),
                       );
                     }).toList(),
                     onChanged: (String? newValue) {
@@ -329,7 +359,9 @@ class _FestivalHolidayState extends State<FestivalHoliday> {
                           child: Container(
                             margin: const EdgeInsets.symmetric(horizontal: 4),
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 5),
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
                             decoration: BoxDecoration(
                               color: isSelected
                                   ? AppColor.calenderprimay
@@ -372,6 +404,25 @@ class _FestivalHolidayState extends State<FestivalHoliday> {
                     },
                   ),
                 ),
+          const SizedBox(height: 15),
+          if (_isBannerAdReady && _bannerAd != null)
+            Container(
+              width: double.infinity,
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border(
+                  top: BorderSide(color: AppColor.colorbordercolor, width: 0.5),
+                ),
+              ),
+              child: SizedBox(
+                width: _bannerAd!.size.width.toDouble(),
+                height: _bannerAd!.size.height.toDouble(),
+                child: AdWidget(ad: _bannerAd!),
+              ),
+            ),
+          const SizedBox(height: 40),
         ],
       ),
     );
@@ -382,29 +433,25 @@ class _FestivalHolidayState extends State<FestivalHoliday> {
 Widget buildDayCard(ModelHolidays item) {
   return Container(
     decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(width: 1, color: AppColor.colorbordercolor)),
+      borderRadius: BorderRadius.circular(10),
+      border: Border.all(width: 1, color: AppColor.colorbordercolor),
+    ),
     margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
     child: Column(
       children: [
-        SizedBox(
-          height: 5,
-        ),
+        SizedBox(height: 5),
         Text(
           item.description,
           overflow: TextOverflow.ellipsis,
           style: GoogleFonts.anekTamil(
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
-              color: Color(0xFFC55255)),
+            fontWeight: FontWeight.w600,
+            fontSize: 14,
+            color: Color(0xFFC55255),
+          ),
         ),
-        SizedBox(
-          height: 5,
-        ),
+        SizedBox(height: 5),
         dashBoardDivider(),
-        SizedBox(
-          height: 5,
-        ),
+        SizedBox(height: 5),
         Column(
           children: [
             Row(
@@ -413,42 +460,45 @@ Widget buildDayCard(ModelHolidays item) {
                 Text(
                   "${item.englishDay} - ",
                   style: GoogleFonts.anekTamil(
-                      fontSize: 14,
-                      color: AppColor.colorBlack,
-                      fontWeight: FontWeight.w500),
+                    fontSize: 14,
+                    color: AppColor.colorBlack,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
                 Text(
                   item.tamilMonth,
                   style: GoogleFonts.anekTamil(
-                      fontSize: 14,
-                      color: AppColor.colorBlack,
-                      fontWeight: FontWeight.w500),
+                    fontSize: 14,
+                    color: AppColor.colorBlack,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
-                SizedBox(
-                  width: 10,
-                ),
+                SizedBox(width: 10),
                 Text(
                   "${item.tamilDay} - ",
                   style: GoogleFonts.poppins(
-                      fontSize: 13,
-                      color: AppColor.colorBlack,
-                      fontWeight: FontWeight.w500),
+                    fontSize: 13,
+                    color: AppColor.colorBlack,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
                 Text(
                   item.tamiltranslation,
                   style: GoogleFonts.anekTamil(
-                      fontSize: 14,
-                      color: AppColor.colorBlack,
-                      fontWeight: FontWeight.w500),
+                    fontSize: 14,
+                    color: AppColor.colorBlack,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ],
             ),
             Text(
               item.mysqlDateFormat,
               style: GoogleFonts.poppins(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                  color: const Color.fromARGB(255, 43, 40, 40)),
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: const Color.fromARGB(255, 43, 40, 40),
+              ),
             ),
           ],
         ),

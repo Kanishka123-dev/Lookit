@@ -9,7 +9,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:makkalcalendar/core/utils/theme_store.dart';
 import 'package:shimmer/shimmer.dart';
-
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../../core/res/AppColor.dart';
 import '../../core/res/AppStyle.dart';
 import '../../core/widgets/WidgetText.dart';
@@ -25,10 +25,11 @@ class WidgetSupport extends StatelessWidget {
   }
 }
 
-Widget appBack(
-    {required BuildContext context,
-    required Color color,
-    required VoidCallbackAction? Function() callbackAction}) {
+Widget appBack({
+  required BuildContext context,
+  required Color color,
+  required VoidCallbackAction? Function() callbackAction,
+}) {
   return IconButton(
     padding: const EdgeInsets.all(14),
     icon: Image.asset(AppImage.ic_app_icon, height: 40, width: 40),
@@ -55,44 +56,43 @@ Widget showColorFiltered(String image, Color color) {
 
 VisualDensity zeroVisualDensity() {
   return const VisualDensity(
-      horizontal: VisualDensity.minimumDensity,
-      vertical: VisualDensity.minimumDensity);
+    horizontal: VisualDensity.minimumDensity,
+    vertical: VisualDensity.minimumDensity,
+  );
 }
 
-Container showCircularImage(
-    {required BuildContext context,
-    required double height,
-    required double width,
-    required bool border,
-    required String placeholder,
-    required String imageURL}) {
+Container showCircularImage({
+  required BuildContext context,
+  required double height,
+  required double width,
+  required bool border,
+  required String placeholder,
+  required String imageURL,
+}) {
   return Container(
-      height: height,
-      width: width,
-      padding: const EdgeInsets.all(1),
-      decoration: border
-          ? BoxDecoration(
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(width: 1, color: AppColor.colorPrimary),
-              color: AppColor.colorWhite)
-          : BoxDecoration(borderRadius: BorderRadius.circular(999)),
-      child: ClipOval(
-        child: imageURL == ""
-            ? Image.asset(
-                placeholder,
-                fit: BoxFit.cover,
-              )
-            : FadeInImage.assetNetwork(
-                placeholder: placeholder,
-                image: formatImage(imageURL),
-                fit: BoxFit.cover,
-                imageErrorBuilder: (context, error, stackTrace) {
-                  return Image.asset(
-                    placeholder,
-                    fit: BoxFit.cover,
-                  );
-                }),
-      ));
+    height: height,
+    width: width,
+    padding: const EdgeInsets.all(1),
+    decoration: border
+        ? BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(width: 1, color: AppColor.colorPrimary),
+            color: AppColor.colorWhite,
+          )
+        : BoxDecoration(borderRadius: BorderRadius.circular(999)),
+    child: ClipOval(
+      child: imageURL == ""
+          ? Image.asset(placeholder, fit: BoxFit.cover)
+          : FadeInImage.assetNetwork(
+              placeholder: placeholder,
+              image: formatImage(imageURL),
+              fit: BoxFit.cover,
+              imageErrorBuilder: (context, error, stackTrace) {
+                return Image.asset(placeholder, fit: BoxFit.cover);
+              },
+            ),
+    ),
+  );
 }
 
 Widget showNetworkImage(imageURL, placeholder) {
@@ -102,36 +102,38 @@ Widget showNetworkImage(imageURL, placeholder) {
           placeholder: placeholder,
           image: formatImage(imageURL),
           imageErrorBuilder: (context, error, stackTrace) {
-            return Image.asset(
-              placeholder,
-            );
-          });
+            return Image.asset(placeholder);
+          },
+        );
 }
 
-Container showCircularImageFromFile(
-    {required BuildContext context,
-    required double height,
-    required double width,
-    required bool border,
-    required String placeholder,
-    required String imageURL}) {
+Container showCircularImageFromFile({
+  required BuildContext context,
+  required double height,
+  required double width,
+  required bool border,
+  required String placeholder,
+  required String imageURL,
+}) {
   return Container(
-      height: height,
-      width: width,
-      padding: const EdgeInsets.all(1),
-      decoration: border
-          ? BoxDecoration(
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(width: 1, color: AppColor.colorPrimary),
-              color: AppColor.colorWhite)
-          : BoxDecoration(borderRadius: BorderRadius.circular(5)),
-      child: ClipOval(
-        child: Image.file(File(imageURL), fit: BoxFit.cover),
-      ));
+    height: height,
+    width: width,
+    padding: const EdgeInsets.all(1),
+    decoration: border
+        ? BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(width: 1, color: AppColor.colorPrimary),
+            color: AppColor.colorWhite,
+          )
+        : BoxDecoration(borderRadius: BorderRadius.circular(5)),
+    child: ClipOval(child: Image.file(File(imageURL), fit: BoxFit.cover)),
+  );
 }
 
-Widget uploadCamera(
-    {required BuildContext context, required VoidCallback callback}) {
+Widget uploadCamera({
+  required BuildContext context,
+  required VoidCallback callback,
+}) {
   return Material(
     color: AppColor.colorPrimary,
     borderRadius: BorderRadius.circular(50),
@@ -141,27 +143,36 @@ Widget uploadCamera(
       },
       child: Padding(
         padding: const EdgeInsets.all(5),
-        child: SvgPicture.asset(AppImage.imgUploadCamera,
-            height: 25,
-            width: 25,
-            colorFilter:
-                const ColorFilter.mode(AppColor.colorWhite, BlendMode.srcIn)),
+        child: SvgPicture.asset(
+          AppImage.imgUploadCamera,
+          height: 25,
+          width: 25,
+          colorFilter: const ColorFilter.mode(
+            AppColor.colorWhite,
+            BlendMode.srcIn,
+          ),
+        ),
       ),
     ),
   );
 }
 
 Widget ttfLabel(String label) {
-  return Column(children: [
-    Padding(
-      padding: const EdgeInsets.only(left: 5),
-      child: appText(
+  return Column(
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(left: 5),
+        child: appText(
           text: label,
-          style: AppStyle.textAppStyle
-              .copyWith(fontSize: 13, color: AppColor.colorTextLabel)),
-    ),
-    const SizedBox(height: 5),
-  ]);
+          style: AppStyle.textAppStyle.copyWith(
+            fontSize: 13,
+            color: AppColor.colorTextLabel,
+          ),
+        ),
+      ),
+      const SizedBox(height: 5),
+    ],
+  );
 }
 
 // Widget CustomCachedImage(final String? imageUrl, final double? height,
@@ -215,7 +226,8 @@ Widget CustomCachedImage(
   BoxFit fit,
 ) {
   // Check validity first
-  final bool isValid = imageUrl != null &&
+  final bool isValid =
+      imageUrl != null &&
       imageUrl.isNotEmpty &&
       imageUrl.toLowerCase() != 'nil';
 
@@ -277,7 +289,8 @@ Widget CustomCachednewImage(
   BoxFit fit,
 ) {
   // Check validity first
-  final bool isValid = imageUrl != null &&
+  final bool isValid =
+      imageUrl != null &&
       imageUrl.isNotEmpty &&
       imageUrl.toLowerCase() != 'nil';
 
@@ -454,75 +467,109 @@ formatDayType(String thithiImage, String isMugurtham) {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (thithiImage.contains('theipirai'))
-              showColorFiltered('assets/images/thithi_images/theipiraimoon.png',
-                  AppColor.colorPrimary),
+              showColorFiltered(
+                'assets/images/thithi_images/theipiraimoon.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage.contains('ekadasi'))
-              showColorFiltered('assets/images/thithi_images/ekadhasi.png',
-                  AppColor.colorPrimary),
+              showColorFiltered(
+                'assets/images/thithi_images/ekadhasi.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage.contains('karthigai'))
-              showColorFiltered('assets/images/thithi_images/karthigai.png',
-                  AppColor.colorPrimary),
+              showColorFiltered(
+                'assets/images/thithi_images/karthigai.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage.contains('chaturthi'))
               showColorFiltered(
-                  'assets/images/thithi_images/vinayagarchathurthi.png',
-                  AppColor.colorPrimary),
+                'assets/images/thithi_images/vinayagarchathurthi.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage.contains('downarrow'))
-              showColorFiltered('assets/images/thithi_images/kilnokkunal.png',
-                  AppColor.colorPrimary),
+              showColorFiltered(
+                'assets/images/thithi_images/kilnokkunal.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage.contains('valarpirai'))
               showColorFiltered(
-                  'assets/images/thithi_images/valarpiraimoon.png',
-                  AppColor.colorPrimary),
+                'assets/images/thithi_images/valarpiraimoon.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage.contains('shasti_holo') ||
                 thithiImage.contains('shasti'))
-              showColorFiltered('assets/images/thithi_images/shastiicon.png',
-                  AppColor.colorPrimary),
+              showColorFiltered(
+                'assets/images/thithi_images/shastiicon.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage.contains('uparrow'))
-              showColorFiltered('assets/images/thithi_images/melnokkunal.png',
-                  AppColor.colorPrimary),
+              showColorFiltered(
+                'assets/images/thithi_images/melnokkunal.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage.contains('pradosam_holo'))
-              showColorFiltered('assets/images/thithi_images/pradosam-icon.png',
-                  AppColor.colorPrimary),
+              showColorFiltered(
+                'assets/images/thithi_images/pradosam-icon.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage.contains('bothside_arrow'))
-              showColorFiltered('assets/images/thithi_images/samanokkunal.png',
-                  AppColor.colorPrimary),
+              showColorFiltered(
+                'assets/images/thithi_images/samanokkunal.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage.contains('shivaratri'))
               showColorFiltered(
-                  'assets/images/thithi_images/sivaratri-icon.png',
-                  AppColor.colorPrimary),
+                'assets/images/thithi_images/sivaratri-icon.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage.contains('blackmoon'))
-              showColorFiltered('assets/images/thithi_images/empty-moon.png',
-                  AppColor.colorPrimary),
+              showColorFiltered(
+                'assets/images/thithi_images/empty-moon.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage.contains('fullmoon'))
-              showColorFiltered('assets/images/thithi_images/fullmoon.png',
-                  AppColor.colorPrimary),
+              showColorFiltered(
+                'assets/images/thithi_images/fullmoon.png',
+                AppColor.colorPrimary,
+              ),
             if (isMugurtham == 'Y')
-              showColorFiltered('assets/images/thithi_images/weddingdays.png',
-                  AppColor.colorPrimary),
+              showColorFiltered(
+                'assets/images/thithi_images/weddingdays.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage == 'thiruvonam')
-              showColorFiltered('assets/images/thithi_images/trivonam.png',
-                  AppColor.colorPrimary),
+              showColorFiltered(
+                'assets/images/thithi_images/trivonam.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage == 'thiruvonam')
-              showColorFiltered('assets/images/thithi_images/trivonam.png',
-                  AppColor.colorPrimary),
+              showColorFiltered(
+                'assets/images/thithi_images/trivonam.png',
+                AppColor.colorPrimary,
+              ),
             if (thithiImage == '')
-              showColorFiltered('assets/images/thithi_images/trivonam.png',
-                  AppColor.colorPrimary),
+              showColorFiltered(
+                'assets/images/thithi_images/trivonam.png',
+                AppColor.colorPrimary,
+              ),
           ],
-        )
+        ),
       ],
     ),
   );
 }
 
 formatNerams(
-    String title, String mTime, String eTime, Color titleColor, Color color) {
+  String title,
+  String mTime,
+  String eTime,
+  Color titleColor,
+  Color color,
+) {
   return Container(
     decoration: BoxDecoration(
       border: Border.all(color: AppColor.colorBlack, width: 1),
-      borderRadius: BorderRadius.all(
-        Radius.circular(5),
-      ),
+      borderRadius: BorderRadius.all(Radius.circular(5)),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -536,20 +583,21 @@ formatNerams(
             color: color,
           ),
           child: Center(
-              child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            child: Column(
-              children: [
-                Text(
-                  textAlign: TextAlign.center,
-                  title,
-                  style: AppStyle.textStyleSemiBold.copyWith(
-                    color: titleColor,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: Column(
+                children: [
+                  Text(
+                    textAlign: TextAlign.center,
+                    title,
+                    style: AppStyle.textStyleSemiBold.copyWith(
+                      color: titleColor,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          )),
+          ),
         ),
         SizedBox(height: 10),
         Container(
@@ -559,10 +607,7 @@ formatNerams(
         const Divider(height: 10),
         Container(
           padding: EdgeInsets.only(left: 20),
-          child: Text(
-            "${eTime}",
-            style: AppStyle.txtFieldValue,
-          ),
+          child: Text("${eTime}", style: AppStyle.txtFieldValue),
         ),
         SizedBox(height: 10),
       ],
@@ -574,9 +619,7 @@ formatNerams1(String title, String mTime, Color titleColor, Color color) {
   return Container(
     decoration: BoxDecoration(
       border: Border.all(color: AppColor.colorBlack, width: 1),
-      borderRadius: BorderRadius.all(
-        Radius.circular(5),
-      ),
+      borderRadius: BorderRadius.all(Radius.circular(5)),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -590,23 +633,28 @@ formatNerams1(String title, String mTime, Color titleColor, Color color) {
             color: color,
           ),
           child: Center(
-              child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            child: Column(
-              children: [
-                Text(
-                  title,
-                  style: AppStyle.textStyleSemiBold.copyWith(color: titleColor),
-                ),
-              ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: Column(
+                children: [
+                  Text(
+                    title,
+                    style: AppStyle.textStyleSemiBold.copyWith(
+                      color: titleColor,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          )),
+          ),
         ),
         SizedBox(height: 12),
         Center(
-          child: Text(mTime.replaceAll("-", "\n-\n"),
-              textAlign: TextAlign.center,
-              style: AppStyle.txtFieldValue.copyWith(height: 1)),
+          child: Text(
+            mTime.replaceAll("-", "\n-\n"),
+            textAlign: TextAlign.center,
+            style: AppStyle.txtFieldValue.copyWith(height: 1),
+          ),
         ),
         SizedBox(height: 12),
       ],
@@ -623,14 +671,12 @@ formatDayNathachathiramThithi(String image, String title, String message) {
           children: [
             appText(
               text: title,
-              style: AppStyle.txtFieldHeader
-                  .copyWith(color: AppColor.colorPrimary),
+              style: AppStyle.txtFieldHeader.copyWith(
+                color: AppColor.colorPrimary,
+              ),
             ),
             SizedBox(height: 7),
-            appText(
-              text: message.toString(),
-              style: AppStyle.txtFieldValue,
-            ),
+            appText(text: message.toString(), style: AppStyle.txtFieldValue),
           ],
         ),
       ),
@@ -642,28 +688,33 @@ formatRasiPalan(RasiDailyData item) {
   return Expanded(
     child: Container(
       padding: EdgeInsets.only(top: 5, bottom: 5),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        // Image.asset(rasiImages[index], width: 25, height: 25),
-        SizedBox(width: 5),
-        Expanded(
-          child: Text(
-            item.name.toString(),
-            style: AppStyle.textAppStyle.copyWith(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          // Image.asset(rasiImages[index], width: 25, height: 25),
+          SizedBox(width: 5),
+          Expanded(
+            child: Text(
+              item.name.toString(),
+              style: AppStyle.textAppStyle.copyWith(
                 fontSize: 12,
                 color: AppColor.colorPrimary,
-                fontWeight: FontWeight.w700),
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
-        ),
-        Expanded(
-          child: Text(
-            item.info.toString(),
-            style: AppStyle.textAppStyle.copyWith(
+          Expanded(
+            child: Text(
+              item.info.toString(),
+              style: AppStyle.textAppStyle.copyWith(
                 color: AppColor.colorBlack,
                 fontSize: 13,
-                fontWeight: FontWeight.w500),
+                fontWeight: FontWeight.w500,
+              ),
+            ),
           ),
-        ),
-      ]),
+        ],
+      ),
     ),
   );
 }
@@ -672,15 +723,15 @@ formatPageHeader(String title) {
   return Container(
     width: double.maxFinite,
     decoration: BoxDecoration(
-        // gradient: LinearGradient(
-        //   colors: [
-        //     Color(0xFFF6D078),
-        //     Color(0xFFFFB300),
-        //   ],
-        //   begin: Alignment.topLeft,
-        //   end: Alignment.bottomRight,
-        // ),
-        ),
+      // gradient: LinearGradient(
+      //   colors: [
+      //     Color(0xFFF6D078),
+      //     Color(0xFFFFB300),
+      //   ],
+      //   begin: Alignment.topLeft,
+      //   end: Alignment.bottomRight,
+      // ),
+    ),
     child: Padding(
       padding: EdgeInsets.symmetric(vertical: 10),
       child: Column(
@@ -688,8 +739,9 @@ formatPageHeader(String title) {
           Text(
             textAlign: TextAlign.center,
             title.replaceAll("\n", ""),
-            style:
-                AppStyle.txtFieldHeader.copyWith(color: AppColor.colorPrimary),
+            style: AppStyle.txtFieldHeader.copyWith(
+              color: AppColor.colorPrimary,
+            ),
           ),
         ],
       ),
@@ -702,114 +754,184 @@ formatListHeader(String title) {
     width: double.maxFinite,
     // color: AppColor.c,
     child: Center(
-        child: Padding(
-      padding: EdgeInsets.symmetric(vertical: 10),
-      child: Column(
-        children: [
-          Text(
-            title,
-            style: GoogleFonts.anekTamil(
-              color: AppColor.colortextcolor,
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 10),
+        child: Column(
+          children: [
+            Text(
+              title,
+              style: GoogleFonts.anekTamil(color: AppColor.colortextcolor),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    )),
+    ),
   );
 }
 
-formatRasiTable(context, String Date, String year, String month, String date) {
+formatRasiTable(
+  context,
+  String Date,
+  String year,
+  String month,
+  String date, {
+  required bool isBannerAdReady,
+  required BannerAd? bannerAd,
+}) {
   var filterData = Constants.rasiDatum
-      .where((item) => (item.date.toString() == Date))
+      .where((item) => item.date.toString() == Date)
       .toList();
 
-  if (filterData.length > 0) {
+  if (filterData.isNotEmpty) {
     var screenWidth = MediaQuery.of(context).size.width - 50;
     var cellHeight = 65.0;
     var cellWidth = screenWidth / 4;
     var rasiDatum = filterData[0];
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          margin: EdgeInsets.only(top: 10, bottom: 10),
-          decoration: BoxDecoration(
-              border: Border.all(color: AppColor.colorbordercolor, width: 0.5),
-              borderRadius: BorderRadius.circular(10)),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi12,
-                      isradioustl: true),
-                  formatRasiCell(
-                    cellHeight,
-                    cellWidth,
-                    rasiDatum.rasi1,
-                  ),
-                  formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi2),
-                  formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi3,
-                      isradioustr: true),
-                ],
+        // 1. Complete Rasi chart
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              margin: EdgeInsets.only(top: 10, bottom: 10),
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: AppColor.colorbordercolor,
+                  width: 0.5,
+                ),
+                borderRadius: BorderRadius.circular(10),
               ),
-              Row(
+              child: Column(
                 children: [
-                  Column(
+                  Row(
                     children: [
-                      formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi11),
-                      formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi10),
+                      formatRasiCell(
+                        cellHeight,
+                        cellWidth,
+                        rasiDatum.rasi12,
+                        isradioustl: true,
+                      ),
+                      formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi1),
+                      formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi2),
+                      formatRasiCell(
+                        cellHeight,
+                        cellWidth,
+                        rasiDatum.rasi3,
+                        isradioustr: true,
+                      ),
                     ],
                   ),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: AppColor.colorGrayLightHigh1,
-                      border: Border.all(color: AppColor.colorGray, width: 0.2),
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(0),
+                  Row(
+                    children: [
+                      Column(
+                        children: [
+                          formatRasiCell(
+                            cellHeight,
+                            cellWidth,
+                            rasiDatum.rasi11,
+                          ),
+                          formatRasiCell(
+                            cellHeight,
+                            cellWidth,
+                            rasiDatum.rasi10,
+                          ),
+                        ],
                       ),
-                    ),
-                    height: cellHeight * 2,
-                    width: cellWidth * 2,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(year,
-                            style: AppStyle.txtTitle.copyWith(
-                                fontSize: 16, color: AppColor.colortextcolor)),
-                        SizedBox(height: 5),
-                        Text(date,
-                            style: AppStyle.txtTitle.copyWith(
+                      Container(
+                        decoration: BoxDecoration(
+                          color: AppColor.colorGrayLightHigh1,
+                          border: Border.all(
+                            color: AppColor.colorGray,
+                            width: 0.2,
+                          ),
+                        ),
+                        height: cellHeight * 2,
+                        width: cellWidth * 2,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              year,
+                              style: AppStyle.txtTitle.copyWith(
+                                fontSize: 16,
+                                color: AppColor.colortextcolor,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            Text(
+                              date,
+                              style: AppStyle.txtTitle.copyWith(
                                 fontSize: 25,
                                 color: AppColor.colorBlack,
-                                fontWeight: FontWeight.w800)),
-                        SizedBox(height: 5),
-                        Text(month,
-                            style: AppStyle.txtTitle.copyWith(
-                                fontSize: 16, color: AppColor.colorPrimary)),
-                      ],
-                    ),
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            Text(
+                              month,
+                              style: AppStyle.txtTitle.copyWith(
+                                fontSize: 16,
+                                color: AppColor.colorPrimary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Column(
+                        children: [
+                          formatRasiCell(
+                            cellHeight,
+                            cellWidth,
+                            rasiDatum.rasi4,
+                          ),
+                          formatRasiCell(
+                            cellHeight,
+                            cellWidth,
+                            rasiDatum.rasi5,
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
-                  Column(
+                  Row(
                     children: [
-                      formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi4),
-                      formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi5),
+                      formatRasiCell(
+                        cellHeight,
+                        cellWidth,
+                        rasiDatum.rasi9,
+                        isradiousbl: true,
+                      ),
+                      formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi8),
+                      formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi7),
+                      formatRasiCell(
+                        cellHeight,
+                        cellWidth,
+                        rasiDatum.rasi6,
+                        isradiousbr: true,
+                      ),
                     ],
                   ),
                 ],
               ),
-              Row(
-                children: [
-                  formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi9,
-                      isradiousbl: true),
-                  formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi8),
-                  formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi7),
-                  formatRasiCell(cellHeight, cellWidth, rasiDatum.rasi6,
-                      isradiousbr: true),
-                ],
+            ),
+          ],
+        ),
+
+        // 2. Banner ad BELOW the chart
+        if (isBannerAdReady && bannerAd != null)
+          Container(
+            margin: const EdgeInsets.only(top: 12, bottom: 10),
+            child: Center(
+              child: SizedBox(
+                width: bannerAd.size.width.toDouble(),
+                height: bannerAd.size.height.toDouble(),
+                child: AdWidget(ad: bannerAd),
               ),
-            ],
+            ),
           ),
-        )
       ],
     );
   } else {
@@ -817,11 +939,15 @@ formatRasiTable(context, String Date, String year, String month, String date) {
   }
 }
 
-formatRasiCell(double cellHeight, double cellWidth, String value,
-    {bool isradioustr = false,
-    bool isradioustl = false,
-    bool isradiousbr = false,
-    bool isradiousbl = false}) {
+formatRasiCell(
+  double cellHeight,
+  double cellWidth,
+  String value, {
+  bool isradioustr = false,
+  bool isradioustl = false,
+  bool isradiousbr = false,
+  bool isradiousbl = false,
+}) {
   return Container(
     decoration: BoxDecoration(
       color: value == "" ? AppColor.colorboxcolor : AppColor.colorWhite,
@@ -836,10 +962,12 @@ formatRasiCell(double cellHeight, double cellWidth, String value,
     height: cellHeight,
     width: cellWidth,
     child: Center(
-        child: appText(
-            text: value.replaceAll(",", "\n"),
-            style: AppStyle.txtSubTitle.copyWith(fontSize: 13),
-            textAlign: TextAlign.center)),
+      child: appText(
+        text: value.replaceAll(",", "\n"),
+        style: AppStyle.txtSubTitle.copyWith(fontSize: 13),
+        textAlign: TextAlign.center,
+      ),
+    ),
   );
 }
 
@@ -849,10 +977,15 @@ Widget fullScreenLoader() {
       height: 50,
       width: 50,
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: AppColor.colorGrayLightHigh),
-      child: Lottie.asset("assets/lottie/overallloading.json",
-          width: 60, height: 60, repeat: true),
+        borderRadius: BorderRadius.circular(10),
+        color: AppColor.colorGrayLightHigh,
+      ),
+      child: Lottie.asset(
+        "assets/lottie/overallloading.json",
+        width: 60,
+        height: 60,
+        repeat: true,
+      ),
     ),
   );
 }
@@ -863,10 +996,15 @@ Widget fullScreenpageLoader() {
       height: 100,
       width: 100,
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: AppColor.colorGrayLightHigh),
-      child: Lottie.asset("assets/lottie/overallloading.json",
-          width: 80, height: 80, repeat: true),
+        borderRadius: BorderRadius.circular(10),
+        color: AppColor.colorGrayLightHigh,
+      ),
+      child: Lottie.asset(
+        "assets/lottie/overallloading.json",
+        width: 80,
+        height: 80,
+        repeat: true,
+      ),
     ),
   );
 }
@@ -891,21 +1029,20 @@ class CommonAppBar extends StatelessWidget {
 
     final boxColor = isDark ? const Color(0XFF131316) : const Color(0xFFF6F6F6);
 
-    final borderColor =
-        isDark ? const Color(0XFF1E1E24) : const Color(0xFFEAEAEA);
+    final borderColor = isDark
+        ? const Color(0XFF1E1E24)
+        : const Color(0xFFEAEAEA);
 
-    final textColor =
-        isDark ? const Color(0XFFDDDDDD) : const Color(0xFF1B1B1B);
+    final textColor = isDark
+        ? const Color(0XFFDDDDDD)
+        : const Color(0xFF1B1B1B);
 
     return Container(
       // padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: boxColor,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: borderColor,
-          width: 0.7,
-        ),
+        border: Border.all(color: borderColor, width: 0.7),
       ),
       child: Row(
         children: [
@@ -918,16 +1055,9 @@ class CommonAppBar extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: boxColor,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: borderColor,
-                    width: 0.8,
-                  ),
+                  border: Border.all(color: borderColor, width: 0.8),
                 ),
-                child: Icon(
-                  Icons.chevron_left,
-                  color: textColor,
-                  size: 24,
-                ),
+                child: Icon(Icons.chevron_left, color: textColor, size: 24),
               ),
             ),
           if (showBackButton) const SizedBox(width: 10),

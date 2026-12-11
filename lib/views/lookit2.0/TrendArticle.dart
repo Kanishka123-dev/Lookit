@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import 'package:makkalcalendar/Providers/home_provider.dart';
+import 'package:makkalcalendar/admob/AdmobHelper.dart';
+import 'package:makkalcalendar/admob/AdmobHelper.dart' as admob;
 import 'package:makkalcalendar/api_services/APIServices.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
@@ -217,122 +219,122 @@ class _TrendArticleState extends State<TrendArticle> {
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder(
-        valueListenable: ThemeStore.isDarkNotifier,
-        builder: (context, value, child) {
-          final isDark = ThemeStore.isDark;
-          final bgColor = isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
-          final boxColor = isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
-          final borderColor =
-              isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
-          final TextColor =
-              isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
-          final highlihtColor =
-              isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
+      valueListenable: ThemeStore.isDarkNotifier,
+      builder: (context, value, child) {
+        final isDark = ThemeStore.isDark;
+        final bgColor = isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
+        final boxColor = isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
+        final borderColor = isDark
+            ? Color(0XFF0B0B0F)
+            : const Color(0xFFF8F4F1);
+        final TextColor = isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
+        final highlihtColor = isDark
+            ? Color(0XFF0B0B0F)
+            : const Color(0xFFF8F4F1);
 
-          return Scaffold(
-              backgroundColor: bgColor,
-              appBar: AppBar(
-                toolbarHeight: 45,
-                backgroundColor: bgColor,
-                title: Image.asset(
-                  AppImage.lookitlogotext,
-                  height: 60,
-                  width: 80,
-                ),
-                actions: [
-                  InkWell(
-                    onTap: () {
-                      navigatePush(context, const NotificationListPage());
-                    },
-                    child: NotificationIcon(),
-                  ),
-                  const SizedBox(width: 5),
-                  SunMoonToggle(isDark: isDark, onToggle: ThemeStore.toggle),
-                  const SizedBox(width: 10),
-                ],
+        return Scaffold(
+          backgroundColor: bgColor,
+          appBar: AppBar(
+            toolbarHeight: 45,
+            backgroundColor: bgColor,
+            title: Image.asset(AppImage.lookitlogotext, height: 60, width: 80),
+            actions: [
+              InkWell(
+                onTap: () {
+                  navigatePush(context, const NotificationListPage());
+                },
+                child: NotificationIcon(),
               ),
-              body: NestedScrollView(
-                controller: _scrollController,
-                headerSliverBuilder: (context, innerBoxIsScrolled) {
-                  return [
-                    SliverPersistentHeader(
-                      pinned: true,
-                      delegate: CategoryStickyHeader(
-                        child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(
-                                width: 1,
-                                color: isDark
-                                    ? AppColor.colordarkborder
-                                    : AppColor.colorbordercolor,
-                              ),
-                            ),
+              const SizedBox(width: 5),
+              SunMoonToggle(isDark: isDark, onToggle: ThemeStore.toggle),
+              const SizedBox(width: 10),
+            ],
+          ),
+          body: NestedScrollView(
+            controller: _scrollController,
+            headerSliverBuilder: (context, innerBoxIsScrolled) {
+              return [
+                SliverPersistentHeader(
+                  pinned: true,
+                  delegate: CategoryStickyHeader(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            width: 1,
                             color: isDark
-                                ? Color(0xFF0B0B0F)
-                                : const Color(0xFFF6F6F6),
-                          ),
-                          // ✅ Use Row+Center instead of Column to avoid vertical overflow
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    vertical: _kCategoryBarPadding,
-                                  ),
-                                  child: _buildCategoryBar(), // height: 40
-                                ),
-                              ),
-                            ],
+                                ? AppColor.colordarkborder
+                                : AppColor.colorbordercolor,
                           ),
                         ),
+                        color: isDark
+                            ? Color(0xFF0B0B0F)
+                            : const Color(0xFFF6F6F6),
                       ),
-                    ),
-                    SliverToBoxAdapter(
-                      child: Column(
+                      // ✅ Use Row+Center instead of Column to avoid vertical overflow
+                      child: Row(
                         children: [
-                          _buildEntertainmentList(),
-                          const SizedBox(height: 12),
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: _kCategoryBarPadding,
+                              ),
+                              child: _buildCategoryBar(), // height: 40
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                    SliverToBoxAdapter(
-                      child: Column(
-                        children: [
-                          _buildSpotlightList(),
-                          const SizedBox(height: 12),
-                        ],
-                      ),
-                    ),
-                  ];
-                },
-                body: NotificationListener<ScrollNotification>(
-                  onNotification: (scrollInfo) {
-                    if (scrollInfo.metrics.axisDirection != AxisDirection.down)
-                      return false;
-
-                    if (scrollInfo.metrics.extentAfter < 500) {
-                      final p = context.read<HomeProvider>();
-                      if (!p.isTrendingArticleLoadMore &&
-                          !p.isTrendingArticleLoading &&
-                          p.trendingArticleHasMore) {
-                        p.fetchTrendingArticle();
-                      }
-                    }
-                    return false;
-                  },
-                  child: _buildArticleList(),
+                  ),
                 ),
-              ));
-        });
+                SliverToBoxAdapter(
+                  child: Column(
+                    children: [
+                      _buildEntertainmentList(),
+                      const SizedBox(height: 12),
+                    ],
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: Column(
+                    children: [
+                      _buildSpotlightList(),
+                      const SizedBox(height: 12),
+                    ],
+                  ),
+                ),
+              ];
+            },
+            body: NotificationListener<ScrollNotification>(
+              onNotification: (scrollInfo) {
+                if (scrollInfo.metrics.axisDirection != AxisDirection.down)
+                  return false;
+
+                if (scrollInfo.metrics.extentAfter < 500) {
+                  final p = context.read<HomeProvider>();
+                  if (!p.isTrendingArticleLoadMore &&
+                      !p.isTrendingArticleLoading &&
+                      p.trendingArticleHasMore) {
+                    p.fetchTrendingArticle();
+                  }
+                }
+                return false;
+              },
+              child: _buildArticleList(),
+            ),
+          ),
+        );
+      },
+    );
   }
 
   Widget _buildArticleRowShimmer() {
     final isDark = ThemeStore.isDark;
 
     final baseColor = isDark ? const Color(0xFF1E1E2A) : Colors.grey.shade300;
-    final highlightColor =
-        isDark ? const Color(0xFF2E2E3E) : Colors.grey.shade100;
+    final highlightColor = isDark
+        ? const Color(0xFF2E2E3E)
+        : Colors.grey.shade100;
     final blockColor = isDark ? const Color(0xFF2A2A3A) : Colors.white;
 
     return Shimmer.fromColors(
@@ -441,8 +443,8 @@ class _TrendArticleState extends State<TrendArticle> {
         /// =========================
         if (p.isTrendingArticleLoading && p.trendingArticleList.isEmpty) {
           return
-              //  ArticleCardShimmer();
-              Column(
+          //  ArticleCardShimmer();
+          Column(
             children: [
               Align(
                 alignment: Alignment.centerLeft,
@@ -494,14 +496,15 @@ class _TrendArticleState extends State<TrendArticle> {
                   ),
                 ),
               ),
-              _EmptyState(
-                onRefresh: () => p.refreshTrendingArticle(),
-              ),
+              _EmptyState(onRefresh: () => p.refreshTrendingArticle()),
             ],
           );
         }
 
         final list = p.trendingArticleList;
+
+        final adCount = list.length ~/ 5;
+        final totalItemCount = list.length + adCount;
 
         return Column(
           children: [
@@ -525,43 +528,155 @@ class _TrendArticleState extends State<TrendArticle> {
               child: RefreshIndicator(
                 color: const Color(0xFF111827),
                 onRefresh: () => p.refreshTrendingArticle(),
+                // child: ListView.separated(
+                //   separatorBuilder: (context, index) => SizedBox(
+                //     height: 30,
+                //     child: Divider(
+                //       color: ThemeStore.isDark
+                //           ? AppColor.colordarkborder
+                //           : AppColor.colorlightborder,
+                //     ),
+                //   ),
+                //   controller: null,
+                //   physics: const AlwaysScrollableScrollPhysics(
+                //     parent: BouncingScrollPhysics(),
+                //   ),
+                //   padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
+                //   itemCount: list.length + 1,
+                //   itemBuilder: (_, index) {
+                //     /// =========================
+                //     /// FOOTER
+                //     /// =========================
+                //     if (index == list.length) {
+                //       if (p.isTrendingArticleLoadMore) {
+                //         return Padding(
+                //           padding: const EdgeInsets.symmetric(vertical: 20),
+                //           child: Center(
+                //             child: SizedBox(
+                //               width: 25,
+                //               height: 25,
+                //               child: CircularProgressIndicator(
+                //                 strokeWidth: 2,
+                //                 color: Colors.grey.shade700,
+                //               ),
+                //             ),
+                //           ),
+                //         );
+                //       }
+
+                //       if (!p.trendingArticleHasMore) {
+                //         return Padding(
+                //           padding: const EdgeInsets.symmetric(vertical: 28),
+                //           child: Center(
+                //             child: Text(
+                //               "— You're all caught up —",
+                //               style: TextStyle(
+                //                 fontSize: 12,
+                //                 color: Colors.grey.shade500,
+                //                 letterSpacing: 0.5,
+                //               ),
+                //             ),
+                //           ),
+                //         );
+                //       }
+
+                //       return const SizedBox(height: 16);
+                //     }
+
+                //     final article = list[index];
+
+                //     return VisibilityDetector(
+                //       key: Key("article_${article.id}"),
+
+                //       /// VIEW COUNT
+                //       onVisibilityChanged: (visibilityInfo) {
+                //         final visiblePercentage =
+                //             visibilityInfo.visibleFraction * 100;
+
+                //         // if (visiblePercentage > 70) {
+                //         //   handleView(article.id!);
+                //         // }
+                //       },
+
+                //       child: GestureDetector(
+                //         onTap: () {
+                //           Navigator.push(
+                //             context,
+                //             PageRouteBuilder(
+                //               transitionDuration: const Duration(
+                //                 milliseconds: 700,
+                //               ),
+                //               reverseTransitionDuration: const Duration(
+                //                 milliseconds: 700,
+                //               ),
+                //               pageBuilder: (_, animation, __) {
+                //                 return Feeddesgin(feeddataid: article.id!);
+                //               },
+                //               transitionsBuilder: (_, animation, __, child) {
+                //                 final rotate =
+                //                     Tween<double>(
+                //                       begin: pi / 2,
+                //                       end: 0,
+                //                     ).animate(
+                //                       CurvedAnimation(
+                //                         parent: animation,
+                //                         curve: Curves.easeOutCubic,
+                //                       ),
+                //                     );
+
+                //                 return AnimatedBuilder(
+                //                   animation: rotate,
+                //                   child: child,
+                //                   builder: (context, child) {
+                //                     return Transform(
+                //                       alignment: Alignment.centerRight,
+                //                       transform: Matrix4.identity()
+                //                         ..setEntry(3, 2, 0.001)
+                //                         ..rotateY(rotate.value),
+                //                       child: child,
+                //                     );
+                //                   },
+                //                 );
+                //               },
+                //             ),
+                //           );
+                //         },
+                //         child: _ArticleRowCard(post: article),
+                //       ),
+                //     );
+                //   },
+                // ),
                 child: ListView.separated(
                   separatorBuilder: (context, index) => SizedBox(
-                      height: 30,
-                      child: Divider(
-                        color: ThemeStore.isDark
-                            ? AppColor.colordarkborder
-                            : AppColor.colorlightborder,
-                      )),
+                    height: 30,
+                    child: Divider(
+                      color: ThemeStore.isDark
+                          ? AppColor.colordarkborder
+                          : AppColor.colorlightborder,
+                    ),
+                  ),
+
                   controller: null,
+
                   physics: const AlwaysScrollableScrollPhysics(
                     parent: BouncingScrollPhysics(),
                   ),
-                  padding: const EdgeInsets.fromLTRB(
-                    20,
-                    14,
-                    20,
-                    40,
-                  ),
-                  itemCount: list.length + 1,
+
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
+
+                  itemCount: totalItemCount + 1,
+
                   itemBuilder: (_, index) {
-                    /// =========================
-                    /// FOOTER
-                    /// =========================
-                    if (index == list.length) {
+                    // FOOTER
+                    if (index == totalItemCount) {
                       if (p.isTrendingArticleLoadMore) {
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 20,
-                          ),
+                        return const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 20),
                           child: Center(
                             child: SizedBox(
                               width: 25,
                               height: 25,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.grey.shade700,
-                              ),
+                              child: CircularProgressIndicator(strokeWidth: 2),
                             ),
                           ),
                         );
@@ -569,9 +684,7 @@ class _TrendArticleState extends State<TrendArticle> {
 
                       if (!p.trendingArticleHasMore) {
                         return Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 28,
-                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 28),
                           child: Center(
                             child: Text(
                               "— You're all caught up —",
@@ -588,19 +701,21 @@ class _TrendArticleState extends State<TrendArticle> {
                       return const SizedBox(height: 16);
                     }
 
-                    final article = list[index];
+                    // NATIVE AD AFTER EVERY 3 ARTICLES
+                    if (index % 6 == 5) {
+                      return Center(child: admob.NativeAdExample());
+                    }
+
+                    // GET ACTUAL ARTICLE INDEX
+                    final articleIndex = index - (index ~/ 6);
+                    final article = list[articleIndex];
 
                     return VisibilityDetector(
                       key: Key("article_${article.id}"),
 
-                      /// VIEW COUNT
                       onVisibilityChanged: (visibilityInfo) {
                         final visiblePercentage =
                             visibilityInfo.visibleFraction * 100;
-
-                        // if (visiblePercentage > 70) {
-                        //   handleView(article.id!);
-                        // }
                       },
 
                       child: GestureDetector(
@@ -608,23 +723,26 @@ class _TrendArticleState extends State<TrendArticle> {
                           Navigator.push(
                             context,
                             PageRouteBuilder(
-                              transitionDuration:
-                                  const Duration(milliseconds: 700),
-                              reverseTransitionDuration:
-                                  const Duration(milliseconds: 700),
+                              transitionDuration: const Duration(
+                                milliseconds: 700,
+                              ),
+                              reverseTransitionDuration: const Duration(
+                                milliseconds: 700,
+                              ),
                               pageBuilder: (_, animation, __) {
                                 return Feeddesgin(feeddataid: article.id!);
                               },
                               transitionsBuilder: (_, animation, __, child) {
-                                final rotate = Tween<double>(
-                                  begin: pi / 2,
-                                  end: 0,
-                                ).animate(
-                                  CurvedAnimation(
-                                    parent: animation,
-                                    curve: Curves.easeOutCubic,
-                                  ),
-                                );
+                                final rotate =
+                                    Tween<double>(
+                                      begin: pi / 2,
+                                      end: 0,
+                                    ).animate(
+                                      CurvedAnimation(
+                                        parent: animation,
+                                        curve: Curves.easeOutCubic,
+                                      ),
+                                    );
 
                                 return AnimatedBuilder(
                                   animation: rotate,
@@ -643,9 +761,7 @@ class _TrendArticleState extends State<TrendArticle> {
                             ),
                           );
                         },
-                        child: _ArticleRowCard(
-                          post: article,
-                        ),
+                        child: _ArticleRowCard(post: article),
                       ),
                     );
                   },
@@ -694,8 +810,10 @@ class _TrendArticleState extends State<TrendArticle> {
             Align(
               alignment: Alignment.centerLeft,
               child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 15.0, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 15.0,
+                  vertical: 8,
+                ),
                 child: Text(
                   "Lookit Spotlight",
                   style: GoogleFonts.notoSansOsage(
@@ -720,11 +838,7 @@ class _TrendArticleState extends State<TrendArticle> {
 
                   return GestureDetector(
                     onTap: () {
-                      navigatePush(
-                          context,
-                          Feeddesgin(
-                            feeddataid: item.id!,
-                          ));
+                      navigatePush(context, Feeddesgin(feeddataid: item.id!));
                     },
                     child: Container(
                       width: 120,
@@ -736,9 +850,10 @@ class _TrendArticleState extends State<TrendArticle> {
                             : AppColor.colorlightcontainer,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
-                            color: ThemeStore.isDark
-                                ? AppColor.colordarkborder
-                                : AppColor.colorlightborder),
+                          color: ThemeStore.isDark
+                              ? AppColor.colordarkborder
+                              : AppColor.colorlightborder,
+                        ),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -759,8 +874,9 @@ class _TrendArticleState extends State<TrendArticle> {
                               placeholder: (context, url) => Container(
                                 color: Colors.grey.shade200,
                                 child: const Center(
-                                  child:
-                                      CircularProgressIndicator(strokeWidth: 2),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
                                 ),
                               ),
                               errorWidget: (context, url, error) {
@@ -773,8 +889,9 @@ class _TrendArticleState extends State<TrendArticle> {
                           ),
                           const SizedBox(height: 6),
                           Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 3.0),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 3.0,
+                            ),
                             child: Text(
                               item.title ?? "",
                               maxLines: 3,
@@ -819,7 +936,7 @@ class _TrendArticleState extends State<TrendArticle> {
                                 ),
                               ),
                             ],
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -864,11 +981,7 @@ class _TrendArticleState extends State<TrendArticle> {
 
                 return GestureDetector(
                   onTap: () {
-                    navigatePush(
-                        context,
-                        Feeddesgin(
-                          feeddataid: item.id!,
-                        ));
+                    navigatePush(context, Feeddesgin(feeddataid: item.id!));
                   },
                   child: Container(
                     margin: const EdgeInsets.symmetric(vertical: 6),
@@ -893,8 +1006,9 @@ class _TrendArticleState extends State<TrendArticle> {
                               return Container(
                                 color: Colors.grey.shade200,
                                 child: const Center(
-                                  child:
-                                      CircularProgressIndicator(strokeWidth: 2),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
                                 ),
                               );
                             },
@@ -929,16 +1043,17 @@ class _TrendArticleState extends State<TrendArticle> {
                           left: 12,
                           child: Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 5, vertical: 2),
+                              horizontal: 5,
+                              vertical: 2,
+                            ),
                             decoration: BoxDecoration(
                               border: Border.all(
-                                  width: 1, color: AppColor.colorbordercolor),
+                                width: 1,
+                                color: AppColor.colorbordercolor,
+                              ),
                               borderRadius: BorderRadius.circular(30),
                               gradient: const LinearGradient(
-                                colors: [
-                                  Color(0xFF720A84),
-                                  Color(0xFFCA11EA),
-                                ],
+                                colors: [Color(0xFF720A84), Color(0xFFCA11EA)],
                               ),
                             ),
                             child: Text(
@@ -1025,10 +1140,7 @@ class _TrendArticleState extends State<TrendArticle> {
             /// TOP USER INFO
             Row(
               children: [
-                const CircleAvatar(
-                  radius: 15,
-                  backgroundColor: Colors.white,
-                ),
+                const CircleAvatar(radius: 15, backgroundColor: Colors.white),
 
                 const SizedBox(width: 5),
 
@@ -1176,15 +1288,20 @@ class _TrendArticleState extends State<TrendArticle> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Articles',
-                  style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800,
-                      color: Color(0xFF111827),
-                      letterSpacing: -0.8,
-                      height: 1.15)),
-              Text('Curated reads for you',
-                  style: TextStyle(fontSize: 13, color: Colors.grey[500])),
+              const Text(
+                'Articles',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF111827),
+                  letterSpacing: -0.8,
+                  height: 1.15,
+                ),
+              ),
+              Text(
+                'Curated reads for you',
+                style: TextStyle(fontSize: 13, color: Colors.grey[500]),
+              ),
             ],
           ),
           Consumer<HomeProvider>(
@@ -1330,10 +1447,7 @@ class _TrendArticleState extends State<TrendArticle> {
               final cat = alltabs[i];
               final categoryId = cat.id.toString();
 
-              _articleCategoryKeys.putIfAbsent(
-                categoryId,
-                GlobalKey.new,
-              );
+              _articleCategoryKeys.putIfAbsent(categoryId, GlobalKey.new);
 
               final isSelected = selectedCategory == categoryId;
               final isDark = ThemeStore.isDark;
@@ -1356,22 +1470,19 @@ class _TrendArticleState extends State<TrendArticle> {
                         color: isSelected
                             ? Colors.transparent
                             : isDark
-                                ? AppColor.colordarkborder
-                                : AppColor.colorlightborder,
+                            ? AppColor.colordarkborder
+                            : AppColor.colorlightborder,
                       ),
                       color: isSelected
                           ? null
                           : isDark
-                              ? const Color(0xFF12121A)
-                              : const Color(0xFFF6F6F6),
+                          ? const Color(0xFF12121A)
+                          : const Color(0xFFF6F6F6),
                       gradient: isSelected
                           ? const LinearGradient(
                               begin: Alignment.centerLeft,
                               end: Alignment.centerRight,
-                              colors: [
-                                Color(0xFF720A84),
-                                Color(0xFFCA11EA),
-                              ],
+                              colors: [Color(0xFF720A84), Color(0xFFCA11EA)],
                             )
                           : null,
                       borderRadius: BorderRadius.circular(24),
@@ -1389,8 +1500,8 @@ class _TrendArticleState extends State<TrendArticle> {
                               color: isSelected
                                   ? AppColor.colorWhite
                                   : isDark
-                                      ? const Color(0xFFB8B8C7)
-                                      : const Color(0xFF595151),
+                                  ? const Color(0xFFB8B8C7)
+                                  : const Color(0xFF595151),
                             )
                           : GoogleFonts.anekTamil(
                               fontSize: 13,
@@ -1400,8 +1511,8 @@ class _TrendArticleState extends State<TrendArticle> {
                               color: isSelected
                                   ? AppColor.colorWhite
                                   : isDark
-                                      ? const Color(0xFFB8B8C7)
-                                      : const Color(0xFF595151),
+                                  ? const Color(0xFFB8B8C7)
+                                  : const Color(0xFF595151),
                             ),
                     ),
                   ),
@@ -1425,90 +1536,90 @@ class _ArticleRowCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder(
-        valueListenable: ThemeStore.isDarkNotifier,
-        builder: (context, value, child) {
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Container(
-                  height: 120,
-                  padding: const EdgeInsets.fromLTRB(0, 4, 12, 4),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        post.title ?? '',
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.notoSansTamil(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: ThemeStore.isDark
-                              ? Color(0xFFCBD5E1)
-                              : AppColor.colorBlack,
-                          height: 1.55,
-                        ),
+      valueListenable: ThemeStore.isDarkNotifier,
+      builder: (context, value, child) {
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Container(
+                height: 120,
+                padding: const EdgeInsets.fromLTRB(0, 4, 12, 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      post.title ?? '',
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.notoSansTamil(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: ThemeStore.isDark
+                            ? Color(0xFFCBD5E1)
+                            : AppColor.colorBlack,
+                        height: 1.55,
                       ),
-                      Row(
-                        children: [
-                          Text(
-                            " ${shortTimeAgoNoTilde(post!.createdAt!)} ago",
-                            style: GoogleFonts.poppins(
-                              fontSize: 10,
-                              color: ThemeStore.isDark
-                                  ? AppColor.colorlighthighlight
-                                  : AppColor.colorBlack,
-                            ),
-                          ),
-                          SizedBox(width: 3),
-                          SvgPicture.asset(
-                            AppImage.ic_svgeye,
-                            height: 9,
+                    ),
+                    Row(
+                      children: [
+                        Text(
+                          " ${shortTimeAgoNoTilde(post!.createdAt!)} ago",
+                          style: GoogleFonts.poppins(
+                            fontSize: 10,
                             color: ThemeStore.isDark
                                 ? AppColor.colorlighthighlight
                                 : AppColor.colorBlack,
                           ),
-                          SizedBox(width: 3),
-                          Text(
-                            "${post.viewCount.toString()} views",
-                            style: GoogleFonts.poppins(
-                              fontSize: 10,
-                              color: ThemeStore.isDark
-                                  ? AppColor.colorlighthighlight
-                                  : AppColor.colorBlack,
-                            ),
+                        ),
+                        SizedBox(width: 3),
+                        SvgPicture.asset(
+                          AppImage.ic_svgeye,
+                          height: 9,
+                          color: ThemeStore.isDark
+                              ? AppColor.colorlighthighlight
+                              : AppColor.colorBlack,
+                        ),
+                        SizedBox(width: 3),
+                        Text(
+                          "${post.viewCount.toString()} views",
+                          style: GoogleFonts.poppins(
+                            fontSize: 10,
+                            color: ThemeStore.isDark
+                                ? AppColor.colorlighthighlight
+                                : AppColor.colorBlack,
                           ),
-                        ],
-                      )
-                    ],
-                  ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-              Container(
-                height: 120,
-                width: 120,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(3),
+            ),
+            Container(
+              height: 120,
+              width: 120,
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(3)),
+              clipBehavior: Clip.antiAlias,
+              child: CachedNetworkImage(
+                imageUrl: post.webThumbnail ?? "",
+                fit: BoxFit.cover,
+                placeholder: (context, url) => const Center(
+                  child: CircularProgressIndicator(strokeWidth: 2),
                 ),
-                clipBehavior: Clip.antiAlias,
-                child: CachedNetworkImage(
-                    imageUrl: post.webThumbnail ?? "",
+                errorWidget: (context, url, error) {
+                  return Image.asset(
+                    "assets/images/lookithome/withoutarticle3.png",
                     fit: BoxFit.cover,
-                    placeholder: (context, url) => const Center(
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        ),
-                    errorWidget: (context, url, error) {
-                      return Image.asset(
-                        "assets/images/lookithome/withoutarticle3.png",
-                        fit: BoxFit.cover,
-                      );
-                    }),
-              )
-            ],
-          );
-        });
+                  );
+                },
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 }
 
@@ -1525,17 +1636,19 @@ class _Badge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color:
-            onDark ? Colors.white.withOpacity(0.20) : const Color(0xFFEEF0FF),
+        color: onDark
+            ? Colors.white.withOpacity(0.20)
+            : const Color(0xFFEEF0FF),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
         label.toUpperCase(),
         style: TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0.9,
-            color: onDark ? Colors.white : const Color(0xFF3D56D6)),
+          fontSize: 10,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 0.9,
+          color: onDark ? Colors.white : const Color(0xFF3D56D6),
+        ),
       ),
     );
   }
@@ -1553,14 +1666,19 @@ class _EmptyState extends StatelessWidget {
         children: [
           Icon(Icons.newspaper_outlined, size: 52, color: Colors.grey[300]),
           const SizedBox(height: 14),
-          const Text('No articles found',
-              style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF333333))),
+          const Text(
+            'No articles found',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF333333),
+            ),
+          ),
           const SizedBox(height: 6),
-          Text('Pull down or tap below to try again',
-              style: TextStyle(fontSize: 13, color: Colors.grey[400])),
+          Text(
+            'Pull down or tap below to try again',
+            style: TextStyle(fontSize: 13, color: Colors.grey[400]),
+          ),
           const SizedBox(height: 20),
           TextButton.icon(
             onPressed: onRefresh,
@@ -1570,7 +1688,8 @@ class _EmptyState extends StatelessWidget {
               foregroundColor: const Color(0xFF111827),
               backgroundColor: const Color(0xFFE5E3DB),
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10)),
+                borderRadius: BorderRadius.circular(10),
+              ),
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
             ),
           ),
@@ -1587,7 +1706,8 @@ Future<void> shareToWhatsApp({
 }) async {
   String trimDesc = desc.trim();
   if (trimDesc.length > 50) {
-    trimDesc = trimDesc.substring(0, 50) +
+    trimDesc =
+        trimDesc.substring(0, 50) +
         "... " +
         "\n மேலும் படிக்க💁💁 \n *👉Click the Link*";
   }
@@ -1614,11 +1734,11 @@ formatcarosoulloading() {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Container(
-                decoration: BoxDecoration(),
-                child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                  child: Row(children: [
+              decoration: BoxDecoration(),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                child: Row(
+                  children: [
                     Image.asset(
                       "assets/images/categoryicon/profile.png",
                       // AppImage.ic_author,
@@ -1635,33 +1755,28 @@ formatcarosoulloading() {
                         color: AppColor.colorgreyblue,
                       ),
                     ),
-                    SizedBox(
-                      width: 10,
-                    ),
-                  ]),
-                )),
-            Container(
-              child: Icon(Icons.more_vert),
+                    SizedBox(width: 10),
+                  ],
+                ),
+              ),
             ),
+            Container(child: Icon(Icons.more_vert)),
           ],
         ),
-        SizedBox(
-          height: 8,
-        ),
+        SizedBox(height: 8),
         Container(
           height: 150,
           width: double.infinity,
           margin: EdgeInsets.fromLTRB(10, 10, 10, 0),
           decoration: BoxDecoration(
-              color: Colors.grey,
-              borderRadius: BorderRadius.all(Radius.circular(10))),
+            color: Colors.grey,
+            borderRadius: BorderRadius.all(Radius.circular(10)),
+          ),
           child: ClipRRect(
             borderRadius: BorderRadius.all(Radius.circular(10)),
             child: AspectRatio(
               aspectRatio: 16 / 9,
-              child: Container(
-                color: Colors.grey,
-              ),
+              child: Container(color: Colors.grey),
             ),
           ),
         ),

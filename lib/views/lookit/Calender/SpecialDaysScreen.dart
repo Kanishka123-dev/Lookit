@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:intl/intl.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/utils/AppNavigator.dart';
 import 'package:makkalcalendar/core/utils/Constants.dart';
@@ -24,8 +26,11 @@ class SpecialDaysScreen extends StatefulWidget {
   final String name;
   final String object;
 
-  const SpecialDaysScreen(
-      {super.key, required this.name, required this.object});
+  const SpecialDaysScreen({
+    super.key,
+    required this.name,
+    required this.object,
+  });
 
   @override
   State<SpecialDaysScreen> createState() => _SpecialDaysScreenState();
@@ -41,8 +46,9 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
   String dropdownvalue = '2026';
 
   Future<void> loadOfflineRashiInfo() async {
-    final String response = await rootBundle
-        .loadString('assets/json/viradhamFestivalsJson/viradhamfestivals.json');
+    final String response = await rootBundle.loadString(
+      'assets/json/viradhamFestivalsJson/viradhamfestivals.json',
+    );
     final Map<String, dynamic> data = jsonDecode(response);
     final List<dynamic> religionBirthDayJson = data['birthdays'];
     final List<dynamic> religionSpecialDayJson = data['specialDays'];
@@ -175,13 +181,44 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
     }
   }
 
-  int selectedYear =
-      convertToInteger(DateFormat('yyyy').format(DateTime.now()));
+  int selectedYear = convertToInteger(
+    DateFormat('yyyy').format(DateTime.now()),
+  );
   late TabController tabController;
   int calenderMonthId =
       convertToInteger(DateFormat('MM').format(DateTime.now())) - 1;
-  int calenderYear =
-      convertToInteger(DateFormat('yyyy').format(DateTime.now()));
+  int calenderYear = convertToInteger(
+    DateFormat('yyyy').format(DateTime.now()),
+  );
+
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
 
   @override
   void initState() {
@@ -190,6 +227,7 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
     selectedMonthId = DateTime.now().month - 1;
     selectedMonthList = getMonthList(selectedMonthId);
     loadOfflineRashiInfo();
+    _loadBannerAd();
     super.initState();
   }
 
@@ -213,14 +251,11 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
 
         // centerTitle: true,
         leading: IconButton(
-            onPressed: () {
-              navigatePop(context);
-            },
-            icon: Image.asset(
-              AppImage.lookitnavback,
-              height: 24,
-              width: 24,
-            )),
+          onPressed: () {
+            navigatePop(context);
+          },
+          icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
+        ),
       ),
 
       // appBar: AppBar(
@@ -248,8 +283,9 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
                 Container(
                   height: 32,
                   decoration: BoxDecoration(
-                      color: AppColor.calenderprimay,
-                      borderRadius: BorderRadius.circular(5)),
+                    color: AppColor.calenderprimay,
+                    borderRadius: BorderRadius.circular(5),
+                  ),
                   child: DropdownButton2(
                     iconStyleData: IconStyleData(
                       icon: Padding(
@@ -261,7 +297,8 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
                       ),
                     ),
                     dropdownStyleData: DropdownStyleData(
-                        decoration: BoxDecoration(color: AppColor.colorWhite)),
+                      decoration: BoxDecoration(color: AppColor.colorWhite),
+                    ),
                     underline: SizedBox.shrink(),
                     value: dropdownvalue,
                     selectedItemBuilder: (BuildContext context) {
@@ -272,9 +309,7 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
                             padding: EdgeInsets.symmetric(horizontal: 2),
                             child: Text(
                               value,
-                              style: TextStyle(
-                                color: AppColor.colorWhite,
-                              ),
+                              style: TextStyle(color: AppColor.colorWhite),
                             ),
                           ),
                         );
@@ -283,10 +318,7 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
                     items: _dropdownItems.map((String items) {
                       return DropdownMenuItem(
                         value: items,
-                        child: Text(
-                          items,
-                          style: AppStyle.colorBlack12,
-                        ),
+                        child: Text(items, style: AppStyle.colorBlack12),
                       );
                     }).toList(),
                     onChanged: (String? newValue) {
@@ -309,7 +341,9 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
                           child: Container(
                             margin: const EdgeInsets.symmetric(horizontal: 4),
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 14, vertical: 5),
+                              horizontal: 14,
+                              vertical: 5,
+                            ),
                             decoration: BoxDecoration(
                               color: isSelected
                                   ? AppColor.calenderprimay
@@ -343,12 +377,15 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
               ? Container(
                   margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                   width: double.infinity,
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 10, horizontal: 25),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 10,
+                    horizontal: 25,
+                  ),
                   decoration: const BoxDecoration(
                     color: Color(0xFF13294B),
-                    borderRadius:
-                        BorderRadius.vertical(top: Radius.circular(12)),
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(12),
+                    ),
                   ),
                   child: Center(
                     child: Text(
@@ -367,22 +404,38 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
               : Expanded(
                   child: ListView.separated(
                     separatorBuilder: (context, index) {
-                      return SizedBox(
-                        height: 15,
-                      );
+                      return SizedBox(height: 15);
                     },
                     padding: EdgeInsets.zero,
                     itemCount: selectedMonthList.length,
                     itemBuilder: (context, index) {
                       final listlength = selectedMonthList.length;
                       return virathamCard(
-                          selectedMonthList[index], dropdownvalue);
+                        selectedMonthList[index],
+                        dropdownvalue,
+                      );
                     },
                   ),
                 ),
-          SizedBox(
-            height: 50,
-          )
+          SizedBox(height: 15),
+          if (_isBannerAdReady && _bannerAd != null)
+            Container(
+              width: double.infinity,
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border(
+                  top: BorderSide(color: AppColor.colorbordercolor, width: 0.5),
+                ),
+              ),
+              child: SizedBox(
+                width: _bannerAd!.size.width.toDouble(),
+                height: _bannerAd!.size.height.toDouble(),
+                child: AdWidget(ad: _bannerAd!),
+              ),
+            ),
+          SizedBox(height: 45),
         ],
       ),
     );
@@ -399,8 +452,10 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
       child: Column(
         children: [
           Padding(
-            padding:
-                const EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0),
+            padding: const EdgeInsets.symmetric(
+              vertical: 5.0,
+              horizontal: 10.0,
+            ),
             child: Text(
               " ${convertTamilDate(data.tamilEngText.toString())}-$dropdownvalue",
               style: GoogleFonts.anekTamil(
@@ -412,8 +467,10 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
           ),
           dashBoardDivider(),
           Padding(
-            padding:
-                const EdgeInsets.symmetric(vertical: 10.0, horizontal: 10.0),
+            padding: const EdgeInsets.symmetric(
+              vertical: 10.0,
+              horizontal: 10.0,
+            ),
             child: Text(
               data.leaderName!,
               textAlign: TextAlign.center,
@@ -429,8 +486,10 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
           if (objectJson == "birthdays") ...[
             dashBoardDivider(),
             Padding(
-              padding:
-                  const EdgeInsets.symmetric(vertical: 10.0, horizontal: 10.0),
+              padding: const EdgeInsets.symmetric(
+                vertical: 10.0,
+                horizontal: 10.0,
+              ),
               child: Text(
                 data.leaderRole!,
                 textAlign: TextAlign.center,
@@ -441,7 +500,7 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
                 ),
               ),
             ),
-          ]
+          ],
         ],
       ),
     );

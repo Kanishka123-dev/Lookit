@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/res/AppStyle.dart';
@@ -35,8 +37,9 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
     isLoading = true;
     setState(() {});
 
-    final String response = await rootBundle
-        .loadString('assets/json/commonDataJson/common_data.json');
+    final String response = await rootBundle.loadString(
+      'assets/json/commonDataJson/common_data.json',
+    );
     final Map<String, dynamic> data = jsonDecode(response);
 
     final List<dynamic> thirukuralDetailsJson = data['thirukuralInfo'];
@@ -58,14 +61,17 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
     await loadOfflineCommonInfo();
     await loadOfflineChapterGroupDetailName(offlineSectionList.first);
     await loadOfflineChaptersDetailName(
-        offlineChapterGroupDetailNameList.first);
+      offlineChapterGroupDetailNameList.first,
+    );
   }
 
   Future<void> loadOfflineChaptersDetailName(String? selectedGroupName) async {
     setState(() {
       offlineChapterDetailNameList = offlineThirukuralInfoList
-          .where((item) =>
-              item.chapterGroupDetailName.toString() == selectedGroupName)
+          .where(
+            (item) =>
+                item.chapterGroupDetailName.toString() == selectedGroupName,
+          )
           .map((item) => item.chaptersDetailName)
           .toSet()
           .toList();
@@ -73,7 +79,8 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
   }
 
   Future<void> loadOfflineChapterGroupDetailName(
-      String selectedSectionName) async {
+    String selectedSectionName,
+  ) async {
     setState(() {
       offlineChapterGroupDetailNameList = offlineThirukuralInfoList
           .where((item) => item.sectionName.toString() == selectedSectionName)
@@ -83,9 +90,40 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
     });
   }
 
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
+
   @override
   void initState() {
     super.initState();
+    _loadBannerAd();
+    ;
     initCall();
   }
 
@@ -102,16 +140,13 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
         title: Text(
           "மக்கள் நாட்காட்டி",
           style: GoogleFonts.anekTamil(
-              fontSize: 15,
-              color: AppColor.colorBlack,
-              fontWeight: FontWeight.w700),
+            fontSize: 15,
+            color: AppColor.colorBlack,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         leading: IconButton(
-          icon: Image.asset(
-            AppImage.lookitnavback,
-            height: 24,
-            width: 24,
-          ),
+          icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -120,9 +155,7 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
       body: isLoading
           ? const Padding(
               padding: EdgeInsets.only(top: 20.0),
-              child: Center(
-                child: AppLoader(),
-              ),
+              child: Center(child: AppLoader()),
             )
           : Column(
               children: [
@@ -147,26 +180,29 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                                       });
 
                                       await loadOfflineChapterGroupDetailName(
-                                          offlineSectionList[0]);
+                                        offlineSectionList[0],
+                                      );
                                       loadOfflineChaptersDetailName(
-                                          offlineChapterGroupDetailNameList
-                                              .first);
+                                        offlineChapterGroupDetailNameList.first,
+                                      );
                                     },
                                     child: Container(
                                       margin: const EdgeInsets.symmetric(
-                                          horizontal: 2),
+                                        horizontal: 2,
+                                      ),
                                       decoration: BoxDecoration(
-                                          color: AppColor.silverBackground,
-                                          borderRadius:
-                                              BorderRadius.circular(10)),
+                                        color: AppColor.silverBackground,
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
                                       child: Container(
                                         decoration: BoxDecoration(
-                                            color: selectedindex == 0
-                                                ? AppColor.colorsecondPrimary
-                                                : AppColor.colorGrayLight,
-                                            borderRadius:
-                                                const BorderRadius.all(
-                                                    Radius.circular(5))),
+                                          color: selectedindex == 0
+                                              ? AppColor.colorsecondPrimary
+                                              : AppColor.colorGrayLight,
+                                          borderRadius: const BorderRadius.all(
+                                            Radius.circular(5),
+                                          ),
+                                        ),
                                         // padding: const EdgeInsets.symmetric(
                                         //     horizontal: 10),
                                         child: Center(
@@ -175,10 +211,11 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                                             offlineSectionList[0].toString(),
                                             style: AppStyle.textStyleSemiBold
                                                 .copyWith(
-                                                    fontSize: 13,
-                                                    color: selectedindex == 0
-                                                        ? AppColor.colorWhite
-                                                        : AppColor.colorBlack),
+                                                  fontSize: 13,
+                                                  color: selectedindex == 0
+                                                      ? AppColor.colorWhite
+                                                      : AppColor.colorBlack,
+                                                ),
                                           ),
                                         ),
                                       ),
@@ -195,39 +232,43 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                                       });
 
                                       await loadOfflineChapterGroupDetailName(
-                                          offlineSectionList[1]);
+                                        offlineSectionList[1],
+                                      );
                                       loadOfflineChaptersDetailName(
-                                          offlineChapterGroupDetailNameList
-                                              .first);
+                                        offlineChapterGroupDetailNameList.first,
+                                      );
                                     },
                                     child: Container(
                                       margin: const EdgeInsets.symmetric(
-                                          horizontal: 2),
+                                        horizontal: 2,
+                                      ),
                                       decoration: BoxDecoration(
-                                          color: AppColor.silverBackground,
-                                          borderRadius:
-                                              BorderRadius.circular(10)),
+                                        color: AppColor.silverBackground,
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
                                       child: Container(
                                         decoration: BoxDecoration(
-                                            color: selectedindex == 1
-                                                ? AppColor.colorsecondPrimary
-                                                : AppColor.silverBackground,
-                                            borderRadius:
-                                                const BorderRadius.all(
-                                                    Radius.circular(5))),
+                                          color: selectedindex == 1
+                                              ? AppColor.colorsecondPrimary
+                                              : AppColor.silverBackground,
+                                          borderRadius: const BorderRadius.all(
+                                            Radius.circular(5),
+                                          ),
+                                        ),
+
                                         // padding: const EdgeInsets.symmetric(
                                         //     horizontal: 10)
-
                                         child: Center(
                                           child: Text(
                                             textAlign: TextAlign.center,
                                             offlineSectionList[1].toString(),
                                             style: AppStyle.textStyleSemiBold
                                                 .copyWith(
-                                                    fontSize: 13,
-                                                    color: selectedindex == 1
-                                                        ? AppColor.colorWhite
-                                                        : AppColor.colorBlack),
+                                                  fontSize: 13,
+                                                  color: selectedindex == 1
+                                                      ? AppColor.colorWhite
+                                                      : AppColor.colorBlack,
+                                                ),
                                           ),
                                         ),
                                       ),
@@ -244,26 +285,29 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                                       });
 
                                       await loadOfflineChapterGroupDetailName(
-                                          offlineSectionList[2]);
+                                        offlineSectionList[2],
+                                      );
                                       loadOfflineChaptersDetailName(
-                                          offlineChapterGroupDetailNameList
-                                              .first);
+                                        offlineChapterGroupDetailNameList.first,
+                                      );
                                     },
                                     child: Container(
                                       margin: const EdgeInsets.symmetric(
-                                          horizontal: 2),
+                                        horizontal: 2,
+                                      ),
                                       decoration: BoxDecoration(
-                                          color: AppColor.silverBackground,
-                                          borderRadius:
-                                              BorderRadius.circular(10)),
+                                        color: AppColor.silverBackground,
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
                                       child: Container(
                                         decoration: BoxDecoration(
-                                            color: selectedindex == 2
-                                                ? AppColor.colorsecondPrimary
-                                                : AppColor.silverBackground,
-                                            borderRadius:
-                                                const BorderRadius.all(
-                                                    Radius.circular(5))),
+                                          color: selectedindex == 2
+                                              ? AppColor.colorsecondPrimary
+                                              : AppColor.silverBackground,
+                                          borderRadius: const BorderRadius.all(
+                                            Radius.circular(5),
+                                          ),
+                                        ),
                                         // padding: const EdgeInsets.symmetric(
                                         //     horizontal: 10),
                                         child: Center(
@@ -272,10 +316,11 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                                             offlineSectionList[2].toString(),
                                             style: AppStyle.textStyleSemiBold
                                                 .copyWith(
-                                                    fontSize: 13,
-                                                    color: selectedindex == 2
-                                                        ? AppColor.colorWhite
-                                                        : AppColor.colorBlack),
+                                                  fontSize: 13,
+                                                  color: selectedindex == 2
+                                                      ? AppColor.colorWhite
+                                                      : AppColor.colorBlack,
+                                                ),
                                           ),
                                         ),
                                       ),
@@ -294,8 +339,8 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                                   child: Container(
                                     margin: const EdgeInsets.only(bottom: 10),
                                     decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(10)),
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
                                     child: ListView.builder(
                                       shrinkWrap: true,
                                       physics: NeverScrollableScrollPhysics(),
@@ -311,38 +356,48 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                                                   Constants.listColors[index];
                                             });
                                             loadOfflineChaptersDetailName(
-                                                offlineChapterGroupDetailNameList[
-                                                    index]);
+                                              offlineChapterGroupDetailNameList[index],
+                                            );
                                           },
                                           child: Column(
                                             children: [
                                               Container(
                                                 padding:
                                                     const EdgeInsets.symmetric(
-                                                        vertical: 10,
-                                                        horizontal: 5),
+                                                      vertical: 10,
+                                                      horizontal: 5,
+                                                    ),
                                                 width: double.infinity,
                                                 decoration: BoxDecoration(
-                                                  borderRadius: index ==
+                                                  borderRadius:
+                                                      index ==
                                                           offlineChapterGroupDetailNameList
                                                                   .length -
                                                               1
                                                       ? const BorderRadius.only(
                                                           bottomLeft:
                                                               Radius.circular(
-                                                                  5),
+                                                                5,
+                                                              ),
                                                           bottomRight:
                                                               Radius.circular(
-                                                                  5))
+                                                                5,
+                                                              ),
+                                                        )
                                                       : index == 0
-                                                          ? const BorderRadius
-                                                              .only(
-                                                              topLeft: Radius
-                                                                  .circular(5),
-                                                              topRight: Radius
-                                                                  .circular(5))
-                                                          : const BorderRadius.all(
-                                                              Radius.circular(0)),
+                                                      ? const BorderRadius.only(
+                                                          topLeft:
+                                                              Radius.circular(
+                                                                5,
+                                                              ),
+                                                          topRight:
+                                                              Radius.circular(
+                                                                5,
+                                                              ),
+                                                        )
+                                                      : const BorderRadius.all(
+                                                          Radius.circular(0),
+                                                        ),
                                                   color: Constants
                                                       .listColors[index],
                                                 ),
@@ -354,22 +409,22 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                                                     Padding(
                                                       padding:
                                                           const EdgeInsets.only(
-                                                              left: 10,
-                                                              top: 5,
-                                                              bottom: 5),
+                                                            left: 10,
+                                                            top: 5,
+                                                            bottom: 5,
+                                                          ),
                                                       child: Text(
                                                         textAlign:
                                                             TextAlign.center,
-                                                        offlineChapterGroupDetailNameList[
-                                                                index]
+                                                        offlineChapterGroupDetailNameList[index]
                                                             .toString(),
                                                         style: const TextStyle(
-                                                            fontSize: 13,
-                                                            color: AppColor
-                                                                .colorBlack,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .bold),
+                                                          fontSize: 13,
+                                                          color: AppColor
+                                                              .colorBlack,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
                                                       ),
                                                     ),
                                                     secondSelectedindex == index
@@ -377,8 +432,7 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                                                             Icons
                                                                 .arrow_right_outlined,
                                                           )
-                                                        : const SizedBox
-                                                            .shrink()
+                                                        : const SizedBox.shrink(),
                                                   ],
                                                 ),
                                               ),
@@ -391,7 +445,7 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                                                       color:
                                                           AppColor.colorBlack,
                                                       height: 0,
-                                                    )
+                                                    ),
                                             ],
                                           ),
                                         );
@@ -404,8 +458,8 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                                   child: Container(
                                     margin: const EdgeInsets.only(bottom: 30),
                                     decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(10)),
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
                                     child: ListView.builder(
                                       shrinkWrap: true,
                                       physics: NeverScrollableScrollPhysics(),
@@ -417,11 +471,13 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                                             Container(
                                               padding:
                                                   const EdgeInsets.symmetric(
-                                                      vertical: 10,
-                                                      horizontal: 5),
+                                                    vertical: 10,
+                                                    horizontal: 5,
+                                                  ),
                                               width: double.infinity,
                                               decoration: BoxDecoration(
-                                                borderRadius: index ==
+                                                borderRadius:
+                                                    index ==
                                                         offlineChapterDetailNameList
                                                                 .length -
                                                             1
@@ -429,33 +485,30 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                                                         bottomLeft:
                                                             Radius.circular(5),
                                                         bottomRight:
-                                                            Radius.circular(5))
+                                                            Radius.circular(5),
+                                                      )
                                                     : index == 0
-                                                        ? const BorderRadius
-                                                            .only(
-                                                            topLeft:
-                                                                Radius.circular(
-                                                                    5),
-                                                            topRight:
-                                                                Radius.circular(
-                                                                    5))
-                                                        : const BorderRadius
-                                                            .all(
-                                                            Radius.circular(0)),
+                                                    ? const BorderRadius.only(
+                                                        topLeft:
+                                                            Radius.circular(5),
+                                                        topRight:
+                                                            Radius.circular(5),
+                                                      )
+                                                    : const BorderRadius.all(
+                                                        Radius.circular(0),
+                                                      ),
                                                 color: appColor,
                                               ),
                                               child: Center(
                                                 child: Text(
                                                   textAlign: TextAlign.center,
-                                                  offlineChapterDetailNameList[
-                                                          index]
+                                                  offlineChapterDetailNameList[index]
                                                       .toString(),
                                                   style: const TextStyle(
-                                                      fontSize: 13,
-                                                      color:
-                                                          AppColor.colorBlack,
-                                                      fontWeight:
-                                                          FontWeight.bold),
+                                                    fontSize: 13,
+                                                    color: AppColor.colorBlack,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -467,7 +520,7 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                                                 : const Divider(
                                                     color: AppColor.colorBlack,
                                                     height: 0,
-                                                  )
+                                                  ),
                                           ],
                                         );
                                       },
@@ -482,6 +535,28 @@ class _ThirukkuralScreenState extends State<ThirukkuralScreen> {
                     ),
                   ),
                 ),
+                SizedBox(height: 15),
+                if (_isBannerAdReady && _bannerAd != null)
+                  Container(
+                    width: double.infinity,
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      border: Border(
+                        top: BorderSide(
+                          color: AppColor.colorbordercolor,
+                          width: 0.5,
+                        ),
+                      ),
+                    ),
+                    child: SizedBox(
+                      width: _bannerAd!.size.width.toDouble(),
+                      height: _bannerAd!.size.height.toDouble(),
+                      child: AdWidget(ad: _bannerAd!),
+                    ),
+                  ),
+                SizedBox(height: 40),
               ],
             ),
     );

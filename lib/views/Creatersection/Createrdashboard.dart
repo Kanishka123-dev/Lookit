@@ -4,7 +4,10 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:http/http.dart';
 import 'package:makkalcalendar/Core/res/AppStyle.dart';
+import 'package:makkalcalendar/Monetization/Monetization.dart';
+import 'package:makkalcalendar/Monetization/earningdashboard.dart';
 import 'package:makkalcalendar/Providers/Channelprovider.dart';
 import 'package:makkalcalendar/Providers/Followprovider.dart';
 import 'package:makkalcalendar/Providers/home_provider.dart';
@@ -26,6 +29,7 @@ import 'package:makkalcalendar/views/lookit2.0/Paperfoldview.dart';
 import 'package:makkalcalendar/views/more/Contentarticleview.dart';
 import 'package:makkalcalendar/views/more/Contentupdateview.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Createrdashboard extends StatefulWidget {
   const Createrdashboard({Key? key}) : super(key: key);
@@ -38,485 +42,528 @@ class _CreaterdashboardState extends State<Createrdashboard> {
   @override
   void initState() {
     super.initState();
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<Channelstore>().fetchrelatedarticles();
+      if (!mounted) return;
+
+      Provider.of<Channelstore>(context, listen: false).fetchrelatedarticles();
     });
+  }
+
+  Future<void> openMonetization(BuildContext context) async {
+    final prefs = await SharedPreferences.getInstance();
+    final activated = prefs.getBool('monetization_activated') ?? false;
+
+    if (!context.mounted) return;
+
+    if (activated) {
+      navigatePush(context, MonetizationDashboard());
+    } else {
+      navigatePush(context, const EarningsDashboard());
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<HomeProvider>();
     return ValueListenableBuilder(
-        valueListenable: ThemeStore.isDarkNotifier,
-        builder: (context, value, child) {
-          final isDark = ThemeStore.isDark;
-          final primaryText = isDark ? Colors.white : Colors.black;
-          final secondaryText = isDark ? Colors.white70 : Colors.black54;
-          final bgColor = isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
-          final boxColor = isDark ? Color(0XFF131316) : const Color(0xFFF6F6F6);
-          final borderColor =
-              isDark ? Color(0XFF1E1E24) : const Color(0xFFEAEAEA);
-          final bannerborderColor =
-              isDark ? Color(0XFF2A1A4A) : const Color(0xFF3B1F6B);
-          final TextColor =
-              isDark ? Color(0XFFDDDDDD) : const Color(0xFF1B1B1B);
-          final highlihtColor =
-              isDark ? Color(0XFF555555) : const Color(0xFF555555);
+      valueListenable: ThemeStore.isDarkNotifier,
+      builder: (context, value, child) {
+        final isDark = ThemeStore.isDark;
+        final primaryText = isDark ? Colors.white : Colors.black;
+        final secondaryText = isDark ? Colors.white70 : Colors.black54;
+        final bgColor = isDark ? Color(0XFF0B0B0F) : const Color(0xFFF8F4F1);
+        final boxColor = isDark ? Color(0XFF131316) : const Color(0xFFF6F6F6);
+        final borderColor = isDark
+            ? Color(0XFF1E1E24)
+            : const Color(0xFFEAEAEA);
+        final bannerborderColor = isDark
+            ? Color(0XFF2A1A4A)
+            : const Color(0xFF3B1F6B);
+        final TextColor = isDark ? Color(0XFFDDDDDD) : const Color(0xFF1B1B1B);
+        final highlihtColor = isDark
+            ? Color(0XFF555555)
+            : const Color(0xFF555555);
 
-          return Scaffold(
-              backgroundColor: bgColor,
-              appBar: AppBar(
-                toolbarHeight: 45,
-                backgroundColor: bgColor,
-                automaticallyImplyLeading: false,
-                title: Image.asset(
-                  AppImage.lookitlogotext,
-                  height: 60,
-                  width: 80,
+        return Scaffold(
+          backgroundColor: bgColor,
+          appBar: AppBar(
+            toolbarHeight: 45,
+            backgroundColor: bgColor,
+            automaticallyImplyLeading: false,
+            title: Image.asset(AppImage.lookitlogotext, height: 60, width: 80),
+            actions: [
+              // GestureDetector(onTap: () async {}, child: Icon(Icons.face)),
+              // InkWell(
+              //   onTap: () {
+              //     navigatePush(context, const NotificationListPage());
+              //   },
+              //   child: NotificationIcon(),
+              // ),
+              SunMoonToggle(isDark: isDark, onToggle: ThemeStore.toggle),
+              const SizedBox(width: 10),
+            ],
+          ),
+          body: Consumer<Channelstore>(
+            builder: (context, channelprovider, child) {
+              if (channelprovider.ChanneldasboarddataLoading) {
+                return GlassShimmer(isDark: isDark);
+              }
+              final data = channelprovider.Channeldasboarddata;
+              if (data == null) {
+                return const Center(child: Text("No dashboard data"));
+              }
+
+              List<Insightsdata> channelinsight = [
+                Insightsdata(
+                  title: "Total Views",
+                  count: data.totalViews ?? "0",
+                  svgname: AppImage.ic_svgeye,
+                  svgcolor: const Color(0xFF8BB5E3),
+                  roundcolor: const Color(0xFFD6EAFF),
                 ),
-                actions: [
-                  // GestureDetector(onTap: () async {}, child: Icon(Icons.face)),
-                  // InkWell(
-                  //   onTap: () {
-                  //     navigatePush(context, const NotificationListPage());
-                  //   },
-                  //   child: NotificationIcon(),
-                  // ),
-                  SunMoonToggle(isDark: isDark, onToggle: ThemeStore.toggle),
-                  const SizedBox(width: 10),
-                ],
-              ),
-              body: Consumer<Channelstore>(
-                  builder: (context, channelprovider, child) {
-                if (channelprovider.ChanneldasboarddataLoading) {
-                  return GlassShimmer(isDark: isDark);
-                }
-                final data = channelprovider.Channeldasboarddata;
-                if (data == null) {
-                  return const Center(
-                    child: Text("No dashboard data"),
-                  );
-                }
+                Insightsdata(
+                  title: "Followers",
+                  count: data.totalFollowers ?? "0",
+                  svgname: AppImage.ic_svgfollowers,
+                  svgcolor: const Color(0xFF41C678),
+                  roundcolor: const Color(0xFFC5FEDC),
+                ),
+                Insightsdata(
+                  title: "Total Likes",
+                  count: data.totalLikes ?? "0",
+                  svgname: AppImage.ic_svglikeHeart,
+                  svgcolor: const Color(0xFFEC4477),
+                  roundcolor: const Color(0xFFFFEEF3),
+                ),
+                Insightsdata(
+                  title: "Content",
+                  count: data.totalPosts ?? "0",
+                  svgname: AppImage.ic_svgcontent,
+                  svgcolor: const Color(0xFFEAB448),
+                  roundcolor: const Color(0xFFFFF5E1),
+                ),
+              ];
 
-                List<Insightsdata> channelinsight = [
-                  Insightsdata(
-                    title: "Total Views",
-                    count: data.totalViews ?? "0",
-                    svgname: AppImage.ic_svgeye,
-                    svgcolor: const Color(0xFF8BB5E3),
-                    roundcolor: const Color(0xFFD6EAFF),
-                  ),
-                  Insightsdata(
-                    title: "Followers",
-                    count: data.totalFollowers ?? "0",
-                    svgname: AppImage.ic_svgfollowers,
-                    svgcolor: const Color(0xFF41C678),
-                    roundcolor: const Color(0xFFC5FEDC),
-                  ),
-                  Insightsdata(
-                    title: "Total Likes",
-                    count: data.totalLikes ?? "0",
-                    svgname: AppImage.ic_svglikeHeart,
-                    svgcolor: const Color(0xFFEC4477),
-                    roundcolor: const Color(0xFFFFEEF3),
-                  ),
-                  Insightsdata(
-                    title: "Content",
-                    count: data.totalPosts ?? "0",
-                    svgname: AppImage.ic_svgcontent,
-                    svgcolor: const Color(0xFFEAB448),
-                    roundcolor: const Color(0xFFFFF5E1),
-                  )
-                ];
+              bool pollvisible = channelprovider.visibleTabs.contains(
+                ContentType.polls,
+              );
 
-                bool pollvisible =
-                    channelprovider.visibleTabs.contains(ContentType.polls);
-
-                return RefreshIndicator(
-                  onRefresh: () async {
-                    channelprovider.fetchrelatedarticles();
-                  },
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        GestureDetector(
-                          onTap: () {},
-                          child: Container(
-                            height: 135,
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 10),
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 5),
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              image: const DecorationImage(
-                                image: AssetImage(AppImage.createrdash),
-                                fit: BoxFit.fitWidth,
-                              ),
-                              borderRadius: BorderRadius.circular(15),
-                              border: Border.all(
-                                  color: bannerborderColor, width: 2),
+              return RefreshIndicator(
+                onRefresh: () async {
+                  channelprovider.fetchrelatedarticles();
+                },
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      GestureDetector(
+                        onTap: () {},
+                        child: Container(
+                          height: 135,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 10,
+                          ),
+                          margin: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            image: const DecorationImage(
+                              image: AssetImage(AppImage.createrdash),
+                              fit: BoxFit.fitWidth,
                             ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Expanded(
-                                        flex: 2,
-                                        child: Container(
-                                          height: 50,
-                                          width: 50,
-                                          margin: EdgeInsets.symmetric(
-                                              horizontal: 5),
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(10),
-                                            color: const Color(0xFF2A1A4A),
-                                            border: Border.all(
-                                              width: 1,
-                                              color: const Color(0xFF5B21B6),
-                                            ),
-                                          ),
-                                          child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(10),
-                                            child: CachedNetworkImage(
-                                              imageUrl: data.profileImage!,
-                                              fit: BoxFit.cover,
-                                              placeholder: (context, url) =>
-                                                  const Center(
+                            borderRadius: BorderRadius.circular(15),
+                            border: Border.all(
+                              color: bannerborderColor,
+                              width: 2,
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    flex: 2,
+                                    child: Container(
+                                      height: 50,
+                                      width: 50,
+                                      margin: EdgeInsets.symmetric(
+                                        horizontal: 5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(10),
+                                        color: const Color(0xFF2A1A4A),
+                                        border: Border.all(
+                                          width: 1,
+                                          color: const Color(0xFF5B21B6),
+                                        ),
+                                      ),
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(10),
+                                        child: CachedNetworkImage(
+                                          imageUrl: data.profileImage!,
+                                          fit: BoxFit.cover,
+                                          placeholder: (context, url) =>
+                                              const Center(
                                                 child: SizedBox(
                                                   width: 20,
                                                   height: 20,
                                                   child:
                                                       CircularProgressIndicator(
-                                                          strokeWidth: 2),
+                                                        strokeWidth: 2,
+                                                      ),
                                                 ),
                                               ),
-                                              errorWidget:
-                                                  (context, url, error) =>
-                                                      const Icon(
+                                          errorWidget: (context, url, error) =>
+                                              const Icon(
                                                 Icons.person,
                                                 color: Colors.white,
                                               ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    flex: 5,
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          data.channelName!,
+                                          style: GoogleFonts.dmSans(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w600,
+                                            color: Color(0xffF0F0F0),
+                                          ),
+                                        ),
+
+                                        //                     const data = {
+                                        // "name" : "aaramm",
+                                        // "gram" : "1.100 g"
+                                        //  }
+                                        Container(
+                                          // width: double.maxFinite,
+                                          padding: EdgeInsets.all(3),
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              5,
+                                            ),
+                                            color: Color(0xFF1E1428),
+                                            border: Border.all(
+                                              width: 1,
+                                              color: Color(0xFF5B21B6),
                                             ),
                                           ),
-                                        )),
-                                    Expanded(
-                                      flex: 5,
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            data.channelName!,
-                                            style: GoogleFonts.dmSans(
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w600,
-                                                color: Color(0xffF0F0F0)),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Icon(
+                                                Icons.star,
+                                                size: 10,
+                                                color: Color(0xFFFFBE56),
+                                              ),
+                                              SizedBox(width: 3),
+                                              Text(
+                                                "Creator",
+                                                style: GoogleFonts.dmSans(
+                                                  fontSize: 10,
+                                                  color: Color(0xffC084FC),
+                                                ),
+                                              ),
+                                            ],
                                           ),
-
-                                          //                     const data = {
-                                          // "name" : "aaramm",
-                                          // "gram" : "1.100 g"
-                                          //  }
-
-                                          Container(
-                                              // width: double.maxFinite,
-                                              padding: EdgeInsets.all(3),
-                                              decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(5),
-                                                  color: Color(0xFF1E1428),
-                                                  border: Border.all(
-                                                    width: 1,
-                                                    color: Color(0xFF5B21B6),
-                                                  )),
-                                              child: Row(
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                  Icon(
-                                                    Icons.star,
-                                                    size: 10,
-                                                    color: Color(0xFFFFBE56),
-                                                  ),
-                                                  SizedBox(
-                                                    width: 3,
-                                                  ),
-                                                  Text(
-                                                    "Creator",
-                                                    style: GoogleFonts.dmSans(
-                                                        fontSize: 10,
-                                                        color:
-                                                            Color(0xffC084FC)),
-                                                  ),
-                                                ],
-                                              ))
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Expanded(
+                                    flex: 3,
+                                    child: Center(
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          navigatePush(
+                                            context,
+                                            CreatorFormScreen(),
+                                          );
+                                        },
+                                        child: Container(
+                                          height: 30,
+                                          padding: EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                          ),
+                                          // margin:
+                                          //     EdgeInsets.symmetric(horizontal: 10),
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                            gradient: LinearGradient(
+                                              begin: Alignment.centerLeft,
+                                              end: Alignment.centerRight,
+                                              colors: [
+                                                Color(0xFF720A84),
+                                                Color(0xFFCA11EA),
+                                              ],
+                                            ),
+                                          ),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Text(
+                                                "+ Create",
+                                                style: GoogleFonts.dmSans(
+                                                  fontSize: 15,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: Color(0xFFFFFFFF),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 20),
+                              Container(
+                                height: 40,
+                                width: double.maxFinite,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(6),
+                                  color: Color(0xFF0D0D0F),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      flex: 2,
+                                      child: Row(
+                                        children: [
+                                          SizedBox(width: 5),
+                                          Image.asset(
+                                            height: 25,
+                                            width: 25,
+                                            "assets/images/categoryicon/graph-increase.png",
+                                          ),
+                                          SizedBox(width: 8),
+                                          Text(
+                                            textAlign: TextAlign.left,
+                                            "This week's reach:",
+                                            style: GoogleFonts.dmSans(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xffF0F0F0),
+                                            ),
+                                          ),
                                         ],
                                       ),
                                     ),
                                     Expanded(
-                                      flex: 3,
+                                      flex: 1,
                                       child: Center(
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            navigatePush(
-                                                context, CreatorFormScreen());
-                                          },
-                                          child: Container(
-                                            height: 30,
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 10),
-                                            // margin:
-                                            //     EdgeInsets.symmetric(horizontal: 10),
-                                            decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(8),
-                                                gradient: LinearGradient(
-                                                  begin: Alignment.centerLeft,
-                                                  end: Alignment.centerRight,
-                                                  colors: [
-                                                    Color(0xFF720A84),
-                                                    Color(0xFFCA11EA),
-                                                  ],
-                                                )),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Text(
-                                                  "+ Create",
-                                                  style: GoogleFonts.dmSans(
-                                                      fontSize: 15,
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      color: Color(0xFFFFFFFF)),
-                                                ),
-                                              ],
-                                            ),
+                                        child: Text(
+                                          data.total_week_views!,
+                                          style: GoogleFonts.dmSans(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w600,
+                                            color: Color(0xFFFFFFFF),
                                           ),
                                         ),
                                       ),
                                     ),
                                   ],
                                 ),
-                                SizedBox(
-                                  height: 20,
-                                ),
-                                Container(
-                                  height: 40,
-                                  width: double.maxFinite,
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(6),
-                                      color: Color(
-                                        0xFF0D0D0F,
-                                      )),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Expanded(
-                                          flex: 2,
-                                          child: Row(
-                                            children: [
-                                              SizedBox(
-                                                width: 5,
-                                              ),
-                                              Image.asset(
-                                                  height: 25,
-                                                  width: 25,
-                                                  "assets/images/categoryicon/graph-increase.png"),
-                                              SizedBox(
-                                                width: 8,
-                                              ),
-                                              Text(
-                                                textAlign: TextAlign.left,
-                                                "This week's reach:",
-                                                style: GoogleFonts.dmSans(
-                                                    fontSize: 16,
-                                                    fontWeight: FontWeight.w600,
-                                                    color: Color(0xffF0F0F0)),
-                                              ),
-                                            ],
-                                          )),
-                                      Expanded(
-                                        flex: 1,
-                                        child: Center(
-                                          child: Text(
-                                            data.total_week_views!,
-                                            style: GoogleFonts.dmSans(
-                                                fontSize: 15,
-                                                fontWeight: FontWeight.w600,
-                                                color: Color(0xFFFFFFFF)),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                )
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
                         ),
-                        SizedBox(
-                          height: 15,
+                      ),
+                      SizedBox(height: 15),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 10),
+                        // height: 300,
+                        child: GridView.builder(
+                          itemCount: channelinsight.length,
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                crossAxisSpacing: 12,
+                                mainAxisSpacing: 12,
+                                childAspectRatio: 1.6,
+                              ),
+                          padding: EdgeInsets.zero,
+                          itemBuilder: (context, index) {
+                            final data = channelinsight[index];
+                            return _insightbox(
+                              headline: data.title!,
+                              svgimg: data.svgname!,
+                              counts: data.count!,
+                              cardColor: data.roundcolor!,
+                              boxColor: data.svgcolor!,
+                              textColor: TextColor,
+                              countcolor: highlihtColor,
+                              bordercolor: borderColor,
+                              boxcolor: boxColor,
+                            );
+                          },
                         ),
+                      ),
+                      const SizedBox(height: 10),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 10),
+                        child: _StaticContent(
+                          context: context,
+                          isDark: isDark,
+                          primaryText: primaryText,
+                          secondaryText: secondaryText,
+                          borderColor: borderColor,
+                          boxColor: boxColor,
+                          onMonetizationTap: () => openMonetization(context),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 10),
+                        child: GestureDetector(
+                          onTap: () {
+                            navigatePush(context, Contentstatus());
+                          },
+                          child: _ContentStatus(
+                            "CONTENT STATUS",
+                            "Just Click and see your content status",
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      if (pollvisible)
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 10),
-                          // height: 300,
-                          child: GridView.builder(
-                            itemCount: channelinsight.length,
-                            shrinkWrap: true,
-                            physics: NeverScrollableScrollPhysics(),
-                            gridDelegate:
-                                const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                              crossAxisSpacing: 12,
-                              mainAxisSpacing: 12,
-                              childAspectRatio: 1.6,
-                            ),
-                            padding: EdgeInsets.zero,
-                            itemBuilder: (context, index) {
-                              final data = channelinsight[index];
-                              return _insightbox(
-                                  headline: data.title!,
-                                  svgimg: data.svgname!,
-                                  counts: data.count!,
-                                  cardColor: data.roundcolor!,
-                                  boxColor: data.svgcolor!,
-                                  textColor: TextColor,
-                                  countcolor: highlihtColor,
-                                  bordercolor: borderColor,
-                                  boxcolor: boxColor);
-                            },
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Container(
-                          padding: EdgeInsets.symmetric(horizontal: 10),
-                          child: _StaticContent(
-                              isDark: isDark,
-                              primaryText: primaryText,
-                              secondaryText: secondaryText,
-                              borderColor: borderColor,
-                              boxColor: boxColor),
-                        ),
-                        const SizedBox(height: 10),
-                        Container(
-                            padding: EdgeInsets.symmetric(horizontal: 10),
-                            child: GestureDetector(
-                                onTap: () {
-                                  navigatePush(context, Contentstatus());
-                                },
-                                child: _ContentStatus(
-                                  "CONTENT STATUS",
-                                  "Just Click and see your content status",
-                                ))),
-                        const SizedBox(height: 10),
-                        if (pollvisible)
-                          Container(
-                              padding: EdgeInsets.symmetric(horizontal: 10),
-                              child: GestureDetector(
-                                  onTap: () {
-                                    navigatePush(context, PollListScreen());
-                                  },
-                                  child: _ContentStatus(
-                                    "POLL STATUS",
-                                    "Just Click and see your poll list",
-                                  ))),
-                        const SizedBox(height: 10),
-                        Container(
-                            padding: EdgeInsets.symmetric(horizontal: 10),
-                            child: _AcheivementHeader(
-                                "ACHIVEMENTS", primaryText, () {}, false)),
-                        const SizedBox(height: 10),
-                        Padding(
-                          padding: const EdgeInsets.all(10),
-                          child: _AchievementContainer(
-                            svgPaths: [
-                              "assets/images/svg/TopWriter.svg",
-                              "assets/images/svg/Trending.svg",
-                              "assets/images/svg/Verified.svg",
-                              "assets/images/svg/Popular.svg",
-                              "assets/images/svg/Champion.svg",
-                            ],
-                            names: [
-                              "Top Writer",
-                              "Trending",
-                              "Verified",
-                              "Popular",
-                              "Champion",
-                            ],
-                            colors: [
-                              const Color(0xFFA582DD),
-                              const Color(0xFFEA994A),
-                              const Color(0xFF46B667),
-                              const Color(0xFFD44987),
-                              const Color(0xFF5B89DC),
-                            ],
-                            Backgroundcolor: [
-                              Color(0xFF440E99),
-                              Color(0xFFAB621B),
-                              Color(0xFF18622E),
-                              Color(0xFF8F184E),
-                              Color(0xFF073487),
-                            ],
-                            Bordercolor: [
-                              Color(0xFF9854ED),
-                              Color(0xFFE8A840),
-                              Color(0xFF72D582),
-                              Color(0xFFEE5287),
-                              Color(0xFF3A92F0),
-                            ],
-                          ),
-                        ),
-                        SizedBox(height: 10),
-                        Container(
-                            padding: EdgeInsets.symmetric(horizontal: 10),
-                            child: _AcheivementHeader(
-                                "TRENDING POSTS", primaryText, () {
-                              navigatePush(context, Contentstatus());
-                            }, true)),
-                        SizedBox(height: 10),
-                        ...(data.latestPosts ?? [])
-                            .asMap()
-                            .entries
-                            .map((entry) {
-                          final index = entry.key;
-                          final item = entry.value;
-
-                          return GestureDetector(
+                          child: GestureDetector(
                             onTap: () {
-                              print(item.type);
-                              if (item.type == "post") {
-                                navigatePush(context,
-                                    Savedpreviewnews(postId: item.id!));
-                              } else if (item.type == "updates") {
-                                navigatePush(context,
-                                    Savedpreviewpost(postId: item.id!));
-                              }
+                              navigatePush(context, PollListScreen());
                             },
-                            child: _TrendingPostsList(
-                                img: item.image!,
-                                headline: item.title!,
-                                views: item.viewCount!,
-                                likes: item.likesCount!,
-                                textColor: TextColor,
-                                secondaryText: secondaryText,
-                                cardColor: boxColor,
-                                primaryText: borderColor),
-                          );
-                        }).toList(),
-                      ],
-                    ),
+                            child: _ContentStatus(
+                              "POLL STATUS",
+                              "Just Click and see your poll list",
+                            ),
+                          ),
+                        ),
+                      const SizedBox(height: 10),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 10),
+                        child: _AcheivementHeader(
+                          "ACHIVEMENTS",
+                          primaryText,
+                          () {},
+                          false,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: _AchievementContainer(
+                          svgPaths: [
+                            "assets/images/svg/TopWriter.svg",
+                            "assets/images/svg/Trending.svg",
+                            "assets/images/svg/Verified.svg",
+                            "assets/images/svg/Popular.svg",
+                            "assets/images/svg/Champion.svg",
+                          ],
+                          names: [
+                            "Top Writer",
+                            "Trending",
+                            "Verified",
+                            "Popular",
+                            "Champion",
+                          ],
+                          colors: [
+                            const Color(0xFFA582DD),
+                            const Color(0xFFEA994A),
+                            const Color(0xFF46B667),
+                            const Color(0xFFD44987),
+                            const Color(0xFF5B89DC),
+                          ],
+                          Backgroundcolor: [
+                            Color(0xFF440E99),
+                            Color(0xFFAB621B),
+                            Color(0xFF18622E),
+                            Color(0xFF8F184E),
+                            Color(0xFF073487),
+                          ],
+                          Bordercolor: [
+                            Color(0xFF9854ED),
+                            Color(0xFFE8A840),
+                            Color(0xFF72D582),
+                            Color(0xFFEE5287),
+                            Color(0xFF3A92F0),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: 10),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 10),
+                        child: _AcheivementHeader(
+                          "TRENDING POSTS",
+                          primaryText,
+                          () {
+                            navigatePush(context, Contentstatus());
+                          },
+                          true,
+                        ),
+                      ),
+                      SizedBox(height: 10),
+                      ...(data.latestPosts ?? []).asMap().entries.map((entry) {
+                        final index = entry.key;
+                        final item = entry.value;
+
+                        return GestureDetector(
+                          onTap: () {
+                            print(item.type);
+                            if (item.type == "post") {
+                              navigatePush(
+                                context,
+                                Savedpreviewnews(postId: item.id!),
+                              );
+                            } else if (item.type == "updates") {
+                              navigatePush(
+                                context,
+                                Savedpreviewpost(postId: item.id!),
+                              );
+                            }
+                          },
+                          child: _TrendingPostsList(
+                            img: item.image!,
+                            headline: item.title!,
+                            views: item.viewCount!,
+                            likes: item.likesCount!,
+                            textColor: TextColor,
+                            secondaryText: secondaryText,
+                            cardColor: boxColor,
+                            primaryText: borderColor,
+                          ),
+                        );
+                      }).toList(),
+                    ],
                   ),
-                );
-              }));
-        });
+                ),
+              );
+            },
+          ),
+        );
+      },
+    );
   }
 }
 
@@ -537,11 +584,13 @@ class Insightsdata {
 }
 
 Widget _StaticContent({
+  required BuildContext context,
   required bool isDark,
   required Color primaryText,
   required Color secondaryText,
   required Color borderColor,
   required Color boxColor,
+  required VoidCallback onMonetizationTap,
 }) {
   return Container(
     height: 80,
@@ -598,23 +647,26 @@ Widget _StaticContent({
             ],
           ),
         ),
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.centerRight,
-              end: Alignment.centerLeft,
-              colors: [Color(0xFFCA11EA), Color(0xFF720A84)],
+        GestureDetector(
+          onTap: onMonetizationTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                begin: Alignment.centerRight,
+                end: Alignment.centerLeft,
+                colors: [Color(0xFFCA11EA), Color(0xFF720A84)],
+              ),
+              borderRadius: BorderRadius.circular(7),
+              border: Border.all(color: const Color(0xFFBA68C8)),
             ),
-            borderRadius: BorderRadius.circular(7),
-            border: Border.all(color: Color(0xFFBA68C8)),
-          ),
-          child: Text(
-            "Coming Soon",
-            style: GoogleFonts.dmSans(
-              color: Colors.white,
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
+            child: Text(
+              "Coming Soon",
+              style: GoogleFonts.dmSans(
+                color: Colors.white,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
         ),
@@ -665,18 +717,16 @@ Widget _insightbox({
                           ),
                         ),
                         Container(
-                            height: 30,
-                            width: 30,
-                            padding: EdgeInsets.all(7),
-                            decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: cardColor,
-                                border:
-                                    Border.all(width: 0.8, color: boxColor)),
-                            child: SvgPicture.asset(
-                              svgimg,
-                              color: boxColor,
-                            ))
+                          height: 30,
+                          width: 30,
+                          padding: EdgeInsets.all(7),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: cardColor,
+                            border: Border.all(width: 0.8, color: boxColor),
+                          ),
+                          child: SvgPicture.asset(svgimg, color: boxColor),
+                        ),
                       ],
                     ),
                     Text(
@@ -701,10 +751,7 @@ Widget _insightbox({
 class GlassShimmer extends StatefulWidget {
   final bool isDark;
 
-  const GlassShimmer({
-    super.key,
-    required this.isDark,
-  });
+  const GlassShimmer({super.key, required this.isDark});
 
   @override
   State<GlassShimmer> createState() => _GlassShimmerState();
@@ -753,11 +800,7 @@ class _GlassShimmerState extends State<GlassShimmer>
             gradient: LinearGradient(
               begin: Alignment(-1.0 + _controller.value * 2, -0.3),
               end: Alignment(1.0 + _controller.value * 2, 0.3),
-              colors: [
-                baseColor,
-                highlightColor,
-                baseColor,
-              ],
+              colors: [baseColor, highlightColor, baseColor],
             ),
           ),
         );
@@ -818,11 +861,7 @@ class _GlassShimmerState extends State<GlassShimmer>
                   ],
                 ),
                 const Spacer(),
-                shimmerBox(
-                  height: 40,
-                  width: double.infinity,
-                  radius: 6,
-                ),
+                shimmerBox(height: 40, width: double.infinity, radius: 6),
               ],
             ),
           ),
@@ -893,24 +932,21 @@ Widget _ContentStatus(String title, String desc) {
               ),
             ),
             SizedBox(height: 5),
-            Text(
-              desc,
-              style: TextStyle(color: Colors.white70, fontSize: 12),
-            ),
+            Text(desc, style: TextStyle(color: Colors.white70, fontSize: 12)),
           ],
         ),
-        Icon(
-          Icons.arrow_forward_ios,
-          size: 15,
-          color: Colors.white,
-        )
+        Icon(Icons.arrow_forward_ios, size: 15, color: Colors.white),
       ],
     ),
   );
 }
 
 Widget _AcheivementHeader(
-    String title, Color isdark, VoidCallback ontap, bool seeall) {
+  String title,
+  Color isdark,
+  VoidCallback ontap,
+  bool seeall,
+) {
   return Container(
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -937,11 +973,7 @@ Widget _AcheivementHeader(
                       ),
                     ),
                     const SizedBox(width: 5),
-                    Icon(
-                      Icons.arrow_forward_ios,
-                      size: 10,
-                      color: isdark,
-                    ),
+                    Icon(Icons.arrow_forward_ios, size: 10, color: isdark),
                   ],
                 ),
               )
@@ -1091,9 +1123,7 @@ Widget _TrendingPostsList({
           Container(
             height: 50,
             width: 50,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(6),
-            ),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(6)),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(6),
               child: CachedNetworkImage(
@@ -1133,16 +1163,14 @@ Widget _TrendingPostsList({
                 SizedBox(height: 4),
                 Row(
                   children: [
-                    SvgPicture.asset(
-                      AppImage.ic_svgeye,
-                      height: 15,
-                      width: 15,
-                    ),
+                    SvgPicture.asset(AppImage.ic_svgeye, height: 15, width: 15),
                     SizedBox(width: 4),
                     Text(
                       views,
                       style: GoogleFonts.dmSans(
-                          color: secondaryText, fontSize: 13),
+                        color: secondaryText,
+                        fontSize: 13,
+                      ),
                     ),
                     SizedBox(width: 12),
                     SvgPicture.asset(
@@ -1155,7 +1183,9 @@ Widget _TrendingPostsList({
                     Text(
                       likes,
                       style: GoogleFonts.dmSans(
-                          color: secondaryText, fontSize: 13),
+                        color: secondaryText,
+                        fontSize: 13,
+                      ),
                     ),
                   ],
                 ),

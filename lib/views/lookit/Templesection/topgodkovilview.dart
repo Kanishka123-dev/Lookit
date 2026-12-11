@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
 import 'package:makkalcalendar/core/res/AppStyle.dart';
@@ -12,8 +14,11 @@ class Topgodkovilview extends StatefulWidget {
   final KovilInfo godname;
   final String title;
 
-  const Topgodkovilview(
-      {super.key, required this.godname, required this.title});
+  const Topgodkovilview({
+    super.key,
+    required this.godname,
+    required this.title,
+  });
 
   @override
   State<Topgodkovilview> createState() => _TopgodkovilviewState();
@@ -51,93 +56,154 @@ class _TopgodkovilviewState extends State<Topgodkovilview> {
     });
   }
 
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
+
+  @override
+  void initState() {
+    _loadBannerAd();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: AppColor.colorwhite,
-        appBar: AppBar(
-          backgroundColor: AppColor.colorWhite,
-          title: Text(
-            "மக்கள் நாட்காட்டி",
-            style: GoogleFonts.anekTamil(
-                fontSize: 15,
-                color: AppColor.colorBlack,
-                fontWeight: FontWeight.w700),
+      backgroundColor: AppColor.colorwhite,
+      appBar: AppBar(
+        backgroundColor: AppColor.colorWhite,
+        title: Text(
+          "மக்கள் நாட்காட்டி",
+          style: GoogleFonts.anekTamil(
+            fontSize: 15,
+            color: AppColor.colorBlack,
+            fontWeight: FontWeight.w700,
           ),
-          leading: IconButton(
-            icon: Image.asset(
-              AppImage.lookitnavback,
-              height: 24,
-              width: 24,
+        ),
+        leading: IconButton(
+          icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+        actions: [
+          TextButton(
+            onPressed: _increaseFontSize,
+            child: const Text(
+              'A+',
+              style: TextStyle(color: AppColor.colorPrimary, fontSize: 18),
             ),
-            onPressed: () {
-              Navigator.pop(context);
-            },
           ),
-          actions: [
-            TextButton(
-              onPressed: _increaseFontSize,
-              child: const Text(
-                'A+',
-                style: TextStyle(color: AppColor.colorPrimary, fontSize: 18),
+          TextButton(
+            onPressed: _decreaseFontSize,
+            child: const Text(
+              'A-',
+              style: TextStyle(color: AppColor.colorPrimary, fontSize: 18),
+            ),
+          ),
+          // IconButton(
+          //     onPressed: () async {
+          //       String formatShareURL =
+          //           "https://www.readersmenu.com/sani-peyarchi?id=${widget.id}";
+
+          //       final imgpath = "assets/images/rasipalan/sanisharebanner.jpg";
+
+          //       ByteData bytes = await rootBundle.load(imgpath);
+          //       Uint8List list = bytes.buffer.asUint8List();
+          //       final tempDir = await getTemporaryDirectory();
+          //       final file = await File('${tempDir.path}/sample.png').create();
+          //       await file.writeAsBytes(list);
+          //       Share.shareXFiles([XFile(file.path, mimeType: 'image/png')],
+          //           subject: "மக்கள் நாட்காட்டி",
+          //           text: Uri.encodeFull(formatShareURL));
+          //     },
+          //     icon: Icon(Icons.share, color: AppColor.colorPrimary))
+        ],
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: double.infinity,
+              margin: EdgeInsets.symmetric(horizontal: 10),
+              padding: EdgeInsets.symmetric(vertical: 5),
+              decoration: BoxDecoration(
+                color: Color(0xFFEEDBFF),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: AppColor.colorPrimary.withOpacity(0.5),
+                  width: 1,
+                ),
+              ),
+              child: Center(
+                child: Text(
+                  widget.title,
+                  style: GoogleFonts.anekTamil(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 18,
+                    color: AppColor.colorPrimary,
+                  ),
+                ),
               ),
             ),
-            TextButton(
-              onPressed: _decreaseFontSize,
-              child: const Text(
-                'A-',
-                style: TextStyle(color: AppColor.colorPrimary, fontSize: 18),
-              ),
+            const SizedBox(height: 10),
+            formatdescription(
+              context,
+              widget.godname.kovilName,
+              widget.godname.kovilDescription,
             ),
-            // IconButton(
-            //     onPressed: () async {
-            //       String formatShareURL =
-            //           "https://www.readersmenu.com/sani-peyarchi?id=${widget.id}";
-
-            //       final imgpath = "assets/images/rasipalan/sanisharebanner.jpg";
-
-            //       ByteData bytes = await rootBundle.load(imgpath);
-            //       Uint8List list = bytes.buffer.asUint8List();
-            //       final tempDir = await getTemporaryDirectory();
-            //       final file = await File('${tempDir.path}/sample.png').create();
-            //       await file.writeAsBytes(list);
-            //       Share.shareXFiles([XFile(file.path, mimeType: 'image/png')],
-            //           subject: "மக்கள் நாட்காட்டி",
-            //           text: Uri.encodeFull(formatShareURL));
-            //     },
-            //     icon: Icon(Icons.share, color: AppColor.colorPrimary))
+            SizedBox(height: 15),
+            if (_isBannerAdReady && _bannerAd != null)
+              Container(
+                width: double.infinity,
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  border: Border(
+                    top: BorderSide(
+                      color: AppColor.colorbordercolor,
+                      width: 0.5,
+                    ),
+                  ),
+                ),
+                child: SizedBox(
+                  width: _bannerAd!.size.width.toDouble(),
+                  height: _bannerAd!.size.height.toDouble(),
+                  child: AdWidget(ad: _bannerAd!),
+                ),
+              ),
+            const SizedBox(height: 50),
           ],
         ),
-        body: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                  width: double.infinity,
-                  margin: EdgeInsets.symmetric(horizontal: 10),
-                  padding: EdgeInsets.symmetric(vertical: 5),
-                  decoration: BoxDecoration(
-                      color: Color(0xFFEEDBFF),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                          color: AppColor.colorPrimary.withOpacity(0.5),
-                          width: 1)),
-                  child: Center(
-                    child: Text(
-                      widget.title,
-                      style: GoogleFonts.anekTamil(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 18,
-                          color: AppColor.colorPrimary),
-                    ),
-                  )),
-              const SizedBox(height: 10),
-              formatdescription(context, widget.godname.kovilName,
-                  widget.godname.kovilDescription),
-              const SizedBox(height: 50),
-            ],
-          ),
-        ));
+      ),
+    );
   }
 
   formatdescription(BuildContext context, String title, List content) {
@@ -149,80 +215,79 @@ class _TopgodkovilviewState extends State<Topgodkovilview> {
             width: double.maxFinite,
             margin: const EdgeInsets.only(left: 10, right: 10),
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(5),
-                  topRight: Radius.circular(5),
-                ),
-                border:
-                    Border.all(color: AppColor.colorbordercolor, width: 1.0),
-                color: AppColor.calenderprimay
-                // gradient: LinearGradient(
-                //   colors: [
-                //     Constants.listColors[7],
-                //     Constants.listColors[7],
-                //     Colors.white
-                //   ],
-                //   begin: Alignment.topLeft,
-                //   end: Alignment.bottomRight,
-                // ),
-                // color: Constants.listColors[index].withOpacity(0.5),
-                ),
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(5),
+                topRight: Radius.circular(5),
+              ),
+              border: Border.all(color: AppColor.colorbordercolor, width: 1.0),
+              color: AppColor.calenderprimay,
+              // gradient: LinearGradient(
+              //   colors: [
+              //     Constants.listColors[7],
+              //     Constants.listColors[7],
+              //     Colors.white
+              //   ],
+              //   begin: Alignment.topLeft,
+              //   end: Alignment.bottomRight,
+              // ),
+              // color: Constants.listColors[index].withOpacity(0.5),
+            ),
             padding: const EdgeInsets.only(
-                left: 16.0, right: 10, bottom: 5, top: 10),
+              left: 16.0,
+              right: 10,
+              bottom: 5,
+              top: 10,
+            ),
             child: appText(
               textAlign: TextAlign.center,
               text: title,
               style: GoogleFonts.anekTamil(
-                  color: AppColor.colorWhite,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 18),
+                color: AppColor.colorWhite,
+                fontWeight: FontWeight.w600,
+                fontSize: 18,
+              ),
             ),
           ),
           Container(
-              // height: MediaQuery.of(context).size.height * 0.95,
-              // height: 200,
-              width: double.maxFinite,
-              margin: const EdgeInsets.symmetric(horizontal: 10),
-              // padding: EdgeInsets.all(5),
-              decoration: BoxDecoration(
-                border:
-                    Border.all(color: AppColor.colorbordercolor, width: 1.0),
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(5),
-                  bottomRight: Radius.circular(5),
-                ),
+            // height: MediaQuery.of(context).size.height * 0.95,
+            // height: 200,
+            width: double.maxFinite,
+            margin: const EdgeInsets.symmetric(horizontal: 10),
+            // padding: EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              border: Border.all(color: AppColor.colorbordercolor, width: 1.0),
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(5),
+                bottomRight: Radius.circular(5),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: content.map<Widget>((timing) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4.0),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(
-                          Icons.star,
-                          color: AppColor.Sliderbrown,
-                          size: 20,
-                        ),
-                        SizedBox(
-                          width: 10,
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            timing,
-                            style: GoogleFonts.anekTamil(
-                                color: AppColor.colorBlack,
-                                fontWeight: FontWeight.w500,
-                                fontSize: _fontSize),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: content.map<Widget>((timing) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4.0),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.star, color: AppColor.Sliderbrown, size: 20),
+                      SizedBox(width: 10),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          timing,
+                          style: GoogleFonts.anekTamil(
+                            color: AppColor.colorBlack,
+                            fontWeight: FontWeight.w500,
+                            fontSize: _fontSize,
                           ),
                         ),
-                      ],
-                    ),
-                  );
-                }).toList(),
-              )),
+                      ),
+                    ],
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
         ],
       ),
     );
@@ -233,8 +298,8 @@ class _TopgodkovilviewState extends State<Topgodkovilview> {
       width: double.maxFinite,
       margin: const EdgeInsets.only(left: 10, right: 10),
       decoration: BoxDecoration(
-          // color: AppColor.brownyellow
-          ),
+        // color: AppColor.brownyellow
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Column(
@@ -242,8 +307,10 @@ class _TopgodkovilviewState extends State<Topgodkovilview> {
             Text(
               textAlign: TextAlign.start,
               points,
-              style: AppStyle.textStyleSemiBold
-                  .copyWith(color: AppColor.colorBlack, fontSize: _fontSize),
+              style: AppStyle.textStyleSemiBold.copyWith(
+                color: AppColor.colorBlack,
+                fontSize: _fontSize,
+              ),
             ),
           ],
         ),

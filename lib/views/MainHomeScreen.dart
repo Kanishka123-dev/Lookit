@@ -46,6 +46,7 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:vibration/vibration.dart';
 import '../MyHomePage.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import '../Providers/BaseProvider.dart';
 import '../api_services/APIServices.dart';
 import '../core/res/AppColor.dart';
@@ -104,10 +105,14 @@ class _MainHomeScreenPage extends State<MainScreen> {
   var currentTime;
   int initialIndex = 0;
   bool isLoggedin = false;
+  int _tabChangesSinceInterstitial = 0;
+
+  static const int _showInterstitialEvery = 3;
 
   var scaffoldKey = GlobalKey<ScaffoldState>();
 
   Future<bool> _onWillPop(BuildContext context) async {
+    debugPrint("BACK BUTTON: _onWillPop called");
     int randomIndex = Random().nextInt(Constants.bottommenus.length);
     showModalBottomSheet(
       context: context,
@@ -136,49 +141,74 @@ class _MainHomeScreenPage extends State<MainScreen> {
                 ),
               ),
               const SizedBox(height: 20),
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
+                  // EXPLORE BUTTON
                   Expanded(
                     child: GestureDetector(
-                      onTap: () => Navigator.of(context).pop(),
+                      onTap: () {
+                        debugPrint("EXIT POPUP: Explore tapped");
+
+                        // Close the "Do you want to exit?" sheet
+                        Navigator.of(context).pop();
+
+                        // Show the interstitial, then stay on the current page.
+                        // No onAdClosed callback, so there is no screen change.
+                        AdMobHelper.showInterstitialarticlesection();
+                      },
                       child: Container(
-                        margin: EdgeInsets.all(10),
+                        margin: const EdgeInsets.all(10),
                         height: 50,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            color: AppColor.colorwhite),
+                          borderRadius: BorderRadius.circular(10),
+                          color: AppColor.colorwhite,
+                        ),
                         child: Text(
                           "Explore",
                           style: AppStyle.textStyleSemiBold.copyWith(
-                              fontSize: 13, color: AppColor.colorPrimary),
+                            fontSize: 13,
+                            color: AppColor.colorPrimary,
+                          ),
                         ),
                       ),
                     ),
                   ),
+
+                  // EXIT BUTTON
                   Expanded(
                     child: GestureDetector(
-                      onTap: () => exit(0),
+                      onTap: () {
+                        debugPrint("EXIT POPUP: Exit tapped");
+                        Navigator.of(context).pop();
+                        exit(0);
+                      },
                       child: Container(
-                        margin: EdgeInsets.all(10),
+                        margin: const EdgeInsets.all(10),
                         height: 50,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                            border: Border.all(
-                                width: 1.0, color: AppColor.colorwhite),
-                            borderRadius: BorderRadius.circular(10),
-                            color: AppColor.colorPrimary),
+                          border: Border.all(
+                            width: 1.0,
+                            color: AppColor.colorwhite,
+                          ),
+                          borderRadius: BorderRadius.circular(10),
+                          color: AppColor.colorPrimary,
+                        ),
                         child: Text(
                           "Exit",
                           style: AppStyle.textStyleSemiBold.copyWith(
-                              fontSize: 13, color: AppColor.colorwhite),
+                            fontSize: 13,
+                            color: AppColor.colorwhite,
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ],
-              )
+              ),
             ],
           ),
         );
@@ -187,15 +217,37 @@ class _MainHomeScreenPage extends State<MainScreen> {
     return false; // Prevent default back action
   }
 
-  void showContentPopup(
-      {required BuildContext context,
-      required String image,
-      required String content}) {
+  void _changeScreenWithInterstitial(String screen, BaseProvider provider) {
+    if (provider.selectedMenu == screen) return;
+
+    _tabChangesSinceInterstitial++;
+
+    void continueNavigation() {
+      if (!mounted) return;
+      provider.updateScreen(screen);
+    }
+
+    if (_tabChangesSinceInterstitial >= _showInterstitialEvery) {
+      _tabChangesSinceInterstitial = 0;
+
+      AdMobHelper.showInterstitialarticlesection(
+        onAdClosed: continueNavigation,
+      );
+    } else {
+      continueNavigation();
+    }
+  }
+
+  void showContentPopup({
+    required BuildContext context,
+    required String image,
+    required String content,
+  }) {
     var dialog1 = AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        surfaceTintColor: AppColor.colorWhite,
-        content: StatefulBuilder(
-            builder: (BuildContext context, StateSetter setState) {
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      surfaceTintColor: AppColor.colorWhite,
+      content: StatefulBuilder(
+        builder: (BuildContext context, StateSetter setState) {
           return Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -211,28 +263,32 @@ class _MainHomeScreenPage extends State<MainScreen> {
                 ),
               const SizedBox(height: 10),
               appText(
-                  text: content,
-                  style: AppStyle.txtFieldValue,
-                  textAlign: TextAlign.center),
+                text: content,
+                style: AppStyle.txtFieldValue,
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 20),
               Row(
                 children: [
                   Expanded(
                     child: popupSuccessButton(
-                        context: context,
-                        strButtonName: "Ok",
-                        callback: () {
-                          setState(() {
-                            Navigator.pop(context);
-                          });
-                          return null;
-                        }),
+                      context: context,
+                      strButtonName: "Ok",
+                      callback: () {
+                        setState(() {
+                          Navigator.pop(context);
+                        });
+                        return null;
+                      },
+                    ),
                   ),
                 ],
-              )
+              ),
             ],
           );
-        }));
+        },
+      ),
+    );
 
     showDialog(
       context: context,
@@ -241,25 +297,33 @@ class _MainHomeScreenPage extends State<MainScreen> {
     );
   }
 
-  Widget popupSuccessButton(
-      {required BuildContext context,
-      required String strButtonName,
-      required VoidCallback? Function() callback}) {
+  Widget popupSuccessButton({
+    required BuildContext context,
+    required String strButtonName,
+    required VoidCallback? Function() callback,
+  }) {
     return Material(
       color: AppColor.colorPrimary,
       borderRadius: BorderRadius.circular(5),
       child: InkWell(
         child: Container(
-          padding:
-              const EdgeInsets.only(left: 20, right: 20, top: 8, bottom: 8),
+          padding: const EdgeInsets.only(
+            left: 20,
+            right: 20,
+            top: 8,
+            bottom: 8,
+          ),
           decoration: BoxDecoration(
-              border: Border.all(color: AppColor.colorPrimary, width: 0.5),
-              borderRadius: BorderRadius.circular(5)),
+            border: Border.all(color: AppColor.colorPrimary, width: 0.5),
+            borderRadius: BorderRadius.circular(5),
+          ),
           child: appText(
             text: strButtonName,
             textAlign: TextAlign.center,
-            style: AppStyle.txtFieldHeader
-                .copyWith(fontSize: 13, color: AppColor.colorWhite),
+            style: AppStyle.txtFieldHeader.copyWith(
+              fontSize: 13,
+              color: AppColor.colorWhite,
+            ),
           ),
         ),
         onTap: () {
@@ -283,6 +347,7 @@ class _MainHomeScreenPage extends State<MainScreen> {
   @override
   void initState() {
     super.initState();
+    AdMobHelper.loadInterstitialarticle();
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
       // await PreferenceManager.getNotificationContent();
@@ -292,17 +357,22 @@ class _MainHomeScreenPage extends State<MainScreen> {
         Constants.notificationImage = "";
         Constants.notificationContent = "";
 
-        navigatePush(context,
-            Panjangamscreen(showBottom: false, title: '', selectedTabIndex: 1));
+        navigatePush(
+          context,
+          Panjangamscreen(showBottom: false, title: '', selectedTabIndex: 1),
+        );
       } else if (Constants.notificationType == "INFO-NOTIFICATION") {
         Constants.notificationType = "";
         navigatePush(
-            context, InfoNotificationScreen(id: Constants.notificationId));
+          context,
+          InfoNotificationScreen(id: Constants.notificationId),
+        );
       } else if (Constants.notificationType == "CONTENT") {
         showContentPopup(
-            context: context,
-            image: Constants.notificationImage,
-            content: Constants.notificationContent);
+          context: context,
+          image: Constants.notificationImage,
+          content: Constants.notificationContent,
+        );
         Constants.notificationType = "";
         Constants.notificationId = "";
         Constants.notificationImage = "";
@@ -333,13 +403,14 @@ class _MainHomeScreenPage extends State<MainScreen> {
         Constants.notificationContent = "";
 
         Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => Posterviewerpage(
-                postId: notificationId,
-                // categoryname: "",
-              ),
-            ));
+          context,
+          MaterialPageRoute(
+            builder: (context) => Posterviewerpage(
+              postId: notificationId,
+              // categoryname: "",
+            ),
+          ),
+        );
       } else if (Constants.notificationType == "NOTIFICATION") {
         print("working");
         String notificationId = Constants.notificationId;
@@ -349,13 +420,14 @@ class _MainHomeScreenPage extends State<MainScreen> {
         Constants.notificationContent = "";
 
         Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => NotificationDetailPage(
-                id: int.parse(notificationId!),
-                // categoryname: "",
-              ),
-            ));
+          context,
+          MaterialPageRoute(
+            builder: (context) => NotificationDetailPage(
+              id: int.parse(notificationId!),
+              // categoryname: "",
+            ),
+          ),
+        );
       } else if (Constants.notificationType == "CONTENT-GALLERY") {
         String notificationId = Constants.notificationId;
         Constants.notificationType = "";
@@ -366,7 +438,8 @@ class _MainHomeScreenPage extends State<MainScreen> {
         Navigator.push(
           context,
           MaterialPageRoute(
-              builder: (context) => AssetsDetailsScreen(id: notificationId)),
+            builder: (context) => AssetsDetailsScreen(id: notificationId),
+          ),
         );
       } else if (Constants.notificationType == "CONTENT-WHATSAPP") {
         String notificationId = Constants.notificationId;
@@ -378,7 +451,8 @@ class _MainHomeScreenPage extends State<MainScreen> {
         Navigator.push(
           context,
           MaterialPageRoute(
-              builder: (context) => AssetsDetailsScreen(id: notificationId)),
+            builder: (context) => AssetsDetailsScreen(id: notificationId),
+          ),
         );
       } else if (Constants.notificationType == "DEEPLINK-ARTICLE") {
         String notificationId = Constants.notificationId;
@@ -405,12 +479,13 @@ class _MainHomeScreenPage extends State<MainScreen> {
         print("$notificationId");
         // await _fetchPostId(context, articeid);
         Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => DayCalendarHome(
-                      mainDate: AppDateUtils.getCurrentTime(
-                          AppDateUtils.DatePattern10),
-                    )));
+          context,
+          MaterialPageRoute(
+            builder: (context) => DayCalendarHome(
+              mainDate: AppDateUtils.getCurrentTime(AppDateUtils.DatePattern10),
+            ),
+          ),
+        );
       } else if (Constants.notificationType == "MARRIAGE-ASPECT") {
         String notificationId = Constants.notificationId;
         Constants.notificationType = "";
@@ -420,13 +495,15 @@ class _MainHomeScreenPage extends State<MainScreen> {
         print("$notificationId");
         // await _fetchPostId(context, articeid);
         Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => Marriagenatchathiram()
-                // DayCalendarHome(
-                //       mainDate: AppDateUtils.getCurrentTime(
-                //           AppDateUtils.DatePattern10),
-                //     )
-                ));
+          context,
+          MaterialPageRoute(
+            builder: (context) => Marriagenatchathiram(),
+            // DayCalendarHome(
+            //       mainDate: AppDateUtils.getCurrentTime(
+            //           AppDateUtils.DatePattern10),
+            //     )
+          ),
+        );
       } else if (Constants.notificationType == "NUMERLOGY") {
         String notificationId = Constants.notificationId;
         Constants.notificationType = "";
@@ -436,7 +513,9 @@ class _MainHomeScreenPage extends State<MainScreen> {
         print("$notificationId");
         // await _fetchPostId(context, articeid);
         Navigator.push(
-            context, MaterialPageRoute(builder: (context) => Numerlogy()));
+          context,
+          MaterialPageRoute(builder: (context) => Numerlogy()),
+        );
       } else if (Constants.notificationType == "RASIPAGE") {
         String notificationId = Constants.notificationId;
         Constants.notificationType = "";
@@ -446,7 +525,9 @@ class _MainHomeScreenPage extends State<MainScreen> {
         // print("$notificationId");
         // await _fetchPostId(context, articeid);
         Navigator.push(
-            context, MaterialPageRoute(builder: (context) => Rasipalanmain()));
+          context,
+          MaterialPageRoute(builder: (context) => Rasipalanmain()),
+        );
       } else if (Constants.notificationType == "DEEPLINK-POST") {
         String notificationId = Constants.notificationId;
         Constants.notificationType = "";
@@ -456,13 +537,14 @@ class _MainHomeScreenPage extends State<MainScreen> {
         print("deeplink-post");
         // await _fetchPostwithId(context, Constants.notificationId);
         Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => Posterviewerpage(
-                postId: notificationId,
-                // categoryname: "",
-              ),
-            ));
+          context,
+          MaterialPageRoute(
+            builder: (context) => Posterviewerpage(
+              postId: notificationId,
+              // categoryname: "",
+            ),
+          ),
+        );
       } else if (Constants.notificationType == "DEEPLINK-SPIRITUAL-INFO") {
         String notificationId = Constants.notificationId;
         String notificationContent = Constants.notificationContent;
@@ -472,11 +554,12 @@ class _MainHomeScreenPage extends State<MainScreen> {
         Constants.notificationContent = "";
 
         navigatePush(
-            context,
-            SpiritualDetailsScreen(
-              type: notificationId,
-              typeName: notificationContent,
-            ));
+          context,
+          SpiritualDetailsScreen(
+            type: notificationId,
+            typeName: notificationContent,
+          ),
+        );
       } else if (Constants.notificationType == "REFERRAL-PAGE") {
         String notificationId = Constants.notificationId;
         String notificationContent = Constants.notificationContent;
@@ -485,11 +568,7 @@ class _MainHomeScreenPage extends State<MainScreen> {
         Constants.notificationImage = "";
         Constants.notificationContent = "";
 
-        navigatePush(
-            context,
-            Referrallogin(
-              id: notificationId,
-            ));
+        navigatePush(context, Referrallogin(id: notificationId));
       } else if (Constants.notificationType == "DEEPLINK-SCHEDULE-INFO") {
         String notificationId = Constants.notificationId;
         String notificationContent = Constants.notificationContent;
@@ -499,11 +578,12 @@ class _MainHomeScreenPage extends State<MainScreen> {
         Constants.notificationContent = "";
 
         navigatePush(
-            context,
-            ScheduleDetailsScreen(
-              type: notificationId,
-              typeName: notificationContent,
-            ));
+          context,
+          ScheduleDetailsScreen(
+            type: notificationId,
+            typeName: notificationContent,
+          ),
+        );
       } else if (Constants.notificationType == "RASI-PALAN") {
         navigatePush(context, Rasipalanmain());
       } else if (Constants.notificationType == "SANI-PEYARCHI") {
@@ -552,12 +632,9 @@ class _MainHomeScreenPage extends State<MainScreen> {
         print(id);
         print("deeplink-monthly-rasipalan");
         navigatePush(
-            context,
-            Monthlyrasipalan(
-              date: mainDate,
-              rasiid: id,
-              title: "monthrasipalan",
-            ));
+          context,
+          Monthlyrasipalan(date: mainDate, rasiid: id, title: "monthrasipalan"),
+        );
       } else if (Constants.notificationType == "DEEPLINK-YEARRASI-PALAN") {
         String notificationContent = Constants.notificationContent;
         Constants.notificationType = "";
@@ -574,12 +651,9 @@ class _MainHomeScreenPage extends State<MainScreen> {
         print(id);
         print("deeplink-yearly-rasipalan");
         navigatePush(
-            context,
-            Yearlyrasipalan(
-              date: mainDate,
-              rasiid: id,
-              title: "monthrasipalan",
-            ));
+          context,
+          Yearlyrasipalan(date: mainDate, rasiid: id, title: "monthrasipalan"),
+        );
       } else if (Constants.notificationType == "DEEPLINK-WEEKLYRASI-PALAN") {
         String notificationContent = Constants.notificationContent;
         Constants.notificationType = "";
@@ -596,12 +670,9 @@ class _MainHomeScreenPage extends State<MainScreen> {
         print(id);
         print("deeplink-WEEKLY-rasipalan");
         navigatePush(
-            context,
-            Weeklyrasipalan(
-              date: mainDate,
-              rasiid: id,
-              title: "monthrasipalan",
-            ));
+          context,
+          Weeklyrasipalan(date: mainDate, rasiid: id, title: "monthrasipalan"),
+        );
       } else {
         var box = Hive.box('appBox');
         Constants.isLoggedIn = box.get('isloggedin');
@@ -701,12 +772,8 @@ class _MainHomeScreenPage extends State<MainScreen> {
           formatResponseData(Constants.userInfo.district.toString()),
           formatResponseData(Constants.userInfo.city.toString()),
           formatResponseData(Constants.userInfo.rasi.toString()),
-          formatResponseData(
-            Constants.userInfo.natchathiram.toString(),
-          ),
-          formatResponseData(
-            Constants.userInfo.isCreater.toString(),
-          ),
+          formatResponseData(Constants.userInfo.natchathiram.toString()),
+          formatResponseData(Constants.userInfo.isCreater.toString()),
         );
 
         await PreferenceManager.getUserInfo();
@@ -737,9 +804,9 @@ class _MainHomeScreenPage extends State<MainScreen> {
       }
       _apiAccessUserInfo();
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Login failed")),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Login failed")));
       debugPrint("Login Error: $e");
     } finally {
       if (mounted) {
@@ -774,13 +841,14 @@ class _MainHomeScreenPage extends State<MainScreen> {
                     height: 50,
                     width: 50,
                     decoration: BoxDecoration(
-                        color: AppColor.colorwhite,
-                        border: Border.all(
-                            width: 1, color: AppColor.colorbordercolor),
-                        shape: BoxShape.circle),
-                    child: Image.asset(
-                      AppImage.lookitexcesmarkicon,
+                      color: AppColor.colorwhite,
+                      border: Border.all(
+                        width: 1,
+                        color: AppColor.colorbordercolor,
+                      ),
+                      shape: BoxShape.circle,
                     ),
+                    child: Image.asset(AppImage.lookitexcesmarkicon),
                   ),
 
                   const SizedBox(height: 12),
@@ -790,9 +858,10 @@ class _MainHomeScreenPage extends State<MainScreen> {
                     "No account found for this number. Let’s create one to continue.",
                     textAlign: TextAlign.center,
                     style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w500,
-                        color: AppColor.colorBlack,
-                        fontSize: 14),
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.colorBlack,
+                      fontSize: 14,
+                    ),
                   ),
 
                   const SizedBox(height: 24),
@@ -811,15 +880,17 @@ class _MainHomeScreenPage extends State<MainScreen> {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(10),
                               color: AppColor.colorboxcolor,
-                              border:
-                                  Border.all(color: AppColor.colorbordercolor),
+                              border: Border.all(
+                                color: AppColor.colorbordercolor,
+                              ),
                             ),
                             child: Text(
                               "Cancel",
                               style: GoogleFonts.poppins(
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColor.colorBlack,
-                                  fontSize: 14),
+                                fontWeight: FontWeight.w500,
+                                color: AppColor.colorBlack,
+                                fontSize: 14,
+                              ),
                             ),
                           ),
                         ),
@@ -840,15 +911,16 @@ class _MainHomeScreenPage extends State<MainScreen> {
                             child: Text(
                               "Continue",
                               style: GoogleFonts.poppins(
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColor.colorBlack,
-                                  fontSize: 14),
+                                fontWeight: FontWeight.w500,
+                                color: AppColor.colorBlack,
+                                fontSize: 14,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),
@@ -875,8 +947,9 @@ class _MainHomeScreenPage extends State<MainScreen> {
             alignment: Alignment.bottomCenter,
             child: Padding(
               padding: EdgeInsets.only(
-                bottom:
-                    MediaQuery.of(context).viewInsets.bottom, // 🔥 keyboard fix
+                bottom: MediaQuery.of(
+                  context,
+                ).viewInsets.bottom, // 🔥 keyboard fix
               ),
               child: Material(
                 color: Colors.transparent,
@@ -895,9 +968,7 @@ class _MainHomeScreenPage extends State<MainScreen> {
                       // crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        SizedBox(
-                          height: 10,
-                        ),
+                        SizedBox(height: 10),
                         Container(
                           margin: EdgeInsets.symmetric(horizontal: 15),
                           alignment: Alignment.centerLeft,
@@ -910,9 +981,7 @@ class _MainHomeScreenPage extends State<MainScreen> {
                             ),
                           ),
                         ),
-                        SizedBox(
-                          height: 10,
-                        ),
+                        SizedBox(height: 10),
                         Container(
                           margin: EdgeInsets.symmetric(horizontal: 15),
                           alignment: Alignment.centerLeft,
@@ -920,19 +989,20 @@ class _MainHomeScreenPage extends State<MainScreen> {
                             'Phone number',
                             textAlign: TextAlign.left,
                             style: GoogleFonts.poppins(
-                                color: AppColor.colorGray,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400),
+                              color: AppColor.colorGray,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                            ),
                           ),
                         ),
                         // const SizedBox(height: 5),
                         Container(
-                          margin: EdgeInsets.symmetric(
-                            horizontal: 15,
-                          ),
+                          margin: EdgeInsets.symmetric(horizontal: 15),
                           decoration: BoxDecoration(
                             border: Border.all(
-                                color: AppColor.colorbordercolor, width: 1.0),
+                              color: AppColor.colorbordercolor,
+                              width: 1.0,
+                            ),
                             borderRadius: BorderRadius.circular(5.0),
                           ),
                           child: IntrinsicHeight(
@@ -1027,8 +1097,9 @@ class _MainHomeScreenPage extends State<MainScreen> {
                           children: [
                             Expanded(
                               child: Container(
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 10),
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                ),
                                 height: 1,
                                 color: AppColor.colorbordercolor,
                               ),
@@ -1036,14 +1107,16 @@ class _MainHomeScreenPage extends State<MainScreen> {
                             Text(
                               "OR",
                               style: GoogleFonts.poppins(
-                                  color: AppColor.colorGray,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500),
+                                color: AppColor.colorGray,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                             Expanded(
                               child: Container(
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 10),
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                ),
                                 height: 1,
                                 color: AppColor.colorbordercolor,
                               ),
@@ -1060,29 +1133,37 @@ class _MainHomeScreenPage extends State<MainScreen> {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                  color: AppColor.colorbordercolor, width: 1.0),
+                                color: AppColor.colorbordercolor,
+                                width: 1.0,
+                              ),
                             ),
                             margin: const EdgeInsets.symmetric(
-                                vertical: 12, horizontal: 15),
+                              vertical: 12,
+                              horizontal: 15,
+                            ),
                             child: isloading
                                 ? Center(child: CircularProgressIndicator())
                                 : Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Image.asset(AppImage.lookitgoogleicon,
-                                          width: 30, height: 30),
+                                      Image.asset(
+                                        AppImage.lookitgoogleicon,
+                                        width: 30,
+                                        height: 30,
+                                      ),
                                       const SizedBox(width: 10),
-                                      Text("Continue with Google",
-                                          style: GoogleFonts.poppins(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w500)),
+                                      Text(
+                                        "Continue with Google",
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
                                     ],
                                   ),
                           ),
                         ),
-                        SizedBox(
-                          height: 6,
-                        ),
+                        SizedBox(height: 6),
                         GestureDetector(
                           onTap: () {
                             if (_loginFormKey.currentState!.validate()) {
@@ -1099,32 +1180,38 @@ class _MainHomeScreenPage extends State<MainScreen> {
                                 colors: [
                                   Color.fromARGB(255, 117, 17, 211),
                                   Color.fromARGB(255, 105, 15, 189),
-                                  Color(0XFF540C97)
+                                  Color(0XFF540C97),
                                 ],
                               ),
                               color: Color(0XFF540C97),
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                  color: Color(0XFFC1AAF0), width: 1.0),
+                                color: Color(0XFFC1AAF0),
+                                width: 1.0,
+                              ),
                             ),
                             margin: const EdgeInsets.symmetric(
-                                vertical: 12, horizontal: 15),
+                              vertical: 12,
+                              horizontal: 15,
+                            ),
                             alignment: Alignment.center,
                             child: isloading
                                 ? Center(
                                     child: CircularProgressIndicator(
-                                    color: AppColor.colorWhite,
-                                  ))
-                                : Text("Continue",
+                                      color: AppColor.colorWhite,
+                                    ),
+                                  )
+                                : Text(
+                                    "Continue",
                                     style: GoogleFonts.poppins(
-                                        color: AppColor.colorWhite,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600)),
+                                      color: AppColor.colorWhite,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
                           ),
                         ),
-                        SizedBox(
-                          height: 50,
-                        )
+                        SizedBox(height: 50),
                       ],
                     ),
                   ),
@@ -1137,35 +1224,25 @@ class _MainHomeScreenPage extends State<MainScreen> {
 
       /// 🎬 Animation
       transitionBuilder: (context, animation, secondaryAnimation, child) {
-        final slide = Tween<Offset>(
-          begin: const Offset(0, 1),
-          end: Offset.zero,
-        ).animate(
-          CurvedAnimation(
-            parent: animation,
-            curve: Curves.easeOutCubic,
-          ),
-        );
+        final slide = Tween<Offset>(begin: const Offset(0, 1), end: Offset.zero)
+            .animate(
+              CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+            );
 
-        final fade = Tween<double>(
-          begin: 0,
-          end: 1,
-        ).animate(animation);
+        final fade = Tween<double>(begin: 0, end: 1).animate(animation);
 
         return SlideTransition(
           position: slide,
-          child: FadeTransition(
-            opacity: fade,
-            child: child,
-          ),
+          child: FadeTransition(opacity: fade, child: child),
         );
       },
     );
   }
 
   Future<void> _fetchPostId(BuildContext context, String title) async {
-    final response = await http
-        .get(Uri.parse('https://tnreaders.in/api/user/getpostid/$title'));
+    final response = await http.get(
+      Uri.parse('https://tnreaders.in/api/user/getpostid/$title'),
+    );
     print(response);
     if (response.statusCode == 200) {
       var postResponse = json.decode(response.body);
@@ -1190,8 +1267,9 @@ class _MainHomeScreenPage extends State<MainScreen> {
   }
 
   Future<void> _fetchPostwithId(BuildContext context, String title) async {
-    final response = await http
-        .get(Uri.parse('https://tnreaders.in/api/user/getupdatepostid/$title'));
+    final response = await http.get(
+      Uri.parse('https://tnreaders.in/api/user/getupdatepostid/$title'),
+    );
     print(response);
     if (response.statusCode == 200) {
       var postResponse = json.decode(response.body);
@@ -1214,7 +1292,8 @@ class _MainHomeScreenPage extends State<MainScreen> {
     var phoneNumber = "+919487812715";
     var message = "நான் மக்கள் நாட்காட்டியில் சேர தயாராக இருக்கிறேன்.";
     final Uri whatsappUri = Uri.parse(
-        "https://wa.me/$phoneNumber?text=${Uri.encodeComponent(message)}");
+      "https://wa.me/$phoneNumber?text=${Uri.encodeComponent(message)}",
+    );
 
     if (await canLaunchUrl(whatsappUri)) {
       await launchUrl(whatsappUri, mode: LaunchMode.externalApplication);
@@ -1223,190 +1302,388 @@ class _MainHomeScreenPage extends State<MainScreen> {
     }
   }
 
+  // @override
+  // Widget build(BuildContext context) {
+  //   // BuildContext mainContext = context;
+  //   final provider = Provider.of<BaseProvider>(context);
+  //   return WillPopScope(
+  //     // onWillPop: () async {
+  //     //   if (provider.selectedMenu != "Home") {
+  //     //     // 🔥 If not Home → Go to Home instead of exit
+  //     //     provider.updateScreen("Home");
+  //     //     return false;
+  //     //   } else {
+  //     //     // final shouldPop = await showDialog<bool>(
+  //     //     //   context: context,
+  //     //     //   builder: (context) => AlertDialog(
+  //     //     //     title: const Text("Exit"),
+  //     //     //     content: const Text("Are you sure you want to exit?"),
+  //     //     //     actions: [
+  //     //     //       TextButton(
+  //     //     //         onPressed: () => Navigator.of(context).pop(false),
+  //     //     //         child: const Text("No"),
+  //     //     //       ),
+  //     //     //       TextButton(
+  //     //     //         onPressed: () => Navigator.of(context).pop(true),
+  //     //     //         child: const Text("Yes"),
+  //     //     //       ),
+  //     //     //     ],
+  //     //     //   ),
+  //     //     // );
+  //     //     // _onWillPop(context);
+
+  //     //     // return shouldPop ?? false;
+  //     //   }
+  //     // },
+  //     onWillPop: () => _onWillPop(context),
+  //     child: Scaffold(
+  //       key: scaffoldKey,
+  //       body: Consumer<BaseProvider>(
+  //         builder: (context, providerValue, child) => Stack(
+  //           children: [
+  //             Column(
+  //               children: [
+  //                 getSelectedScreen(
+  //                   provider: provider,
+  //                   screen: provider.selectedMenu,
+  //                 ),
+  //               ],
+  //             ),
+  //             if (Constants.showSplash) ...[],
+  //           ],
+  //         ),
+  //       ),
+  //       bottomNavigationBar: Consumer<BaseProvider>(
+  //         builder: (context, providerValue, child) => ConvexAppBar(
+  //           backgroundColor: const Color.fromARGB(214, 255, 255, 255),
+  //           color: AppColor.colorBlack,
+  //           activeColor: AppColor.colorPrimary,
+  //           curveSize: 0,
+  //           style: TabStyle.fixed,
+  //           items: [
+  //             TabItem(
+  //               icon: SvgPicture.asset(
+  //                 AppImage.lookitBottomHome,
+  //                 height: 23,
+  //                 width: 23,
+  //                 colorFilter: const ColorFilter.mode(
+  //                   AppColor.colorBlack,
+  //                   BlendMode.srcIn,
+  //                 ),
+  //               ),
+  //               activeIcon: SvgPicture.asset(
+  //                 AppImage.lookitBottomHome,
+  //                 height: 26,
+  //                 width: 26,
+  //                 color: AppColor.colorPrimary,
+  //               ),
+  //               title: "Home",
+  //             ),
+  //             TabItem(
+  //               icon: SvgPicture.asset(
+  //                 AppImage.lookitBottomcategory,
+  //                 height: 23,
+  //                 width: 23,
+  //                 colorFilter: const ColorFilter.mode(
+  //                   AppColor.colorBlack,
+  //                   BlendMode.srcIn,
+  //                 ),
+  //               ),
+  //               activeIcon: SvgPicture.asset(
+  //                 AppImage.lookitBottomcategory,
+  //                 height: 26,
+  //                 width: 26,
+  //                 color: AppColor.colorPrimary,
+  //               ),
+  //               title: 'Explore',
+  //             ),
+  //             TabItem(
+  //               icon: SizedBox.shrink(),
+  //               activeIcon: SizedBox.shrink(),
+  //               title: '', // empty title
+  //             ),
+
+  //             // TabItem(
+  //             //   icon: SvgPicture.asset(AppImage.lookitBottomtrending,
+  //             //       height: 23,
+  //             //       width: 23,
+  //             //       colorFilter: const ColorFilter.mode(
+  //             //           AppColor.colorBlack, BlendMode.srcIn)),
+  //             //   activeIcon: Container(
+  //             //     padding: EdgeInsets.all(3),
+  //             //     decoration: BoxDecoration(
+  //             //         borderRadius: BorderRadius.circular(50),
+  //             //         color: AppColor.colorPrimary),
+  //             //     child: SvgPicture.asset(
+  //             //       AppImage.lookitBottomtrending,
+  //             //       height: 26,
+  //             //       width: 26,
+  //             //       colorFilter: const ColorFilter.mode(
+  //             //           AppColor.colorwhite, BlendMode.srcIn),
+  //             //     ),
+  //             //   ),
+  //             //   // title: 'Trending'
+  //             // ),
+  //             TabItem(
+  //               icon: SvgPicture.asset(
+  //                 AppImage.lookitBottomtrending,
+  //                 height: 23,
+  //                 width: 23,
+  //                 colorFilter: const ColorFilter.mode(
+  //                   AppColor.colorBlack,
+  //                   BlendMode.srcIn,
+  //                 ),
+  //               ),
+  //               activeIcon: SvgPicture.asset(
+  //                 AppImage.lookitBottomtrending,
+  //                 height: 26,
+  //                 width: 26,
+  //                 color: AppColor.colorPrimary,
+  //               ),
+  //               title: 'Trending',
+  //             ),
+  //             TabItem(
+  //               icon: SvgPicture.asset(
+  //                 AppImage.lookitBottomupdates,
+  //                 height: 23,
+  //                 width: 23,
+  //                 colorFilter: const ColorFilter.mode(
+  //                   AppColor.colorBlack,
+  //                   BlendMode.srcIn,
+  //                 ),
+  //               ),
+  //               activeIcon: SvgPicture.asset(
+  //                 AppImage.lookitBottomupdates,
+  //                 height: 26,
+  //                 width: 26,
+  //                 color: AppColor.colorPrimary,
+  //               ),
+  //               title: 'Updates',
+  //             ),
+  //           ],
+  //           initialActiveIndex: 0,
+  //           // onTap: (int i) {
+  //           //   if (i == 0) {
+  //           //     providerValue.updateScreen("Home");
+  //           //   } else if (i == 1) {
+  //           //     providerValue.updateScreen("Explore");
+  //           //   } else if (i == 2) {
+  //           //     // Center button action → you can also showBottomSheetMenu
+  //           //     // showBottomSheetMenu(mainContext: context);
+  //           //     providerValue.updateScreen("");
+  //           //   } else if (i == 3) {
+  //           //     providerValue.updateScreen("Trending");
+  //           //   } else if (i == 4) {
+  //           //     providerValue.updateScreen("Updates");
+  //           //   }
+  //           // },
+  //           onTap: (int i) {
+  //             if (i == 0) {
+  //               _changeScreenWithInterstitial("Home", providerValue);
+  //             } else if (i == 1) {
+  //               debugPrint("EXPLORE TAB: Tapped");
+  //               AdMobHelper.showInterstitialarticlesection(
+  //                 onAdClosed: () {
+  //                   if (!mounted) return;
+  //                   providerValue.updateScreen("Explore");
+  //                 },
+  //               );
+  //             } else if (i == 2) {
+  //               providerValue.updateScreen("");
+  //             } else if (i == 3) {
+  //               _changeScreenWithInterstitial("Trending", providerValue);
+  //             } else if (i == 4) {
+  //               _changeScreenWithInterstitial("Updates", providerValue);
+  //             }
+  //           },
+  //         ),
+  //       ),
+  //       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+  //       floatingActionButton: SizedBox(
+  //         width: 70, // ← custom width
+  //         height: 70, // ← custom height
+  //         child: FloatingActionButton(
+  //           tooltip: 'Calendar',
+  //           onPressed: () => navigatePush(context, CalenderHome()),
+
+  //           backgroundColor: Colors.transparent,
+  //           elevation: 0,
+
+  //           // shape must be ShapeBorder → so we use CircleBorder
+  //           shape: const CircleBorder(),
+
+  //           child: Image.asset(
+  //             AppImage.lookitBottomcalender,
+  //             height: 60, // ← image size inside
+  //             fit: BoxFit.contain,
+  //           ),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
   @override
   Widget build(BuildContext context) {
-    // BuildContext mainContext = context;
+    debugPrint("MAINSCREEN BUILD: PopScope version");
     final provider = Provider.of<BaseProvider>(context);
-    return WillPopScope(
-        // onWillPop: () async {
-        //   if (provider.selectedMenu != "Home") {
-        //     // 🔥 If not Home → Go to Home instead of exit
-        //     provider.updateScreen("Home");
-        //     return false;
-        //   } else {
-        //     // final shouldPop = await showDialog<bool>(
-        //     //   context: context,
-        //     //   builder: (context) => AlertDialog(
-        //     //     title: const Text("Exit"),
-        //     //     content: const Text("Are you sure you want to exit?"),
-        //     //     actions: [
-        //     //       TextButton(
-        //     //         onPressed: () => Navigator.of(context).pop(false),
-        //     //         child: const Text("No"),
-        //     //       ),
-        //     //       TextButton(
-        //     //         onPressed: () => Navigator.of(context).pop(true),
-        //     //         child: const Text("Yes"),
-        //     //       ),
-        //     //     ],
-        //     //   ),
-        //     // );
-        //     // _onWillPop(context);
 
-        //     // return shouldPop ?? false;
-        //   }
-        // },
-
-        onWillPop: () => _onWillPop(context),
-        child: Scaffold(
-          key: scaffoldKey,
-          body: Consumer<BaseProvider>(
-              builder: (context, providerValue, child) => Stack(
-                    children: [
-                      Column(
-                        children: [
-                          getSelectedScreen(
-                              provider: provider,
-                              screen: provider.selectedMenu),
-                        ],
-                      ),
-                      if (Constants.showSplash) ...[]
-                    ],
-                  )),
-          bottomNavigationBar: Consumer<BaseProvider>(
-            builder: (context, providerValue, child) => ConvexAppBar(
-              backgroundColor: const Color.fromARGB(214, 255, 255, 255),
-              color: AppColor.colorBlack,
-              activeColor: AppColor.colorPrimary,
-              curveSize: 0,
-              style: TabStyle.fixed,
-              items: [
-                TabItem(
-                  icon: SvgPicture.asset(AppImage.lookitBottomHome,
-                      height: 23,
-                      width: 23,
-                      colorFilter: const ColorFilter.mode(
-                          AppColor.colorBlack, BlendMode.srcIn)),
-                  activeIcon: SvgPicture.asset(
-                    AppImage.lookitBottomHome,
-                    height: 26,
-                    width: 26,
-                    color: AppColor.colorPrimary,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        debugPrint("BACK BUTTON: PopScope fired, didPop=$didPop");
+        if (didPop) return;
+        _onWillPop(context);
+      },
+      child: Scaffold(
+        key: scaffoldKey,
+        body: Consumer<BaseProvider>(
+          builder: (context, providerValue, child) => Stack(
+            children: [
+              Column(
+                children: [
+                  getSelectedScreen(
+                    provider: provider,
+                    screen: provider.selectedMenu,
                   ),
-                  title: "Home",
-                ),
-                TabItem(
-                    icon: SvgPicture.asset(AppImage.lookitBottomcategory,
-                        height: 23,
-                        width: 23,
-                        colorFilter: const ColorFilter.mode(
-                            AppColor.colorBlack, BlendMode.srcIn)),
-                    activeIcon: SvgPicture.asset(
-                      AppImage.lookitBottomcategory,
-                      height: 26,
-                      width: 26,
-                      color: AppColor.colorPrimary,
-                    ),
-                    title: 'Explore'),
-                TabItem(
-                  icon: SizedBox.shrink(),
-                  activeIcon: SizedBox.shrink(),
-                  title: '', // empty title
-                ),
-
-                // TabItem(
-                //   icon: SvgPicture.asset(AppImage.lookitBottomtrending,
-                //       height: 23,
-                //       width: 23,
-                //       colorFilter: const ColorFilter.mode(
-                //           AppColor.colorBlack, BlendMode.srcIn)),
-                //   activeIcon: Container(
-                //     padding: EdgeInsets.all(3),
-                //     decoration: BoxDecoration(
-                //         borderRadius: BorderRadius.circular(50),
-                //         color: AppColor.colorPrimary),
-                //     child: SvgPicture.asset(
-                //       AppImage.lookitBottomtrending,
-                //       height: 26,
-                //       width: 26,
-                //       colorFilter: const ColorFilter.mode(
-                //           AppColor.colorwhite, BlendMode.srcIn),
-                //     ),
-                //   ),
-                //   // title: 'Trending'
-                // ),
-                TabItem(
-                    icon: SvgPicture.asset(AppImage.lookitBottomtrending,
-                        height: 23,
-                        width: 23,
-                        colorFilter: const ColorFilter.mode(
-                            AppColor.colorBlack, BlendMode.srcIn)),
-                    activeIcon: SvgPicture.asset(
-                      AppImage.lookitBottomtrending,
-                      height: 26,
-                      width: 26,
-                      color: AppColor.colorPrimary,
-                    ),
-                    title: 'Trending'),
-                TabItem(
-                    icon: SvgPicture.asset(AppImage.lookitBottomupdates,
-                        height: 23,
-                        width: 23,
-                        colorFilter: const ColorFilter.mode(
-                            AppColor.colorBlack, BlendMode.srcIn)),
-                    activeIcon: SvgPicture.asset(
-                      AppImage.lookitBottomupdates,
-                      height: 26,
-                      width: 26,
-                      color: AppColor.colorPrimary,
-                    ),
-                    title: 'Updates'),
-              ],
-              initialActiveIndex: 0,
-              onTap: (int i) {
-                if (i == 0) {
-                  providerValue.updateScreen("Home");
-                } else if (i == 1) {
-                  providerValue.updateScreen("Explore");
-                } else if (i == 2) {
-                  // Center button action → you can also showBottomSheetMenu
-                  // showBottomSheetMenu(mainContext: context);
-                  providerValue.updateScreen("");
-                } else if (i == 3) {
-                  providerValue.updateScreen("Trending");
-                } else if (i == 4) {
-                  providerValue.updateScreen("Updates");
-                }
-              },
-            ),
-          ),
-          floatingActionButtonLocation:
-              FloatingActionButtonLocation.centerDocked,
-          floatingActionButton: SizedBox(
-            width: 70, // ← custom width
-            height: 70, // ← custom height
-            child: FloatingActionButton(
-              tooltip: 'Calendar',
-              onPressed: () => navigatePush(context, CalenderHome()),
-
-              backgroundColor: Colors.transparent,
-              elevation: 0,
-
-              // shape must be ShapeBorder → so we use CircleBorder
-              shape: const CircleBorder(),
-
-              child: Image.asset(
-                AppImage.lookitBottomcalender,
-                height: 60, // ← image size inside
-                fit: BoxFit.contain,
+                ],
               ),
+              if (Constants.showSplash) ...[],
+            ],
+          ),
+        ),
+        bottomNavigationBar: Consumer<BaseProvider>(
+          builder: (context, providerValue, child) => ConvexAppBar(
+            backgroundColor: const Color.fromARGB(214, 255, 255, 255),
+            color: AppColor.colorBlack,
+            activeColor: AppColor.colorPrimary,
+            curveSize: 0,
+            style: TabStyle.fixed,
+            items: [
+              TabItem(
+                icon: SvgPicture.asset(
+                  AppImage.lookitBottomHome,
+                  height: 23,
+                  width: 23,
+                  colorFilter: const ColorFilter.mode(
+                    AppColor.colorBlack,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                activeIcon: SvgPicture.asset(
+                  AppImage.lookitBottomHome,
+                  height: 26,
+                  width: 26,
+                  color: AppColor.colorPrimary,
+                ),
+                title: "Home",
+              ),
+              TabItem(
+                icon: SvgPicture.asset(
+                  AppImage.lookitBottomcategory,
+                  height: 23,
+                  width: 23,
+                  colorFilter: const ColorFilter.mode(
+                    AppColor.colorBlack,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                activeIcon: SvgPicture.asset(
+                  AppImage.lookitBottomcategory,
+                  height: 26,
+                  width: 26,
+                  color: AppColor.colorPrimary,
+                ),
+                title: 'Explore',
+              ),
+              TabItem(
+                icon: const SizedBox.shrink(),
+                activeIcon: const SizedBox.shrink(),
+                title: '',
+              ),
+              TabItem(
+                icon: SvgPicture.asset(
+                  AppImage.lookitBottomtrending,
+                  height: 23,
+                  width: 23,
+                  colorFilter: const ColorFilter.mode(
+                    AppColor.colorBlack,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                activeIcon: SvgPicture.asset(
+                  AppImage.lookitBottomtrending,
+                  height: 26,
+                  width: 26,
+                  color: AppColor.colorPrimary,
+                ),
+                title: 'Trending',
+              ),
+              TabItem(
+                icon: SvgPicture.asset(
+                  AppImage.lookitBottomupdates,
+                  height: 23,
+                  width: 23,
+                  colorFilter: const ColorFilter.mode(
+                    AppColor.colorBlack,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                activeIcon: SvgPicture.asset(
+                  AppImage.lookitBottomupdates,
+                  height: 26,
+                  width: 26,
+                  color: AppColor.colorPrimary,
+                ),
+                title: 'Updates',
+              ),
+            ],
+            initialActiveIndex: 0,
+            onTap: (int i) {
+              if (i == 0) {
+                _changeScreenWithInterstitial("Home", providerValue);
+              } else if (i == 1) {
+                debugPrint("EXPLORE TAB: Tapped");
+                AdMobHelper.showInterstitialarticlesection(
+                  onAdClosed: () {
+                    if (!mounted) return;
+                    providerValue.updateScreen("Explore");
+                  },
+                );
+              } else if (i == 2) {
+                providerValue.updateScreen("");
+              } else if (i == 3) {
+                _changeScreenWithInterstitial("Trending", providerValue);
+              } else if (i == 4) {
+                _changeScreenWithInterstitial("Updates", providerValue);
+              }
+            },
+          ),
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        floatingActionButton: SizedBox(
+          width: 70,
+          height: 70,
+          child: FloatingActionButton(
+            tooltip: 'Calendar',
+            onPressed: () => navigatePush(context, CalenderHome()),
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            shape: const CircleBorder(),
+            child: Image.asset(
+              AppImage.lookitBottomcalender,
+              height: 60,
+              fit: BoxFit.contain,
             ),
           ),
-        ));
+        ),
+      ),
+    );
   }
 
-  Widget getSelectedScreen(
-      {required BaseProvider provider, required String screen}) {
+  Widget getSelectedScreen({
+    required BaseProvider provider,
+    required String screen,
+  }) {
     if (screen == "Home") {
       return Expanded(child: Container(child: Lookithome()));
     } else if (screen == "Explore") {
@@ -1424,101 +1701,124 @@ class _MainHomeScreenPage extends State<MainScreen> {
     }
   }
 
-  Widget formatBottomTabs(
-      {required String title,
-      required String icon,
-      required VoidCallback? Function() onClick}) {
+  Widget formatBottomTabs({
+    required String title,
+    required String icon,
+    required VoidCallback? Function() onClick,
+  }) {
     return Consumer<BaseProvider>(
-        builder: (context, providerValue, child) => InkWell(
-              onTap: () {
-                onClick();
-              },
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (providerValue.selectedMenu == title) ...[
-                    SvgPicture.asset(icon,
-                        height: 25,
-                        width: 25,
-                        colorFilter: const ColorFilter.mode(
-                            AppColor.colorPrimary, BlendMode.srcIn)),
-                    appText(
-                        text: title,
-                        style: AppStyle.textStyleNormal.copyWith(
-                            fontSize: 12, color: AppColor.colorPrimary))
-                  ],
-                  if (providerValue.selectedMenu != title) ...[
-                    SvgPicture.asset(icon,
-                        height: 25,
-                        width: 25,
-                        colorFilter: const ColorFilter.mode(
-                            AppColor.colorTextDark, BlendMode.srcIn)),
-                    appText(
-                        text: title,
-                        style: AppStyle.textStyleNormal
-                            .copyWith(fontSize: 11, color: AppColor.colorBlack))
-                  ]
-                ],
+      builder: (context, providerValue, child) => InkWell(
+        onTap: () {
+          onClick();
+        },
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (providerValue.selectedMenu == title) ...[
+              SvgPicture.asset(
+                icon,
+                height: 25,
+                width: 25,
+                colorFilter: const ColorFilter.mode(
+                  AppColor.colorPrimary,
+                  BlendMode.srcIn,
+                ),
               ),
-            ));
+              appText(
+                text: title,
+                style: AppStyle.textStyleNormal.copyWith(
+                  fontSize: 12,
+                  color: AppColor.colorPrimary,
+                ),
+              ),
+            ],
+            if (providerValue.selectedMenu != title) ...[
+              SvgPicture.asset(
+                icon,
+                height: 25,
+                width: 25,
+                colorFilter: const ColorFilter.mode(
+                  AppColor.colorTextDark,
+                  BlendMode.srcIn,
+                ),
+              ),
+              appText(
+                text: title,
+                style: AppStyle.textStyleNormal.copyWith(
+                  fontSize: 11,
+                  color: AppColor.colorBlack,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
   }
 
-  Widget formatBottomCenterTabs(
-      {required String title,
-      required String icon,
-      required VoidCallback? Function() onClick}) {
+  Widget formatBottomCenterTabs({
+    required String title,
+    required String icon,
+    required VoidCallback? Function() onClick,
+  }) {
     return Consumer<BaseProvider>(
-        builder: (context, providerValue, child) => GestureDetector(
-              onTap: () {
-                onClick();
-              },
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Positioned(
-                    top: -15,
-                    child: Container(
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border:
-                              Border.all(width: 8, color: AppColor.colormain)),
-                      // padding: EdgeInsets.all(5),
-                      child: Center(
-                        child: CircleAvatar(
-                          backgroundColor: AppColor.colorPrimary,
-                          radius: 30,
-                          child: Icon(
-                            Icons.calendar_month_outlined,
-                            color: AppColor.colorWhite,
-                          ),
-                        ),
-                      ),
+      builder: (context, providerValue, child) => GestureDetector(
+        onTap: () {
+          onClick();
+        },
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              top: -15,
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(width: 8, color: AppColor.colormain),
+                ),
+                // padding: EdgeInsets.all(5),
+                child: Center(
+                  child: CircleAvatar(
+                    backgroundColor: AppColor.colorPrimary,
+                    radius: 30,
+                    child: Icon(
+                      Icons.calendar_month_outlined,
+                      color: AppColor.colorWhite,
                     ),
                   ),
-                ],
+                ),
               ),
-            ));
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   buildGridViewLayout(Menu subMenu, double screenWidth, int len) {
     return Container(
-        width: (screenWidth) / len,
-        height: 135,
-        decoration: BoxDecoration(
-            border: Border.all(color: Color(0XF15A244D), width: 0.2)),
-        child: Padding(
-            padding:
-                const EdgeInsets.only(left: 5, right: 5, top: 10, bottom: 10),
-            child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Image.asset(subMenu.image.toString(), height: 50),
-                  const SizedBox(height: 10),
-                  Text(subMenu.title,
-                      textAlign: TextAlign.center,
-                      style: AppStyle.txtFieldHeader.copyWith(fontSize: 11))
-                ])));
+      width: (screenWidth) / len,
+      height: 135,
+      decoration: BoxDecoration(
+        border: Border.all(color: Color(0XF15A244D), width: 0.2),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 5, right: 5, top: 10, bottom: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Image.asset(subMenu.image.toString(), height: 50),
+            const SizedBox(height: 10),
+            Text(
+              subMenu.title,
+              textAlign: TextAlign.center,
+              style: AppStyle.txtFieldHeader.copyWith(fontSize: 11),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Future<String?> showBottomSheetMenu({required mainContext}) async {
@@ -1526,29 +1826,35 @@ class _MainHomeScreenPage extends State<MainScreen> {
 
     List<Menu> listMenu1 = [
       Menu(
-          title: "ஜோதிடர் தேடல்",
-          image: "assets/images/main_menu/img_main_menu_31.webp",
-          object: "ஜோதிடர் தேடல்"),
+        title: "ஜோதிடர் தேடல்",
+        image: "assets/images/main_menu/img_main_menu_31.webp",
+        object: "ஜோதிடர் தேடல்",
+      ),
       Menu(
-          title: "மனையடி சாஸ்திரம்\nநிபுணர் தேடல்",
-          image: "assets/images/main_menu/img_main_menu_32.webp",
-          object: "மனையடி சாஸ்திரம்\nநிபுணர் தேடல்"),
+        title: "மனையடி சாஸ்திரம்\nநிபுணர் தேடல்",
+        image: "assets/images/main_menu/img_main_menu_32.webp",
+        object: "மனையடி சாஸ்திரம்\nநிபுணர் தேடல்",
+      ),
       Menu(
-          title: "ஆன்மீக குருக்கள்",
-          image: "assets/images/main_menu/img_main_menu_33.webp",
-          object: "ஆன்மீக குருக்கள்"),
+        title: "ஆன்மீக குருக்கள்",
+        image: "assets/images/main_menu/img_main_menu_33.webp",
+        object: "ஆன்மீக குருக்கள்",
+      ),
       Menu(
-          title: "ஜோதிடம் பாக்க",
-          image: "assets/images/main_menu/img_main_menu_34.webp",
-          object: "ஜோதிடம் பாக்க"),
+        title: "ஜோதிடம் பாக்க",
+        image: "assets/images/main_menu/img_main_menu_34.webp",
+        object: "ஜோதிடம் பாக்க",
+      ),
       Menu(
-          title: "மனையடி சாஸ்திரம்\nநிபுணர் பாக்க",
-          image: "assets/images/main_menu/img_main_menu_35.webp",
-          object: "மனையடி சாஸ்திரம்\nநிபுணர் பாக்க"),
+        title: "மனையடி சாஸ்திரம்\nநிபுணர் பாக்க",
+        image: "assets/images/main_menu/img_main_menu_35.webp",
+        object: "மனையடி சாஸ்திரம்\nநிபுணர் பாக்க",
+      ),
       Menu(
-          title: "ஆன்மீக பதிவாளர்",
-          image: "assets/images/main_menu/img_main_menu_36.webp",
-          object: "ஆன்மீக பதிவாளர்"),
+        title: "ஆன்மீக பதிவாளர்",
+        image: "assets/images/main_menu/img_main_menu_36.webp",
+        object: "ஆன்மீக பதிவாளர்",
+      ),
     ];
 
     final res = await showModalBottomSheet(
@@ -1564,111 +1870,129 @@ class _MainHomeScreenPage extends State<MainScreen> {
               child: Stack(
                 children: [
                   Align(
-                      alignment: Alignment.topRight,
-                      child: Padding(
-                          padding: const EdgeInsets.only(top: 0, right: 0),
-                          child: InkWell(
-                            onTap: () {
-                              navigatePop(mainContext);
-                            },
-                            child: const Icon(Icons.cancel,
-                                size: 30, color: AppColor.colorRed),
-                          )))
+                    alignment: Alignment.topRight,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 0, right: 0),
+                      child: InkWell(
+                        onTap: () {
+                          navigatePop(mainContext);
+                        },
+                        child: const Icon(
+                          Icons.cancel,
+                          size: 30,
+                          color: AppColor.colorRed,
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
             appText(
-                text: "சேவைகள்",
-                style: AppStyle.textStyleSemiBold.copyWith(
-                    fontSize: 18, decoration: TextDecoration.underline)),
+              text: "சேவைகள்",
+              style: AppStyle.textStyleSemiBold.copyWith(
+                fontSize: 18,
+                decoration: TextDecoration.underline,
+              ),
+            ),
             SizedBox(height: 16),
             Wrap(
               children: List.generate(listMenu1.length, (index) {
                 return InkWell(
-                    onTap: () {
-                      if (listMenu1[index].title == "ஆன்மீக குருக்கள்") {
-                        navigatePop(mainContext);
+                  onTap: () {
+                    if (listMenu1[index].title == "ஆன்மீக குருக்கள்") {
+                      navigatePop(mainContext);
 
+                      navigatePush(
+                        mainContext,
+                        ServiceKurukalListScreen(
+                          type: Constants.serviceTypeKurukal,
+                        ),
+                      );
+                    }
+                    if (listMenu1[index].title == "ஜோதிடர் தேடல்") {
+                      navigatePop(mainContext);
+                      if (Constants.isLoggedIn) {
                         navigatePush(
-                            mainContext,
-                            ServiceKurukalListScreen(
-                                type: Constants.serviceTypeKurukal));
+                          mainContext,
+                          ServiceProviderListScreen(
+                            type: Constants.serviceTypeJosiyar,
+                          ),
+                        );
+                      } else {
+                        navigatePush(mainContext, LoginScreen());
                       }
-                      if (listMenu1[index].title == "ஜோதிடர் தேடல்") {
-                        navigatePop(mainContext);
-                        if (Constants.isLoggedIn) {
-                          navigatePush(
+                    } else if (listMenu1[index].title == "ஜோதிடம் பாக்க") {
+                      navigatePop(mainContext);
+                      if (Constants.isLoggedIn) {
+                        customDoubleButtonPopup(
+                          context: mainContext,
+                          strTitle: "ஜோதிடம் பாக்க",
+                          strMessage: "நீங்கள் ஜோதிடரை அணுக நினைக்கிறீர்களா?",
+                          yesButtonName: "Yes",
+                          noButtonName: "No",
+                          yesCallBack: (con) {
+                            apiBookService(
                               mainContext,
-                              ServiceProviderListScreen(
-                                  type: Constants.serviceTypeJosiyar));
-                        } else {
-                          navigatePush(mainContext, LoginScreen());
-                        }
-                      } else if (listMenu1[index].title == "ஜோதிடம் பாக்க") {
-                        navigatePop(mainContext);
-                        if (Constants.isLoggedIn) {
-                          customDoubleButtonPopup(
-                              context: mainContext,
-                              strTitle: "ஜோதிடம் பாக்க",
-                              strMessage:
-                                  "நீங்கள் ஜோதிடரை அணுக நினைக்கிறீர்களா?",
-                              yesButtonName: "Yes",
-                              noButtonName: "No",
-                              yesCallBack: (con) {
-                                apiBookService(
-                                    mainContext, Constants.serviceTypeJosiyar);
-                              },
-                              noCallBack: (con) {});
-                        } else {
-                          navigatePush(mainContext, LoginScreen());
-                        }
-                      } else if (listMenu1[index].title ==
-                          "மனையடி சாஸ்திரம்\nநிபுணர் தேடல்") {
-                        navigatePop(mainContext);
-                        if (Constants.isLoggedIn) {
-                          navigatePush(
-                              mainContext,
-                              ServiceProviderListScreen(
-                                  type:
-                                      Constants.serviceTypeManaiyadiSasthiram));
-                        } else {
-                          navigatePush(context, LoginScreen());
-                        }
-                      } else if (listMenu1[index].title ==
-                          "மனையடி சாஸ்திரம்\nநிபுணர் பாக்க") {
-                        navigatePop(mainContext);
-                        if (Constants.isLoggedIn) {
-                          customDoubleButtonPopup(
-                              context: mainContext,
-                              strTitle: "ஜோதிடம் பாக்க",
-                              strMessage:
-                                  "நீங்கள் மனையடி சாஸ்திர நிபுணரை அணுக நினைக்கிறீர்களா?",
-                              yesButtonName: "Yes",
-                              noButtonName: "No",
-                              yesCallBack: (con) {
-                                apiBookService(mainContext,
-                                    Constants.serviceTypeManaiyadiSasthiram);
-                              },
-                              noCallBack: (con) {});
-                        } else {
-                          navigatePush(mainContext, LoginScreen());
-                        }
-                      } else if (listMenu1[index].title == "ஆன்மீக பதிவாளர்") {
-                        navigatePop(mainContext);
-                        if (Constants.isLoggedIn) {
-                          if (Constants.userInfo.userRole == "3" ||
-                              Constants.userInfo.contentRequest == "Y") {
-                            navigatePush(context, AnmekaPathivalarScreen());
-                          } else if (Constants.userInfo.contentRequest == "") {
-                            showAnmekamPopup(buildContext: context);
-                          }
-                        } else {
-                          navigatePush(mainContext, LoginScreen());
-                        }
+                              Constants.serviceTypeJosiyar,
+                            );
+                          },
+                          noCallBack: (con) {},
+                        );
+                      } else {
+                        navigatePush(mainContext, LoginScreen());
                       }
-                    },
-                    child:
-                        buildGridViewLayout(listMenu1[index], screenWidth, 3));
+                    } else if (listMenu1[index].title ==
+                        "மனையடி சாஸ்திரம்\nநிபுணர் தேடல்") {
+                      navigatePop(mainContext);
+                      if (Constants.isLoggedIn) {
+                        navigatePush(
+                          mainContext,
+                          ServiceProviderListScreen(
+                            type: Constants.serviceTypeManaiyadiSasthiram,
+                          ),
+                        );
+                      } else {
+                        navigatePush(context, LoginScreen());
+                      }
+                    } else if (listMenu1[index].title ==
+                        "மனையடி சாஸ்திரம்\nநிபுணர் பாக்க") {
+                      navigatePop(mainContext);
+                      if (Constants.isLoggedIn) {
+                        customDoubleButtonPopup(
+                          context: mainContext,
+                          strTitle: "ஜோதிடம் பாக்க",
+                          strMessage:
+                              "நீங்கள் மனையடி சாஸ்திர நிபுணரை அணுக நினைக்கிறீர்களா?",
+                          yesButtonName: "Yes",
+                          noButtonName: "No",
+                          yesCallBack: (con) {
+                            apiBookService(
+                              mainContext,
+                              Constants.serviceTypeManaiyadiSasthiram,
+                            );
+                          },
+                          noCallBack: (con) {},
+                        );
+                      } else {
+                        navigatePush(mainContext, LoginScreen());
+                      }
+                    } else if (listMenu1[index].title == "ஆன்மீக பதிவாளர்") {
+                      navigatePop(mainContext);
+                      if (Constants.isLoggedIn) {
+                        if (Constants.userInfo.userRole == "3" ||
+                            Constants.userInfo.contentRequest == "Y") {
+                          navigatePush(context, AnmekaPathivalarScreen());
+                        } else if (Constants.userInfo.contentRequest == "") {
+                          showAnmekamPopup(buildContext: context);
+                        }
+                      } else {
+                        navigatePush(mainContext, LoginScreen());
+                      }
+                    }
+                  },
+                  child: buildGridViewLayout(listMenu1[index], screenWidth, 3),
+                );
               }),
             ),
             SizedBox(height: 20),
@@ -1683,51 +2007,57 @@ class _MainHomeScreenPage extends State<MainScreen> {
 
   void showAnmekamPopup({required BuildContext buildContext}) {
     var dialog1 = AlertDialog(
-        scrollable: true,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        surfaceTintColor: AppColor.colorWhite,
-        content: StatefulBuilder(
-            builder: (BuildContext context, StateSetter setState) {
+      scrollable: true,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      surfaceTintColor: AppColor.colorWhite,
+      content: StatefulBuilder(
+        builder: (BuildContext context, StateSetter setState) {
           return Stack(
             children: [
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Image.asset(
-                    AppImage.login,
-                    height: 100,
-                  ),
+                  Image.asset(AppImage.login, height: 100),
                   // appText(text: "மக்கள் நாட்காட்டி", style: AppStyle.txtTitle.copyWith(fontSize: 18)),
                   const SizedBox(height: 20),
                   appText(
-                      text:
-                          "அன்பான ஆன்மீக செய்தியாளரே எங்களின் மக்கள் நாட்காட்டிக்கு உங்களை பெருமகிழ்வுடன் வரவேற்கிறோம்.\n\nஆன்மீக செய்தியாளராக இனைய விண்ணப்பிக்கவும்",
-                      style: AppStyle.txtFieldValue,
-                      textAlign: TextAlign.center),
+                    text:
+                        "அன்பான ஆன்மீக செய்தியாளரே எங்களின் மக்கள் நாட்காட்டிக்கு உங்களை பெருமகிழ்வுடன் வரவேற்கிறோம்.\n\nஆன்மீக செய்தியாளராக இனைய விண்ணப்பிக்கவும்",
+                    style: AppStyle.txtFieldValue,
+                    textAlign: TextAlign.center,
+                  ),
                   const SizedBox(height: 20),
                   primaryButton(
-                      context: buildContext,
-                      strButtonName: "சமர்ப்பிக்கவும்",
-                      callback: () {
-                        navigatePop(buildContext);
-                        apiSendRightsRequest(buildContext: buildContext);
-                      })
+                    context: buildContext,
+                    strButtonName: "சமர்ப்பிக்கவும்",
+                    callback: () {
+                      navigatePop(buildContext);
+                      apiSendRightsRequest(buildContext: buildContext);
+                    },
+                  ),
                 ],
               ),
               Align(
-                  alignment: Alignment.topRight,
-                  child: Padding(
-                      padding: const EdgeInsets.only(top: 0, right: 0),
-                      child: InkWell(
-                        onTap: () {
-                          navigatePop(buildContext);
-                        },
-                        child: const Icon(Icons.cancel,
-                            size: 30, color: AppColor.colorRed),
-                      )))
+                alignment: Alignment.topRight,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 0, right: 0),
+                  child: InkWell(
+                    onTap: () {
+                      navigatePop(buildContext);
+                    },
+                    child: const Icon(
+                      Icons.cancel,
+                      size: 30,
+                      color: AppColor.colorRed,
+                    ),
+                  ),
+                ),
+              ),
             ],
           );
-        }));
+        },
+      ),
+    );
 
     showDialog(
       context: context,
@@ -1743,14 +2073,15 @@ class _MainHomeScreenPage extends State<MainScreen> {
       hideProgress(buildContext);
       if (response.code == 200) {
         customSingleButtonPopup(
-            context: buildContext,
-            strTitle: "கோரிக்கை வெற்றிகரமாக அனுப்பப்பட்டது",
-            strMessage:
-                "உங்கள் கோரிக்கை வெற்றிகரமாக அனுப்பப்பட்டது, கோரிக்கை புதுப்பிக்கப்பட்டதும் உங்களுக்குத் தெரிவிப்போம்",
-            yesButtonName: "Ok",
-            okCallBack: (con) {
-              apiAccessUserInfo(buildContext);
-            });
+          context: buildContext,
+          strTitle: "கோரிக்கை வெற்றிகரமாக அனுப்பப்பட்டது",
+          strMessage:
+              "உங்கள் கோரிக்கை வெற்றிகரமாக அனுப்பப்பட்டது, கோரிக்கை புதுப்பிக்கப்பட்டதும் உங்களுக்குத் தெரிவிப்போம்",
+          yesButtonName: "Ok",
+          okCallBack: (con) {
+            apiAccessUserInfo(buildContext);
+          },
+        );
       }
     });
   }
@@ -1762,21 +2093,22 @@ class _MainHomeScreenPage extends State<MainScreen> {
       'user_id': Constants.strUserId,
       'service_type_id': typeId,
       'provider_id': "0",
-      'coins': "0"
+      'coins': "0",
     };
 
     APIServices().postBookService(bookingInfo).then((response) {
       hideProgress(buildContext);
       if (response.status == true) {
         customSingleButtonPopup(
-            context: buildContext,
-            strTitle: "Success!",
-            strMessage:
-                "Booking request sent successfully, Our team will contact you shortly",
-            yesButtonName: "Ok",
-            okCallBack: (context) {
-              navigatePushAndRemoveUntil(context, MainHomeScreen());
-            });
+          context: buildContext,
+          strTitle: "Success!",
+          strMessage:
+              "Booking request sent successfully, Our team will contact you shortly",
+          yesButtonName: "Ok",
+          okCallBack: (context) {
+            navigatePushAndRemoveUntil(context, MainHomeScreen());
+          },
+        );
       } else {}
     });
   }
@@ -1787,28 +2119,25 @@ class _MainHomeScreenPage extends State<MainScreen> {
       if (value.code == 200) {
         Constants.userInfo = value.data[0];
         PreferenceManager.updateUserInfo(
-            formatResponseData(Constants.userInfo.id.toString()),
-            formatResponseData(Constants.userInfo.name.toString()),
-            formatResponseData(Constants.userInfo.mobile.toString()),
-            formatResponseData(Constants.userInfo.email.toString()),
-            formatResponseData(Constants.userInfo.dob.toString()),
-            formatResponseData(Constants.userInfo.referalCode.toString()),
-            formatResponseData(Constants.userInfo.couponExist.toString()),
-            formatResponseData(Constants.userInfo.userRights.toString()),
-            formatResponseData(Constants.userInfo.contentRequest.toString()),
-            formatResponseData(Constants.userInfo.userRole.toString()),
-            formatResponseData(Constants.userInfo.profileImage.toString()),
-            formatResponseData(Constants.userInfo.gender.toString()),
-            formatResponseData(Constants.userInfo.marriagestatus.toString()),
-            formatResponseData(Constants.userInfo.district.toString()),
-            formatResponseData(Constants.userInfo.city.toString()),
-            formatResponseData(Constants.userInfo.rasi.toString()),
-            formatResponseData(
-              Constants.userInfo.natchathiram.toString(),
-            ),
-            formatResponseData(
-              Constants.userInfo.isCreater.toString(),
-            ));
+          formatResponseData(Constants.userInfo.id.toString()),
+          formatResponseData(Constants.userInfo.name.toString()),
+          formatResponseData(Constants.userInfo.mobile.toString()),
+          formatResponseData(Constants.userInfo.email.toString()),
+          formatResponseData(Constants.userInfo.dob.toString()),
+          formatResponseData(Constants.userInfo.referalCode.toString()),
+          formatResponseData(Constants.userInfo.couponExist.toString()),
+          formatResponseData(Constants.userInfo.userRights.toString()),
+          formatResponseData(Constants.userInfo.contentRequest.toString()),
+          formatResponseData(Constants.userInfo.userRole.toString()),
+          formatResponseData(Constants.userInfo.profileImage.toString()),
+          formatResponseData(Constants.userInfo.gender.toString()),
+          formatResponseData(Constants.userInfo.marriagestatus.toString()),
+          formatResponseData(Constants.userInfo.district.toString()),
+          formatResponseData(Constants.userInfo.city.toString()),
+          formatResponseData(Constants.userInfo.rasi.toString()),
+          formatResponseData(Constants.userInfo.natchathiram.toString()),
+          formatResponseData(Constants.userInfo.isCreater.toString()),
+        );
 
         PreferenceManager.getUserInfo();
 
@@ -1877,7 +2206,9 @@ class _MainHomeScreenPage extends State<MainScreen> {
 
   postUpdateDeviceInfo({required BuildContext buildContext}) async {
     var fcm = await PreferenceManager.getPrefString(
-        PreferenceManager.PREF_FCM_TOKEN, "");
+      PreferenceManager.PREF_FCM_TOKEN,
+      "",
+    );
     if (fcm == "") {
       var strDeviceId = await getDeviceId();
       var strFCMToken = Constants.fcmToken;
@@ -1886,11 +2217,13 @@ class _MainHomeScreenPage extends State<MainScreen> {
       APIServices()
           .postUpdateDeviceInfo(strDeviceId, strFCMToken, strDeviceInfo)
           .then((value) {
-        if (value.code == 200) {
-          PreferenceManager.setPrefString(
-              PreferenceManager.PREF_FCM_TOKEN, Constants.fcmToken);
-        }
-      });
+            if (value.code == 200) {
+              PreferenceManager.setPrefString(
+                PreferenceManager.PREF_FCM_TOKEN,
+                Constants.fcmToken,
+              );
+            }
+          });
     }
   }
 
@@ -1898,23 +2231,22 @@ class _MainHomeScreenPage extends State<MainScreen> {
     showProgress(context);
     APIServices()
         .getAccessWhatsappStatus(
-            AppDateUtils.getCurrentTime(AppDateUtils.DatePattern10))
+          AppDateUtils.getCurrentTime(AppDateUtils.DatePattern10),
+        )
         .then((response) {
-      List<ResInfoNotification> listNotification = [];
-      listNotification = response.notificationcontent!;
-      hideProgress(context);
-      int length = listNotification.length;
-      List<String> listImages = [];
-      for (int i = 0; i < length; i++) {
-        listImages.add(listNotification[i].fullImagePathUpdate.toString());
-      }
-      navigatePushCallBack(
-          context,
-          WhatsappStatusViewerScreen(
-            imageIndex: 0,
-            listImages: listImages,
-          ));
-    });
+          List<ResInfoNotification> listNotification = [];
+          listNotification = response.notificationcontent!;
+          hideProgress(context);
+          int length = listNotification.length;
+          List<String> listImages = [];
+          for (int i = 0; i < length; i++) {
+            listImages.add(listNotification[i].fullImagePathUpdate.toString());
+          }
+          navigatePushCallBack(
+            context,
+            WhatsappStatusViewerScreen(imageIndex: 0, listImages: listImages),
+          );
+        });
   }
 }
 
@@ -1936,20 +2268,20 @@ class menus {
   });
 
   factory menus.fromJson(Map<String, dynamic> json) => menus(
-        id: json["id"],
-        icon: json["icon"],
-        name: json["name"],
-        colorStart: json["color_start"],
-        colorEnd: json["color_end"],
-        len: json["len"],
-      );
+    id: json["id"],
+    icon: json["icon"],
+    name: json["name"],
+    colorStart: json["color_start"],
+    colorEnd: json["color_end"],
+    len: json["len"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-        "icon": icon,
-        "name": name,
-        "color_start": colorStart,
-        "color_end": colorEnd,
-        "len": len
-      };
+    "id": id,
+    "icon": icon,
+    "name": name,
+    "color_start": colorStart,
+    "color_end": colorEnd,
+    "len": len,
+  };
 }

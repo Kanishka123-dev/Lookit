@@ -9,7 +9,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:intl/intl.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/controllers/get_benner_list_controller.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
@@ -67,11 +69,40 @@ class _PanjangamPageState extends State<PanjangamPage>
   final ScreenshotController _screenshotController = ScreenshotController();
   TextEditingController desccontroler = TextEditingController();
 
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
+
   @override
   void initState() {
     super.initState();
     selectedDate = widget.mainDate;
-
+    _loadBannerAd();
     loadMonth();
   }
 
@@ -82,8 +113,9 @@ class _PanjangamPageState extends State<PanjangamPage>
   }
 
   Future<void> loadResiDatum() async {
-    final String jsonString = await rootBundle
-        .loadString('assets/json/2025YearJson/RasiHoroscope48.json');
+    final String jsonString = await rootBundle.loadString(
+      'assets/json/2025YearJson/RasiHoroscope48.json',
+    );
 
     final jsonData = json.decode(jsonString);
     RasiTableModel data = RasiTableModel.fromJson(jsonData);
@@ -95,8 +127,9 @@ class _PanjangamPageState extends State<PanjangamPage>
       _isDateLoading = true;
     });
 
-    final String response = await rootBundle
-        .loadString('assets/json/homeScreenJson/$date-Home.json');
+    final String response = await rootBundle.loadString(
+      'assets/json/homeScreenJson/$date-Home.json',
+    );
     final Map<String, dynamic> data = jsonDecode(response);
 
     final List<dynamic> rasidailyJson = data['rasiDaily'];
@@ -114,17 +147,20 @@ class _PanjangamPageState extends State<PanjangamPage>
     setState(() {
       dailyInfo = DailyInfo.fromJson(data['dailyInfo']);
       offlineSunmoon = SunmoonData.fromJson(data['sunmoon']);
-      offlinePanchangamInfo =
-          PanchangamInfoData.fromJson(data['panchangamInfo']);
+      offlinePanchangamInfo = PanchangamInfoData.fromJson(
+        data['panchangamInfo'],
+      );
       offlineHomedates = HomedateDate.fromJson(data['homedates']);
       offlineCustomData = CustomDataData.fromJson(data['customData']);
       inaspiciousDay = InaspiciousDay.fromJson(data['inaspiciousDay']);
       offlinePanchangam = PanchangamData.fromJson(data['panchangam']);
-      offlineHoraNightInfo =
-          horaNightJson.map((json) => HoraInfoData.fromJson(json)).toList();
+      offlineHoraNightInfo = horaNightJson
+          .map((json) => HoraInfoData.fromJson(json))
+          .toList();
       // log(offlineHoraNightInfo[0].horaName.toString());
-      offlineHoraDayInfo =
-          horaDayJson.map((json) => HoraInfoData.fromJson(json)).toList();
+      offlineHoraDayInfo = horaDayJson
+          .map((json) => HoraInfoData.fromJson(json))
+          .toList();
       offlineGpanchangamDay = offlineGpanchangamDays
           .map((json) => HoraInfoData.fromJson(json))
           .toList();
@@ -133,8 +169,9 @@ class _PanjangamPageState extends State<PanjangamPage>
           .toList();
 
       if (data['chandrastamamRasi'].toString() != "[]") {
-        offlienChandrastamamRasi =
-            ChandrastamamRasiData.fromJson(data['chandrastamamRasi']);
+        offlienChandrastamamRasi = ChandrastamamRasiData.fromJson(
+          data['chandrastamamRasi'],
+        );
       }
 
       if (offlinePanchangamInfo != []) {
@@ -143,8 +180,9 @@ class _PanjangamPageState extends State<PanjangamPage>
       offlineChandrastamamList = chandrastamamJson
           .map((json) => ChandrastamamData.fromJson(json))
           .toList();
-      offlineRasiDailyList =
-          rasidailyJson.map((json) => RasiDailyData.fromJson(json)).toList();
+      offlineRasiDailyList = rasidailyJson
+          .map((json) => RasiDailyData.fromJson(json))
+          .toList();
       _isDateLoading = false;
     });
   }
@@ -154,23 +192,21 @@ class _PanjangamPageState extends State<PanjangamPage>
     super.dispose();
   }
 
-  GetBennerListController getBannerListController =
-      Get.put(GetBennerListController());
+  GetBennerListController getBannerListController = Get.put(
+    GetBennerListController(),
+  );
   var _currentIndex = 0;
   bool isGoodTime = true;
 
   int selectedMonthId =
       convertToInteger(DateFormat('MM').format(DateTime.now())) - 1;
-  int selectedYear =
-      convertToInteger(DateFormat('yyyy').format(DateTime.now()));
+  int selectedYear = convertToInteger(
+    DateFormat('yyyy').format(DateTime.now()),
+  );
 
   int selectedIndex = 0;
 
-  final List<String> titles = [
-    'நல்ல நாள்',
-    'திருமண நாள்',
-    'பிறந்த நாள்',
-  ];
+  final List<String> titles = ['நல்ல நாள்', 'திருமண நாள்', 'பிறந்த நாள்'];
 
   String title = 'நல்ல நாள்';
   bool isExpanded = false; // dropdown open / close
@@ -233,9 +269,7 @@ class _PanjangamPageState extends State<PanjangamPage>
   }
 
   DateTime get finalTriggerDateTime {
-    return combinedDateTime.subtract(
-      Duration(minutes: selectedMinutes),
-    );
+    return combinedDateTime.subtract(Duration(minutes: selectedMinutes));
   }
 
   // 💾 Save Alarm
@@ -244,9 +278,7 @@ class _PanjangamPageState extends State<PanjangamPage>
     if (finalTriggerDateTime.isBefore(DateTime.now())) {
       hideProgress(context);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Selected reminder time already passed"),
-        ),
+        const SnackBar(content: Text("Selected reminder time already passed")),
       );
       return;
     }
@@ -307,16 +339,13 @@ class _PanjangamPageState extends State<PanjangamPage>
         title: Text(
           "பஞ்சாங்கம்",
           style: GoogleFonts.anekTamil(
-              fontSize: 15,
-              color: AppColor.colorBlack,
-              fontWeight: FontWeight.w700),
+            fontSize: 15,
+            color: AppColor.colorBlack,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         leading: IconButton(
-          icon: Image.asset(
-            AppImage.lookitnavback,
-            height: 24,
-            width: 24,
-          ),
+          icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -349,10 +378,7 @@ class _PanjangamPageState extends State<PanjangamPage>
               height: 45,
               width: 45,
               child: Center(
-                child: const Icon(
-                  Icons.share,
-                  color: AppColor.colorBlack,
-                ),
+                child: const Icon(Icons.share, color: AppColor.colorBlack),
               ),
             ),
           ),
@@ -368,147 +394,153 @@ class _PanjangamPageState extends State<PanjangamPage>
                 margin: const EdgeInsets.symmetric(horizontal: 10),
                 padding: const EdgeInsets.symmetric(vertical: 5),
                 decoration: BoxDecoration(
-                    color: AppColor.calenderprimay,
-                    borderRadius: const BorderRadius.all(Radius.circular(10))),
+                  color: AppColor.calenderprimay,
+                  borderRadius: const BorderRadius.all(Radius.circular(10)),
+                ),
                 width: double.maxFinite,
                 child: Row(
                   children: [
                     const SizedBox(width: 10),
                     Expanded(
-                        child: (offlineHomedates == null)
-                            ? Container()
-                            : Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  if (!_isDateLoading) ...[
-                                    Container(
-                                      // color: Colors.blue,
-                                      width: double.maxFinite,
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Row(
-                                            children: [
-                                              Text(
-                                                '${offlineHomedates?.engMonth} - ${offlineHomedates?.tamilWeekDay}',
-                                                textAlign: TextAlign.center,
-                                                style: GoogleFonts.anekTamil(
-                                                    color: AppColor.colorwhite,
-                                                    fontSize: 13,
-                                                    fontWeight:
-                                                        FontWeight.w500),
-                                              ),
-                                              // SizedBox(width: 5),
-                                            ],
-                                          ),
-                                          Container(
-                                            width: 2,
-                                            height: 10,
-                                            color: Color(0XFF219EBC),
-                                            margin:
-                                                EdgeInsetsDirectional.symmetric(
-                                                    horizontal: 5),
-                                          ),
-                                          Row(
-                                            children: [
-                                              Text(
-                                                '${offlinePanchangamInfo!.tyear}, ${offlinePanchangamInfo!.tdate}, ${offlinePanchangamInfo!.tmonth}',
-                                                // textAlign: TextAlign.center,
-                                                style: GoogleFonts.anekTamil(
-                                                    color: AppColor.colorwhite,
-                                                    fontSize: 13,
-                                                    fontWeight:
-                                                        FontWeight.w500),
-                                              ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
+                      child: (offlineHomedates == null)
+                          ? Container()
+                          : Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                if (!_isDateLoading) ...[
                                   Container(
+                                    // color: Colors.blue,
+                                    width: double.maxFinite,
                                     child: Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
+                                          MainAxisAlignment.center,
                                       children: [
-                                        InkWell(
-                                          onTap: () {
-                                            setState(() {
-                                              selectedDate =
-                                                  AppDateUtils.getSub1Date(
-                                                      selectedDate);
-                                              loadOfflineDateWiseHomeInfo(
-                                                  date: selectedDate);
-                                            });
-                                          },
-                                          child: Container(
-                                            child: Center(
-                                              child: Image.asset(
-                                                'assets/images/calenderimage/leftsidearrow.png',
-                                                height: 30,
-                                                width: 30,
-                                                // color: AppColor.colorwhite,
+                                        Row(
+                                          children: [
+                                            Text(
+                                              '${offlineHomedates?.engMonth} - ${offlineHomedates?.tamilWeekDay}',
+                                              textAlign: TextAlign.center,
+                                              style: GoogleFonts.anekTamil(
+                                                color: AppColor.colorwhite,
+                                                fontSize: 13,
+                                                fontWeight: FontWeight.w500,
                                               ),
                                             ),
-                                          ),
+                                            // SizedBox(width: 5),
+                                          ],
                                         ),
-                                        Text(
-                                          AppDateUtils.formatDateFromString(
-                                              selectedDate,
-                                              AppDateUtils.DatePattern9),
-                                          style: GoogleFonts.poppins(
-                                            color:
-                                                AppColor.colorsecondarytexttext,
-                                            fontSize: 35,
-                                            fontWeight: FontWeight.w700,
-                                          ),
+                                        Container(
+                                          width: 2,
+                                          height: 10,
+                                          color: Color(0XFF219EBC),
+                                          margin:
+                                              EdgeInsetsDirectional.symmetric(
+                                                horizontal: 5,
+                                              ),
                                         ),
-                                        InkWell(
-                                          onTap: () {
-                                            setState(() {
-                                              selectedDate =
-                                                  AppDateUtils.getAdd1Date(
-                                                      selectedDate);
-                                              loadOfflineDateWiseHomeInfo(
-                                                  date: selectedDate);
-                                            });
-                                          },
-                                          child: Container(
-                                            child: Center(
-                                              child: Image.asset(
-                                                'assets/images/calenderimage/rightsidearrow.png',
-                                                height: 30,
-                                                width: 30,
-                                                // color: AppColor.colorwhite,
+                                        Row(
+                                          children: [
+                                            Text(
+                                              '${offlinePanchangamInfo!.tyear}, ${offlinePanchangamInfo!.tdate}, ${offlinePanchangamInfo!.tmonth}',
+                                              // textAlign: TextAlign.center,
+                                              style: GoogleFonts.anekTamil(
+                                                color: AppColor.colorwhite,
+                                                fontSize: 13,
+                                                fontWeight: FontWeight.w500,
                                               ),
                                             ),
-                                          ),
+                                          ],
                                         ),
                                       ],
                                     ),
                                   ),
-                                  if (!_isDateLoading) ...[
-                                    appText(
-                                      text: '${dailyInfo!.dayDetails}',
-                                      textAlign: TextAlign.center,
-                                      style: GoogleFonts.anekTamil(
-                                        color: AppColor.colorwhite,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    )
-                                  ],
                                 ],
-                              )),
+                                Container(
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: [
+                                      InkWell(
+                                        onTap: () {
+                                          setState(() {
+                                            selectedDate =
+                                                AppDateUtils.getSub1Date(
+                                                  selectedDate,
+                                                );
+                                            loadOfflineDateWiseHomeInfo(
+                                              date: selectedDate,
+                                            );
+                                          });
+                                        },
+                                        child: Container(
+                                          child: Center(
+                                            child: Image.asset(
+                                              'assets/images/calenderimage/leftsidearrow.png',
+                                              height: 30,
+                                              width: 30,
+                                              // color: AppColor.colorwhite,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      Text(
+                                        AppDateUtils.formatDateFromString(
+                                          selectedDate,
+                                          AppDateUtils.DatePattern9,
+                                        ),
+                                        style: GoogleFonts.poppins(
+                                          color:
+                                              AppColor.colorsecondarytexttext,
+                                          fontSize: 35,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      InkWell(
+                                        onTap: () {
+                                          setState(() {
+                                            selectedDate =
+                                                AppDateUtils.getAdd1Date(
+                                                  selectedDate,
+                                                );
+                                            loadOfflineDateWiseHomeInfo(
+                                              date: selectedDate,
+                                            );
+                                          });
+                                        },
+                                        child: Container(
+                                          child: Center(
+                                            child: Image.asset(
+                                              'assets/images/calenderimage/rightsidearrow.png',
+                                              height: 30,
+                                              width: 30,
+                                              // color: AppColor.colorwhite,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                if (!_isDateLoading) ...[
+                                  appText(
+                                    text: '${dailyInfo!.dayDetails}',
+                                    textAlign: TextAlign.center,
+                                    style: GoogleFonts.anekTamil(
+                                      color: AppColor.colorwhite,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                    ),
                     SizedBox(width: 10),
                   ],
                 ),
               ),
               loadDayView(context),
-              SizedBox(
-                height: 30,
-              )
+              SizedBox(height: 30),
             ],
           ),
         ),
@@ -518,91 +550,103 @@ class _PanjangamPageState extends State<PanjangamPage>
 
   loadContainer1() {
     return Container(
-        // padding: EdgeInsets.all(2),
-        margin: EdgeInsets.only(left: 10, right: 10, bottom: 5),
-        decoration: BoxDecoration(
-          color: Color(0xFFF8F2FE),
-          border: Border.all(color: Color(0xFFD7AFFD), width: 0.5),
-          // color: AppColor.colorparigreen.withOpacity(0.9),
-          borderRadius: BorderRadius.circular(5),
-        ),
-        child: Column(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(5), topRight: Radius.circular(5)),
+      // padding: EdgeInsets.all(2),
+      margin: EdgeInsets.only(left: 10, right: 10, bottom: 5),
+      decoration: BoxDecoration(
+        color: Color(0xFFF8F2FE),
+        border: Border.all(color: Color(0xFFD7AFFD), width: 0.5),
+        // color: AppColor.colorparigreen.withOpacity(0.9),
+        borderRadius: BorderRadius.circular(5),
+      ),
+      child: Column(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(5),
+                topRight: Radius.circular(5),
               ),
-              child: dailyInfo!.mainDays != "-"
-                  ? Container(
-                      padding:
-                          EdgeInsets.symmetric(vertical: 3.0, horizontal: 6.0),
-                      alignment: Alignment.center,
-                      child: Row(
-                        spacing: 10,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (dailyInfo!.mainDays != "") ...[
-                            Expanded(
-                              child: Text(
-                                dailyInfo!.mainDays.toString(),
-                                style: GoogleFonts.anekTamil(
-                                    color: Color(0xFF595151),
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500),
-                                textAlign: TextAlign.center,
+            ),
+            child: dailyInfo!.mainDays != "-"
+                ? Container(
+                    padding: EdgeInsets.symmetric(
+                      vertical: 3.0,
+                      horizontal: 6.0,
+                    ),
+                    alignment: Alignment.center,
+                    child: Row(
+                      spacing: 10,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (dailyInfo!.mainDays != "") ...[
+                          Expanded(
+                            child: Text(
+                              dailyInfo!.mainDays.toString(),
+                              style: GoogleFonts.anekTamil(
+                                color: Color(0xFF595151),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
                               ),
+                              textAlign: TextAlign.center,
                             ),
-                          ],
+                          ),
                         ],
-                      ),
-                    )
-                  : SizedBox(),
+                      ],
+                    ),
+                  )
+                : SizedBox(),
+          ),
+          Row(
+            children: List.generate(
+              150 ~/ 2,
+              (index) => Expanded(
+                child: Container(
+                  color: index % 2 == 0
+                      ? Colors.transparent
+                      : Color(0xFFD1D1D1),
+                  height: 1,
+                ),
+              ),
             ),
-            Row(
-              children: List.generate(
-                  150 ~/ 2,
-                  (index) => Expanded(
-                        child: Container(
-                          color: index % 2 == 0
-                              ? Colors.transparent
-                              : Color(0xFFD1D1D1),
-                          height: 1,
-                        ),
-                      )),
+          ),
+          if (offlinePanchangamInfo!.thithiimages.toString().isNotEmpty) ...[
+            Container(
+              padding: EdgeInsets.symmetric(vertical: 5),
+              // color: Colors.amber,
+              width: MediaQuery.of(context).size.width,
+              child: formatDayType(
+                offlinePanchangamInfo!.thithiimages.toString(),
+                muhurtham,
+              ),
             ),
-            if (offlinePanchangamInfo!.thithiimages.toString().isNotEmpty) ...[
-              Container(
-                padding: EdgeInsets.symmetric(vertical: 5),
-                // color: Colors.amber,
-                width: MediaQuery.of(context).size.width,
-                child: formatDayType(
-                    offlinePanchangamInfo!.thithiimages.toString(), muhurtham),
-              )
-            ],
-            Row(
-              children: List.generate(
-                  150 ~/ 2,
-                  (index) => Expanded(
-                        child: Container(
-                          color: index % 2 == 0
-                              ? Colors.transparent
-                              : Color(0xFFD1D1D1),
-                          height: 1,
-                        ),
-                      )),
-            ),
-            appText(
-                text: dailyInfo!.subDays,
-                textAlign: TextAlign.center,
-                style: GoogleFonts.anekTamil(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 12,
-                    color: Color(0xFF540C97))),
           ],
-        ));
+          Row(
+            children: List.generate(
+              150 ~/ 2,
+              (index) => Expanded(
+                child: Container(
+                  color: index % 2 == 0
+                      ? Colors.transparent
+                      : Color(0xFFD1D1D1),
+                  height: 1,
+                ),
+              ),
+            ),
+          ),
+          appText(
+            text: dailyInfo!.subDays,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.anekTamil(
+              fontWeight: FontWeight.w600,
+              fontSize: 12,
+              color: Color(0xFF540C97),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   showComingSoonPopup(BuildContext context) {
@@ -646,22 +690,24 @@ class _PanjangamPageState extends State<PanjangamPage>
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   formatNeramlayoutleft(
-                      "நல்ல நேரம்",
-                      "காலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.nneramMrg),
-                      "மாலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.nneramEve),
-                      Color(0xFF358C03),
-                      AppColor.colorboxcolor),
+                    "நல்ல நேரம்",
+                    "காலை: " +
+                        formatNeramTime(offlinePanchangamInfo!.nneramMrg),
+                    "மாலை: " +
+                        formatNeramTime(offlinePanchangamInfo!.nneramEve),
+                    Color(0xFF358C03),
+                    AppColor.colorboxcolor,
+                  ),
                   SizedBox(width: 5),
                   formatNeramlayoutright(
-                      "கௌரி நல்ல நேரம்",
-                      "காலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.gneramMrg),
-                      "மாலை: " +
-                          formatNeramTime(offlinePanchangamInfo!.gneramEve),
-                      Color(0xFF358C03),
-                      AppColor.colorboxcolor)
+                    "கௌரி நல்ல நேரம்",
+                    "காலை: " +
+                        formatNeramTime(offlinePanchangamInfo!.gneramMrg),
+                    "மாலை: " +
+                        formatNeramTime(offlinePanchangamInfo!.gneramEve),
+                    Color(0xFF358C03),
+                    AppColor.colorboxcolor,
+                  ),
                 ],
               ),
               // Positioned(
@@ -726,30 +772,37 @@ class _PanjangamPageState extends State<PanjangamPage>
   loadContainer3() {
     return Column(
       children: [
-        SizedBox(
-          height: 10,
-        ),
+        SizedBox(height: 10),
         Container(
           margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
           child: Row(
             children: [
               Expanded(
-                  child: formatbadneramlayout("இராகு", inaspiciousDay!.ragu!,
-                      Color(0xFFB73E3F), AppColor.colorboxcolor)),
+                child: formatbadneramlayout(
+                  "இராகு",
+                  inaspiciousDay!.ragu!,
+                  Color(0xFFB73E3F),
+                  AppColor.colorboxcolor,
+                ),
+              ),
               SizedBox(width: 5),
               Expanded(
-                  child: formatbadneramlayout(
-                      "குளிகை",
-                      inaspiciousDay!.kuligai.toString(),
-                      Color(0xFF976C06),
-                      AppColor.colorboxcolor)),
+                child: formatbadneramlayout(
+                  "குளிகை",
+                  inaspiciousDay!.kuligai.toString(),
+                  Color(0xFF976C06),
+                  AppColor.colorboxcolor,
+                ),
+              ),
               SizedBox(width: 5),
               Expanded(
-                  child: formatbadneramlayout(
-                      "எமகண்டம்",
-                      inaspiciousDay!.yama.toString(),
-                      Color(0xFFD40F11),
-                      AppColor.colorboxcolor))
+                child: formatbadneramlayout(
+                  "எமகண்டம்",
+                  inaspiciousDay!.yama.toString(),
+                  Color(0xFFD40F11),
+                  AppColor.colorboxcolor,
+                ),
+              ),
             ],
           ),
         ),
@@ -758,22 +811,24 @@ class _PanjangamPageState extends State<PanjangamPage>
           child: Row(
             children: [
               Expanded(
-                  child: formatsunmoonNeram(
-                "சூரியன்",
-                offlineSunmoon!.sunRise.toString(),
-                offlineSunmoon!.sunSet.toString(),
-                "assets/images/calenderimage/sunrise.png",
-                "assets/images/calenderimage/sunset.png",
-              )),
+                child: formatsunmoonNeram(
+                  "சூரியன்",
+                  offlineSunmoon!.sunRise.toString(),
+                  offlineSunmoon!.sunSet.toString(),
+                  "assets/images/calenderimage/sunrise.png",
+                  "assets/images/calenderimage/sunset.png",
+                ),
+              ),
               SizedBox(width: 5),
               Expanded(
-                  child: formatsunmoonNeram(
-                "சந்திரன்",
-                offlineSunmoon!.moonRise.toString(),
-                offlineSunmoon!.moonSet.toString(),
-                "assets/images/calenderimage/moonrise.png",
-                "assets/images/calenderimage/moonset.png",
-              )),
+                child: formatsunmoonNeram(
+                  "சந்திரன்",
+                  offlineSunmoon!.moonRise.toString(),
+                  offlineSunmoon!.moonSet.toString(),
+                  "assets/images/calenderimage/moonrise.png",
+                  "assets/images/calenderimage/moonset.png",
+                ),
+              ),
             ],
           ),
         ),
@@ -816,14 +871,19 @@ class _PanjangamPageState extends State<PanjangamPage>
                 decoration: BoxDecoration(
                   color: const Color(0xFFF6F6F6),
                   borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(5),
-                      topRight: Radius.circular(5)),
+                    topLeft: Radius.circular(5),
+                    topRight: Radius.circular(5),
+                  ),
                   border: Border(
-                    left:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    left: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                     top: BorderSide(width: 1, color: AppColor.colorbordercolor),
-                    right:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    right: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                   ),
                 ),
                 child: Center(
@@ -846,8 +906,10 @@ class _PanjangamPageState extends State<PanjangamPage>
                 decoration: BoxDecoration(
                   color: AppColor.colorwhite,
                   border: Border(
-                    right:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    right: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                   ),
                 ),
                 child: Row(
@@ -859,11 +921,17 @@ class _PanjangamPageState extends State<PanjangamPage>
                         color: AppColor.colorwhite,
                         border: Border(
                           top: BorderSide(
-                              width: 1, color: AppColor.colorbordercolor),
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
                           bottom: BorderSide(
-                              width: 1, color: AppColor.colorbordercolor),
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
                           right: BorderSide(
-                              width: 1, color: AppColor.colorbordercolor),
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
                         ),
                         borderRadius: const BorderRadius.horizontal(
                           right: Radius.circular(50),
@@ -895,15 +963,22 @@ class _PanjangamPageState extends State<PanjangamPage>
                 decoration: BoxDecoration(
                   color: AppColor.colorwhite,
                   borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(5),
-                      bottomRight: Radius.circular(5)),
+                    bottomLeft: Radius.circular(5),
+                    bottomRight: Radius.circular(5),
+                  ),
                   border: Border(
-                    left:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
-                    bottom:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
-                    right:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    left: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
+                    bottom: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
+                    right: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                   ),
                 ),
                 child: Center(
@@ -959,14 +1034,19 @@ class _PanjangamPageState extends State<PanjangamPage>
                 decoration: BoxDecoration(
                   color: const Color(0xFFF6F6F6),
                   borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(5),
-                      topRight: Radius.circular(5)),
+                    topLeft: Radius.circular(5),
+                    topRight: Radius.circular(5),
+                  ),
                   border: Border(
-                    left:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    left: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                     top: BorderSide(width: 1, color: AppColor.colorbordercolor),
-                    right:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    right: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                   ),
                 ),
                 child: Center(
@@ -989,8 +1069,10 @@ class _PanjangamPageState extends State<PanjangamPage>
                 decoration: BoxDecoration(
                   color: AppColor.colorwhite,
                   border: Border(
-                    left:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    left: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                   ),
                 ),
                 child: Row(
@@ -1015,11 +1097,17 @@ class _PanjangamPageState extends State<PanjangamPage>
                         color: AppColor.colorwhite,
                         border: Border(
                           top: BorderSide(
-                              width: 1, color: AppColor.colorbordercolor),
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
                           bottom: BorderSide(
-                              width: 1, color: AppColor.colorbordercolor),
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
                           left: BorderSide(
-                              width: 1, color: AppColor.colorbordercolor),
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
                         ),
                         borderRadius: const BorderRadius.horizontal(
                           left: Radius.circular(200),
@@ -1037,15 +1125,22 @@ class _PanjangamPageState extends State<PanjangamPage>
                 decoration: BoxDecoration(
                   color: AppColor.colorwhite,
                   borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(5),
-                      bottomRight: Radius.circular(5)),
+                    bottomLeft: Radius.circular(5),
+                    bottomRight: Radius.circular(5),
+                  ),
                   border: Border(
-                    left:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
-                    bottom:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
-                    right:
-                        BorderSide(width: 1, color: AppColor.colorbordercolor),
+                    left: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
+                    bottom: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
+                    right: BorderSide(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
                   ),
                 ),
                 child: Center(
@@ -1067,13 +1162,15 @@ class _PanjangamPageState extends State<PanjangamPage>
   }
 
   formatbadneramlayout(
-      String title, String mTime, Color titleColor, Color color) {
+    String title,
+    String mTime,
+    Color titleColor,
+    Color color,
+  ) {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: AppColor.colorbordercolor, width: 1),
-        borderRadius: BorderRadius.all(
-          Radius.circular(5),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(5)),
       ),
       child: Column(
         // crossAxisAlignment: CrossAxisAlignment.start,
@@ -1087,43 +1184,52 @@ class _PanjangamPageState extends State<PanjangamPage>
               color: color,
             ),
             child: Center(
-                child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
-              child: Text(title,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Text(
+                  title,
                   style: GoogleFonts.anekTamil(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: titleColor,
-                  )),
-            )),
+                  ),
+                ),
+              ),
+            ),
           ),
           SizedBox(height: 5),
           Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(mTime.split("-")[0],
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.anekTamil(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.colortextcolor,
-                  )),
-              Text("-",
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.anekTamil(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w300,
-                    color: AppColor.colortextcolor,
-                  )),
+              Text(
+                mTime.split("-")[0],
+                textAlign: TextAlign.center,
+                style: GoogleFonts.anekTamil(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.colortextcolor,
+                ),
+              ),
+              Text(
+                "-",
+                textAlign: TextAlign.center,
+                style: GoogleFonts.anekTamil(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w300,
+                  color: AppColor.colortextcolor,
+                ),
+              ),
               mTime.split("-")[1] != ""
-                  ? Text(mTime.split("-")[1],
+                  ? Text(
+                      mTime.split("-")[1],
                       textAlign: TextAlign.center,
                       style: GoogleFonts.anekTamil(
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                         color: AppColor.colortextcolor,
-                      ))
+                      ),
+                    )
                   : SizedBox(),
             ],
           ),
@@ -1144,9 +1250,7 @@ class _PanjangamPageState extends State<PanjangamPage>
       decoration: BoxDecoration(
         color: AppColor.colorwhite,
         border: Border.all(color: AppColor.colorbordercolor, width: 1),
-        borderRadius: BorderRadius.all(
-          Radius.circular(5),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(5)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1182,34 +1286,39 @@ class _PanjangamPageState extends State<PanjangamPage>
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 Container(
-                    padding: EdgeInsets.all(1),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                          color: AppColor.colorbordercolor, width: 1),
+                  padding: EdgeInsets.all(1),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: AppColor.colorbordercolor,
+                      width: 1,
                     ),
-                    child: Image.asset(image1, height: 25, width: 25)),
+                  ),
+                  child: Image.asset(image1, height: 25, width: 25),
+                ),
                 Text(
                   "${mTime}",
                   style: GoogleFonts.anekTamil(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: AppColor.colortextcolor),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.colortextcolor,
+                  ),
                 ),
               ],
             ),
           ),
           Row(
             children: List.generate(
-                150 ~/ 1.5,
-                (index) => Expanded(
-                      child: Container(
-                        color: index % 2 == 0
-                            ? Colors.transparent
-                            : Color(0xFFD1D1D1),
-                        height: 1,
-                      ),
-                    )),
+              150 ~/ 1.5,
+              (index) => Expanded(
+                child: Container(
+                  color: index % 2 == 0
+                      ? Colors.transparent
+                      : Color(0xFFD1D1D1),
+                  height: 1,
+                ),
+              ),
+            ),
           ),
           Container(
             padding: EdgeInsets.symmetric(vertical: 2),
@@ -1217,19 +1326,23 @@ class _PanjangamPageState extends State<PanjangamPage>
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 Container(
-                    padding: EdgeInsets.all(1),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                          color: AppColor.colorbordercolor, width: 1),
+                  padding: EdgeInsets.all(1),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: AppColor.colorbordercolor,
+                      width: 1,
                     ),
-                    child: Image.asset(image2, height: 25, width: 25)),
+                  ),
+                  child: Image.asset(image2, height: 25, width: 25),
+                ),
                 Text(
                   "${eTime}",
                   style: GoogleFonts.anekTamil(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: AppColor.colortextcolor),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.colortextcolor,
+                  ),
                 ),
               ],
             ),
@@ -1241,14 +1354,17 @@ class _PanjangamPageState extends State<PanjangamPage>
   }
 
   formatNeramlayout(
-      String title, String mTime, String eTime, Color titleColor, Color color) {
+    String title,
+    String mTime,
+    String eTime,
+    Color titleColor,
+    Color color,
+  ) {
     return Container(
       decoration: BoxDecoration(
         color: AppColor.colorwhite,
         border: Border.all(color: AppColor.colorbordercolor, width: 1),
-        borderRadius: BorderRadius.all(
-          Radius.circular(5),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(5)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1263,15 +1379,16 @@ class _PanjangamPageState extends State<PanjangamPage>
               color: color,
             ),
             child: Center(
-                child: Text(
-              textAlign: TextAlign.center,
-              title,
-              style: GoogleFonts.anekTamil(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: titleColor,
+              child: Text(
+                textAlign: TextAlign.center,
+                title,
+                style: GoogleFonts.anekTamil(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: titleColor,
+                ),
               ),
-            )),
+            ),
           ),
           // SizedBox(height: 10),
           Container(
@@ -1283,23 +1400,25 @@ class _PanjangamPageState extends State<PanjangamPage>
               child: Text(
                 "${mTime}",
                 style: GoogleFonts.anekTamil(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.colortextcolor),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.colortextcolor,
+                ),
               ),
             ),
           ),
           Row(
             children: List.generate(
-                150 ~/ 1.5,
-                (index) => Expanded(
-                      child: Container(
-                        color: index % 2 == 0
-                            ? Colors.transparent
-                            : Color(0xFFD1D1D1),
-                        height: 1,
-                      ),
-                    )),
+              150 ~/ 1.5,
+              (index) => Expanded(
+                child: Container(
+                  color: index % 2 == 0
+                      ? Colors.transparent
+                      : Color(0xFFD1D1D1),
+                  height: 1,
+                ),
+              ),
+            ),
           ),
           // const Divider(height: 10),
           Container(
@@ -1308,9 +1427,10 @@ class _PanjangamPageState extends State<PanjangamPage>
               child: Text(
                 "${eTime}",
                 style: GoogleFonts.anekTamil(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.colortextcolor),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.colortextcolor,
+                ),
               ),
             ),
           ),
@@ -1334,18 +1454,20 @@ class _PanjangamPageState extends State<PanjangamPage>
               color: AppColor.calenderprimay,
             ),
             child: Center(
-                child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
-              child: Column(
-                children: [
-                  Text(
-                    "மேலும் தகவல்கள்",
-                    style: AppStyle.txtFieldHeader
-                        .copyWith(color: AppColor.colorwhite),
-                  ),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Column(
+                  children: [
+                    Text(
+                      "மேலும் தகவல்கள்",
+                      style: AppStyle.txtFieldHeader.copyWith(
+                        color: AppColor.colorwhite,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            )),
+            ),
           ),
           Container(
             // padding: const EdgeInsets.all(8),
@@ -1354,8 +1476,9 @@ class _PanjangamPageState extends State<PanjangamPage>
               // color: const Color(0xFFFFEC9E),
               color: Colors.white,
               borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(10),
-                  bottomRight: Radius.circular(10)),
+                bottomLeft: Radius.circular(10),
+                bottomRight: Radius.circular(10),
+              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1368,28 +1491,31 @@ class _PanjangamPageState extends State<PanjangamPage>
                     children: [
                       Expanded(
                         child: Container(
-                            // height: 50,
-                            padding: EdgeInsets.symmetric(vertical: 3),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                appText(
-                                  text: "சூலம் - ",
-                                  style: GoogleFonts.anekTamil(
-                                      color: Color(0xFFC55255),
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600),
+                          // height: 50,
+                          padding: EdgeInsets.symmetric(vertical: 3),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              appText(
+                                text: "சூலம் - ",
+                                style: GoogleFonts.anekTamil(
+                                  color: Color(0xFFC55255),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
                                 ),
-                                // SizedBox(height: 5),
-                                appText(
-                                  text: dailyInfo!.sulam,
-                                  style: GoogleFonts.anekTamil(
-                                      color: AppColor.colortextcolor,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w400),
-                                )
-                              ],
-                            )),
+                              ),
+                              // SizedBox(height: 5),
+                              appText(
+                                text: dailyInfo!.sulam,
+                                style: GoogleFonts.anekTamil(
+                                  color: AppColor.colortextcolor,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                       VerticalDivider(
                         color: AppColor.colorbordercolor,
@@ -1398,28 +1524,31 @@ class _PanjangamPageState extends State<PanjangamPage>
                       ),
                       Expanded(
                         child: Container(
-                            // height: 50,
-                            padding: EdgeInsets.symmetric(vertical: 3),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                appText(
-                                  text: "பரிகாரம் - ",
-                                  style: GoogleFonts.anekTamil(
-                                      color: Color(0xFFC55255),
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600),
+                          // height: 50,
+                          padding: EdgeInsets.symmetric(vertical: 3),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              appText(
+                                text: "பரிகாரம் - ",
+                                style: GoogleFonts.anekTamil(
+                                  color: Color(0xFFC55255),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
                                 ),
-                                // SizedBox(height: 5),
-                                appText(
-                                  text: dailyInfo!.parikaram,
-                                  style: GoogleFonts.anekTamil(
-                                      color: AppColor.colortextcolor,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w400),
-                                )
-                              ],
-                            )),
+                              ),
+                              // SizedBox(height: 5),
+                              appText(
+                                text: dailyInfo!.parikaram,
+                                style: GoogleFonts.anekTamil(
+                                  color: AppColor.colortextcolor,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -1429,14 +1558,16 @@ class _PanjangamPageState extends State<PanjangamPage>
                   child: Row(
                     children: [
                       Expanded(
-                          child: Container(
-                        padding: EdgeInsets.symmetric(vertical: 3),
-                        // height: 50,
-                        child: formatDayNathachathirambox(
+                        child: Container(
+                          padding: EdgeInsets.symmetric(vertical: 3),
+                          // height: 50,
+                          child: formatDayNathachathirambox(
                             'assets/panjangam/star.png',
                             'சூரியோதயம்',
-                            dailyInfo!.sunrise.toString()),
-                      )),
+                            dailyInfo!.sunrise.toString(),
+                          ),
+                        ),
+                      ),
                       // const Divider(height: 25),
                       VerticalDivider(
                         color: AppColor.colorbordercolor,
@@ -1444,57 +1575,34 @@ class _PanjangamPageState extends State<PanjangamPage>
                         thickness: 1,
                       ),
                       Expanded(
-                          child: Container(
-                              padding: EdgeInsets.symmetric(vertical: 3),
-                              // height: 50,
+                        child: Container(
+                          padding: EdgeInsets.symmetric(vertical: 3),
 
-                              child: formatDayNathachathirambox(
-                                  'assets/panjangam/thithi.png',
-                                  'கரணன்',
-                                  dailyInfo!.karanan!.toString()))),
-                    ],
-                  ),
-                ),
-                dashBoardDivider(),
-                IntrinsicHeight(
-                  child: Row(
-                    children: [
-                      Expanded(
-                          child: Container(
-                              // height: 80,
-                              child: formatDayNathachathirambox(
-                                  'assets/panjangam/thithi.png',
-                                  'திதி',
-                                  offlinePanchangam!.info!.tithi.toString()))),
-                      VerticalDivider(
-                        color: AppColor.colorbordercolor,
-                        width: 1,
-                        thickness: 1,
+                          // height: 50,
+                          child: formatDayNathachathirambox(
+                            'assets/panjangam/thithi.png',
+                            'கரணன்',
+                            dailyInfo!.karanan!.toString(),
+                          ),
+                        ),
                       ),
-                      Expanded(
-                          child: Container(
-                        // height: 115,
-
-                        child: formatDayNathachathirambox(
-                            'assets/panjangam/star.png',
-                            'நட்சத்திரம்',
-                            dailyInfo!.starDetails.toString()),
-                      )),
                     ],
                   ),
                 ),
-
                 dashBoardDivider(),
                 IntrinsicHeight(
                   child: Row(
                     children: [
                       Expanded(
-                          child: Container(
-                              // height: 115,
-                              child: formatDayNathachathirambox(
-                                  'assets/panjangam/santhirahtamam.png',
-                                  'நாமயோகம்',
-                                  dailyInfo!.namyogam.toString()))),
+                        child: Container(
+                          // height: 80,
+                          child: formatDayNathachathirambox(
+                            'assets/panjangam/thithi.png',
+                            'திதி',
+                            offlinePanchangam!.info!.tithi.toString(),
+                          ),
+                        ),
+                      ),
                       VerticalDivider(
                         color: AppColor.colorbordercolor,
                         width: 1,
@@ -1502,12 +1610,46 @@ class _PanjangamPageState extends State<PanjangamPage>
                       ),
                       Expanded(
                         child: Container(
-                            // height: 115,
+                          // height: 115,
+                          child: formatDayNathachathirambox(
+                            'assets/panjangam/star.png',
+                            'நட்சத்திரம்',
+                            dailyInfo!.starDetails.toString(),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
 
-                            child: formatDayNathachathirambox(
-                                'assets/panjangam/santhirahtamam.png',
-                                'கரணம்',
-                                dailyInfo!.karanamDetails.toString())),
+                dashBoardDivider(),
+                IntrinsicHeight(
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Container(
+                          // height: 115,
+                          child: formatDayNathachathirambox(
+                            'assets/panjangam/santhirahtamam.png',
+                            'நாமயோகம்',
+                            dailyInfo!.namyogam.toString(),
+                          ),
+                        ),
+                      ),
+                      VerticalDivider(
+                        color: AppColor.colorbordercolor,
+                        width: 1,
+                        thickness: 1,
+                      ),
+                      Expanded(
+                        child: Container(
+                          // height: 115,
+                          child: formatDayNathachathirambox(
+                            'assets/panjangam/santhirahtamam.png',
+                            'கரணம்',
+                            dailyInfo!.karanamDetails.toString(),
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -1517,42 +1659,51 @@ class _PanjangamPageState extends State<PanjangamPage>
                   child: Row(
                     children: [
                       Expanded(
-                          child: Container(
-                              // height: 115,
-                              decoration: const BoxDecoration(
-                                border: Border(
-                                  right: BorderSide(
-                                      color: AppColor.colorbordercolor,
-                                      width: 0.5),
-                                ),
+                        child: Container(
+                          // height: 115,
+                          decoration: const BoxDecoration(
+                            border: Border(
+                              right: BorderSide(
+                                color: AppColor.colorbordercolor,
+                                width: 0.5,
                               ),
-                              child: formatDayNathachathirambox(
-                                  'assets/panjangam/santhirahtamam.png',
-                                  'அமிர்தாதி யோகம்',
-                                  dailyInfo!.amirthathiyogam.toString()))),
+                            ),
+                          ),
+                          child: formatDayNathachathirambox(
+                            'assets/panjangam/santhirahtamam.png',
+                            'அமிர்தாதி யோகம்',
+                            dailyInfo!.amirthathiyogam.toString(),
+                          ),
+                        ),
+                      ),
                       VerticalDivider(
                         color: AppColor.colorbordercolor,
                         width: 1,
                         thickness: 1,
                       ),
                       Expanded(
-                          child: Container(
-                        child: formatDayNathachathirambox(
+                        child: Container(
+                          child: formatDayNathachathirambox(
                             'assets/panjangam/santhirahtamam.png',
                             'நேத்திரம்',
-                            dailyInfo!.nethiram.toString()),
-                      ))
+                            dailyInfo!.nethiram.toString(),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
                 dashBoardDivider(),
                 Container(
-                    padding: EdgeInsets.symmetric(vertical: 5.0),
-                    child: Center(
-                        child: formatDayNathachathirambox(
-                            'assets/panjangam/santhirahtamam.png',
-                            'ஜீவன்',
-                            dailyInfo!.jeevan.toString()))),
+                  padding: EdgeInsets.symmetric(vertical: 5.0),
+                  child: Center(
+                    child: formatDayNathachathirambox(
+                      'assets/panjangam/santhirahtamam.png',
+                      'ஜீவன்',
+                      dailyInfo!.jeevan.toString(),
+                    ),
+                  ),
+                ),
                 const SizedBox(width: 12),
               ],
             ),
@@ -1573,9 +1724,10 @@ class _PanjangamPageState extends State<PanjangamPage>
           appText(
             text: title,
             style: GoogleFonts.anekTamil(
-                color: Color(0xFFC55255),
-                fontSize: 14,
-                fontWeight: FontWeight.w600),
+              color: Color(0xFFC55255),
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           SizedBox(height: 3),
           Text(
@@ -1598,15 +1750,16 @@ class _PanjangamPageState extends State<PanjangamPage>
   dashBoardDivider() {
     return Row(
       children: List.generate(
-          150 ~/ 2,
-          (index) => Expanded(
-                child: Container(
-                  color: index % 2 == 0
-                      ? Colors.transparent
-                      : AppColor.colorbordercolor,
-                  height: 1,
-                ),
-              )),
+        150 ~/ 2,
+        (index) => Expanded(
+          child: Container(
+            color: index % 2 == 0
+                ? Colors.transparent
+                : AppColor.colorbordercolor,
+            height: 1,
+          ),
+        ),
+      ),
     );
   }
 
@@ -1634,18 +1787,20 @@ class _PanjangamPageState extends State<PanjangamPage>
                           color: AppColor.headerBar,
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Column(
-                            children: [
-                              Text(
-                                "சந்திராஷ்டமம் ராசி",
-                                style: AppStyle.txtFieldHeader
-                                    .copyWith(color: AppColor.colorBlack),
-                              ),
-                            ],
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "சந்திராஷ்டமம் ராசி",
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.colorBlack,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                       IntrinsicHeight(
                         child: Row(
@@ -1655,14 +1810,16 @@ class _PanjangamPageState extends State<PanjangamPage>
                             Expanded(
                               flex: 3,
                               child: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 10),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 10,
+                                ),
                                 child: Text(
                                   textAlign: TextAlign.center,
                                   offlienChandrastamamRasi!.rashiName
                                       .toString(),
-                                  style: AppStyle.txtFieldHeader
-                                      .copyWith(color: AppColor.prPurple),
+                                  style: AppStyle.txtFieldHeader.copyWith(
+                                    color: AppColor.prPurple,
+                                  ),
                                 ),
                               ),
                             ),
@@ -1673,28 +1830,26 @@ class _PanjangamPageState extends State<PanjangamPage>
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const SizedBox(
-                                    height: 10,
-                                  ),
+                                  const SizedBox(height: 10),
                                   Padding(
                                     padding: const EdgeInsets.all(5),
                                     child: Text(
-                                        "${offlienChandrastamamRasi!.startDate},${offlienChandrastamamRasi!.startTime}",
-                                        style: AppStyle.txtFieldValue),
+                                      "${offlienChandrastamamRasi!.startDate},${offlienChandrastamamRasi!.startTime}",
+                                      style: AppStyle.txtFieldValue,
+                                    ),
                                   ),
                                   const Divider(),
                                   Padding(
                                     padding: const EdgeInsets.all(5),
                                     child: Text(
-                                        "${offlienChandrastamamRasi!.endDate},${offlienChandrastamamRasi!.endTime}",
-                                        style: AppStyle.txtFieldValue),
+                                      "${offlienChandrastamamRasi!.endDate},${offlienChandrastamamRasi!.endTime}",
+                                      style: AppStyle.txtFieldValue,
+                                    ),
                                   ),
-                                  const SizedBox(
-                                    height: 10,
-                                  ),
+                                  const SizedBox(height: 10),
                                 ],
                               ),
-                            )
+                            ),
                           ],
                         ),
                       ),
@@ -1712,8 +1867,9 @@ class _PanjangamPageState extends State<PanjangamPage>
         ? Container(
             margin: const EdgeInsets.only(left: 10, right: 10, bottom: 10),
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(width: 1, color: AppColor.colorbordercolor)),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(width: 1, color: AppColor.colorbordercolor),
+            ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -1730,37 +1886,39 @@ class _PanjangamPageState extends State<PanjangamPage>
                           color: AppColor.calenderprimay,
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 5.0),
-                          child: Column(
-                            children: [
-                              Text(
-                                "சந்திராஷ்டமம்",
-                                style: GoogleFonts.anekTamil(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 5.0),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "சந்திராஷ்டமம்",
+                                  style: GoogleFonts.anekTamil(
                                     fontWeight: FontWeight.w600,
-                                    color: AppColor.colorWhite),
-                              ),
-                            ],
+                                    color: AppColor.colorWhite,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                       Padding(
                         padding: const EdgeInsets.all(5.0),
                         child: Container(
                           child: Text(
                             textAlign: TextAlign.center,
-                            offlineChandrastamamList[0]
-                                .details
+                            offlineChandrastamamList[0].details
                                 .toString()
                                 .replaceAll(RegExp(r','), '')
                                 .trim(),
                             style: GoogleFonts.anekTamil(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 14,
-                                color: AppColor.colortextcolor),
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                              color: AppColor.colortextcolor,
+                            ),
                           ),
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),
@@ -1775,9 +1933,7 @@ class _PanjangamPageState extends State<PanjangamPage>
       margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
       decoration: BoxDecoration(
         border: Border.all(color: AppColor.colorbordercolor, width: 1),
-        borderRadius: BorderRadius.all(
-          Radius.circular(10),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(10)),
       ),
       child: Column(
         children: [
@@ -1790,18 +1946,20 @@ class _PanjangamPageState extends State<PanjangamPage>
               color: AppColor.calenderprimay,
             ),
             child: Center(
-                child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
-              child: Column(
-                children: [
-                  Text(
-                    "இன்றைய ராசிபலன்",
-                    style: AppStyle.txtFieldHeader
-                        .copyWith(color: AppColor.colorwhite),
-                  ),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Column(
+                  children: [
+                    Text(
+                      "இன்றைய ராசிபலன்",
+                      style: AppStyle.txtFieldHeader.copyWith(
+                        color: AppColor.colorwhite,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            )),
+            ),
           ),
           Column(
             children: [
@@ -1809,14 +1967,18 @@ class _PanjangamPageState extends State<PanjangamPage>
                 children: [
                   Expanded(child: formatRasiPalanview(offlineRasiDailyList[0])),
                   Expanded(
-                      child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                  color: AppColor.colorbordercolor, width: 1),
-                            ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          left: BorderSide(
+                            color: AppColor.colorbordercolor,
+                            width: 1,
                           ),
-                          child: formatRasiPalanview(offlineRasiDailyList[1]))),
+                        ),
+                      ),
+                      child: formatRasiPalanview(offlineRasiDailyList[1]),
+                    ),
+                  ),
                 ],
               ),
               dashBoardDivider(),
@@ -1825,14 +1987,18 @@ class _PanjangamPageState extends State<PanjangamPage>
                 children: [
                   Expanded(child: formatRasiPalanview(offlineRasiDailyList[2])),
                   Expanded(
-                      child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                  color: AppColor.colorbordercolor, width: 1),
-                            ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          left: BorderSide(
+                            color: AppColor.colorbordercolor,
+                            width: 1,
                           ),
-                          child: formatRasiPalanview(offlineRasiDailyList[3]))),
+                        ),
+                      ),
+                      child: formatRasiPalanview(offlineRasiDailyList[3]),
+                    ),
+                  ),
                 ],
               ),
               dashBoardDivider(),
@@ -1840,14 +2006,18 @@ class _PanjangamPageState extends State<PanjangamPage>
                 children: [
                   Expanded(child: formatRasiPalanview(offlineRasiDailyList[4])),
                   Expanded(
-                      child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                  color: AppColor.colorbordercolor, width: 1),
-                            ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          left: BorderSide(
+                            color: AppColor.colorbordercolor,
+                            width: 1,
                           ),
-                          child: formatRasiPalanview(offlineRasiDailyList[5]))),
+                        ),
+                      ),
+                      child: formatRasiPalanview(offlineRasiDailyList[5]),
+                    ),
+                  ),
                 ],
               ),
               dashBoardDivider(),
@@ -1855,14 +2025,18 @@ class _PanjangamPageState extends State<PanjangamPage>
                 children: [
                   Expanded(child: formatRasiPalanview(offlineRasiDailyList[6])),
                   Expanded(
-                      child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                  color: AppColor.colorbordercolor, width: 1),
-                            ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          left: BorderSide(
+                            color: AppColor.colorbordercolor,
+                            width: 1,
                           ),
-                          child: formatRasiPalanview(offlineRasiDailyList[7]))),
+                        ),
+                      ),
+                      child: formatRasiPalanview(offlineRasiDailyList[7]),
+                    ),
+                  ),
                 ],
               ),
               dashBoardDivider(),
@@ -1870,35 +2044,43 @@ class _PanjangamPageState extends State<PanjangamPage>
                 children: [
                   Expanded(child: formatRasiPalanview(offlineRasiDailyList[8])),
                   Expanded(
-                      child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                  color: AppColor.colorbordercolor, width: 1),
-                            ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          left: BorderSide(
+                            color: AppColor.colorbordercolor,
+                            width: 1,
                           ),
-                          child: formatRasiPalanview(offlineRasiDailyList[9]))),
+                        ),
+                      ),
+                      child: formatRasiPalanview(offlineRasiDailyList[9]),
+                    ),
+                  ),
                 ],
               ),
               dashBoardDivider(),
               Row(
                 children: [
                   Expanded(
-                      child: formatRasiPalanview(offlineRasiDailyList[10])),
+                    child: formatRasiPalanview(offlineRasiDailyList[10]),
+                  ),
                   Expanded(
-                      child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                  color: AppColor.colorbordercolor, width: 1),
-                            ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          left: BorderSide(
+                            color: AppColor.colorbordercolor,
+                            width: 1,
                           ),
-                          child:
-                              formatRasiPalanview(offlineRasiDailyList[11]))),
+                        ),
+                      ),
+                      child: formatRasiPalanview(offlineRasiDailyList[11]),
+                    ),
+                  ),
                 ],
               ),
             ],
-          )
+          ),
         ],
       ),
     );
@@ -1907,31 +2089,36 @@ class _PanjangamPageState extends State<PanjangamPage>
   formatRasiPalanview(RasiDailyData item) {
     return Container(
       padding: EdgeInsets.only(top: 5, bottom: 5),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        // Image.asset(rasiImages[index], width: 25, height: 25),
-        SizedBox(width: 5),
-        Expanded(
-          flex: 5,
-          child: Text(
-            item.name.toString(),
-            style: GoogleFonts.anekTamil(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          // Image.asset(rasiImages[index], width: 25, height: 25),
+          SizedBox(width: 5),
+          Expanded(
+            flex: 5,
+            child: Text(
+              item.name.toString(),
+              style: GoogleFonts.anekTamil(
                 fontSize: 12,
                 color: AppColor.colortextcolor,
-                fontWeight: FontWeight.w600),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
-        ),
-        Expanded(flex: 1, child: Text("-")),
-        Expanded(
-          flex: 5,
-          child: Text(
-            item.info.toString(),
-            style: GoogleFonts.anekTamil(
+          Expanded(flex: 1, child: Text("-")),
+          Expanded(
+            flex: 5,
+            child: Text(
+              item.info.toString(),
+              style: GoogleFonts.anekTamil(
                 color: AppColor.colortextcolor,
                 fontSize: 12,
-                fontWeight: FontWeight.w500),
+                fontWeight: FontWeight.w500,
+              ),
+            ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 
@@ -1943,10 +2130,7 @@ class _PanjangamPageState extends State<PanjangamPage>
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
               gradient: LinearGradient(
-                colors: [
-                  Color(0xFFFFA585),
-                  Color(0xFFFFEDA0),
-                ],
+                colors: [Color(0xFFFFA585), Color(0xFFFFEDA0)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -1955,9 +2139,10 @@ class _PanjangamPageState extends State<PanjangamPage>
             child: Column(
               children: [
                 appText(
-                    text: dailyInfo!.subDays,
-                    textAlign: TextAlign.center,
-                    style: AppStyle.txtFieldHeader.copyWith(fontSize: 12)),
+                  text: dailyInfo!.subDays,
+                  textAlign: TextAlign.center,
+                  style: AppStyle.txtFieldHeader.copyWith(fontSize: 12),
+                ),
               ],
             ),
           )
@@ -1975,9 +2160,7 @@ class _PanjangamPageState extends State<PanjangamPage>
           loadContainer3(),
           loadContainer4(),
           loadcontainerhora(),
-          SizedBox(
-            height: 10,
-          ),
+          SizedBox(height: 10),
           loadcontainergpanjangam(),
           // loadContainer8(),
 
@@ -1990,7 +2173,7 @@ class _PanjangamPageState extends State<PanjangamPage>
           //     offlinePanchangamInfo!.tdate.toString()),
           // loadContainer9(),
           SizedBox(height: 25),
-        ]
+        ],
       ],
     );
   }
@@ -2017,18 +2200,14 @@ class _PanjangamPageState extends State<PanjangamPage>
             alignment: Alignment.center,
             child: appText(
               text: 'கௌரி பஞ்சாங்கம்',
-              style:
-                  AppStyle.txtFieldHeader.copyWith(color: AppColor.colorWhite),
+              style: AppStyle.txtFieldHeader.copyWith(
+                color: AppColor.colorWhite,
+              ),
             ),
           ),
 
           /// DAY / NIGHT HEADER
-          Row(
-            children: [
-              formattitle('காலை'),
-              formattitle('இரவு'),
-            ],
-          ),
+          Row(children: [formattitle('காலை'), formattitle('இரவு')]),
 
           /// CONTENT
           Row(
@@ -2045,13 +2224,21 @@ class _PanjangamPageState extends State<PanjangamPage>
                     return Container(
                       height: 70,
                       decoration: BoxDecoration(
-                          border: Border(
-                              right: BorderSide(
-                                  width: 1, color: AppColor.colorbordercolor),
-                              left: BorderSide(
-                                  width: 1, color: AppColor.colorbordercolor),
-                              bottom: BorderSide(
-                                  width: 1, color: AppColor.colorbordercolor))),
+                        border: Border(
+                          right: BorderSide(
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
+                          left: BorderSide(
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
+                          bottom: BorderSide(
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
+                        ),
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -2064,7 +2251,7 @@ class _PanjangamPageState extends State<PanjangamPage>
                               fontWeight: FontWeight.w400,
                               color: AppColor.colortextcolor,
                             ),
-                          )
+                          ),
                         ],
                       ),
                     );
@@ -2082,13 +2269,21 @@ class _PanjangamPageState extends State<PanjangamPage>
                     return Container(
                       height: 70,
                       decoration: BoxDecoration(
-                          border: Border(
-                              right: BorderSide(
-                                  width: 1, color: AppColor.colorbordercolor),
-                              left: BorderSide(
-                                  width: 1, color: AppColor.colorbordercolor),
-                              bottom: BorderSide(
-                                  width: 1, color: AppColor.colorbordercolor))),
+                        border: Border(
+                          right: BorderSide(
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
+                          left: BorderSide(
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
+                          bottom: BorderSide(
+                            width: 1,
+                            color: AppColor.colorbordercolor,
+                          ),
+                        ),
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -2101,7 +2296,7 @@ class _PanjangamPageState extends State<PanjangamPage>
                               fontWeight: FontWeight.w400,
                               color: AppColor.colortextcolor,
                             ),
-                          )
+                          ),
                         ],
                       ),
                     );
@@ -2110,6 +2305,30 @@ class _PanjangamPageState extends State<PanjangamPage>
               ),
             ],
           ),
+          if (_isBannerAdReady && _bannerAd != null)
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: AppColor.colorbordercolor, width: 1),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.06),
+                    blurRadius: 5,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Center(
+                child: SizedBox(
+                  width: _bannerAd!.size.width.toDouble(),
+                  height: _bannerAd!.size.height.toDouble(),
+                  child: AdWidget(ad: _bannerAd!),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -2137,18 +2356,14 @@ class _PanjangamPageState extends State<PanjangamPage>
                   alignment: Alignment.center,
                   child: appText(
                     text: 'ஹோரை',
-                    style: AppStyle.txtFieldHeader
-                        .copyWith(color: AppColor.colorWhite),
+                    style: AppStyle.txtFieldHeader.copyWith(
+                      color: AppColor.colorWhite,
+                    ),
                   ),
                 ),
 
                 /// DAY / NIGHT HEADER
-                Row(
-                  children: [
-                    formattitle('காலை'),
-                    formattitle('இரவு'),
-                  ],
-                ),
+                Row(children: [formattitle('காலை'), formattitle('இரவு')]),
 
                 /// CONTENT
                 Row(
@@ -2165,16 +2380,21 @@ class _PanjangamPageState extends State<PanjangamPage>
                           return Container(
                             height: 70,
                             decoration: BoxDecoration(
-                                border: Border(
-                                    right: BorderSide(
-                                        width: 1,
-                                        color: AppColor.colorbordercolor),
-                                    left: BorderSide(
-                                        width: 1,
-                                        color: AppColor.colorbordercolor),
-                                    bottom: BorderSide(
-                                        width: 1,
-                                        color: AppColor.colorbordercolor))),
+                              border: Border(
+                                right: BorderSide(
+                                  width: 1,
+                                  color: AppColor.colorbordercolor,
+                                ),
+                                left: BorderSide(
+                                  width: 1,
+                                  color: AppColor.colorbordercolor,
+                                ),
+                                bottom: BorderSide(
+                                  width: 1,
+                                  color: AppColor.colorbordercolor,
+                                ),
+                              ),
+                            ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -2187,7 +2407,7 @@ class _PanjangamPageState extends State<PanjangamPage>
                                     fontWeight: FontWeight.w400,
                                     color: AppColor.colortextcolor,
                                   ),
-                                )
+                                ),
                               ],
                             ),
                           );
@@ -2205,16 +2425,21 @@ class _PanjangamPageState extends State<PanjangamPage>
                           return Container(
                             height: 70,
                             decoration: BoxDecoration(
-                                border: Border(
-                                    right: BorderSide(
-                                        width: 1,
-                                        color: AppColor.colorbordercolor),
-                                    left: BorderSide(
-                                        width: 1,
-                                        color: AppColor.colorbordercolor),
-                                    bottom: BorderSide(
-                                        width: 1,
-                                        color: AppColor.colorbordercolor))),
+                              border: Border(
+                                right: BorderSide(
+                                  width: 1,
+                                  color: AppColor.colorbordercolor,
+                                ),
+                                left: BorderSide(
+                                  width: 1,
+                                  color: AppColor.colorbordercolor,
+                                ),
+                                bottom: BorderSide(
+                                  width: 1,
+                                  color: AppColor.colorbordercolor,
+                                ),
+                              ),
+                            ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -2227,7 +2452,7 @@ class _PanjangamPageState extends State<PanjangamPage>
                                     fontWeight: FontWeight.w400,
                                     color: AppColor.colortextcolor,
                                   ),
-                                )
+                                ),
                               ],
                             ),
                           );
@@ -2238,7 +2463,7 @@ class _PanjangamPageState extends State<PanjangamPage>
                 ),
               ],
             ),
-          )
+          ),
         ],
       ],
     );
@@ -2423,32 +2648,37 @@ class _PanjangamPageState extends State<PanjangamPage>
     screenshotController!
         .capture(delay: const Duration(milliseconds: 10))
         .then((capturedImage) async {
-      String appName = 'மக்கள் நாட்காட்டி மூலம் பகிரப்பட்டது';
-      String baseURL =
-          'http://play.google.com/store/apps/details?id=com.makkal.calendar';
-      try {
-        Uint8List? capturedImage = await screenshotController.capture(
-          delay: const Duration(milliseconds: 10),
-        );
+          String appName = 'மக்கள் நாட்காட்டி மூலம் பகிரப்பட்டது';
+          String baseURL =
+              'http://play.google.com/store/apps/details?id=com.makkal.calendar';
+          try {
+            Uint8List? capturedImage = await screenshotController.capture(
+              delay: const Duration(milliseconds: 10),
+            );
 
-        if (capturedImage != null) {
-          final directory = await getTemporaryDirectory();
-          final imagePath =
-              await File('${directory.path}/captured_widget.png').create();
-          await imagePath.writeAsBytes(capturedImage);
+            if (capturedImage != null) {
+              final directory = await getTemporaryDirectory();
+              final imagePath = await File(
+                '${directory.path}/captured_widget.png',
+              ).create();
+              await imagePath.writeAsBytes(capturedImage);
 
-          setState(() {
-            isShareLoading = false;
-          });
-          Share.shareXFiles([XFile(imagePath.path, mimeType: 'image/png')],
-              text: '$appName\n$baseURL', subject: 'மக்கள் நாட்காட்டி');
-        }
-      } catch (e) {
-        print("Error capturing image: $e");
-      }
-    }).catchError((onError) {
-      print(onError);
-    });
+              setState(() {
+                isShareLoading = false;
+              });
+              Share.shareXFiles(
+                [XFile(imagePath.path, mimeType: 'image/png')],
+                text: '$appName\n$baseURL',
+                subject: 'மக்கள் நாட்காட்டி',
+              );
+            }
+          } catch (e) {
+            print("Error capturing image: $e");
+          }
+        })
+        .catchError((onError) {
+          print(onError);
+        });
   }
 
   Future<String?> showBottomSheetCalendar({required context}) async {
@@ -2469,16 +2699,25 @@ class _PanjangamPageState extends State<PanjangamPage>
             initialPage: Constants.currentMonthIndex,
           ),
           selectedDate: selectedDate,
-          onSelectDate: (BuildContext context, String returnDate,
-              List<SpecialDay> specialDay) {
-            setState(() {
-              toast(returnDate);
-              selectedDate = returnDate;
-              Navigator.of(context).pop();
-            });
-          },
-          onMonthChange: (BuildContext context, int month, String monthName,
-              String year) {},
+          onSelectDate:
+              (
+                BuildContext context,
+                String returnDate,
+                List<SpecialDay> specialDay,
+              ) {
+                setState(() {
+                  toast(returnDate);
+                  selectedDate = returnDate;
+                  Navigator.of(context).pop();
+                });
+              },
+          onMonthChange:
+              (
+                BuildContext context,
+                int month,
+                String monthName,
+                String year,
+              ) {},
         );
       },
     );
@@ -2518,92 +2757,96 @@ class _PanjangamPageState extends State<PanjangamPage>
         navigatePush(context, InfoNotificationListScreen(type: subMenu.id));
       },
       child: Container(
-          width: (MediaQuery.of(context).size.width - 50) / subMenu.len,
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(5),
-              gradient: LinearGradient(
-                colors: [
-                  listStartColors[subMenu.color],
-                  listEndColors[subMenu.color]
-                ],
-              ),
-              boxShadow: const [
-                BoxShadow(
-                  color: Colors.grey,
-                  offset: Offset(
-                    1.0,
-                    1.0,
-                  ),
-                  blurRadius: 0.5,
-                  spreadRadius: 0.0,
-                )
-              ]),
-          child: Row(
-            spacing: 10,
-            children: [
-              Container(
-                margin: EdgeInsets.all(5),
-                height: 40,
-                width: 40,
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: listInnerColors[subMenu.color]),
-                child: Container(
-                    padding: EdgeInsets.all(2),
-                    child: Image.asset(subMenu.icon)),
-              ),
-              Text(subMenu.name,
-                  textAlign: TextAlign.center,
-                  style: AppStyle.txtFieldHeader.copyWith(fontSize: 14)),
+        width: (MediaQuery.of(context).size.width - 50) / subMenu.len,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(5),
+          gradient: LinearGradient(
+            colors: [
+              listStartColors[subMenu.color],
+              listEndColors[subMenu.color],
             ],
-          )),
+          ),
+          boxShadow: const [
+            BoxShadow(
+              color: Colors.grey,
+              offset: Offset(1.0, 1.0),
+              blurRadius: 0.5,
+              spreadRadius: 0.0,
+            ),
+          ],
+        ),
+        child: Row(
+          spacing: 10,
+          children: [
+            Container(
+              margin: EdgeInsets.all(5),
+              height: 40,
+              width: 40,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                color: listInnerColors[subMenu.color],
+              ),
+              child: Container(
+                padding: EdgeInsets.all(2),
+                child: Image.asset(subMenu.icon),
+              ),
+            ),
+            Text(
+              subMenu.name,
+              textAlign: TextAlign.center,
+              style: AppStyle.txtFieldHeader.copyWith(fontSize: 14),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   formatTopButtons(buttonName, String icon, startColor, endColor) {
     return Container(
-        height: 50,
-        padding: EdgeInsets.only(right: 5),
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(5),
-            gradient: LinearGradient(
-              colors: [startColor, endColor],
+      height: 50,
+      padding: EdgeInsets.only(right: 5),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(5),
+        gradient: LinearGradient(colors: [startColor, endColor]),
+        boxShadow: const [
+          BoxShadow(
+            color: Colors.grey,
+            offset: Offset(1.0, 1.0),
+            blurRadius: 0.5,
+            spreadRadius: 0.0,
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          if (icon != "")
+            Container(
+              margin: EdgeInsets.all(5),
+              padding: EdgeInsets.all(5),
+              height: 40,
+              width: 40,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                color: const Color(0x80FFFFFF),
+              ),
+              child: Image.asset(icon, height: 30, width: 30),
             ),
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.grey,
-                offset: Offset(
-                  1.0,
-                  1.0,
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 5.0),
+              child: appText(
+                text: buttonName,
+                style: AppStyle.txtFieldHeader.copyWith(
+                  fontSize: 13,
+                  color: AppColor.colorLightBlack,
                 ),
-                blurRadius: 0.5,
-                spreadRadius: 0.0,
-              )
-            ]),
-        child: Row(
-          children: [
-            if (icon != "")
-              Container(
-                margin: EdgeInsets.all(5),
-                padding: EdgeInsets.all(5),
-                height: 40,
-                width: 40,
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: const Color(0x80FFFFFF)),
-                child: Image.asset(icon, height: 30, width: 30),
-              ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(left: 5.0),
-                child: appText(
-                    text: buttonName,
-                    style: AppStyle.txtFieldHeader.copyWith(
-                        fontSize: 13, color: AppColor.colorLightBlack)),
               ),
             ),
-          ],
-        ));
+          ),
+        ],
+      ),
+    );
   }
 
   // final ScreenshotController screenshotController = ScreenshotController();
@@ -2672,7 +2915,8 @@ class _PanjangamPageState extends State<PanjangamPage>
       final file = File('${directory.path}/makkal_calendar.png');
       await file.writeAsBytes(image);
 
-      const text = 'மக்கள் நாட்காட்டி மூலம் பகிரப்பட்டது\n'
+      const text =
+          'மக்கள் நாட்காட்டி மூலம் பகிரப்பட்டது\n'
           'https://play.google.com/store/apps/details?id=com.makkal.calendar';
 
       await Share.shareXFiles(
@@ -2712,17 +2956,15 @@ class _PanjangamPageState extends State<PanjangamPage>
         children: [
           Row(
             children: [
-              Image.asset(
-                AppImage.lookitmklogo,
-                height: 40,
-              ),
+              Image.asset(AppImage.lookitmklogo, height: 40),
               Text(
                 "மக்கள் நாட்காட்டி",
                 style: GoogleFonts.anekTamil(
-                    fontSize: 20,
-                    color: AppColor.colorBlack,
-                    fontWeight: FontWeight.w600),
-              )
+                  fontSize: 20,
+                  color: AppColor.colorBlack,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -2730,134 +2972,142 @@ class _PanjangamPageState extends State<PanjangamPage>
             margin: const EdgeInsets.symmetric(horizontal: 10),
             padding: const EdgeInsets.symmetric(vertical: 5),
             decoration: BoxDecoration(
-                color: AppColor.calenderprimay,
-                borderRadius: const BorderRadius.all(Radius.circular(10))),
+              color: AppColor.calenderprimay,
+              borderRadius: const BorderRadius.all(Radius.circular(10)),
+            ),
             width: double.maxFinite,
             child: Row(
               children: [
                 const SizedBox(width: 10),
                 Expanded(
-                    child: (offlineHomedates == null)
-                        ? Container()
-                        : Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              if (!_isDateLoading) ...[
-                                Container(
-                                  // color: Colors.blue,
-                                  width: double.maxFinite,
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          Text(
-                                            '${offlineHomedates?.engMonth} - ${offlineHomedates?.tamilWeekDay}',
-                                            textAlign: TextAlign.center,
-                                            style: GoogleFonts.anekTamil(
-                                                color: AppColor.colorwhite,
-                                                fontSize: 13,
-                                                fontWeight: FontWeight.w500),
-                                          ),
-                                          // SizedBox(width: 5),
-                                        ],
-                                      ),
-                                      Container(
-                                        width: 2,
-                                        height: 10,
-                                        color: Color(0XFF219EBC),
-                                        margin: EdgeInsetsDirectional.symmetric(
-                                            horizontal: 5),
-                                      ),
-                                      Row(
-                                        children: [
-                                          Text(
-                                            '${offlinePanchangamInfo!.tyear}, ${offlinePanchangamInfo!.tdate}, ${offlinePanchangamInfo!.tmonth}',
-                                            // textAlign: TextAlign.center,
-                                            style: GoogleFonts.anekTamil(
-                                                color: AppColor.colorwhite,
-                                                fontSize: 13,
-                                                fontWeight: FontWeight.w500),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
+                  child: (offlineHomedates == null)
+                      ? Container()
+                      : Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            if (!_isDateLoading) ...[
                               Container(
+                                // color: Colors.blue,
+                                width: double.maxFinite,
                                 child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
+                                  mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    InkWell(
-                                      onTap: () {
-                                        setState(() {
-                                          selectedDate =
-                                              AppDateUtils.getSub1Date(
-                                                  selectedDate);
-                                          loadOfflineDateWiseHomeInfo(
-                                              date: selectedDate);
-                                        });
-                                      },
-                                      child: Container(
-                                        child: Center(
-                                          child: Image.asset(
-                                            'assets/images/calenderimage/leftsidearrow.png',
-                                            height: 30,
-                                            width: 30,
-                                            // color: AppColor.colorwhite,
+                                    Row(
+                                      children: [
+                                        Text(
+                                          '${offlineHomedates?.engMonth} - ${offlineHomedates?.tamilWeekDay}',
+                                          textAlign: TextAlign.center,
+                                          style: GoogleFonts.anekTamil(
+                                            color: AppColor.colorwhite,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w500,
                                           ),
                                         ),
+                                        // SizedBox(width: 5),
+                                      ],
+                                    ),
+                                    Container(
+                                      width: 2,
+                                      height: 10,
+                                      color: Color(0XFF219EBC),
+                                      margin: EdgeInsetsDirectional.symmetric(
+                                        horizontal: 5,
                                       ),
                                     ),
-                                    Text(
-                                      AppDateUtils.formatDateFromString(
-                                          selectedDate,
-                                          AppDateUtils.DatePattern9),
-                                      style: GoogleFonts.poppins(
-                                        color: AppColor.colorsecondarytexttext,
-                                        fontSize: 35,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
-                                    InkWell(
-                                      onTap: () {
-                                        setState(() {
-                                          selectedDate =
-                                              AppDateUtils.getAdd1Date(
-                                                  selectedDate);
-                                          loadOfflineDateWiseHomeInfo(
-                                              date: selectedDate);
-                                        });
-                                      },
-                                      child: Container(
-                                        child: Center(
-                                          child: Image.asset(
-                                            'assets/images/calenderimage/rightsidearrow.png',
-                                            height: 30,
-                                            width: 30,
-                                            // color: AppColor.colorwhite,
+                                    Row(
+                                      children: [
+                                        Text(
+                                          '${offlinePanchangamInfo!.tyear}, ${offlinePanchangamInfo!.tdate}, ${offlinePanchangamInfo!.tmonth}',
+                                          // textAlign: TextAlign.center,
+                                          style: GoogleFonts.anekTamil(
+                                            color: AppColor.colorwhite,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w500,
                                           ),
                                         ),
-                                      ),
+                                      ],
                                     ),
                                   ],
                                 ),
                               ),
-                              if (!_isDateLoading) ...[
-                                appText(
-                                  text: '${dailyInfo!.dayDetails}',
-                                  textAlign: TextAlign.center,
-                                  style: GoogleFonts.anekTamil(
-                                    color: AppColor.colorwhite,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                )
-                              ],
                             ],
-                          )),
+                            Container(
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                children: [
+                                  InkWell(
+                                    onTap: () {
+                                      setState(() {
+                                        selectedDate = AppDateUtils.getSub1Date(
+                                          selectedDate,
+                                        );
+                                        loadOfflineDateWiseHomeInfo(
+                                          date: selectedDate,
+                                        );
+                                      });
+                                    },
+                                    child: Container(
+                                      child: Center(
+                                        child: Image.asset(
+                                          'assets/images/calenderimage/leftsidearrow.png',
+                                          height: 30,
+                                          width: 30,
+                                          // color: AppColor.colorwhite,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Text(
+                                    AppDateUtils.formatDateFromString(
+                                      selectedDate,
+                                      AppDateUtils.DatePattern9,
+                                    ),
+                                    style: GoogleFonts.poppins(
+                                      color: AppColor.colorsecondarytexttext,
+                                      fontSize: 35,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  InkWell(
+                                    onTap: () {
+                                      setState(() {
+                                        selectedDate = AppDateUtils.getAdd1Date(
+                                          selectedDate,
+                                        );
+                                        loadOfflineDateWiseHomeInfo(
+                                          date: selectedDate,
+                                        );
+                                      });
+                                    },
+                                    child: Container(
+                                      child: Center(
+                                        child: Image.asset(
+                                          'assets/images/calenderimage/rightsidearrow.png',
+                                          height: 30,
+                                          width: 30,
+                                          // color: AppColor.colorwhite,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            if (!_isDateLoading) ...[
+                              appText(
+                                text: '${dailyInfo!.dayDetails}',
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.anekTamil(
+                                  color: AppColor.colorwhite,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                ),
                 SizedBox(width: 10),
               ],
             ),
@@ -2890,53 +3140,73 @@ class _PanjangamPageState extends State<PanjangamPage>
               child: Stack(
                 children: [
                   Align(
-                      alignment: Alignment.topRight,
-                      child: Padding(
-                          padding: const EdgeInsets.only(top: 0, right: 0),
-                          child: InkWell(
-                            onTap: () {
-                              navigatePop(mainContext);
-                            },
-                            child: const Icon(Icons.cancel,
-                                size: 30, color: AppColor.colorRed),
-                          )))
+                    alignment: Alignment.topRight,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 0, right: 0),
+                      child: InkWell(
+                        onTap: () {
+                          navigatePop(mainContext);
+                        },
+                        child: const Icon(
+                          Icons.cancel,
+                          size: 30,
+                          color: AppColor.colorRed,
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
             appText(
-                text: "நாட்காட்டி",
-                style: AppStyle.textStyleSemiBold.copyWith(
-                    fontSize: 18, decoration: TextDecoration.underline)),
+              text: "நாட்காட்டி",
+              style: AppStyle.textStyleSemiBold.copyWith(
+                fontSize: 18,
+                decoration: TextDecoration.underline,
+              ),
+            ),
             SizedBox(height: 16),
             Container(
               margin: EdgeInsets.all(10),
               child: Column(
                 spacing: 10,
                 children: [
-                  buildGridViewLayout(menus(
+                  buildGridViewLayout(
+                    menus(
                       id: 'இன்றைய ராசி பலன்',
                       icon: 'assets/images/bottom_nat/img_rasi_palan.png',
                       name: 'இன்றைய ராசி பலன்',
                       color: 4,
-                      len: 1)),
-                  buildGridViewLayout(menus(
+                      len: 1,
+                    ),
+                  ),
+                  buildGridViewLayout(
+                    menus(
                       id: 'இன்றைய சிறப்பு',
                       icon: 'assets/images/bottom_nat/img_today_spl.png',
                       name: 'இன்றைய சிறப்பு',
                       color: 4,
-                      len: 1)),
-                  buildGridViewLayout(menus(
+                      len: 1,
+                    ),
+                  ),
+                  buildGridViewLayout(
+                    menus(
                       id: 'பரிகாரங்கள்',
                       icon: 'assets/images/bottom_nat/img_parikaram.png',
                       name: 'பரிகாரங்கள்',
                       color: 4,
-                      len: 1)),
-                  buildGridViewLayout(menus(
+                      len: 1,
+                    ),
+                  ),
+                  buildGridViewLayout(
+                    menus(
                       id: 'பலன்கள்',
                       icon: 'assets/images/bottom_nat/img_palankal.png',
                       name: 'பலன்கள்',
                       color: 4,
-                      len: 1)),
+                      len: 1,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -2967,7 +3237,10 @@ class _StickyHeaderDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
     return child;
   }
 
@@ -3001,15 +3274,20 @@ class menus {
   });
 
   factory menus.fromJson(Map<String, dynamic> json) => menus(
-        id: json["id"],
-        icon: json["icon"],
-        name: json["name"],
-        color: json["color"],
-        len: json["len"],
-      );
+    id: json["id"],
+    icon: json["icon"],
+    name: json["name"],
+    color: json["color"],
+    len: json["len"],
+  );
 
-  Map<String, dynamic> toJson() =>
-      {"id": id, "icon": icon, "name": name, "color": color, "len": len};
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "icon": icon,
+    "name": name,
+    "color": color,
+    "len": len,
+  };
 }
 
 class FourPanelCircleLayout extends StatelessWidget {
@@ -3091,9 +3369,7 @@ class FourPanelCircleLayout extends StatelessWidget {
                 shape: BoxShape.circle,
                 border: Border.all(color: Colors.blue, width: 3),
               ),
-              child: CustomPaint(
-                painter: HatchPainter(),
-              ),
+              child: CustomPaint(painter: HatchPainter()),
             ),
           ],
         ),
@@ -3122,11 +3398,7 @@ class FourPanelCircleLayout extends StatelessWidget {
         border: Border.all(color: Colors.blue, width: 2),
       ),
       child: Column(
-        children: [
-          buildCell(title),
-          buildCell(value1),
-          buildCell(value2),
-        ],
+        children: [buildCell(title), buildCell(value1), buildCell(value2)],
       ),
     );
   }
@@ -3136,14 +3408,9 @@ class FourPanelCircleLayout extends StatelessWidget {
       child: Container(
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(color: Colors.blue, width: 1),
-          ),
+          border: Border(bottom: BorderSide(color: Colors.blue, width: 1)),
         ),
-        child: Text(
-          text,
-          style: TextStyle(fontSize: 16, color: Colors.blue),
-        ),
+        child: Text(text, style: TextStyle(fontSize: 16, color: Colors.blue)),
       ),
     );
   }

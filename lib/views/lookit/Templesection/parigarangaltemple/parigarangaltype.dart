@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:makkalcalendar/admob/admob_helper.dart';
 import 'package:makkalcalendar/api_services/APIServices.dart';
 import 'package:makkalcalendar/core/res/AppColor.dart';
 import 'package:makkalcalendar/core/res/AppImage.dart';
@@ -90,8 +92,38 @@ class _ParigaramdistrictlistState extends State<Parigaramdistrictlist> {
 
   bool isloading = false;
 
+  BannerAd? _bannerAd;
+  bool _isBannerAdReady = false;
+
+  void _loadBannerAd() {
+    _bannerAd = AdMobHelper.createBannerAd3(
+      onLoaded: () {
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = true;
+        });
+
+        debugPrint("Calendar Home Banner Ad Loaded");
+      },
+      onFailed: (error) {
+        debugPrint("Calendar Home Banner Failed: $error");
+
+        if (!mounted) return;
+
+        setState(() {
+          _isBannerAdReady = false;
+          _bannerAd = null;
+        });
+      },
+    );
+
+    _bannerAd!.load();
+  }
+
   @override
   void initState() {
+    _loadBannerAd();
     super.initState();
   }
 
@@ -104,16 +136,13 @@ class _ParigaramdistrictlistState extends State<Parigaramdistrictlist> {
         title: Text(
           "மக்கள் நாட்காட்டி",
           style: GoogleFonts.anekTamil(
-              fontSize: 15,
-              color: AppColor.colorBlack,
-              fontWeight: FontWeight.w700),
+            fontSize: 15,
+            color: AppColor.colorBlack,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         leading: IconButton(
-          icon: Image.asset(
-            AppImage.lookitnavback,
-            height: 24,
-            width: 24,
-          ),
+          icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -122,38 +151,45 @@ class _ParigaramdistrictlistState extends State<Parigaramdistrictlist> {
       body: isloading
           ? Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [fullScreenLoader()])
+              children: [fullScreenLoader()],
+            )
           : Column(
               children: [
                 Container(
-                    width: double.infinity,
-                    margin: EdgeInsets.symmetric(horizontal: 10),
-                    padding: EdgeInsets.symmetric(vertical: 5),
-                    decoration: BoxDecoration(
-                        color: Color(0xFFEEDBFF),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                            color: AppColor.colorPrimary.withOpacity(0.5),
-                            width: 1)),
-                    child: Center(
-                      child: Text(
-                        "பரிகார தலங்கள்",
-                        style: GoogleFonts.anekTamil(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 18,
-                            color: AppColor.colorPrimary),
+                  width: double.infinity,
+                  margin: EdgeInsets.symmetric(horizontal: 10),
+                  padding: EdgeInsets.symmetric(vertical: 5),
+                  decoration: BoxDecoration(
+                    color: Color(0xFFEEDBFF),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: AppColor.colorPrimary.withOpacity(0.5),
+                      width: 1,
+                    ),
+                  ),
+                  child: Center(
+                    child: Text(
+                      "பரிகார தலங்கள்",
+                      style: GoogleFonts.anekTamil(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 18,
+                        color: AppColor.colorPrimary,
                       ),
-                    )),
+                    ),
+                  ),
+                ),
                 menuList == 0
                     ? Center(
                         child: Padding(
                           padding: const EdgeInsets.all(20.0),
                           child: appText(
-                              text: "No Data Found",
-                              style: AppStyle.textAppStyle.copyWith(
-                                  color: AppColor.colorTextMedium,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14)),
+                            text: "No Data Found",
+                            style: AppStyle.textAppStyle.copyWith(
+                              color: AppColor.colorTextMedium,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                            ),
+                          ),
                         ),
                       )
                     : Expanded(
@@ -161,11 +197,11 @@ class _ParigaramdistrictlistState extends State<Parigaramdistrictlist> {
                           padding: const EdgeInsets.all(12),
                           gridDelegate:
                               SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                            mainAxisSpacing: 5,
-                            crossAxisSpacing: 5,
-                            childAspectRatio: 0.8,
-                          ),
+                                crossAxisCount: 3,
+                                mainAxisSpacing: 5,
+                                crossAxisSpacing: 5,
+                                childAspectRatio: 0.8,
+                              ),
                           itemCount: menuList.length,
                           itemBuilder: (context, index) {
                             final item = menuList[index];
@@ -173,20 +209,26 @@ class _ParigaramdistrictlistState extends State<Parigaramdistrictlist> {
                             return InkWell(
                               onTap: () {
                                 navigatePush(
-                                    context,
-                                    Parigaratemplelist(
-                                        parigaramtam: item.title,
-                                        parigarameng: item.object));
+                                  context,
+                                  Parigaratemplelist(
+                                    parigaramtam: item.title,
+                                    parigarameng: item.object,
+                                  ),
+                                );
                               },
                               child: Container(
                                 padding: EdgeInsets.symmetric(
-                                    horizontal: 3.0, vertical: 8.0),
+                                  horizontal: 3.0,
+                                  vertical: 8.0,
+                                ),
                                 decoration: BoxDecoration(
-                                    color: AppColor.colorboxcolor,
-                                    borderRadius: BorderRadius.circular(10),
-                                    border: Border.all(
-                                        width: 1,
-                                        color: AppColor.colorbordercolor)),
+                                  color: AppColor.colorboxcolor,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    width: 1,
+                                    color: AppColor.colorbordercolor,
+                                  ),
+                                ),
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
@@ -194,12 +236,13 @@ class _ParigaramdistrictlistState extends State<Parigaramdistrictlist> {
                                       // height: 50,
                                       // width: 50,
                                       decoration: BoxDecoration(
-                                          color: AppColor.colorwhite,
-                                          shape: BoxShape.circle,
-                                          border: Border.all(
-                                              width: 1,
-                                              color:
-                                                  AppColor.colorbordercolor)),
+                                        color: AppColor.colorwhite,
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          width: 1,
+                                          color: AppColor.colorbordercolor,
+                                        ),
+                                      ),
                                       padding: EdgeInsets.all(8.0),
                                       child: Image.asset(
                                         item.image,
@@ -207,15 +250,16 @@ class _ParigaramdistrictlistState extends State<Parigaramdistrictlist> {
                                         width: 40,
                                       ),
                                     ),
-                                    SizedBox(
-                                      height: 10,
+                                    SizedBox(height: 10),
+                                    Text(
+                                      item.title,
+                                      textAlign: TextAlign.center,
+                                      style: GoogleFonts.anekTamil(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 11,
+                                        color: AppColor.colorBlack,
+                                      ),
                                     ),
-                                    Text(item.title,
-                                        textAlign: TextAlign.center,
-                                        style: GoogleFonts.anekTamil(
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 11,
-                                            color: AppColor.colorBlack)),
                                   ],
                                 ),
                               ),
@@ -223,9 +267,28 @@ class _ParigaramdistrictlistState extends State<Parigaramdistrictlist> {
                           },
                         ),
                       ),
-                SizedBox(
-                  height: 50,
-                )
+                SizedBox(height: 15),
+                if (_isBannerAdReady && _bannerAd != null)
+                  Container(
+                    width: double.infinity,
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      border: Border(
+                        top: BorderSide(
+                          color: AppColor.colorbordercolor,
+                          width: 0.5,
+                        ),
+                      ),
+                    ),
+                    child: SizedBox(
+                      width: _bannerAd!.size.width.toDouble(),
+                      height: _bannerAd!.size.height.toDouble(),
+                      child: AdWidget(ad: _bannerAd!),
+                    ),
+                  ),
+                SizedBox(height: 40),
               ],
             ),
     );
@@ -240,31 +303,18 @@ formatPageHeadertitle2(String title, String imgpath) {
       Container(
         height: 45,
         width: double.infinity,
-        decoration: BoxDecoration(
-          color: Colors.amber,
-        ),
+        decoration: BoxDecoration(color: Colors.amber),
       ),
-      Text(title,
-          style: AppStyle.textStyleSemiBold.copyWith(
-            fontSize: 18,
-          )),
+      Text(title, style: AppStyle.textStyleSemiBold.copyWith(fontSize: 18)),
       Positioned(
         left: 10,
         top: -15,
-        child: Image.asset(
-          imgpath,
-          width: 60,
-          height: 60,
-        ),
+        child: Image.asset(imgpath, width: 60, height: 60),
       ),
       Positioned(
         right: 10,
         top: -15,
-        child: Image.asset(
-          imgpath,
-          width: 60,
-          height: 60,
-        ),
+        child: Image.asset(imgpath, width: 60, height: 60),
       ),
     ],
   );
