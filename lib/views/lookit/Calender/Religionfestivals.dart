@@ -38,7 +38,7 @@ class _ReligionfestivalsState extends State<Religionfestivals> {
   String objectJson = "All";
   String objectname = "ALL";
   String dropdownvalue = '2026';
-  static const List<String> _dropdownItems = ['2025', '2026'];
+  static const List<String> _dropdownItems = ['2025', '2026', '2027'];
 
   final String currentMonth = DateFormat('MMMM').format(DateTime.now());
 

@@ -13,7 +13,7 @@ import '../../models/MonthModel.dart';
 import '../../models/RasiTableModel.dart';
 
 class Constants {
-  Constants._();
+  Constants._();  
 
   static String versionCode = "1.5.0";
   static int versionId = 50;

@@ -31,12 +31,13 @@ class _VirathaDhinamState extends State<VirathaDhinam> {
   List<ModelVirathaDhinamFormatList> listFormatVirathaDhinam = [];
   String objectJson = '';
   String screenName = '';
-  String dropdownvalue = AppDateUtils.getCurrentTime("yyyy");
-  static const List<String> _dropdownItems = ['2024', '2025', '2026'];
+  String dropdownvalue = '2027';
+  static const List<String> _dropdownItems = ['2024', '2025', '2026', '2027'];
 
   Future<void> loadOfflineRashiInfo() async {
-    final String jsonString = await rootBundle
-        .loadString('assets/json/2025YearJson/VirathaDhinam.json');
+    final String jsonString = await rootBundle.loadString(
+      'assets/json/2025YearJson/VirathaDhinam.json',
+    );
 
     final jsonData = json.decode(jsonString);
     ModelVirathaDhinamList data = ModelVirathaDhinamList.fromJson(jsonData);
@@ -136,78 +137,114 @@ class _VirathaDhinamState extends State<VirathaDhinam> {
 
       listFormatVirathaDhinam.clear();
 
-      listFormatVirathaDhinam.add(ModelVirathaDhinamFormatList(
+      listFormatVirathaDhinam.add(
+        ModelVirathaDhinamFormatList(
           monthTitle: "ஜனவரி",
           isExpand: true,
           data: listJan,
           borderColor: getHeaderBorderColor("jan", year),
-          labelColor: getHeaderLabelColor("jan", year)));
-      listFormatVirathaDhinam.add(ModelVirathaDhinamFormatList(
+          labelColor: getHeaderLabelColor("jan", year),
+        ),
+      );
+      listFormatVirathaDhinam.add(
+        ModelVirathaDhinamFormatList(
           monthTitle: "பிப்ரவரி",
           isExpand: true,
           data: listFeb,
           borderColor: getHeaderBorderColor("feb", year),
-          labelColor: getHeaderLabelColor("feb", year)));
-      listFormatVirathaDhinam.add(ModelVirathaDhinamFormatList(
+          labelColor: getHeaderLabelColor("feb", year),
+        ),
+      );
+      listFormatVirathaDhinam.add(
+        ModelVirathaDhinamFormatList(
           monthTitle: "மார்ச்",
           isExpand: true,
           data: listMar,
           borderColor: getHeaderBorderColor("mar", year),
-          labelColor: getHeaderLabelColor("mar", year)));
-      listFormatVirathaDhinam.add(ModelVirathaDhinamFormatList(
+          labelColor: getHeaderLabelColor("mar", year),
+        ),
+      );
+      listFormatVirathaDhinam.add(
+        ModelVirathaDhinamFormatList(
           monthTitle: "ஏப்ரல்",
           isExpand: true,
           data: listApr,
           borderColor: getHeaderBorderColor("apr", year),
-          labelColor: getHeaderLabelColor("apr", year)));
-      listFormatVirathaDhinam.add(ModelVirathaDhinamFormatList(
+          labelColor: getHeaderLabelColor("apr", year),
+        ),
+      );
+      listFormatVirathaDhinam.add(
+        ModelVirathaDhinamFormatList(
           monthTitle: "மே",
           isExpand: true,
           data: listMay,
           borderColor: getHeaderBorderColor("may", year),
-          labelColor: getHeaderLabelColor("may", year)));
-      listFormatVirathaDhinam.add(ModelVirathaDhinamFormatList(
+          labelColor: getHeaderLabelColor("may", year),
+        ),
+      );
+      listFormatVirathaDhinam.add(
+        ModelVirathaDhinamFormatList(
           monthTitle: "ஜூன்",
           isExpand: true,
           data: listJun,
           borderColor: getHeaderBorderColor("jun", year),
-          labelColor: getHeaderLabelColor("jun", year)));
-      listFormatVirathaDhinam.add(ModelVirathaDhinamFormatList(
+          labelColor: getHeaderLabelColor("jun", year),
+        ),
+      );
+      listFormatVirathaDhinam.add(
+        ModelVirathaDhinamFormatList(
           monthTitle: "ஜூலை",
           isExpand: true,
           data: listJul,
           borderColor: getHeaderBorderColor("jul", year),
-          labelColor: getHeaderLabelColor("jul", year)));
-      listFormatVirathaDhinam.add(ModelVirathaDhinamFormatList(
+          labelColor: getHeaderLabelColor("jul", year),
+        ),
+      );
+      listFormatVirathaDhinam.add(
+        ModelVirathaDhinamFormatList(
           monthTitle: "ஆகஸ்ட்",
           isExpand: true,
           data: listAug,
           borderColor: getHeaderBorderColor("aug", year),
-          labelColor: getHeaderLabelColor("aug", year)));
-      listFormatVirathaDhinam.add(ModelVirathaDhinamFormatList(
+          labelColor: getHeaderLabelColor("aug", year),
+        ),
+      );
+      listFormatVirathaDhinam.add(
+        ModelVirathaDhinamFormatList(
           monthTitle: "செப்டம்பர்",
           isExpand: true,
           data: listSep,
           borderColor: getHeaderBorderColor("sep", year),
-          labelColor: getHeaderLabelColor("sep", year)));
-      listFormatVirathaDhinam.add(ModelVirathaDhinamFormatList(
+          labelColor: getHeaderLabelColor("sep", year),
+        ),
+      );
+      listFormatVirathaDhinam.add(
+        ModelVirathaDhinamFormatList(
           monthTitle: "அக்டோபர்",
           isExpand: true,
           data: listOct,
           borderColor: getHeaderBorderColor("oct", year),
-          labelColor: getHeaderLabelColor("oct", year)));
-      listFormatVirathaDhinam.add(ModelVirathaDhinamFormatList(
+          labelColor: getHeaderLabelColor("oct", year),
+        ),
+      );
+      listFormatVirathaDhinam.add(
+        ModelVirathaDhinamFormatList(
           monthTitle: "நவம்பர்",
           isExpand: true,
           data: listNov,
           borderColor: getHeaderBorderColor("nov", year),
-          labelColor: getHeaderLabelColor("nov", year)));
-      listFormatVirathaDhinam.add(ModelVirathaDhinamFormatList(
+          labelColor: getHeaderLabelColor("nov", year),
+        ),
+      );
+      listFormatVirathaDhinam.add(
+        ModelVirathaDhinamFormatList(
           monthTitle: "டிசம்பர்",
           isExpand: true,
           data: listDec,
           borderColor: getHeaderBorderColor("dec", year),
-          labelColor: getHeaderLabelColor("dec", year)));
+          labelColor: getHeaderLabelColor("dec", year),
+        ),
+      );
     });
   }
 
@@ -226,22 +263,21 @@ class _VirathaDhinamState extends State<VirathaDhinam> {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          title: Text("மக்கள் நாட்காட்டி",
-              style: AppStyle.textStyleBold.copyWith(
-                color: AppColor.colorPrimary,
-                fontSize: 18,
-              )),
+          title: Text(
+            "மக்கள் நாட்காட்டி",
+            style: AppStyle.textStyleBold.copyWith(
+              color: AppColor.colorPrimary,
+              fontSize: 18,
+            ),
+          ),
           backgroundColor: Colors.transparent,
           // centerTitle: true,
           leading: IconButton(
-              onPressed: () {
-                navigatePop(context);
-              },
-              icon: Image.asset(
-                AppImage.lookitnavback,
-                height: 24,
-                width: 24,
-              )),
+            onPressed: () {
+              navigatePop(context);
+            },
+            icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
+          ),
         ),
         // backgroundColor: AppColor.colorWhite,
         // appBar: AppBar(
@@ -267,8 +303,9 @@ class _VirathaDhinamState extends State<VirathaDhinam> {
               child: Row(
                 children: [
                   appText(
-                      text: "Select Year",
-                      style: AppStyle.txtTitle.copyWith(fontSize: 18)),
+                    text: "Select Year",
+                    style: AppStyle.txtTitle.copyWith(fontSize: 18),
+                  ),
                   Spacer(),
                   Container(
                     height: 35,
@@ -284,8 +321,8 @@ class _VirathaDhinamState extends State<VirathaDhinam> {
                         ),
                       ),
                       dropdownStyleData: DropdownStyleData(
-                          decoration:
-                              BoxDecoration(color: AppColor.colorWhite)),
+                        decoration: BoxDecoration(color: AppColor.colorWhite),
+                      ),
                       underline: SizedBox.shrink(),
                       value: dropdownvalue,
                       selectedItemBuilder: (BuildContext context) {
@@ -296,9 +333,7 @@ class _VirathaDhinamState extends State<VirathaDhinam> {
                               padding: EdgeInsets.symmetric(horizontal: 20),
                               child: Text(
                                 value,
-                                style: TextStyle(
-                                  color: AppColor.colorWhite,
-                                ),
+                                style: TextStyle(color: AppColor.colorWhite),
                               ),
                             ),
                           );
@@ -307,10 +342,7 @@ class _VirathaDhinamState extends State<VirathaDhinam> {
                       items: _dropdownItems.map((String items) {
                         return DropdownMenuItem(
                           value: items,
-                          child: Text(
-                            items,
-                            style: AppStyle.colorBlack12,
-                          ),
+                          child: Text(items, style: AppStyle.colorBlack12),
                         );
                       }).toList(),
                       onChanged: (String? newValue) {
@@ -329,240 +361,291 @@ class _VirathaDhinamState extends State<VirathaDhinam> {
                 child: Column(
                   children: [
                     ListView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: listFormatVirathaDhinam.length,
-                        itemBuilder: (context, index) {
-                          return (listFormatVirathaDhinam[index].data.length >
-                                  0)
-                              ? Container(
-                                  margin: EdgeInsets.only(
-                                      top: 12, left: 10, right: 10),
-                                  child: Column(
-                                    children: [
-                                      GestureDetector(
-                                        onTap: () {
-                                          setState(() {
-                                            listFormatVirathaDhinam[index]
-                                                    .isExpand =
-                                                !listFormatVirathaDhinam[index]
-                                                    .isExpand;
-                                          });
-                                        },
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.only(
-                                                topLeft: Radius.circular(10),
-                                                topRight: Radius.circular(10),
-                                              ),
-                                              color:
-                                                  listFormatVirathaDhinam[index]
-                                                      .borderColor),
-                                          child: Row(
-                                            children: [
-                                              Padding(
-                                                padding: const EdgeInsets.only(
-                                                    top: 10,
-                                                    bottom: 10,
-                                                    left: 10),
-                                                child: Column(
-                                                  children: [
-                                                    Text(
-                                                      listFormatVirathaDhinam[
-                                                              index]
-                                                          .monthTitle,
-                                                      style: AppStyle
-                                                          .txtFieldHeader
-                                                          .copyWith(
-                                                              color: listFormatVirathaDhinam[
-                                                                      index]
-                                                                  .labelColor),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                              Spacer(),
-                                              Padding(
-                                                padding: const EdgeInsets.only(
-                                                    right: 10.0),
-                                                child: Icon(
-                                                  listFormatVirathaDhinam[index]
-                                                          .isExpand
-                                                      ? Icons.expand_less
-                                                      : Icons.expand_more,
-                                                  color:
-                                                      listFormatVirathaDhinam[
-                                                              index]
-                                                          .labelColor,
-                                                ),
-                                              )
-                                            ],
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: listFormatVirathaDhinam.length,
+                      itemBuilder: (context, index) {
+                        return (listFormatVirathaDhinam[index].data.length > 0)
+                            ? Container(
+                                margin: EdgeInsets.only(
+                                  top: 12,
+                                  left: 10,
+                                  right: 10,
+                                ),
+                                child: Column(
+                                  children: [
+                                    GestureDetector(
+                                      onTap: () {
+                                        setState(() {
+                                          listFormatVirathaDhinam[index]
+                                                  .isExpand =
+                                              !listFormatVirathaDhinam[index]
+                                                  .isExpand;
+                                        });
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.only(
+                                            topLeft: Radius.circular(10),
+                                            topRight: Radius.circular(10),
                                           ),
+                                          color: listFormatVirathaDhinam[index]
+                                              .borderColor,
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                top: 10,
+                                                bottom: 10,
+                                                left: 10,
+                                              ),
+                                              child: Column(
+                                                children: [
+                                                  Text(
+                                                    listFormatVirathaDhinam[index]
+                                                        .monthTitle,
+                                                    style: AppStyle
+                                                        .txtFieldHeader
+                                                        .copyWith(
+                                                          color:
+                                                              listFormatVirathaDhinam[index]
+                                                                  .labelColor,
+                                                        ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                            Spacer(),
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                right: 10.0,
+                                              ),
+                                              child: Icon(
+                                                listFormatVirathaDhinam[index]
+                                                        .isExpand
+                                                    ? Icons.expand_less
+                                                    : Icons.expand_more,
+                                                color:
+                                                    listFormatVirathaDhinam[index]
+                                                        .labelColor,
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                       ),
-                                      AnimatedContainer(
-                                        duration: Duration(milliseconds: 200),
-                                        child:
-                                            listFormatVirathaDhinam[index]
-                                                    .isExpand
-                                                ? Container(
-                                                    decoration: BoxDecoration(
-                                                        border: Border.all(
-                                                            color: AppColor
-                                                                .colorBlack)),
-                                                    child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              8.0),
-                                                      child: ListView.separated(
-                                                        separatorBuilder:
-                                                            (context,
-                                                                innerIndex) {
-                                                          return Divider(
-                                                            height: 10,
-                                                            color: AppColor
-                                                                .colorGrayLight,
-                                                          );
-                                                        },
-                                                        itemCount:
-                                                            listFormatVirathaDhinam[
-                                                                    index]
-                                                                .data
-                                                                .length,
-                                                        physics:
-                                                            const NeverScrollableScrollPhysics(),
-                                                        shrinkWrap: true,
-                                                        itemBuilder: (context,
-                                                            innerIndex) {
-                                                          var item =
-                                                              listFormatVirathaDhinam[
-                                                                          index]
-                                                                      .data[
-                                                                  innerIndex];
-                                                          var eventDate = item
-                                                              .dBdateformat
-                                                              .toString();
-                                                          return InkWell(
-                                                            onTap: () {
-                                                              navigatePush(
-                                                                  context,
-                                                                  DayCalendarScreen(
-                                                                      mainDate:
-                                                                          eventDate));
-                                                            },
-                                                            child: Container(
-                                                              padding:
-                                                                  EdgeInsets
-                                                                      .all(5),
-                                                              decoration: getEventOutlineDecoration(
-                                                                  AppDateUtils
-                                                                      .checkDateStatus(
-                                                                          eventDate)),
-                                                              child: Column(
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .start,
-                                                                children: [
-                                                                  Row(
-                                                                      children: [
-                                                                        Container(
-                                                                          padding:
-                                                                              EdgeInsets.symmetric(vertical: 5),
-                                                                          width:
-                                                                              100,
-                                                                          decoration:
-                                                                              getEventDateDecoration(AppDateUtils.checkDateStatus(eventDate)),
-                                                                          child:
-                                                                              Column(children: [
-                                                                            appText(
-                                                                              text: item.engMonth.toString().substring(0, 3),
-                                                                              style: AppStyle.txtFieldValue.copyWith(
-                                                                                fontSize: 14,
-                                                                                color: AppColor.colorBlack,
-                                                                                fontWeight: FontWeight.w600,
-                                                                              ),
-                                                                            ),
-                                                                            appText(
-                                                                              text: item.engDay.toString(),
-                                                                              style: AppStyle.txtTitle.copyWith(
-                                                                                fontSize: 25,
-                                                                                color: AppColor.colorBlack,
-                                                                                fontWeight: FontWeight.w700,
-                                                                              ),
-                                                                            ),
-                                                                            appText(
-                                                                              text: formatEngDay(item.engDayName.toString()),
-                                                                              style: AppStyle.txtSubTitle.copyWith(
-                                                                                fontSize: 14,
-                                                                                color: AppColor.colorBlack,
-                                                                                fontWeight: FontWeight.w600,
-                                                                              ),
-                                                                            ),
-                                                                          ]),
-                                                                        ),
-                                                                        const SizedBox(
-                                                                            width:
-                                                                                16),
-                                                                        Expanded(
-                                                                          child:
-                                                                              Column(
-                                                                            crossAxisAlignment:
-                                                                                CrossAxisAlignment.start,
-                                                                            children: [
-                                                                              Text(
-                                                                                item.description.toString().trim(),
-                                                                                style: AppStyle.txtFieldHeader,
-                                                                              ),
-                                                                              appText(
-                                                                                maxLines: 1,
-                                                                                text: "${item.tamilDay} ${item.tamilMonth}",
-                                                                                style: AppStyle.txtFieldValue.copyWith(color: AppColor.colorSecondary),
-                                                                              ),
-                                                                              appText(
-                                                                                maxLines: 1,
-                                                                                text: "${item.tamDayName}",
-                                                                                style: AppStyle.txtFieldValue.copyWith(color: AppColor.colorSecondary),
-                                                                              ),
-                                                                            ],
-                                                                          ),
-                                                                        ),
-                                                                      ]),
-                                                                  if (item.timing !=
-                                                                      "") ...[
-                                                                    SizedBox(
-                                                                        height:
-                                                                            10),
-                                                                    Container(
-                                                                      child:
-                                                                          Center(
-                                                                        child:
-                                                                            Text(
-                                                                          "${item.timing}",
-                                                                          style: AppStyle.txtFieldValue.copyWith(
-                                                                              color: getEventTimeColor(AppDateUtils.checkDateStatus(eventDate)),
-                                                                              fontSize: 14,
-                                                                              fontWeight: FontWeight.w600),
-                                                                        ),
-                                                                      ),
-                                                                      width: double
-                                                                          .maxFinite,
-                                                                    ),
-                                                                  ]
-                                                                ],
+                                    ),
+                                    AnimatedContainer(
+                                      duration: Duration(milliseconds: 200),
+                                      child:
+                                          listFormatVirathaDhinam[index]
+                                              .isExpand
+                                          ? Container(
+                                              decoration: BoxDecoration(
+                                                border: Border.all(
+                                                  color: AppColor.colorBlack,
+                                                ),
+                                              ),
+                                              child: Padding(
+                                                padding: const EdgeInsets.all(
+                                                  8.0,
+                                                ),
+                                                child: ListView.separated(
+                                                  separatorBuilder:
+                                                      (context, innerIndex) {
+                                                        return Divider(
+                                                          height: 10,
+                                                          color: AppColor
+                                                              .colorGrayLight,
+                                                        );
+                                                      },
+                                                  itemCount:
+                                                      listFormatVirathaDhinam[index]
+                                                          .data
+                                                          .length,
+                                                  physics:
+                                                      const NeverScrollableScrollPhysics(),
+                                                  shrinkWrap: true,
+                                                  itemBuilder: (context, innerIndex) {
+                                                    var item =
+                                                        listFormatVirathaDhinam[index]
+                                                            .data[innerIndex];
+                                                    var eventDate = item
+                                                        .dBdateformat
+                                                        .toString();
+                                                    return InkWell(
+                                                      onTap: () {
+                                                        navigatePush(
+                                                          context,
+                                                          DayCalendarScreen(
+                                                            mainDate: eventDate,
+                                                          ),
+                                                        );
+                                                      },
+                                                      child: Container(
+                                                        padding: EdgeInsets.all(
+                                                          5,
+                                                        ),
+                                                        decoration:
+                                                            getEventOutlineDecoration(
+                                                              AppDateUtils.checkDateStatus(
+                                                                eventDate,
                                                               ),
                                                             ),
-                                                          );
-                                                        },
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            Row(
+                                                              children: [
+                                                                Container(
+                                                                  padding:
+                                                                      EdgeInsets.symmetric(
+                                                                        vertical:
+                                                                            5,
+                                                                      ),
+                                                                  width: 100,
+                                                                  decoration: getEventDateDecoration(
+                                                                    AppDateUtils.checkDateStatus(
+                                                                      eventDate,
+                                                                    ),
+                                                                  ),
+                                                                  child: Column(
+                                                                    children: [
+                                                                      appText(
+                                                                        text: item
+                                                                            .engMonth
+                                                                            .toString()
+                                                                            .substring(
+                                                                              0,
+                                                                              3,
+                                                                            ),
+                                                                        style: AppStyle.txtFieldValue.copyWith(
+                                                                          fontSize:
+                                                                              14,
+                                                                          color:
+                                                                              AppColor.colorBlack,
+                                                                          fontWeight:
+                                                                              FontWeight.w600,
+                                                                        ),
+                                                                      ),
+                                                                      appText(
+                                                                        text: item
+                                                                            .engDay
+                                                                            .toString(),
+                                                                        style: AppStyle.txtTitle.copyWith(
+                                                                          fontSize:
+                                                                              25,
+                                                                          color:
+                                                                              AppColor.colorBlack,
+                                                                          fontWeight:
+                                                                              FontWeight.w700,
+                                                                        ),
+                                                                      ),
+                                                                      appText(
+                                                                        text: formatEngDay(
+                                                                          item.engDayName
+                                                                              .toString(),
+                                                                        ),
+                                                                        style: AppStyle.txtSubTitle.copyWith(
+                                                                          fontSize:
+                                                                              14,
+                                                                          color:
+                                                                              AppColor.colorBlack,
+                                                                          fontWeight:
+                                                                              FontWeight.w600,
+                                                                        ),
+                                                                      ),
+                                                                    ],
+                                                                  ),
+                                                                ),
+                                                                const SizedBox(
+                                                                  width: 16,
+                                                                ),
+                                                                Expanded(
+                                                                  child: Column(
+                                                                    crossAxisAlignment:
+                                                                        CrossAxisAlignment
+                                                                            .start,
+                                                                    children: [
+                                                                      Text(
+                                                                        item.description
+                                                                            .toString()
+                                                                            .trim(),
+                                                                        style: AppStyle
+                                                                            .txtFieldHeader,
+                                                                      ),
+                                                                      appText(
+                                                                        maxLines:
+                                                                            1,
+                                                                        text:
+                                                                            "${item.tamilDay} ${item.tamilMonth}",
+                                                                        style: AppStyle
+                                                                            .txtFieldValue
+                                                                            .copyWith(
+                                                                              color: AppColor.colorSecondary,
+                                                                            ),
+                                                                      ),
+                                                                      appText(
+                                                                        maxLines:
+                                                                            1,
+                                                                        text:
+                                                                            "${item.tamDayName}",
+                                                                        style: AppStyle
+                                                                            .txtFieldValue
+                                                                            .copyWith(
+                                                                              color: AppColor.colorSecondary,
+                                                                            ),
+                                                                      ),
+                                                                    ],
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                            if (item.timing !=
+                                                                "") ...[
+                                                              SizedBox(
+                                                                height: 10,
+                                                              ),
+                                                              Container(
+                                                                child: Center(
+                                                                  child: Text(
+                                                                    "${item.timing}",
+                                                                    style: AppStyle.txtFieldValue.copyWith(
+                                                                      color: getEventTimeColor(
+                                                                        AppDateUtils.checkDateStatus(
+                                                                          eventDate,
+                                                                        ),
+                                                                      ),
+                                                                      fontSize:
+                                                                          14,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w600,
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                                width: double
+                                                                    .maxFinite,
+                                                              ),
+                                                            ],
+                                                          ],
+                                                        ),
                                                       ),
-                                                    ),
-                                                  )
-                                                : Container(),
-                                      ),
-                                    ],
-                                  ),
-                                )
-                              : Container();
-                        }),
+                                                    );
+                                                  },
+                                                ),
+                                              ),
+                                            )
+                                          : Container(),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            : Container();
+                      },
+                    ),
                     SizedBox(height: 20),
                   ],
                 ),

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:alarm/alarm.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
@@ -47,6 +46,8 @@ class _DayCalendarHomeState extends State<DayCalendarHome>
     with TickerProviderStateMixin {
   bool isShareLoading = false;
   bool _isDateLoading = true;
+  int _dateLoadRequestId = 0;
+  String? _dateLoadError;
   String muhurtham = '';
   String selectedDate = AppDateUtils.getCurrentTime(AppDateUtils.DatePattern10);
 
@@ -159,47 +160,126 @@ class _DayCalendarHomeState extends State<DayCalendarHome>
     Constants.rasiDatum = data.resiData;
   }
 
+  // Future<void> loadOfflineDateWiseHomeInfo({required String date}) async {
+  //   setState(() {
+  //     _isDateLoading = true;
+  //   });
+
+  //   final String response = await rootBundle.loadString(
+  //     'assets/json/homeScreenJson/$date-Home.json',
+  //   );
+  //   final Map<String, dynamic> data = jsonDecode(response);
+
+  //   final List<dynamic> rasidailyJson = data['rasiDaily'];
+  //   final List<dynamic> chandrastamamJson = data['chandrastamam'];
+
+  //   offlineRasiDailyList.clear();
+  //   setState(() {
+  //     dailyInfo = DailyInfo.fromJson(data['dailyInfo']);
+  //     offlineSunmoon = SunmoonData.fromJson(data['sunmoon']);
+  //     offlinePanchangamInfo = PanchangamInfoData.fromJson(
+  //       data['panchangamInfo'],
+  //     );
+  //     offlineHomedates = HomedateDate.fromJson(data['homedates']);
+  //     offlineCustomData = CustomDataData.fromJson(data['customData']);
+  //     inaspiciousDay = InaspiciousDay.fromJson(data['inaspiciousDay']);
+  //     offlinePanchangam = PanchangamData.fromJson(data['panchangam']);
+  //     if (data['chandrastamamRasi'].toString() != "[]") {
+  //       offlienChandrastamamRasi = ChandrastamamRasiData.fromJson(
+  //         data['chandrastamamRasi'],
+  //       );
+  //     }
+
+  //     if (offlinePanchangamInfo != []) {
+  //       muhurtham = offlinePanchangamInfo!.muhurtham ?? '';
+  //     }
+  //     offlineChandrastamamList = chandrastamamJson
+  //         .map((json) => ChandrastamamData.fromJson(json))
+  //         .toList();
+  //     offlineRasiDailyList = rasidailyJson
+  //         .map((json) => RasiDailyData.fromJson(json))
+  //         .toList();
+  //     _isDateLoading = false;
+  //   });
+  // }
+
   Future<void> loadOfflineDateWiseHomeInfo({required String date}) async {
+    final int requestId = ++_dateLoadRequestId;
+
+    if (!mounted) return;
+
     setState(() {
       _isDateLoading = true;
+      _dateLoadError = null;
     });
 
-    final String response = await rootBundle.loadString(
-      'assets/json/homeScreenJson/$date-Home.json',
-    );
-    final Map<String, dynamic> data = jsonDecode(response);
+    try {
+      final String response = await rootBundle.loadString(
+        'assets/json/homeScreenJson/$date-Home.json',
+      );
 
-    final List<dynamic> rasidailyJson = data['rasiDaily'];
-    final List<dynamic> chandrastamamJson = data['chandrastamam'];
+      final Map<String, dynamic> data = jsonDecode(response);
 
-    offlineRasiDailyList.clear();
-    setState(() {
-      dailyInfo = DailyInfo.fromJson(data['dailyInfo']);
-      offlineSunmoon = SunmoonData.fromJson(data['sunmoon']);
-      offlinePanchangamInfo = PanchangamInfoData.fromJson(
+      final List<dynamic> rasidailyJson = data['rasiDaily'] ?? [];
+
+      final List<dynamic> chandrastamamJson = data['chandrastamam'] ?? [];
+
+      final daily = DailyInfo.fromJson(data['dailyInfo']);
+      final sunmoon = SunmoonData.fromJson(data['sunmoon']);
+      final panchangamInfo = PanchangamInfoData.fromJson(
         data['panchangamInfo'],
       );
-      offlineHomedates = HomedateDate.fromJson(data['homedates']);
-      offlineCustomData = CustomDataData.fromJson(data['customData']);
-      inaspiciousDay = InaspiciousDay.fromJson(data['inaspiciousDay']);
-      offlinePanchangam = PanchangamData.fromJson(data['panchangam']);
-      if (data['chandrastamamRasi'].toString() != "[]") {
-        offlienChandrastamamRasi = ChandrastamamRasiData.fromJson(
-          data['chandrastamamRasi'],
-        );
-      }
+      final homedates = HomedateDate.fromJson(data['homedates']);
+      final customData = CustomDataData.fromJson(data['customData']);
+      final inauspicious = InaspiciousDay.fromJson(data['inaspiciousDay']);
+      final panchangam = PanchangamData.fromJson(data['panchangam']);
 
-      if (offlinePanchangamInfo != []) {
-        muhurtham = offlinePanchangamInfo!.muhurtham ?? '';
-      }
-      offlineChandrastamamList = chandrastamamJson
+      final chandrastamamRasi =
+          data['chandrastamamRasi'] != null &&
+              data['chandrastamamRasi'].toString() != '[]'
+          ? ChandrastamamRasiData.fromJson(data['chandrastamamRasi'])
+          : null;
+
+      final chandrastamamList = chandrastamamJson
           .map((json) => ChandrastamamData.fromJson(json))
           .toList();
-      offlineRasiDailyList = rasidailyJson
+
+      final rasiDailyList = rasidailyJson
           .map((json) => RasiDailyData.fromJson(json))
           .toList();
-      _isDateLoading = false;
-    });
+
+      // Ignore an older request if a newer date was selected.
+      if (!mounted || requestId != _dateLoadRequestId) return;
+
+      setState(() {
+        dailyInfo = daily;
+        offlineSunmoon = sunmoon;
+        offlinePanchangamInfo = panchangamInfo;
+        offlineHomedates = homedates;
+        offlineCustomData = customData;
+        inaspiciousDay = inauspicious;
+        offlinePanchangam = panchangam;
+
+        offlienChandrastamamRasi = chandrastamamRasi;
+        offlineChandrastamamList = chandrastamamList;
+        offlineRasiDailyList = rasiDailyList;
+
+        muhurtham = panchangamInfo.muhurtham ?? '';
+
+        _isDateLoading = false;
+        _dateLoadError = null;
+      });
+    } catch (e, stackTrace) {
+      debugPrint('Date JSON loading failed for $date: $e');
+      debugPrintStack(stackTrace: stackTrace);
+
+      if (!mounted || requestId != _dateLoadRequestId) return;
+
+      setState(() {
+        _isDateLoading = false;
+        _dateLoadError = 'Unable to load date: $date';
+      });
+    }
   }
 
   @override
@@ -348,20 +428,46 @@ class _DayCalendarHomeState extends State<DayCalendarHome>
 
   double dragOffset = 0;
 
-  void onLeftSwipe() {
-    debugPrint("LEFT FUNCTION");
-    setState(() {
-      selectedDate = AppDateUtils.getAdd1Date(selectedDate);
-      loadOfflineDateWiseHomeInfo(date: selectedDate);
-    });
+  // ---- Date range limit: change these two dates to match your JSON files ----
+  final DateTime minDate = DateTime(2025, 1, 1);
+  final DateTime maxDate = DateTime(2027, 12, 31);
+
+  // selectedDate format is yyyy-MM-dd (same as the Home.json file names)
+  bool _inRange(String d) {
+    try {
+      final dt = DateTime.parse(d.trim());
+      return !dt.isBefore(minDate) && !dt.isAfter(maxDate);
+    } catch (_) {
+      return false;
+    }
   }
 
-  void onRightSwipe() {
-    debugPrint("RIGHT FUNCTION");
+  // Returns true only if the date was changed.
+  bool _goToDate(String newDate) {
+    if (!_inRange(newDate)) {
+      return false;
+    }
     setState(() {
-      selectedDate = AppDateUtils.getSub1Date(selectedDate);
-      loadOfflineDateWiseHomeInfo(date: selectedDate);
+      selectedDate = newDate;
     });
+    loadOfflineDateWiseHomeInfo(date: selectedDate);
+    return true;
+  }
+
+  bool onLeftSwipe() {
+    debugPrint("LEFT FUNCTION");
+    return _goToDate(AppDateUtils.getAdd1Date(selectedDate));
+  }
+
+  bool onRightSwipe() {
+    debugPrint("RIGHT FUNCTION");
+    return _goToDate(AppDateUtils.getSub1Date(selectedDate));
+  }
+
+  // Safe split of "09.00 AM - 10.30 AM" (never throws, even if empty)
+  List<String> _timeParts(String t) {
+    final p = t.split("-");
+    return [p.isNotEmpty ? p[0].trim() : "", p.length > 1 ? p[1].trim() : ""];
   }
 
   String value = "Initial Value";
@@ -458,11 +564,13 @@ class _DayCalendarHomeState extends State<DayCalendarHome>
             if (details.primaryVelocity == null) return;
 
             if (details.primaryVelocity! < -250) {
-              onLeftSwipe();
-              _handleSwipe(true); // 👈 LEFT
+              if (onLeftSwipe()) {
+                _handleSwipe(true); // 👈 LEFT
+              }
             } else if (details.primaryVelocity! > 250) {
-              onRightSwipe();
-              _handleSwipe(false); // 👉 RIGHT
+              if (onRightSwipe()) {
+                _handleSwipe(false); // 👉 RIGHT
+              }
             }
           },
           child: ClipRRect(
@@ -552,15 +660,11 @@ class _DayCalendarHomeState extends State<DayCalendarHome>
                                           children: [
                                             InkWell(
                                               onTap: () {
-                                                setState(() {
-                                                  selectedDate =
-                                                      AppDateUtils.getSub1Date(
-                                                        selectedDate,
-                                                      );
-                                                  loadOfflineDateWiseHomeInfo(
-                                                    date: selectedDate,
-                                                  );
-                                                });
+                                                _goToDate(
+                                                  AppDateUtils.getSub1Date(
+                                                    selectedDate,
+                                                  ),
+                                                );
                                               },
                                               child: Container(
                                                 child: Center(
@@ -587,15 +691,11 @@ class _DayCalendarHomeState extends State<DayCalendarHome>
                                             ),
                                             InkWell(
                                               onTap: () {
-                                                setState(() {
-                                                  selectedDate =
-                                                      AppDateUtils.getAdd1Date(
-                                                        selectedDate,
-                                                      );
-                                                  loadOfflineDateWiseHomeInfo(
-                                                    date: selectedDate,
-                                                  );
-                                                });
+                                                _goToDate(
+                                                  AppDateUtils.getAdd1Date(
+                                                    selectedDate,
+                                                  ),
+                                                );
                                               },
                                               child: Container(
                                                 child: Center(
@@ -842,7 +942,7 @@ class _DayCalendarHomeState extends State<DayCalendarHome>
               Expanded(
                 child: formatbadneramlayout(
                   "இராகு",
-                  inaspiciousDay!.ragu!,
+                  inaspiciousDay!.ragu ?? "",
                   Color(0xFFB73E3F),
                   AppColor.colorboxcolor,
                 ),
@@ -851,7 +951,7 @@ class _DayCalendarHomeState extends State<DayCalendarHome>
               Expanded(
                 child: formatbadneramlayout(
                   "குளிகை",
-                  inaspiciousDay!.kuligai.toString(),
+                  inaspiciousDay!.kuligai ?? "",
                   Color(0xFF976C06),
                   AppColor.colorboxcolor,
                 ),
@@ -860,7 +960,7 @@ class _DayCalendarHomeState extends State<DayCalendarHome>
               Expanded(
                 child: formatbadneramlayout(
                   "எமகண்டம்",
-                  inaspiciousDay!.yama.toString(),
+                  inaspiciousDay!.yama ?? "",
                   Color(0xFFD40F11),
                   AppColor.colorboxcolor,
                 ),
@@ -1265,7 +1365,7 @@ class _DayCalendarHomeState extends State<DayCalendarHome>
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                mTime.split("-")[0],
+                _timeParts(mTime)[0],
                 textAlign: TextAlign.center,
                 style: GoogleFonts.anekTamil(
                   fontSize: 14,
@@ -1282,9 +1382,9 @@ class _DayCalendarHomeState extends State<DayCalendarHome>
                   color: AppColor.colortextcolor,
                 ),
               ),
-              mTime.split("-")[1] != ""
+              _timeParts(mTime)[1] != ""
                   ? Text(
-                      mTime.split("-")[1],
+                      _timeParts(mTime)[1],
                       textAlign: TextAlign.center,
                       style: GoogleFonts.anekTamil(
                         fontSize: 14,
@@ -1991,7 +2091,14 @@ class _DayCalendarHomeState extends State<DayCalendarHome>
     );
   }
 
-  loadContainer8() {
+  Widget loadContainer8() {
+    if (offlineRasiDailyList.length < 12) {
+      debugPrint(
+        'Rasi daily data missing for $selectedDate. '
+        'Found: ${offlineRasiDailyList.length}, Expected: 12',
+      );
+      return const SizedBox.shrink();
+    }
     return Container(
       margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
       decoration: BoxDecoration(
@@ -2217,7 +2324,16 @@ class _DayCalendarHomeState extends State<DayCalendarHome>
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         SizedBox(height: 5),
-        if (!_isDateLoading) ...[
+        if (_dateLoadError != null && !_isDateLoading)
+          Padding(
+            padding: const EdgeInsets.all(30),
+            child: Text(
+              _dateLoadError!,
+              textAlign: TextAlign.center,
+              style: GoogleFonts.anekTamil(fontSize: 14),
+            ),
+          ),
+        if (!_isDateLoading && _dateLoadError == null) ...[
           loadContainer1(),
           loadContainer2(),
           loadContainer3(),
@@ -2307,8 +2423,10 @@ class _DayCalendarHomeState extends State<DayCalendarHome>
                 String returnDate,
                 List<SpecialDay> specialDay,
               ) {
+                if (!_inRange(returnDate)) {
+                  return;
+                }
                 setState(() {
-                  toast(returnDate);
                   selectedDate = returnDate;
                   Navigator.of(context).pop();
                 });

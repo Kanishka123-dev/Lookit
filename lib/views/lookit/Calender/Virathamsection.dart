@@ -40,7 +40,7 @@ class _VirathamsectionState extends State<Virathamsection>
 
   String currentYear = '2026';
   String dropdownvalue = '2026';
-  static const List<int> _dropdownItems = [2025, 2026];
+  static const List<int> _dropdownItems = [2025, 2026, 2027];
   int currentIndex = 13;
   bool isShareLoading = false;
 

@@ -2379,39 +2379,103 @@ class _MonthCalendarScreenState extends State<MonthCalendarScreen> {
     });
   }
 
+  // Future<void> loadOfflineFestivals(String month, String year) async {
+  //   setState(() {
+  //     _isMonthDataLoading = true;
+  //   });
+  //   print("$month, $year");
+  //   print(
+  //     'assets/json/monthDataJson/month-data-${month.toLowerCase()}-${year}.json',
+  //   );
+  //   final String jsonString = await rootBundle.loadString(
+  //     'assets/json/monthDataJson/month-data-${month.toLowerCase()}-${year}.json',
+  //   );
+
+  //   OfflineMonthModel jsonResponse = OfflineMonthModel.fromJson(
+  //     json.decode(jsonString),
+  //   );
+
+  //   setState(() {
+  //     listViradhamDays = jsonResponse.viradhamDays;
+  //     listFestivalDays = jsonResponse.festivalInfo;
+  //     listMughurtamDays = jsonResponse.mughurtamInfo;
+  //     listGovtHolidays = jsonResponse.govtHolidays;
+  //     listTamilFestivals = jsonResponse.tamilFestivals;
+  //     listHinduFestivals = jsonResponse.hinduFestivals;
+
+  //     listFestivalDays.sort(
+  //       (a, b) => DateTime.parse(
+  //         a.festivalDate,
+  //       ).compareTo(DateTime.parse(b.festivalDate)),
+  //     );
+
+  //     _isMonthDataLoading = false;
+  //   });
+
+  //   // formatFilterData(dropdownvalue);
+  // }
   Future<void> loadOfflineFestivals(String month, String year) async {
+    if (!mounted) return;
+
     setState(() {
       _isMonthDataLoading = true;
     });
-    print("$month, $year");
-    print(
-      'assets/json/monthDataJson/month-data-${month.toLowerCase()}-${year}.json',
-    );
-    final String jsonString = await rootBundle.loadString(
-      'assets/json/monthDataJson/month-data-${month.toLowerCase()}-${year}.json',
-    );
 
-    OfflineMonthModel jsonResponse = OfflineMonthModel.fromJson(
-      json.decode(jsonString),
-    );
+    final assetPath =
+        'assets/json/monthDataJson/'
+        'month-data-${month.trim().toLowerCase()}-${year.trim()}.json';
 
-    setState(() {
-      listViradhamDays = jsonResponse.viradhamDays;
-      listFestivalDays = jsonResponse.festivalInfo;
-      listMughurtamDays = jsonResponse.mughurtamInfo;
-      listGovtHolidays = jsonResponse.govtHolidays;
-      listTamilFestivals = jsonResponse.tamilFestivals;
-      listHinduFestivals = jsonResponse.hinduFestivals;
+    debugPrint('Loading calendar JSON: $assetPath');
 
-      listFestivalDays.sort(
-        (a, b) => DateTime.parse(
-          a.festivalDate,
-        ).compareTo(DateTime.parse(b.festivalDate)),
+    try {
+      final jsonString = await rootBundle.loadString(assetPath);
+
+      final decodedJson = jsonDecode(jsonString);
+
+      final OfflineMonthModel jsonResponse = OfflineMonthModel.fromJson(
+        decodedJson,
       );
 
-      _isMonthDataLoading = false;
-    });
+      if (!mounted) return;
 
-    // formatFilterData(dropdownvalue);
+      setState(() {
+        listViradhamDays = jsonResponse.viradhamDays;
+        listFestivalDays = jsonResponse.festivalInfo;
+        listMughurtamDays = jsonResponse.mughurtamInfo;
+        listGovtHolidays = jsonResponse.govtHolidays;
+        listTamilFestivals = jsonResponse.tamilFestivals;
+        listHinduFestivals = jsonResponse.hinduFestivals;
+
+        listFestivalDays.sort(
+          (a, b) => DateTime.parse(
+            a.festivalDate,
+          ).compareTo(DateTime.parse(b.festivalDate)),
+        );
+
+        _isMonthDataLoading = false;
+      });
+
+      debugPrint('Calendar JSON loaded successfully!');
+      debugPrint('Viratham: ${listViradhamDays.length}');
+      debugPrint('Festivals: ${listFestivalDays.length}');
+      debugPrint('Muhurtham: ${listMughurtamDays.length}');
+      debugPrint('Government holidays: ${listGovtHolidays.length}');
+    } catch (e, stackTrace) {
+      debugPrint('CALENDAR JSON ERROR: $assetPath');
+      debugPrint('$e');
+      debugPrint('$stackTrace');
+
+      if (!mounted) return;
+
+      setState(() {
+        listViradhamDays = [];
+        listFestivalDays = [];
+        listMughurtamDays = [];
+        listGovtHolidays = [];
+        listTamilFestivals = [];
+        listHinduFestivals = [];
+        _isMonthDataLoading = false;
+      });
+    }
   }
 }

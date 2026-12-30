@@ -36,13 +36,14 @@ class _VirathamtableState extends State<Virathamtable> {
   String objectJson = '';
   String screenName = '';
   String dropdownvalue = AppDateUtils.getCurrentTime("yyyy");
-  static const List<int> _1dropdownItems = [2025, 2026];
-  static const List<String> _dropdownItems = ['2024', '2025', '2026'];
+  static const List<int> _1dropdownItems = [2025, 2026, 2027];
+  static const List<String> _dropdownItems = ['2024', '2025', '2026','2027'];
   String currentYear = '2026';
 
   Future<void> loadOfflineRashiInfo() async {
-    final String jsonString = await rootBundle
-        .loadString('assets/json/2025YearJson/VirathaDhinam.json');
+    final String jsonString = await rootBundle.loadString(
+      'assets/json/2025YearJson/VirathaDhinam.json',
+    );
 
     final jsonData = json.decode(jsonString);
     ModelVirathaDhinamList data = ModelVirathaDhinamList.fromJson(jsonData);
@@ -189,13 +190,15 @@ class _VirathamtableState extends State<Virathamtable> {
     });
   }
 
-  int selectedYear =
-      convertToInteger(DateFormat('yyyy').format(DateTime.now()));
+  int selectedYear = convertToInteger(
+    DateFormat('yyyy').format(DateTime.now()),
+  );
   late TabController tabController;
   int calenderMonthId =
       convertToInteger(DateFormat('MM').format(DateTime.now())) - 1;
-  int calenderYear =
-      convertToInteger(DateFormat('yyyy').format(DateTime.now()));
+  int calenderYear = convertToInteger(
+    DateFormat('yyyy').format(DateTime.now()),
+  );
 
   @override
   void initState() {
@@ -231,32 +234,34 @@ class _VirathamtableState extends State<Virathamtable> {
 
         // centerTitle: true,
         leading: IconButton(
-            onPressed: () {
-              navigatePop(context);
-            },
-            icon: Image.asset(
-              AppImage.lookitnavback,
-              height: 24,
-              width: 24,
-            )),
+          onPressed: () {
+            navigatePop(context);
+          },
+          icon: Image.asset(AppImage.lookitnavback, height: 24, width: 24),
+        ),
       ),
       body: Column(
         children: [
           Text(
             widget.name,
-            style:
-                GoogleFonts.anekTamil(fontSize: 15, color: Color(0xFFC55255)),
+            style: GoogleFonts.anekTamil(
+              fontSize: 15,
+              color: Color(0xFFC55255),
+            ),
           ),
           Padding(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 15.0, vertical: 10.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 15.0,
+              vertical: 10.0,
+            ),
             child: Row(
               children: [
                 Container(
                   height: 32,
                   decoration: BoxDecoration(
-                      color: AppColor.calenderprimay,
-                      borderRadius: BorderRadius.circular(5)),
+                    color: AppColor.calenderprimay,
+                    borderRadius: BorderRadius.circular(5),
+                  ),
                   child: DropdownButton2(
                     iconStyleData: IconStyleData(
                       icon: Padding(
@@ -268,7 +273,8 @@ class _VirathamtableState extends State<Virathamtable> {
                       ),
                     ),
                     dropdownStyleData: DropdownStyleData(
-                        decoration: BoxDecoration(color: AppColor.colorWhite)),
+                      decoration: BoxDecoration(color: AppColor.colorWhite),
+                    ),
                     underline: SizedBox.shrink(),
                     value: dropdownvalue,
                     selectedItemBuilder: (BuildContext context) {
@@ -279,9 +285,7 @@ class _VirathamtableState extends State<Virathamtable> {
                             padding: EdgeInsets.symmetric(horizontal: 2),
                             child: Text(
                               value,
-                              style: TextStyle(
-                                color: AppColor.colorWhite,
-                              ),
+                              style: TextStyle(color: AppColor.colorWhite),
                             ),
                           ),
                         );
@@ -290,10 +294,7 @@ class _VirathamtableState extends State<Virathamtable> {
                     items: _dropdownItems.map((String items) {
                       return DropdownMenuItem(
                         value: items,
-                        child: Text(
-                          items,
-                          style: AppStyle.colorBlack12,
-                        ),
+                        child: Text(items, style: AppStyle.colorBlack12),
                       );
                     }).toList(),
                     onChanged: (String? newValue) {
@@ -316,7 +317,9 @@ class _VirathamtableState extends State<Virathamtable> {
                           child: Container(
                             margin: const EdgeInsets.symmetric(horizontal: 4),
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 5),
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
                             decoration: BoxDecoration(
                               color: isSelected
                                   ? AppColor.calenderprimay
@@ -356,7 +359,10 @@ class _VirathamtableState extends State<Virathamtable> {
                     itemBuilder: (context, index) {
                       final listlength = selectedMonthList.length;
                       return virathamCard(
-                          selectedMonthList[index], index, listlength);
+                        selectedMonthList[index],
+                        index,
+                        listlength,
+                      );
                     },
                   ),
                 ),
@@ -374,20 +380,14 @@ class _VirathamtableState extends State<Virathamtable> {
 
   Map<String, String> splitTimingSafe(String timing) {
     if (timing.trim().isEmpty) {
-      return {
-        "startTime": "",
-        "endTime": "",
-      };
+      return {"startTime": "", "endTime": ""};
     }
 
     // Split only on " - "
     final parts = timing.split(' - ');
 
     if (parts.length < 2) {
-      return {
-        "startTime": "",
-        "endTime": "",
-      };
+      return {"startTime": "", "endTime": ""};
     }
 
     return {
@@ -425,16 +425,18 @@ class _VirathamtableState extends State<Virathamtable> {
       child: Column(
         children: [
           /// HEADER
-
           length > 1
               ? Container(
                   width: double.infinity,
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 10, horizontal: 25),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 10,
+                    horizontal: 25,
+                  ),
                   decoration: const BoxDecoration(
                     color: Color(0xFF13294B),
-                    borderRadius:
-                        BorderRadius.vertical(top: Radius.circular(12)),
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(12),
+                    ),
                   ),
                   child: Center(
                     child: Text(
@@ -452,8 +454,9 @@ class _VirathamtableState extends State<Virathamtable> {
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   decoration: const BoxDecoration(
                     color: Color(0xFF13294B),
-                    borderRadius:
-                        BorderRadius.vertical(top: Radius.circular(12)),
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(12),
+                    ),
                   ),
                   child: Center(
                     child: Text(
@@ -479,13 +482,14 @@ class _VirathamtableState extends State<Virathamtable> {
                       highlight: true,
                     ),
                     dateBox(
-                        title: "முடியும் நாள்",
-                        tamilDay: tamilDays.length > 1
-                            ? "${data.monthTranslation} - ${tamilDays[1]} "
-                            : "",
-                        tamildayno: "${tamilDayno[0]} ${data.tamilMonth}",
-                        date: getNextDate(data.dBdateformat),
-                        highlight: true),
+                      title: "முடியும் நாள்",
+                      tamilDay: tamilDays.length > 1
+                          ? "${data.monthTranslation} - ${tamilDays[1]} "
+                          : "",
+                      tamildayno: "${tamilDayno[0]} ${data.tamilMonth}",
+                      date: getNextDate(data.dBdateformat),
+                      highlight: true,
+                    ),
                   ]
                 : [
                     dateBoxsingle(
@@ -518,14 +522,12 @@ class _VirathamtableState extends State<Virathamtable> {
             dashBoardDivider(),
             Row(
               children: [
+                timeBox(title: "தொடங்கும் நேரம்", time: times['startTime']!),
                 timeBox(
-                  title: "தொடங்கும் நேரம்",
-                  time: times['startTime']!,
+                  title: "முடியும் நேரம்",
+                  time: times['endTime']!,
+                  right: true,
                 ),
-                timeBox(
-                    title: "முடியும் நேரம்",
-                    time: times['endTime']!,
-                    right: true),
               ],
             ),
           ],
@@ -545,9 +547,7 @@ class _VirathamtableState extends State<Virathamtable> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: const BoxDecoration(
-          border: Border(
-            right: BorderSide(color: Color(0xFFE0E0E0)),
-          ),
+          border: Border(right: BorderSide(color: Color(0xFFE0E0E0))),
         ),
         child: Column(
           children: [
@@ -562,18 +562,12 @@ class _VirathamtableState extends State<Virathamtable> {
             const SizedBox(height: 4),
             Text(
               tamilDay,
-              style: GoogleFonts.anekTamil(
-                fontSize: 12,
-                color: Colors.black87,
-              ),
+              style: GoogleFonts.anekTamil(fontSize: 12, color: Colors.black87),
             ),
             const SizedBox(height: 4),
             Text(
               tamildayno,
-              style: GoogleFonts.anekTamil(
-                fontSize: 12,
-                color: Colors.black87,
-              ),
+              style: GoogleFonts.anekTamil(fontSize: 12, color: Colors.black87),
             ),
             const SizedBox(height: 8),
             Text(
@@ -601,9 +595,7 @@ class _VirathamtableState extends State<Virathamtable> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: const BoxDecoration(
-          border: Border(
-            right: BorderSide(color: Color(0xFFE0E0E0)),
-          ),
+          border: Border(right: BorderSide(color: Color(0xFFE0E0E0))),
         ),
         child: Column(
           children: [
@@ -648,19 +640,17 @@ class _VirathamtableState extends State<Virathamtable> {
     );
   }
 
-  Widget timeBox(
-      {required String title, // தொடங்கும் நேரம் / முடியும் நேரம்
-      required String time,
-      bool right = false // 08:41 PM
-      }) {
+  Widget timeBox({
+    required String title, // தொடங்கும் நேரம் / முடியும் நேரம்
+    required String time,
+    bool right = false, // 08:41 PM
+  }) {
     return Expanded(
       child: Container(
         decoration: BoxDecoration(
           border: right
               ? null
-              : Border(
-                  right: BorderSide(color: Color(0xFFE0E0E0)),
-                ),
+              : Border(right: BorderSide(color: Color(0xFFE0E0E0))),
         ),
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Column(
@@ -680,19 +670,20 @@ class _VirathamtableState extends State<Virathamtable> {
                 Container(
                   padding: EdgeInsets.all(5.0),
                   decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColor.colorboxcolor,
-                      border: Border.all(
-                          width: 1, color: AppColor.colorbordercolor)),
+                    shape: BoxShape.circle,
+                    color: AppColor.colorboxcolor,
+                    border: Border.all(
+                      width: 1,
+                      color: AppColor.colorbordercolor,
+                    ),
+                  ),
                   child: Image.asset(
                     "assets/images/calenderimage/timingclock.png",
                     height: 20,
                     width: 20,
                   ),
                 ),
-                SizedBox(
-                  width: 5,
-                ),
+                SizedBox(width: 5),
                 Text(
                   time,
                   style: GoogleFonts.anekTamil(

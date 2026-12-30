@@ -26,26 +26,33 @@ class Modalsubathinam {
   factory Modalsubathinam.fromJson(Map<String, dynamic> json) =>
       Modalsubathinam(
         marriagedays: List<GrihaPravesh>.from(
-            json["marriagedays"].map((x) => GrihaPravesh.fromJson(x))),
+          json["marriagedays"].map((x) => GrihaPravesh.fromJson(x)),
+        ),
         vasthunal: List<GrihaPravesh>.from(
-            json["vastunal"].map((x) => GrihaPravesh.fromJson(x))),
+          json["vastunal"].map((x) => GrihaPravesh.fromJson(x)),
+        ),
         grihaPravesh: List<GrihaPravesh>.from(
-            json["GrihaPravesh"].map((x) => GrihaPravesh.fromJson(x))),
+          json["GrihaPravesh"].map((x) => GrihaPravesh.fromJson(x)),
+        ),
         vehiclePurchase: List<GrihaPravesh>.from(
-            json["VehiclePurchase"].map((x) => GrihaPravesh.fromJson(x))),
+          json["VehiclePurchase"].map((x) => GrihaPravesh.fromJson(x)),
+        ),
         propertyPurchase: List<GrihaPravesh>.from(
-            json["PropertyPurchase"].map((x) => GrihaPravesh.fromJson(x))),
+          json["PropertyPurchase"].map((x) => GrihaPravesh.fromJson(x)),
+        ),
       );
 
   Map<String, dynamic> toJson() => {
-        "marriagedays": List<dynamic>.from(marriagedays.map((x) => x.toJson())),
-        "vasthunal": List<dynamic>.from(grihaPravesh.map((x) => x.toJson())),
-        "GrihaPravesh": List<dynamic>.from(grihaPravesh.map((x) => x.toJson())),
-        "VehiclePurchase":
-            List<dynamic>.from(vehiclePurchase.map((x) => x.toJson())),
-        "PropertyPurchase":
-            List<dynamic>.from(propertyPurchase.map((x) => x.toJson())),
-      };
+    "marriagedays": List<dynamic>.from(marriagedays.map((x) => x.toJson())),
+    "vasthunal": List<dynamic>.from(vasthunal.map((x) => x.toJson())),
+    "GrihaPravesh": List<dynamic>.from(grihaPravesh.map((x) => x.toJson())),
+    "VehiclePurchase": List<dynamic>.from(
+      vehiclePurchase.map((x) => x.toJson()),
+    ),
+    "PropertyPurchase": List<dynamic>.from(
+      propertyPurchase.map((x) => x.toJson()),
+    ),
+  };
 }
 
 class GrihaPravesh {
@@ -82,38 +89,38 @@ class GrihaPravesh {
   });
 
   factory GrihaPravesh.fromJson(Map<String, dynamic> json) => GrihaPravesh(
-        id: json["id"],
-        type: json["Type"],
-        description: json["Description"],
-        monthTranslation: json["MonthTranslation"],
-        engMonth: json["EngMonth"],
-        tamilMonth: json["TamilMonth"],
-        dBdateformat: json["DBdateformat"],
-        engDay: json["EngDay"],
-        tamilDay: json["TamilDay"],
-        timing: json["Timing"],
-        tithi: json["Tithi"],
-        nakshatra: json["Nakshatra"],
-        engDayName: json["EngDayName"],
-        tamDayName: json["TamDayName"],
-      );
+    id: json["id"],
+    type: json["Type"],
+    description: json["Description"],
+    monthTranslation: json["MonthTranslation"],
+    engMonth: json["EngMonth"],
+    tamilMonth: json["TamilMonth"],
+    dBdateformat: json["DBdateformat"],
+    engDay: json["EngDay"],
+    tamilDay: json["TamilDay"],
+    timing: json["Timing"],
+    tithi: json["Tithi"],
+    nakshatra: json["Nakshatra"],
+    engDayName: json["EngDayName"],
+    tamDayName: json["TamDayName"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-        "Type": type,
-        "Description": description,
-        "MonthTranslation": monthTranslation,
-        "EngMonth": engMonth,
-        "TamilMonth": tamilMonth,
-        "DBdateformat": dBdateformat,
-        "EngDay": engDay,
-        "TamilDay": tamilDay,
-        "Timing": timing,
-        "Tithi": tithi,
-        "Nakshatra": nakshatra,
-        "EngDayName": engDayName,
-        "TamDayName": tamDayName,
-      };
+    "id": id,
+    "Type": type,
+    "Description": description,
+    "MonthTranslation": monthTranslation,
+    "EngMonth": engMonth,
+    "TamilMonth": tamilMonth,
+    "DBdateformat": dBdateformat,
+    "EngDay": engDay,
+    "TamilDay": tamilDay,
+    "Timing": timing,
+    "Tithi": tithi,
+    "Nakshatra": nakshatra,
+    "EngDayName": engDayName,
+    "TamDayName": tamDayName,
+  };
 }
 
 class ModelsubadayFormatList {
@@ -138,14 +145,15 @@ class ModelsubadayFormatList {
         labelColor: json["label_color"],
         isExpand: json["is_expand"],
         data: List<GrihaPravesh>.from(
-            json["data"].map((x) => GrihaPravesh.fromJson(x))),
+          json["data"].map((x) => GrihaPravesh.fromJson(x)),
+        ),
       );
 
   Map<String, dynamic> toJson() => {
-        "is_expand": isExpand,
-        "border_color": borderColor,
-        "label_color": labelColor,
-        "month_title": monthTitle,
-        "data": List<dynamic>.from(data.map((x) => x.toJson())),
-      };
+    "is_expand": isExpand,
+    "border_color": borderColor,
+    "label_color": labelColor,
+    "month_title": monthTitle,
+    "data": List<dynamic>.from(data.map((x) => x.toJson())),
+  };
 }

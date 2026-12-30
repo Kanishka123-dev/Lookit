@@ -39,7 +39,7 @@ class _FestivalHolidayState extends State<FestivalHoliday> {
   String objectJson = '';
   String screenName = '';
   String dropdownvalue = '2026';
-  static const List<String> _dropdownItems = ['2025', '2026'];
+  static const List<String> _dropdownItems = ['2025', '2026', '2027'];
 
   ModelHolidaysList jsonResponse = ModelHolidaysList(
     govtHolidays: [],
@@ -155,6 +155,7 @@ class _FestivalHolidayState extends State<FestivalHoliday> {
           }
         }
       }
+      selectedMonthList = getMonthList(selectedMonthId);
     });
   }
 
@@ -241,13 +242,13 @@ class _FestivalHolidayState extends State<FestivalHoliday> {
 
   @override
   void initState() {
+    super.initState();
     objectJson = widget.object;
     screenName = widget.name;
     loadOfflineRashiInfo();
     selectedMonthId = DateTime.now().month - 1;
     selectedMonthList = getMonthList(selectedMonthId);
     _loadBannerAd();
-    super.initState();
   }
 
   @override

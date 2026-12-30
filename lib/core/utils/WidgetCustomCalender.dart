@@ -21,202 +21,267 @@ class WidgetCustomCalender extends StatelessWidget {
 double _currentPageHeight = 530.0; // Default height for the first page
 int selectedIndex = 0; // Default height for the first page
 
-Widget loadCustomCalender(
-    {required BuildContext context,
-    required PageController monthController,
-    required String selectedDate,
-    bool isShowHeader = true,
-    required VoidCallback? Function(BuildContext context, String selectedDate,
-            List<SpecialDay> specialDay)
-        onSelectDate,
-    required VoidCallback? Function(
-            BuildContext context, int month, String monthName, String year)
-        onMonthChange}) {
+Widget loadCustomCalender({
+  required BuildContext context,
+  required PageController monthController,
+  required String selectedDate,
+  bool isShowHeader = true,
+  required VoidCallback? Function(
+    BuildContext context,
+    String selectedDate,
+    List<SpecialDay> specialDay,
+  )
+  onSelectDate,
+  required VoidCallback? Function(
+    BuildContext context,
+    int month,
+    String monthName,
+    String year,
+  )
+  onMonthChange,
+}) {
   var screen = MediaQuery.of(context).size;
-  if (Constants.calendarData[selectedIndex].days.length > 42)
+
+  // No calendar data available.
+  if (Constants.calendarData.isEmpty) {
+    return const SizedBox.shrink();
+  }
+
+  // Keep selectedIndex within the available calendar pages.
+  selectedIndex = selectedIndex
+      .clamp(0, Constants.calendarData.length - 1)
+      .toInt();
+
+  Constants.currentMonthIndex = selectedIndex;
+
+  if (Constants.calendarData[selectedIndex].days.length > 42) {
     _currentPageHeight = isShowHeader ? 620 : 535;
-  else {
+  } else {
     _currentPageHeight = isShowHeader ? 560 : 465;
   }
+  int getCurrentPage() {
+    if (!monthController.hasClients) {
+      return Constants.currentMonthIndex;
+    }
+
+    final page = monthController.page;
+
+    return (page ?? Constants.currentMonthIndex.toDouble()).round().clamp(
+      0,
+      Constants.calendarData.length - 1,
+    );
+  }
+
   return StatefulBuilder(
     builder: (BuildContext context, StateSetter setState) => AnimatedContainer(
-        duration: Duration(milliseconds: 100),
-        height: _currentPageHeight,
-        child: PageView.builder(
-          controller: monthController,
-          itemCount: Constants.calendarData.length, // Number of pages
-          onPageChanged: (index) {
-            selectedIndex = index;
-            Constants.currentMonthIndex = index;
-            setState(() {
-              if (Constants.calendarData[selectedIndex].days.length > 42)
-                _currentPageHeight = isShowHeader ? 650 : 530;
-              else {
-                _currentPageHeight = isShowHeader ? 553 : 450;
-              }
-            });
-            List<String> monthSplit =
-                Constants.calendarData[index].monthName.split(" ");
-            int month = convertToInteger(Constants.calendarData[index].month);
-            String monthName = monthSplit[0];
-            String year = monthSplit[1];
-            onMonthChange(context, month, monthName, year);
-          },
-          itemBuilder: (context, index) {
-            return Container(
-              // margin: EdgeInsets.all(10),
-              child: Column(
-                children: [
-                  if (isShowHeader) ...[
-                    Stack(
-                      children: [
-                        Column(
-                          children: [
-                            Container(
-                              width: double.maxFinite,
-                              color: AppColor.calenderprimay,
-                              padding: EdgeInsets.all(10),
-                              child: Column(
-                                children: [
-                                  appText(
-                                      text: Constants
-                                          .calendarData[index].monthName,
-                                      style: AppStyle.txtHeader.copyWith(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 22,
-                                          color: AppColor.colortextyellow),
-                                      textAlign: TextAlign.center),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              width: double.maxFinite,
-                              color: AppColor.calenderprimay,
-                              padding: EdgeInsets.all(10),
-                              margin: EdgeInsets.only(bottom: 10),
-                              child: Column(
-                                children: [
-                                  appText(
-                                      text: Constants
-                                          .calendarData[index].monthNameTamil,
-                                      style: AppStyle.txtHeader.copyWith(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 14,
-                                          color: AppColor.colorWhite),
-                                      textAlign: TextAlign.center),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        Positioned(
-                          top: 0,
-                          bottom: 0,
-                          left: 10,
-                          child: InkWell(
-                            onTap: () {
-                              int currentPage = convertToInteger(monthController
-                                  .page
-                                  .toString()
-                                  .replaceAll(".0", ""));
-                              if (currentPage > 0) {
-                                monthController.animateToPage(
-                                  currentPage - 1,
-                                  duration: Duration(milliseconds: 300),
-                                  curve: Curves.easeInOut,
-                                );
-                              }
-                            },
-                            child: Container(
-                              height: 35,
-                              width: 35,
-                              child: Center(
-                                child: Image.asset(
-                                  'assets/leftarrrow.png',
-                                  color: AppColor.colorWhite,
+      duration: Duration(milliseconds: 100),
+      height: _currentPageHeight,
+      child: PageView.builder(
+        controller: monthController,
+        itemCount: Constants.calendarData.length, // Number of pages
+        onPageChanged: (index) {
+          if (index < 0 || index >= Constants.calendarData.length) {
+            return;
+          }
+
+          selectedIndex = index;
+          Constants.currentMonthIndex = index;
+
+          setState(() {
+            if (Constants.calendarData[index].days.length > 42) {
+              _currentPageHeight = isShowHeader ? 650 : 530;
+            } else {
+              _currentPageHeight = isShowHeader ? 553 : 450;
+            }
+          });
+
+          final monthSplit = Constants.calendarData[index].monthName.split(" ");
+
+          if (monthSplit.length < 2) {
+            debugPrint(
+              'Invalid month name: ${Constants.calendarData[index].monthName}',
+            );
+            return;
+          }
+
+          final month = convertToInteger(Constants.calendarData[index].month);
+
+          final monthName = monthSplit[0];
+          final year = monthSplit[1];
+
+          debugPrint('MONTH CHANGED => $monthName $year');
+
+          onMonthChange(context, month, monthName, year);
+        },
+        itemBuilder: (context, index) {
+          final days = Constants.calendarData[index].days;
+          print(
+            "CALENDAR DEBUG => "
+            "${Constants.calendarData[index].monthName} | "
+            "Total cells: ${days.length} | "
+            "Rows: ${(days.length / 7).ceil()}",
+          );
+          return Container(
+            // margin: EdgeInsets.all(10),
+            child: Column(
+              children: [
+                if (isShowHeader) ...[
+                  Stack(
+                    children: [
+                      Column(
+                        children: [
+                          Container(
+                            width: double.maxFinite,
+                            color: AppColor.calenderprimay,
+                            padding: EdgeInsets.all(10),
+                            child: Column(
+                              children: [
+                                appText(
+                                  text: Constants.calendarData[index].monthName,
+                                  style: AppStyle.txtHeader.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 22,
+                                    color: AppColor.colortextyellow,
+                                  ),
+                                  textAlign: TextAlign.center,
                                 ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            width: double.maxFinite,
+                            color: AppColor.calenderprimay,
+                            padding: EdgeInsets.all(10),
+                            margin: EdgeInsets.only(bottom: 10),
+                            child: Column(
+                              children: [
+                                appText(
+                                  text: Constants
+                                      .calendarData[index]
+                                      .monthNameTamil,
+                                  style: AppStyle.txtHeader.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                    color: AppColor.colorWhite,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      Positioned(
+                        top: 0,
+                        bottom: 0,
+                        left: 10,
+                        child: InkWell(
+                          onTap: () {
+                            int currentPage = getCurrentPage();
+                            if (currentPage > 0) {
+                              monthController.animateToPage(
+                                currentPage - 1,
+                                duration: Duration(milliseconds: 300),
+                                curve: Curves.easeInOut,
+                              );
+                            }
+                          },
+                          child: Container(
+                            height: 35,
+                            width: 35,
+                            child: Center(
+                              child: Image.asset(
+                                'assets/leftarrrow.png',
+                                color: AppColor.colorWhite,
                               ),
                             ),
                           ),
                         ),
-                        Positioned(
-                          top: 0,
-                          bottom: 0,
-                          right: 10,
-                          child: InkWell(
-                            onTap: () {
-                              int currentPage = convertToInteger(monthController
-                                  .page
-                                  .toString()
-                                  .replaceAll(".0", ""));
-                              if (currentPage <
-                                  (Constants.calendarData.length - 1)) {
-                                monthController.animateToPage(
-                                  currentPage + 1,
-                                  duration: Duration(milliseconds: 300),
-                                  curve: Curves.easeInOut,
-                                );
-                              }
-                            },
-                            child: Container(
-                              height: 35,
-                              width: 35,
-                              child: Center(
-                                child: Image.asset(
-                                  'assets/rightarrow.png',
-                                  color: AppColor.colorWhite,
-                                ),
+                      ),
+                      Positioned(
+                        top: 0,
+                        bottom: 0,
+                        right: 10,
+                        child: InkWell(
+                          onTap: () {
+                            int currentPage = getCurrentPage();
+                            if (currentPage <
+                                (Constants.calendarData.length - 1)) {
+                              monthController.animateToPage(
+                                currentPage + 1,
+                                duration: Duration(milliseconds: 300),
+                                curve: Curves.easeInOut,
+                              );
+                            }
+                          },
+                          child: Container(
+                            height: 35,
+                            width: 35,
+                            child: Center(
+                              child: Image.asset(
+                                'assets/rightarrow.png',
+                                color: AppColor.colorWhite,
                               ),
                             ),
                           ),
                         ),
-                      ],
-                    )
-                  ],
-                  Wrap(
-                    spacing: 3,
-                    runSpacing: 3,
-                    children: Constants.calendarData[index].days.map((item) {
-                      print(item.day);
-                      return GestureDetector(
-                        onTap: () {
-                          if (item.type == null) {
-                            var monthNameSplit = Constants
-                                .calendarData[index].monthName
-                                .split(" ");
-                            var year = monthNameSplit[1];
-                            var month =
-                                "00" + Constants.calendarData[index].month;
-                            var day = "00" + item.date;
-
-                            var date = year +
-                                "-" +
-                                month.substring(month.length - 2) +
-                                "-" +
-                                day.substring(day.length - 2);
-
-                            onSelectDate(context, date, item.specialDay);
-                          }
-                        },
-                        child: Container(
-                          // color: AppColor.colorAppHint,
-                          width: (screen.width - 40) / 7,
-                          child: formatDate(item, Constants.calendarData[index],
-                              selectedDate),
-                        ),
-                      );
-                    }).toList(),
+                      ),
+                    ],
                   ),
                 ],
-              ),
-            );
-          },
-        )),
+                Wrap(
+                  spacing: 3,
+                  runSpacing: 3,
+                  children: Constants.calendarData[index].days.map((item) {
+                    print(item.day);
+                    return GestureDetector(
+                      onTap: () {
+                        if (item.type == null) {
+                          var monthNameSplit = Constants
+                              .calendarData[index]
+                              .monthName
+                              .split(" ");
+                          var year = monthNameSplit[1];
+                          var month =
+                              "00" + Constants.calendarData[index].month;
+                          var day = "00" + item.date;
+
+                          var date =
+                              year +
+                              "-" +
+                              month.substring(month.length - 2) +
+                              "-" +
+                              day.substring(day.length - 2);
+
+                          onSelectDate(context, date, item.specialDay);
+                        }
+                      },
+                      child: Container(
+                        // color: AppColor.colorAppHint,
+                        width: (screen.width - 40) / 7,
+                        child: formatDate(
+                          item,
+                          Constants.calendarData[index],
+                          selectedDate,
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    ),
   );
 }
 
 formatDate(
-    DayElement dayElement, MonthElement monthElement, String selectedDate) {
+  DayElement dayElement,
+  MonthElement monthElement,
+  String selectedDate,
+) {
   return Column(
     children: [
       Visibility(
@@ -236,17 +301,19 @@ formatDate(
                 Text(
                   dayElement.date,
                   style: GoogleFonts.anekTamil(
-                      fontSize: 12,
-                      color: AppColor.colorBlack,
-                      fontWeight: FontWeight.w600),
+                    fontSize: 12,
+                    color: AppColor.colorBlack,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 Text(
                   dayElement.tamilDate,
                   style: GoogleFonts.anekTamil(
-                      fontSize: 12,
-                      color: AppColor.colorBlack,
-                      fontWeight: FontWeight.w600),
-                )
+                    fontSize: 12,
+                    color: AppColor.colorBlack,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
                 // appText(
                 //     text: dayElement.date,
                 //     style: AppStyle.txtHeader.copyWith(
@@ -277,9 +344,12 @@ formatDate(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               appText(
-                  text: dayElement.day,
-                  style: AppStyle.txtHeader
-                      .copyWith(color: Color(0xFFFAFAFA), fontSize: 8))
+                text: dayElement.day,
+                style: AppStyle.txtHeader.copyWith(
+                  color: Color(0xFFFAFAFA),
+                  fontSize: 8,
+                ),
+              ),
             ],
           ),
         ),
@@ -289,9 +359,10 @@ formatDate(
         child: Container(
           height: 70,
           decoration: BoxDecoration(
-              // border: Border.all(width: 0.5, color: AppColor.colorGrayLight),
-              color: formatBoxColor(dayElement, monthElement, selectedDate),
-              borderRadius: BorderRadius.circular(4)),
+            // border: Border.all(width: 0.5, color: AppColor.colorGrayLight),
+            color: formatBoxColor(dayElement, monthElement, selectedDate),
+            borderRadius: BorderRadius.circular(4),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -302,38 +373,55 @@ formatDate(
                   children: [
                     Expanded(
                       child: appText(
-                          text: dayElement.tamilMonth,
-                          style: AppStyle.textStyleBold.copyWith(
-                              // fontWeight: FontWeight.w600,
-                              fontSize: 5,
-                              color: isSelectedDate(dayElement, monthElement,
-                                          selectedDate) ||
-                                      (dayElement.govtholiday == "yes")
-                                  ? AppColor.colorWhite
-                                  : AppColor.colorfourthPrimary)),
+                        text: dayElement.tamilMonth,
+                        style: AppStyle.textStyleBold.copyWith(
+                          // fontWeight: FontWeight.w600,
+                          fontSize: 5,
+                          color:
+                              isSelectedDate(
+                                    dayElement,
+                                    monthElement,
+                                    selectedDate,
+                                  ) ||
+                                  (dayElement.govtholiday == "yes")
+                              ? AppColor.colorWhite
+                              : AppColor.colorfourthPrimary,
+                        ),
+                      ),
                     ),
-                    formatsmalltextcolor(dayElement, monthElement, selectedDate,
-                        dayElement.govtholiday, dayElement.Emptyday)
+                    formatsmalltextcolor(
+                      dayElement,
+                      monthElement,
+                      selectedDate,
+                      dayElement.govtholiday,
+                      dayElement.Emptyday,
+                    ),
                   ],
                 ),
               ),
               Center(
-                  child: formattextcolor(dayElement, monthElement, selectedDate,
-                      dayElement.govtholiday, dayElement.Emptyday)),
+                child: formattextcolor(
+                  dayElement,
+                  monthElement,
+                  selectedDate,
+                  dayElement.govtholiday,
+                  dayElement.Emptyday,
+                ),
+              ),
               Expanded(
                 child: Padding(
-                  padding: EdgeInsets.only(
-                    left: 3,
-                    top: 5,
-                  ),
+                  padding: EdgeInsets.only(left: 3, top: 5),
                   child: Wrap(
                     spacing: 1,
                     runSpacing: 1,
                     children: dayElement.specialDay.map((item) {
-                      return Container(
-                        child: Image.asset(formatCalenderImage(item.icon),
-                            height: 13),
-                      );
+                      final imagePath = formatCalenderImage(item.icon);
+
+                      if (imagePath.isEmpty) {
+                        return const SizedBox.shrink();
+                      }
+
+                      return Image.asset(imagePath, height: 13);
                     }).toList(),
                   ),
                 ),
@@ -366,38 +454,54 @@ Color formatBoxColor(
   return const Color(0xFFF0F0F0);
 }
 
-formattextcolor(DayElement dayElement, MonthElement monthElement,
-    String selectedDate, String govt, String empty) {
+formattextcolor(
+  DayElement dayElement,
+  MonthElement monthElement,
+  String selectedDate,
+  String govt,
+  String empty,
+) {
   return appText(
-      text: dayElement.date,
-      style: AppStyle.txtHeader.copyWith(
-          fontSize: 22,
-          fontWeight: FontWeight.w800,
-          color: (isSelectedDate(dayElement, monthElement, selectedDate) ||
-                  (govt == "yes"))
-              ? Color(0xFFFFDA82)
-              : (empty == "yes")
-                  ? Color(0xFFC8C7C7)
-                  : (dayElement.day == "Sun")
-                      ? AppColor.colorBlack
-                      : AppColor.colorBlack));
+    text: dayElement.date,
+    style: AppStyle.txtHeader.copyWith(
+      fontSize: 22,
+      fontWeight: FontWeight.w800,
+      color:
+          (isSelectedDate(dayElement, monthElement, selectedDate) ||
+              (govt == "yes"))
+          ? Color(0xFFFFDA82)
+          : (empty == "yes")
+          ? Color(0xFFC8C7C7)
+          : (dayElement.day == "Sun")
+          ? AppColor.colorBlack
+          : AppColor.colorBlack,
+    ),
+  );
 }
 
-formatsmalltextcolor(DayElement dayElement, MonthElement monthElement,
-    String selectedDate, String govt, String empty) {
+formatsmalltextcolor(
+  DayElement dayElement,
+  MonthElement monthElement,
+  String selectedDate,
+  String govt,
+  String empty,
+) {
   return appText(
-      text: dayElement.tamilDate,
-      style: GoogleFonts.poppins(
-          fontSize: 10,
-          fontWeight: FontWeight.w500,
-          color: (isSelectedDate(dayElement, monthElement, selectedDate) ||
-                  (govt == "yes"))
-              ? AppColor.colorWhite
-              : (empty == "yes")
-                  ? AppColor.colorGray.withOpacity(0.5)
-                  : (dayElement.day == "Sun")
-                      ? Color(0xFF8B8585)
-                      : Color(0xFF8B8585)));
+    text: dayElement.tamilDate,
+    style: GoogleFonts.poppins(
+      fontSize: 10,
+      fontWeight: FontWeight.w500,
+      color:
+          (isSelectedDate(dayElement, monthElement, selectedDate) ||
+              (govt == "yes"))
+          ? AppColor.colorWhite
+          : (empty == "yes")
+          ? AppColor.colorGray.withOpacity(0.5)
+          : (dayElement.day == "Sun")
+          ? Color(0xFF8B8585)
+          : Color(0xFF8B8585),
+    ),
+  );
 }
 
 formatCalenderImage(String name) {
@@ -464,12 +568,16 @@ formatCalenderImage(String name) {
 }
 
 isSelectedDate(
-    DayElement dayElement, MonthElement monthElement, String selectedDate) {
+  DayElement dayElement,
+  MonthElement monthElement,
+  String selectedDate,
+) {
   var monthNameSplit = monthElement.monthName.split(" ");
   var year = monthNameSplit[1];
   var month = "00" + monthElement.month;
   var day = "00" + dayElement.date;
-  var date = year +
+  var date =
+      year +
       "-" +
       month.substring(month.length - 2) +
       "-" +

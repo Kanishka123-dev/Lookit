@@ -1,11 +1,11 @@
 import 'dart:ui';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart';
 import 'package:makkalcalendar/Core/res/AppStyle.dart';
+import 'package:makkalcalendar/Monetization/ComingSoonPage.dart';
 import 'package:makkalcalendar/Monetization/Monetization.dart';
 import 'package:makkalcalendar/Monetization/earningdashboard.dart';
 import 'package:makkalcalendar/Providers/Channelprovider.dart';
@@ -51,16 +51,15 @@ class _CreaterdashboardState extends State<Createrdashboard> {
   }
 
   Future<void> openMonetization(BuildContext context) async {
-    final prefs = await SharedPreferences.getInstance();
-    final activated = prefs.getBool('monetization_activated') ?? false;
-
     if (!context.mounted) return;
 
-    if (activated) {
-      navigatePush(context, MonetizationDashboard());
-    } else {
-      navigatePush(context, const EarningsDashboard());
-    }
+    navigatePush(
+      context,
+      const ComingSoonPage(
+        featureName: 'Earnings',
+        message: "Monetisation is launching soon. We'll update you soon!",
+      ),
+    );
   }
 
   @override

@@ -1161,27 +1161,30 @@ class _PanjangamPageState extends State<PanjangamPage>
     );
   }
 
-  formatbadneramlayout(
+  Widget formatbadneramlayout(
     String title,
     String mTime,
     Color titleColor,
     Color color,
   ) {
+    final parts = mTime.split("-");
+    final firstTime = parts.isNotEmpty ? parts[0].trim() : "";
+    final secondTime = parts.length > 1 ? parts[1].trim() : "";
+
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: AppColor.colorbordercolor, width: 1),
-        borderRadius: BorderRadius.all(Radius.circular(5)),
+        borderRadius: const BorderRadius.all(Radius.circular(5)),
       ),
       child: Column(
-        // crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.only(
+            decoration: const BoxDecoration(
+              borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(4),
                 topRight: Radius.circular(4),
               ),
-              color: color,
+              color: AppColor.colorboxcolor,
             ),
             child: Center(
               child: Padding(
@@ -1197,47 +1200,109 @@ class _PanjangamPageState extends State<PanjangamPage>
               ),
             ),
           ),
-          SizedBox(height: 5),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                mTime.split("-")[0],
-                textAlign: TextAlign.center,
-                style: GoogleFonts.anekTamil(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: AppColor.colortextcolor,
-                ),
-              ),
-              Text(
-                "-",
-                textAlign: TextAlign.center,
-                style: GoogleFonts.anekTamil(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w300,
-                  color: AppColor.colortextcolor,
-                ),
-              ),
-              mTime.split("-")[1] != ""
-                  ? Text(
-                      mTime.split("-")[1],
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.anekTamil(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                        color: AppColor.colortextcolor,
-                      ),
-                    )
-                  : SizedBox(),
-            ],
+          const SizedBox(height: 5),
+          Text(
+            firstTime,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.anekTamil(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: AppColor.colortextcolor,
+            ),
           ),
-          // SizedBox(height: 5),
+          if (secondTime.isNotEmpty) ...[
+            const Text("-"),
+            Text(
+              secondTime,
+              textAlign: TextAlign.center,
+              style: GoogleFonts.anekTamil(
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                color: AppColor.colortextcolor,
+              ),
+            ),
+          ],
         ],
       ),
     );
   }
+  // formatbadneramlayout(
+  //   String title,
+  //   String mTime,
+  //   Color titleColor,
+  //   Color color,
+  // ) {
+  //   return Container(
+  //     decoration: BoxDecoration(
+  //       border: Border.all(color: AppColor.colorbordercolor, width: 1),
+  //       borderRadius: BorderRadius.all(Radius.circular(5)),
+  //     ),
+  //     child: Column(
+  //       // crossAxisAlignment: CrossAxisAlignment.start,
+  //       children: [
+  //         Container(
+  //           decoration: BoxDecoration(
+  //             borderRadius: const BorderRadius.only(
+  //               topLeft: Radius.circular(4),
+  //               topRight: Radius.circular(4),
+  //             ),
+  //             color: color,
+  //           ),
+  //           child: Center(
+  //             child: Padding(
+  //               padding: const EdgeInsets.symmetric(vertical: 5),
+  //               child: Text(
+  //                 title,
+  //                 style: GoogleFonts.anekTamil(
+  //                   fontSize: 14,
+  //                   fontWeight: FontWeight.w600,
+  //                   color: titleColor,
+  //                 ),
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //         SizedBox(height: 5),
+  //         Column(
+  //           crossAxisAlignment: CrossAxisAlignment.center,
+  //           mainAxisAlignment: MainAxisAlignment.center,
+  //           children: [
+  //             Text(
+  //               mTime.split("-")[0],
+  //               textAlign: TextAlign.center,
+  //               style: GoogleFonts.anekTamil(
+  //                 fontSize: 14,
+  //                 fontWeight: FontWeight.w500,
+  //                 color: AppColor.colortextcolor,
+  //               ),
+  //             ),
+  //             Text(
+  //               "-",
+  //               textAlign: TextAlign.center,
+  //               style: GoogleFonts.anekTamil(
+  //                 fontSize: 10,
+  //                 fontWeight: FontWeight.w300,
+  //                 color: AppColor.colortextcolor,
+  //               ),
+  //             ),
+  //             mTime.split("-")[1] != ""
+  //                 ? Text(
+  //                     mTime.split("-")[1],
+  //                     textAlign: TextAlign.center,
+  //                     style: GoogleFonts.anekTamil(
+  //                       fontSize: 14,
+  //                       fontWeight: FontWeight.w500,
+  //                       color: AppColor.colortextcolor,
+  //                     ),
+  //                   )
+  //                 : SizedBox(),
+  //           ],
+  //         ),
+  //         // SizedBox(height: 5),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   formatsunmoonNeram(
     String title,
@@ -2706,7 +2771,6 @@ class _PanjangamPageState extends State<PanjangamPage>
                 List<SpecialDay> specialDay,
               ) {
                 setState(() {
-                  toast(returnDate);
                   selectedDate = returnDate;
                   Navigator.of(context).pop();
                 });

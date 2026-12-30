@@ -231,7 +231,7 @@ class _SpecialDaysScreenState extends State<SpecialDaysScreen> {
     super.initState();
   }
 
-  static const List<String> _dropdownItems = ['2025', '2026'];
+  static const List<String> _dropdownItems = ['2025', '2026', '2027'];
 
   @override
   Widget build(BuildContext context) {

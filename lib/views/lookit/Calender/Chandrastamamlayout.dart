@@ -31,7 +31,7 @@ class _ChandrastamamlayoutState extends State<Chandrastamamlayout> {
   List<RasiModel> rasiInfoList = [];
   List<RasiModel> nakInfoList = [];
   String dropdownvalue = AppDateUtils.getCurrentTime("yyyy");
-  static const List<String> _dropdownItems = ['2024', '2025', '2026'];
+  static const List<String> _dropdownItems = ['2024', '2025', '2026', '2027'];
   int cureentIndex = 0;
   String selectedRasi = 'மேஷம்';
   String selectedNak = 'அசுவினி';
@@ -61,7 +61,15 @@ class _ChandrastamamlayoutState extends State<Chandrastamamlayout> {
   filterChandrastamamRasi(String year) {
     setState(() {
       listChandrastamamRasiData.clear();
+      debugPrint("Selected Rasi: $selectedRasi");
+      debugPrint("Selected Year: $year");
+      debugPrint(
+        "Total Rasi records: ${dataChandrastamam.chandrastamamRasi.length}",
+      );
 
+      debugPrint(
+        "Dhanusu 2027 records: ${dataChandrastamam.chandrastamamRasi.where((item) => item.rashiName.toString().trim() == "தனுசு" && item.year.toString().trim() == "2027").length}",
+      );
       listChandrastamamRasiData = dataChandrastamam.chandrastamamRasi
           .where(
             (item) =>
@@ -73,18 +81,18 @@ class _ChandrastamamlayoutState extends State<Chandrastamamlayout> {
     });
   }
 
-  filterChandrastamamNak(String year) {
+  void filterChandrastamamNak(String year) {
     setState(() {
-      listChandrastamamNakData.clear();
+      listChandrastamamNakData = dataChandrastamam.chandrastamamNak.where((
+        item,
+      ) {
+        return item.starName.trim() == selectedNak.trim() &&
+            item.year.trim() == year.trim();
+      }).toList();
 
-      listChandrastamamNakData = dataChandrastamam.chandrastamamNak
-          .where(
-            (item) =>
-                (item.starName.toString().toLowerCase() ==
-                    selectedNak.toLowerCase() &&
-                item.year.toString() == year),
-          )
-          .toList();
+      debugPrint("Selected Nak: $selectedNak");
+      debugPrint("Selected Year: $year");
+      debugPrint("Filtered records: ${listChandrastamamNakData.length}");
     });
   }
 
@@ -417,24 +425,31 @@ class _ChandrastamamlayoutState extends State<Chandrastamamlayout> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
                             children: [
                               Image.asset(
                                 (selectedRasi == rasiInfoList[index].name)
                                     ? rasiInfoList[index].activeImage.toString()
                                     : rasiInfoList[index].inActiveImage
                                           .toString(),
-                                height: 40,
+                                height: 35,
+                                fit: BoxFit.contain,
                               ),
-                              SizedBox(height: 10),
+                              const SizedBox(height: 5),
                               Text(
                                 rasiInfoList[index].name.toString(),
+                                maxLines: 1,
+                                softWrap: false,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
                                 style: GoogleFonts.anekTamil(
                                   fontWeight: FontWeight.w600,
-                                  fontSize: 13,
+                                  fontSize: 11,
                                   color:
                                       (selectedRasi == rasiInfoList[index].name)
                                       ? AppColor.colorBlack
-                                      : Color(0xFF808080),
+                                      : const Color(0xFF808080),
                                 ),
                               ),
                             ],
@@ -681,58 +696,61 @@ class _ChandrastamamlayoutState extends State<Chandrastamamlayout> {
     );
   }
 
-  formatTab2() {
+  Widget formatTab2() {
     return SingleChildScrollView(
       child: Column(
         children: [
+          // YEAR DROPDOWN
           Container(
-            padding: EdgeInsets.only(left: 10, right: 10, bottom: 5, top: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child: Row(
               children: [
                 appText(
                   text: "Select Year",
                   style: AppStyle.txtTitle.copyWith(fontSize: 18),
                 ),
-                Spacer(),
+                const Spacer(),
                 Container(
                   height: 35,
                   color: AppColor.calenderprimay,
-                  child: DropdownButton2(
+                  child: DropdownButton2<String>(
+                    underline: const SizedBox.shrink(),
+                    value: dropdownvalue,
                     iconStyleData: IconStyleData(
                       icon: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 5),
                         child: const Icon(
                           Icons.keyboard_arrow_down,
-                          color: AppColor.colorWhite,
+                          color: AppColor.colorwhite,
                         ),
                       ),
                     ),
-                    dropdownStyleData: DropdownStyleData(
-                      decoration: BoxDecoration(color: AppColor.colorWhite),
-                    ),
-                    underline: SizedBox.shrink(),
-                    value: dropdownvalue,
                     selectedItemBuilder: (BuildContext context) {
                       return _dropdownItems.map((String value) {
                         return Container(
                           alignment: Alignment.centerLeft,
                           child: Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 20),
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
                             child: Text(
                               value,
                               style: GoogleFonts.poppins(
-                                color: AppColor.colorWhite,
+                                color: AppColor.colorwhite,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
                         );
                       }).toList();
                     },
-                    items: _dropdownItems.map((String items) {
-                      return DropdownMenuItem(
-                        value: items,
+                    dropdownStyleData: DropdownStyleData(
+                      decoration: BoxDecoration(color: AppColor.colorWhite),
+                    ),
+                    items: _dropdownItems.map((String year) {
+                      return DropdownMenuItem<String>(
+                        value: year,
                         child: Text(
-                          items,
+                          year,
                           style: GoogleFonts.poppins(
                             color: AppColor.colorBlack,
                             fontSize: 15,
@@ -742,168 +760,148 @@ class _ChandrastamamlayoutState extends State<Chandrastamamlayout> {
                       );
                     }).toList(),
                     onChanged: (String? newValue) {
+                      if (newValue == null) return;
+
                       setState(() {
-                        dropdownvalue = newValue!;
-                        filterChandrastamamNak(dropdownvalue);
+                        dropdownvalue = newValue;
                       });
+
+                      filterChandrastamamNak(newValue);
                     },
                   ),
                 ),
               ],
             ),
           ),
+
+          // NAKSHATRA LIST
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                  height: 40,
-                  child: ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: nakInfoList.length,
-                    itemBuilder: (context, index) {
-                      return InkWell(
-                        onTap: () {
-                          setState(() {
-                            cureentIndex = index;
-                            selectedNak = nakInfoList[index].name.toString();
-                            filterChandrastamamNak(dropdownvalue);
-                          });
-                        },
-                        child: Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 10),
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 10,
-                          ),
-                          decoration: BoxDecoration(
-                            color: (selectedNak != nakInfoList[index].name)
-                                ? AppColor.silverLightB
-                                : AppColor.calenderprimay,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Column(
-                            children: [
-                              Text(
-                                nakInfoList[index].name.toString(),
-                                style: AppStyle.txtFieldHeader.copyWith(
-                                  fontSize: 13,
-                                  color:
-                                      (selectedNak == nakInfoList[index].name)
-                                      ? AppColor.colorWhite
-                                      : AppColor.colorBlack,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                SizedBox(height: 20),
-                if (listChandrastamamNakData.length == 0) ...[
-                  Padding(
-                    padding: EdgeInsets.only(
-                      top: MediaQuery.of(context).size.height * 0.2,
-                    ),
-                    child: Text(
-                      'No data found',
-                      style: TextStyle(
-                        fontSize: 18.0,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.orange[900],
-                      ),
-                    ),
-                  ),
-                ],
-                ListView.builder(
-                  physics: NeverScrollableScrollPhysics(),
-                  shrinkWrap: true,
-                  scrollDirection: Axis.vertical,
-                  itemCount: listChandrastamamNakData.length,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.only(
-                        top: 10,
-                        left: 5,
-                        right: 5,
-                      ),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Color(0xFFE9F9B0).withOpacity(0.5),
-                          borderRadius: BorderRadius.circular(5),
-                          border: Border.all(
-                            width: 1,
-                            color: AppColor.colorbordercolor,
-                          ),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              decoration: BoxDecoration(
-                                color: AppColor.calenderprimay,
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(5.0),
-                                  topRight: Radius.circular(5.0),
-                                ),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  listChandrastamamNakData[index].month
-                                      .toString(),
-                                  style: AppStyle.txtHeader.copyWith(
-                                    color: AppColor.colorWhite,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.symmetric(horizontal: 10),
-                              decoration: BoxDecoration(
-                                color: AppColor.colorwhite,
-                                borderRadius: BorderRadius.only(
-                                  bottomLeft: Radius.circular(5.0),
-                                  bottomRight: Radius.circular(5.0),
-                                ),
-                              ),
-                              alignment: Alignment.center,
-                              child: Column(
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 5,
-                                    ),
-                                    child: appTextWithImage(
-                                      text: listChandrastamamNakData[index].days
-                                          .toString(),
-                                      style: AppStyle.txtFieldHeader,
-                                      prefix: Padding(
-                                        padding: const EdgeInsets.only(
-                                          right: 8.0,
-                                        ),
-                                        child: Image.asset(
-                                          AppImage.icon_date_fill,
-                                          height: 20,
-                                          color: AppColor.calenderprimay,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
+            height: 50,
+            margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              itemCount: nakInfoList.length,
+              itemBuilder: (context, index) {
+                final nak = nakInfoList[index].name.toString();
+
+                return InkWell(
+                  onTap: () {
+                    setState(() {
+                      cureentIndex = index;
+                      selectedNak = nak;
+                    });
+
+                    filterChandrastamamNak(dropdownvalue);
                   },
-                ),
-              ],
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 5),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: selectedNak == nak
+                          ? AppColor.calenderprimay
+                          : AppColor.silverLightB,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Center(
+                      child: Text(
+                        nak,
+                        style: GoogleFonts.anekTamil(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: selectedNak == nak
+                              ? AppColor.colorWhite
+                              : AppColor.colorBlack,
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
+          ),
+
+          const SizedBox(height: 10),
+
+          // NAKSHATRA DATA
+          if (listChandrastamamNakData.isEmpty)
+            const Padding(
+              padding: EdgeInsets.all(30),
+              child: Text(
+                'No data found',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.orange,
+                ),
+              ),
+            ),
+
+          ListView.builder(
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemCount: listChandrastamamNakData.length,
+            itemBuilder: (context, index) {
+              final item = listChandrastamamNakData[index];
+
+              return Container(
+                margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: AppColor.colorbordercolor),
+                ),
+                child: Column(
+                  children: [
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: AppColor.calenderprimay,
+                        borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(8),
+                          topRight: Radius.circular(8),
+                        ),
+                      ),
+                      child: Text(
+                        item.month,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.anekTamil(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: AppColor.colorWhite,
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        children: [
+                          Text(
+                            item.starName,
+                            style: GoogleFonts.anekTamil(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          Text(
+                            "தேதிகள்: ${item.days}",
+                            style: GoogleFonts.anekTamil(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: AppColor.colorBlack,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         ],
       ),

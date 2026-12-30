@@ -264,16 +264,46 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
                   bottom: 0,
                   right: 10,
                   child: InkWell(
+                    // onTap: () {
+                    //   int currentPage = convertToInteger(
+                    //     _monthController.page.toString().replaceAll(".0", ""),
+                    //   );
+                    //   if (currentPage < (Constants.calendarData.length - 1)) {
+                    //     _monthController.animateToPage(
+                    //       currentPage + 1,
+                    //       duration: Duration(milliseconds: 300),
+                    //       curve: Curves.easeInOut,
+                    //     );
+                    //   }
+                    // },
                     onTap: () {
-                      int currentPage = convertToInteger(
-                        _monthController.page.toString().replaceAll(".0", ""),
+                      print("RIGHT ARROW CLICKED");
+
+                      print(
+                        "Controller attached: ${_monthController.hasClients}",
                       );
-                      if (currentPage < (Constants.calendarData.length - 1)) {
+                      print("Current page: ${_monthController.page}");
+
+                      if (!_monthController.hasClients) {
+                        print("ERROR: Month controller is not attached");
+                        return;
+                      }
+
+                      int currentPage = _monthController.page!.round();
+
+                      print("Current page number: $currentPage");
+                      print(
+                        "Total calendar months: ${Constants.calendarData.length}",
+                      );
+
+                      if (currentPage < Constants.calendarData.length - 1) {
                         _monthController.animateToPage(
                           currentPage + 1,
-                          duration: Duration(milliseconds: 300),
+                          duration: const Duration(milliseconds: 300),
                           curve: Curves.easeInOut,
                         );
+                      } else {
+                        print("Already at the last calendar page");
                       }
                     },
                     child: Container(
@@ -5483,6 +5513,16 @@ class _MonthCalendarPageState extends State<MonthCalendarPage> {
     OfflineMonthModel jsonResponse = OfflineMonthModel.fromJson(
       json.decode(jsonString),
     );
+    print("========== MONTHLY JSON TEST ==========");
+    print("Month: $month");
+    print("Year: $year");
+    print("Festival count: ${jsonResponse.festivalInfo.length}");
+    print("Viratham count: ${jsonResponse.viradhamDays.length}");
+    print("Muhurtham count: ${jsonResponse.mughurtamInfo.length}");
+    print("Government holidays: ${jsonResponse.govtHolidays.length}");
+    print("Tamil festivals: ${jsonResponse.tamilFestivals.length}");
+    print("Hindu festivals: ${jsonResponse.hinduFestivals.length}");
+    print("=======================================");
 
     setState(() {
       listViradhamDays = jsonResponse.viradhamDays;

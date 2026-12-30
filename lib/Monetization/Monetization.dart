@@ -99,7 +99,8 @@ class _MonetizationDashboardState extends State<MonetizationDashboard> {
         //     reservedCredits: reservedCredits,
         //   ),
         // );
-        navigatePush(context, LookitCreditsCheckout(availableCredits:availableCredits,));
+        // navigatePush(context, LookitCreditsCheckout(availableCredits:availableCredits,));
+        navigatePush(context, ComingSoonPage(featureName: 'Cash Withdrawal'));
       },
     ),
     _RedeemOption(

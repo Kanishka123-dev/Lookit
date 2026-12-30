@@ -45,19 +45,25 @@ class CalendarProvider extends ChangeNotifier {
     Constants.Applanguage = box.get('Applanguage', defaultValue: 'English');
   }
 
-  // ─── JSON parsing ─────────────────────────────────────────────────────────
-
   Future<void> _parseCalendarJson() async {
-    final jsonString =
-        await rootBundle.loadString('assets/json/month2025.json');
-    final jsonData = json.decode(jsonString);
-    final ModelCalendar data = ModelCalendar.fromJson(jsonData);
+    // Load both calendar JSON files
+    final calendarFiles = [
+      'assets/json/month2025.json',
+      'assets/json/month2027.json',
+    ];
 
     Constants.calendarData.clear();
 
-    for (final month in data.calendar) {
-      month.days = _buildMonthGrid(month.days);
-      Constants.calendarData.add(month);
+    for (final filePath in calendarFiles) {
+      final jsonString = await rootBundle.loadString(filePath);
+      final jsonData = json.decode(jsonString);
+
+      final ModelCalendar data = ModelCalendar.fromJson(jsonData);
+
+      for (final month in data.calendar) {
+        month.days = _buildMonthGrid(month.days);
+        Constants.calendarData.add(month);
+      }
     }
   }
 
@@ -112,16 +118,16 @@ class CalendarProvider extends ChangeNotifier {
   }
 
   DayElement _emptyDay({String label = ''}) => DayElement(
-        date: label,
-        tamilDate: '',
-        tamilMonth: '',
-        day: '',
-        tamilDay: '',
-        type: 'empty',
-        specialDay: [],
-        govtholiday: '',
-        Emptyday: '',
-      );
+    date: label,
+    tamilDate: '',
+    tamilMonth: '',
+    day: '',
+    tamilDay: '',
+    type: 'empty',
+    specialDay: [],
+    govtholiday: '',
+    Emptyday: '',
+  );
 
   // ─── FCM topics ───────────────────────────────────────────────────────────
 
